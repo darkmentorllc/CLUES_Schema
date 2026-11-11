@@ -4818,6 +4818,71 @@
         ]
     },
     {
+        "UUID": "01ff0200-ba5e-f4ee-5ca1-eb1e5e4b1ce0",
+        "company": "NXP Semiconductors",
+        "UUID_name": "Temperature demo",
+        "UUID_purpose": "Custom Temperature service in NXP low-power temperature sensor/collector SDK examples. It contains the Bluetooth SIG Temperature characteristic 0x2A6E; the service UUID is an NXP example identifier, not a silicon feature.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "URL": "https://mcuxpresso.nxp.com/mcuxsdk/latest/middleware/wireless/bluetooth/doc/Bluetooth%20Low%20Energy%20Demo%20Applications%20Users%20Guide/topics/low-power_temperature_sensor_and_collector.html",
+                "description": "NXP MCUXpresso low-power temperature sensor and collector guide explicitly lists this full UUID as the custom Temperature Service.",
+                "submitter": "OpenAI Codex"
+            }
+        ]
+    },
+    {
+        "UUID": "01ff5560-ba5e-f4ee-5ca1-eb1e5e4b1ce0",
+        "company": "NXP Semiconductors",
+        "UUID_name": "BLE Shell throughput demo",
+        "UUID_purpose": "Custom throughput service in the NXP BLE Shell SDK example; this is a demonstration profile rather than evidence of a particular chip or product configuration.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "URL": "https://github.com/nxp-mcuxpresso/mcuxsdk-middleware-bluetooth-host/blob/640e46c5b16ae53a8638becaea610914e7b964bc/examples/ble_shell/gatt_uuid128.h",
+                "description": "Official public NXP gatt_uuid128.h declares uuid_service_throughput as little-endian bytes E0 1C 4B 5E 1E EB A1 5C EE F4 5E BA 60 55 FF 01; reversing the 16 UUID bytes yields this standard display-order UUID.",
+                "submitter": "OpenAI Codex"
+            }
+        ]
+    },
+    {
+        "UUID": "01ff0100-ba5e-f4ee-0010-000000010000",
+        "company": "NXP Semiconductors",
+        "UUID_name": "Wireless Ranging demo",
+        "UUID_purpose": "Custom Wireless Ranging service in an NXP SDK example. A historical public NXP source defines this value; a later Builder SDK copy has a proprietary header. An observed UUID suggests NXP SDK lineage, not proven NXP silicon.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "URL": "https://github.com/nxp-mcuxpresso/mcuxsdk-middleware-bluetooth-host/blob/9fd8d1c507bfca8bf50287986b4f6d41953b9204/examples/wireless_ranging/gatt_uuid128.h",
+                "description": "Historical public NXP gatt_uuid128.h declares uuid_service_wireless_ranging as little-endian bytes 00 00 01 00 00 00 10 00 EE F4 5E BA 00 01 FF 01; reversing the UUID bytes yields this standard display-order value.",
+                "submitter": "OpenAI Codex"
+            }
+        ]
+    },
+    {
+        "UUID": "01ff0100-ba5e-f4ee-0010-000000010001",
+        "company": "NXP Semiconductors",
+        "UUID_name": "Wireless Ranging control stream",
+        "UUID_purpose": "Custom control stream characteristic in the NXP Wireless Ranging SDK demo. Its presence suggests SDK lineage, not proven hardware origin.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "URL": "https://github.com/nxp-mcuxpresso/mcuxsdk-middleware-bluetooth-host/blob/9fd8d1c507bfca8bf50287986b4f6d41953b9204/examples/wireless_ranging/gatt_uuid128.h",
+                "description": "Historical public NXP gatt_uuid128.h declares uuid_wr_control_stream as little-endian bytes 01 00 01 00 00 00 10 00 EE F4 5E BA 00 01 FF 01; reversing the UUID bytes yields this standard display-order value.",
+                "submitter": "OpenAI Codex"
+            }
+        ],
+        "parent_UUID": "01ff0100-ba5e-f4ee-0010-000000010000"
+    },
+    {
         "UUID": "06aa1910-f22a-11e3-9daa-0002a5d5c51b",
         "company": "Nespresso",
         "UUID_name": "Coffee Machine Service",
