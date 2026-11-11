@@ -12,3 +12,11 @@ class BleAssemblySelectionTest(unittest.TestCase):
   self.assertEqual([x[0] for x in selected],['AccuBarMobile.dll'])
  def test_cap_remains_fail_closed(self):
   with self.assertRaises(m.ManagedScanError):m._select_assemblies([(f'lib{i}.dll',b'BluetoothGatt') for i in range(m.MAX_DECOMPILED_ASSEMBLIES+1)],'com.example.host')
+ def test_droid_package_suffix_does_not_select_android_framework(self):
+  selected=m._select_assemblies([
+   ('Etouch.Client.Mobile.dll',b''),
+   ('FastAndroidCamera.dll',b''),
+   ('Mono.Android.dll',b'BluetoothGatt'),
+   ('Xamarin.AndroidX.Core.dll',b'BluetoothGatt'),
+  ],'com.eternitystouch.client.mobile.droid')
+  self.assertEqual({x[0] for x in selected},{'Etouch.Client.Mobile.dll','FastAndroidCamera.dll'})

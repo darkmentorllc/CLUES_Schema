@@ -119,6 +119,34 @@ final class OneProfile {{
             "parent_UUID", self.build_record(CHARACTERISTIC, found[CHARACTERISTIC])
         )
 
+    def test_unrelated_nordic_service_is_not_parent_of_sdk_map_entry(self):
+        """An SDK's getCharacteristic(map, key) is not an Android GATT sink."""
+        nordic = "00001530-1212-efde-1523-785feabcd123"
+        service = "1b314d70-6c97-43fc-b5dd-3d0e125e15fb"
+        child = "1b314d71-6c97-43fc-b5dd-3d0e125e15fb"
+        source = f'''package com.example;
+import android.bluetooth.BluetoothGatt;
+import android.bluetooth.BluetoothGattService;
+import android.bluetooth.BluetoothGattCharacteristic;
+import java.util.Map;
+import java.util.UUID;
+class Store {{
+  static final UUID DFU = UUID.fromString("{nordic}");
+  static final UUID OWN_SERVICE = UUID.fromString("{service}");
+  static final UUID OWN_CHAR = UUID.fromString("{child}");
+  BluetoothGattService other(BluetoothGatt gatt) {{ return gatt.getService(DFU); }}
+  BluetoothGattService own(BluetoothGatt gatt) {{ return gatt.getService(OWN_SERVICE); }}
+  BluetoothGattCharacteristic find(BluetoothGattService service) {{ return service.getCharacteristic(OWN_CHAR); }}
+  Map<UUID,Object> getService(UUID key) {{ return null; }}
+  Object getCharacteristic(Map<UUID,Object> map, UUID key) {{ return map.get(key); }}
+  Object helper() {{ return getCharacteristic(getService(OWN_SERVICE), OWN_CHAR); }}
+}}
+'''
+        found = self.scan_sources({"Store.java": source})
+        self.assertEqual(found[child]["classification"], "GATT Characteristic")
+        self.assertNotIn(nordic, found[child].get("parent_candidates", []))
+        self.assertNotEqual(self.build_record(child, found[child]).get("parent_UUID"), nordic)
+
 
 if __name__ == "__main__":
     unittest.main()

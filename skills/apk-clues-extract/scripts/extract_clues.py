@@ -79,36 +79,39 @@ UUID128_LITERAL_RE = re.compile(
     r"\b([0-9a-fA-F]{8})-([0-9a-fA-F]{4})-([0-9a-fA-F]{4})-([0-9a-fA-F]{4})-([0-9a-fA-F]{12})\b"
 )
 
-# Standard SIG-allocated UUID16 ranges we DROP because they aren't vendor-specific.
-# Reference: https://bitbucket.org/bluetooth-SIG/public/src/main/assigned_numbers/uuids/
-#   0x0000             reserved / pseudo-NULL (just the SIG base alone, junk)
-#   0x0001..0x012F     SDP protocol identifiers (SDP, UDP, RFCOMM, OBEX, L2CAP, ...)
-#   0x1000..0x12FF     SDP service class UUIDs (A2DP/AVRCP/HFP/HSP/HID/OBEX-OPP/...)
-#   0x1800..0x18FF     GATT service UUIDs (GAP, GATT, Battery, Device Info, ...)
-#   0x2800..0x29FF     GATT declaration/descriptor UUIDs
-#   0x2A00..0x2BFF     GATT characteristic UUIDs
-# We KEEP the member-UUID range 0xFC00..0xFFFF because those are vendor-allocated
-# and squarely in scope for "vendor-specific GATT".
-def is_standard_sig_uuid16(u16_hex: str) -> bool:
+# Filter actual assigned standard values, not whole numeric ranges: vendor
+# code can use values such as 0x1888 or 0x1234 inside those ranges. The
+# snapshot comes from the SIG assigned-numbers repository and must accompany
+# this script. Member UUIDs are handled separately to retain member_hits.
+# A standard value can still be reused in a different role; full source-scoped
+# review and the historical range-drop replay remain necessary.
+_SIG_UUID16_PATH = Path(__file__).resolve().parent.parent / "config" / "sig_assigned_uuid16.json"
+try:
+    _sig_snapshot = json.loads(_SIG_UUID16_PATH.read_text())
+    _SIG_ASSIGNED_UUID16 = frozenset(int(value, 16) for value in _sig_snapshot["uuid16"])
+    _SIG_ASSIGNED_BY_ROLE = {
+        role: frozenset(int(value, 16) for value in _sig_snapshot["role_uuid16"][key])
+        for role, key in (("GATT Service", "gatt_services"),
+                          ("GATT Characteristic", "gatt_characteristics"),
+                          ("SDP Service", "sdp_services"))
+    }
+except (OSError, ValueError, KeyError, TypeError) as exc:
+    raise RuntimeError(f"Cannot load SIG UUID snapshot {_SIG_UUID16_PATH}: {exc}") from exc
+
+
+def is_standard_sig_uuid16(u16_hex: str, role: str | None = None) -> bool:
     try:
-        v = int(u16_hex, 16)
+        value = int(u16_hex, 16)
     except ValueError:
         return False
-    if v == 0x0000:
+    if value == 0:
         return True
-    if 0x0001 <= v <= 0x012F:
-        return True
-    if 0x1000 <= v <= 0x12FF:
-        return True
-    if 0x1800 <= v <= 0x18FF:
-        return True
-    if 0x2800 <= v <= 0x29FF:
-        return True
-    if 0x2A00 <= v <= 0x2BFF:
-        return True
-    return False
+    if role in _SIG_ASSIGNED_BY_ROLE:
+        return value in _SIG_ASSIGNED_BY_ROLE[role]
+    return value in _SIG_ASSIGNED_UUID16
 
-# The notorious all-zeros placeholder — workmanager + a thousand tutorials use it.
+# Historical placeholder and non-BLE observations. Exact typed GATT uses
+# bypass this heuristic and must be independently reviewed for collisions.
 DROP_OUTRIGHT_UUIDS = {
     "00000000-0000-0000-0000-000000000000",
     # All-1s sentinel — typically a ScanFilter mask passed as the 2nd
@@ -125,7 +128,7 @@ DROP_OUTRIGHT_UUIDS = {
     # SDK code (e.g. com.harman.akgn20lt's e2/d.java declares
     # `f15565h = "66666666-6666-6666-6666-666666666666"` and `f15566i =
     # "77777777-7777-7777-7777-777777777777"` alongside the real UUIDs).
-    # They are test fixtures / placeholder constants — not BLE UUIDs.
+    # These occurrences are test fixtures; another context can reuse a value.
     "11111111-1111-1111-1111-111111111111",
     "22222222-2222-2222-2222-222222222222",
     "33333333-3333-3333-3333-333333333333",
@@ -207,6 +210,41 @@ NON_GATT_FIELD_HINT_RE = re.compile(
 # sink use of the same field still wins. These are source-backed shard-01
 # findings, not UUID-value exclusions.
 NON_GATT_CLASS_FIELD_HINTS: dict[tuple[str, str], frozenset[str]] = {
+    # Kairin's marketing-cloud SDK application identifiers, confirmed at
+    # MainApplication's MarketingCloudConfig.setApplicationId call site.
+    ("com.airliquidehealthcare.kairin", "BuildConfig"): frozenset({
+        "MC_BRA_APPLICATION_ID", "MC_KOR_APPLICATION_ID", "MC_NLD_APPLICATION_ID",
+        "MC_AUT_APPLICATION_ID", "MC_ITA_APPLICATION_ID",
+    }),
+    # Sodimac backend tenant selectors used by authentication and region APIs.
+    ("cl.sodimac", "BuildConfig"): frozenset({
+        "ARGENTINA_TENANT_ID", "BRAZIL_TENANT_ID", "CHILE_TENANT_ID", "MEXICO_TENANT_ID",
+    }),
+    # Banking transaction-monitor flow IDs, confirmed by exact getter call sites.
+    ("com.appzonegroup.branchlessbanking.utility", "AppConstants"): frozenset({
+        'ACCOUNT_OPENING_FLOW',
+        'BVN_REQUEST_FLOW',
+        'CHANGE_TRANC_PIN',
+        'CUSTOMER_ENQUIRY_FLOW_ID',
+        'LOAN_STATEMENT_FLOW',
+        'LOAN_STATUS_FLOW',
+    }),
+    # Start 2 Run's Garmin OAuth client ID is passed to GarminConfiguration,
+    # not used as a Bluetooth attribute UUID.
+    ("be.energylab.start2run", "BuildConfig"): frozenset({"GARMIN_CLIENT_ID"}),
+    # Square restaurant analytics feature identifiers, not BLE device IDs.
+    ("com.squareup.metron.events.rst.metron", "CartConstants"): frozenset({"FEATURE_ID"}),
+    ("com.squareup.metron.events.rst.metron", "PosGridConstants"): frozenset({"FEATURE_ID"}),
+    ("com.squareup.metron.events.rst.metron", "ScanToPayConstants"): frozenset({"FEATURE_ID"}),
+    ("com.squareup.metron.events.rst.metron", "PricingAndPackagingEventsKt"): frozenset({"PRICING_AND_PACKAGING_FEATURE_ID"}),
+    ("com.squareup.metron.events.rst.metron", "RemoveGuestEventKt"): frozenset({"REMOVE_GUEST_FEATURE_ID"}),
+    # Cielo app configuration identifiers; not Bluetooth attributes. The
+    # package, declaring class and semantic field must all match, and a
+    # source-local typed GATT sink still takes precedence.
+    ("p072o", "BackHandlerKtBackHandler21invokeinlinedonDispose1"): frozenset({
+        "CLIENT_ID_MULESOFT", "MOBILE_PUSH_APP_ID",
+        "TAP_ON_PHONE_CLIENT_ID", "TAP_ON_PHONE_CLIENT_ID_DEFAULT",
+    }),
     # Smartrent SDK API credentials and enrollment integration IDs are not
     # Bluetooth attributes, even when stored as UUID-shaped strings.
     ("com.smartrent.bledevices", "BuildConfig"): frozenset({"API_KEY", "AL_INTEGRATION_ID"}),
@@ -2078,6 +2116,27 @@ def _smartbear_ui_metadata_uuid_sources(
         for raw in matches:
             result.setdefault(normalize_uuid(raw), set()).add(path)
     return result
+
+
+# A source-scoped signature, not a global UUID denylist: obfuscated ANTLR
+# ATN deserializers retain these serialization IDs and error text even when
+# class/field names disappear. Independent GATT contexts remain eligible.
+ANTLR_ATN_FORMAT_UUIDS = frozenset({
+    "33761b2d-78bb-4a43-8b0b-4f5bee8aacf3",
+    "1da0c57d-6c06-438a-9b27-10bcb3ce0f61",
+    "aadb8d7e-aeef-4415-ad2b-8204d6cf042e",
+    "59627784-3be5-417a-b9eb-8131a7286089",
+})
+
+
+def _is_obfuscated_antlr_atn_deserializer(source: str) -> bool:
+    lower = source.lower()
+    return (
+        all(value in lower for value in ANTLR_ATN_FORMAT_UUIDS)
+        and "could not deserialize atn with uuid" in lower
+        and "invalidclassexception" in lower
+        and "bluetoothgatt" not in lower
+    )
 
 
 def _sony_non_gatt_uuid_context(uuid: str, java_package: str | None, source: str) -> bool:
@@ -5145,6 +5204,8 @@ def scan_one_file(
     if UUID128_LITERAL_RE.search(text) is None:
         return {}
 
+    is_obfuscated_antlr_atn = _is_obfuscated_antlr_atn_deserializer(text)
+
     gardena_super_pairs = _gardena_api_super_uuid_pairs(text)
     file_is_ble = bool(FILE_LEVEL_BLE_RE.search(text)) or bool(gardena_super_pairs)
     if not file_is_ble:
@@ -5450,8 +5511,21 @@ def scan_one_file(
                 continue
             if _seashels_sendbird_hostname_occurrence(java_package, text, line, uuid):
                 continue
-            if uuid in DROP_OUTRIGHT_UUIDS:
+            if is_obfuscated_antlr_atn and uuid in ANTLR_ATN_FORMAT_UUIDS:
                 continue
+            if uuid in DROP_OUTRIGHT_UUIDS:
+                # Historical placeholder/DRM examples are not global proof:
+                # preserve the exact value when independently used at a typed
+                # GATT sink, then require second-stage source review.
+                fields = _assigned_fields_for_uuid_on_line(line, uuid)
+                direct = re.search(
+                    r"\b(?:getService|getCharacteristic)\s*\(\s*"
+                    r"(?:java\.util\.)?UUID\.fromString\(\s*[\"']"
+                    + re.escape(uuid) + r"[\"']\s*\)\s*\)",
+                    line, re.IGNORECASE,
+                )
+                if not direct and not any(_field_has_gatt_sink(f, text) for f in fields):
+                    continue
             if uuid_line_context is None:
                 lo = max(0, idx - 8)
                 hi = min(len(lines), idx + 8)
@@ -5461,9 +5535,22 @@ def scan_one_file(
             window, log_label, has_non_gatt_hint = uuid_line_context
             if log_label:
                 nearby_log_label_for.setdefault(uuid, log_label)
-            if has_non_gatt_hint and not log_label:
-                continue
             assigned_fields = _assigned_fields_for_uuid_on_line(line, uuid)
+            if has_non_gatt_hint and not log_label:
+                # A nearby toString()/analytics hint is not evidence that an
+                # explicitly bound Bluetooth UUID is non-GATT. Override only
+                # for this exact literal or its exact field at a typed sink;
+                # unrelated UUIDs in the same window remain suppressed.
+                direct_gatt_literal = re.search(
+                    r"\b(?:getService|getCharacteristic)\s*\(\s*"
+                    r"(?:java\.util\.)?UUID\.fromString\(\s*[\"']"
+                    + re.escape(uuid) + r"[\"']\s*\)\s*\)",
+                    line, re.IGNORECASE,
+                )
+                if not direct_gatt_literal and not any(
+                    _field_has_gatt_sink(field, text) for field in assigned_fields
+                ):
+                    continue
             # Include named aliases only for exact package/class-scoped
             # non-GATT hints. This catches ANTLR's UUID temp -> parser-field
             # assignments while also allowing an explicit GATT sink on the
@@ -5495,6 +5582,99 @@ def scan_one_file(
             if sql_hit and sql_hit[1] in ("GATT Service", "GATT Characteristic"):
                 cls = sql_hit[1]
                 cls_source = f"sql-catalog:{sql_hit[0]}"
+            if (cls is None
+                    and java_package == "com.getnectar.nectar.pairing.utility"
+                    and (
+                        (re.search(r"\bclass\s+HubUtility\b", text)
+                         and any(re.match(r"BLE(?:Network|Device)ServiceChar", f)
+                                 for f in assigned_fields))
+                        or (re.search(r"\bclass\s+CapUtility\b", text)
+                            and any(re.match(r"BLE(?:Bottle|Device)ServiceCharacteristic", f)
+                                    for f in assigned_fields))
+                    )):
+                # These exact app classes' fields are matched against typed
+                # discovered characteristics by their pairing callbacks.
+                cls = "GATT Characteristic"
+                cls_source = "usage:nectar-verified-pairing-profile"
+            if (cls is None
+                    and java_package == "com.nelsonirrigation.twigv.general"
+                    and re.search(r"\bclass\s+UUIDDefinitionsKt\b", text)
+                    and uuid in {
+                        "00010000-5f5f-3232-3250-4e4f534c454e",
+                        "00020000-5f5f-3232-3250-4e4f534c454e",
+                        "00060000-5f5f-3232-3250-4e4f534c454e",
+                        "00070000-5f5f-3232-3250-4e4f534c454e",
+                        "00080000-5f5f-3232-3250-4e4f534c454e",
+                        "00090000-5f5f-3232-3250-4e4f534c454e",
+                        "000a0000-5f5f-3232-3250-4e4f534c454e",
+                        "000c0000-5f5f-3232-3250-4e4f534c454e",
+                        "000d0000-5f5f-3232-3250-4e4f534c454e",
+                        "000e0000-5f5f-3232-3250-4e4f534c454e",
+                    }):
+                # The app enumerates characteristics of the exact Twig-V
+                # service and indexes them by UUID for reads/subscriptions.
+                cls = "GATT Characteristic"
+                cls_source = "usage:nelson-twigv-verified-profile"
+            if (cls is None
+                    and java_package == "com.brilliantguard.bgble.bg.base"
+                    and re.search(r"\bclass\s+Constant\b", text)):
+                # Exact profile constants are consumed by typed service and
+                # characteristic arguments in the lock/master-key activities.
+                brilliantguard_characteristics = {
+                    "4d7844b0-5519-11e9-8647-d663bd873d93": "LOCK_STATUS_SERVICE_UUID",
+                    "4d7844b1-5519-11e9-8647-d663bd873d93": "FACTORY_RESET_SERVICE_UUID",
+                    "4d7844b2-5519-11e9-8647-d663bd873d93": "USER_KEY_SERVICE_UUID",
+                    "4d7844b3-5519-11e9-8647-d663bd873d93": "ADMIN_KEY_SERVICE_UUID",
+                    "4d7844b9-5519-11e9-8647-d663bd873d93": "MASTER_KEY_ADMIN_KEY_SERVICE_UUID",
+                }
+                verified_field = brilliantguard_characteristics.get(uuid)
+                if verified_field and re.search(
+                    r"\b" + re.escape(verified_field) + r"\s*=\s*[\"']"
+                    + re.escape(uuid) + r"[\"']", text, re.IGNORECASE,
+                ):
+                    cls = "GATT Characteristic"
+                    cls_source = "usage:brilliantguard-verified-profile"
+            if (cls is None
+                    and java_package == "com.asepsis.majestic.cleaningscheduler.kbeacon"
+                    and re.search(r"\bclass\s+Utils\b", text)
+                    and re.search(
+                        r"\bCHR_BEACON_CFG_[A-Z0-9_]+_UUID\s*=\s*UUID\.fromString\(\s*[\"']"
+                        + re.escape(uuid) + r"[\"']\s*\)",
+                        text, re.IGNORECASE,
+                    )):
+                # KBeacon configuration fields are characteristic UUIDs;
+                # this exact client's generic GATT lookup confirms their use.
+                cls = "GATT Characteristic"
+                cls_source = "constructor-param:kbeacon-config-characteristic"
+            if (cls is None
+                    and java_package == "com.bedjet.bedjet.ui.main"
+                    and re.search(r"\bclass\s+MainActivity\b", text)
+                    and re.search(r"\bBluetoothGattCharacteristic\s+next\s*=\s*it\.next\(\)", text)
+                    and re.search(
+                        r"\bcase\s*[\"']" + re.escape(uuid)
+                        + r"[\"']\s*:\s*this\.mBedJet\w+Characteristic\s*=\s*next\s*;",
+                        text, re.IGNORECASE,
+                    )):
+                # An enumerated BluetoothGattCharacteristic is bound to the
+                # exact switch-case UUID; surrounding service names are weaker.
+                cls = "GATT Characteristic"
+                cls_source = "usage:bedjet-enumerated-characteristic"
+            if (cls is None
+                    and java_package == "com.ecsproject.remotestormmonitor.ble.characteristics"
+                    and re.search(r"\bextends\s+AbstractBleCharacteristic\b", text)
+                    and re.search(r"\bgetServiceUuid\s*\(", text)
+                    and re.search(r"\bgetUuid\s*\(", text)):
+                # Storm Mirror binds its local UUID variable to this.uuid and
+                # passes getUuid() to BluetoothGattService.getCharacteristic;
+                # nearby serviceUuid text otherwise causes a service guess.
+                binding = re.search(
+                    r"\bUUID\s+(\w+)\s*=\s*UUID\.fromString\(\s*[\"']"
+                    + re.escape(uuid) + r"[\"']\s*\)\s*;(?:(?!\bUUID\s+\w+\s*=).){0,1000}?\bthis\.uuid\s*=\s*\1\s*;",
+                    text, re.IGNORECASE | re.DOTALL,
+                )
+                if binding:
+                    cls = "GATT Characteristic"
+                    cls_source = "constructor-param:storm-characteristic-binding"
             if cls is None:
                 # Step 1: method-return pattern — `public X getY() { return "uuid"; }`
                 cls = classify_via_field_name(method_name)
@@ -6377,6 +6557,105 @@ def _riddell_set_pu_characteristics(file_texts: dict[str, str]) -> set[str]:
     return {normalize_uuid(fields[name]) for name in passed if name in fields}
 
 
+def _sonos_protocol_uuid_pairs(file_texts: dict[str, str]) -> set[tuple[str, str]]:
+    """Resolve Sonos protocol slots only with its complete typed BLE flow.
+
+    The six-argument Kotlin constructor has an integer-mask overload. Its
+    final argument is a descriptor in the real constructor, not another
+    characteristic; bit 8 in the synthetic overload suppresses the input.
+    Reused UUIDs and calls outside this exact profile are not classified.
+    """
+    def source(suffix: str) -> str | None:
+        matches = [text for path, text in file_texts.items()
+                   if path.replace("\\", "/").endswith(suffix)]
+        return matches[0] if len(matches) == 1 else None
+
+    prefix = "/com/sonos/sdk/bluetooth/"
+    spec = source(prefix + "protocol/ProtocolSpec.java")
+    if not spec:
+        return set()
+    gatt = source(prefix + "protocol/GattSpec.java")
+    channel = source(prefix + "protocol/BleDataChannel.java")
+    connection = source(prefix + "connection/BleConnection.java")
+    if not all((gatt, channel, connection)):
+        return set()
+    if any(_java_package_of(text) != package for text, package in (
+        (spec, "com.sonos.sdk.bluetooth.protocol"),
+        (gatt, "com.sonos.sdk.bluetooth.protocol"),
+        (channel, "com.sonos.sdk.bluetooth.protocol"),
+        (connection, "com.sonos.sdk.bluetooth.connection"),
+    )):
+        return set()
+    fields = _constructor_field_maps(spec).get(("ProtocolSpec", 6), {})
+    if any(fields.get(slot) != name for slot, name in (
+        (2, "service"), (3, "inChar"), (4, "outChar"), (5, "descriptor"),
+    )):
+        return set()
+    compact_channel = re.sub(r"\s+", "", channel)
+    if not all(re.search(pattern, compact_channel) for pattern in (
+        r"this\.serviceUuid=\w+\.service;",
+        r"this\.writeCharacteristicUuid=\w+\.inChar;",
+        r"this\.readCharacteristicUuid=\w+\.outChar;",
+        r"this\.descriptorUuid=\w+\.descriptor;",
+    )):
+        return set()
+    if not all(token in connection for token in (
+        "BluetoothGattService", "BluetoothGattCharacteristic", ".getUuid()",
+        "serviceUuid", "readCharacteristicUuid", "writeCharacteristicUuid",
+    )):
+        return set()
+
+    def uuid_locals(text: str) -> dict[str, str]:
+        values: dict[str, set[str]] = {}
+        for match in UUID_ASSIGNMENT_RE.finditer(text):
+            values.setdefault(match.group(1), set()).add(normalize_uuid(match.group(2)))
+        return {name: next(iter(uuids)) for name, uuids in values.items() if len(uuids) == 1}
+
+    gatt_values = uuid_locals(gatt)
+    service_alias = re.search(
+        r"\bsonosGattServiceUuid\s*=\s*([A-Za-z_$][\w$]*)\s*;", gatt
+    )
+    if not service_alias or service_alias.group(1) not in gatt_values:
+        return set()
+    sonos_service = gatt_values[service_alias.group(1)]
+    if sonos_service != "0000fe07-0000-1000-8000-00805f9b34fb":
+        return set()
+    has_default_mask = bool(re.search(
+        r"\(\s*[A-Za-z_$][\w$]*\s*&\s*8\s*\)\s*!=\s*0\s*\?\s*null\s*:\s*[A-Za-z_$][\w$]*",
+        spec,
+    ))
+
+    pairs: set[tuple[str, str]] = set()
+    for filename in ("PlayerGattSpec.java", "HeadphonesGattSpec.java"):
+        profile = source(prefix + "protocol/" + filename)
+        if not profile or _java_package_of(profile) != "com.sonos.sdk.bluetooth.protocol":
+            continue
+        values = uuid_locals(profile)
+        for match in re.finditer(
+            r"\bUUID\s+([A-Za-z_$][\w$]*)\s*=\s*GattSpec\.Companion\.sonosGattServiceUuid\s*;",
+            profile,
+        ):
+            values[match.group(1)] = sonos_service
+        for line in profile.splitlines():
+            for ctor, args in _iter_constructor_calls_on_line(line):
+                if ctor != "ProtocolSpec" or len(args) != 6:
+                    continue
+                service = values.get(args[2].strip())
+                if not service:
+                    continue
+                mask = args[5].strip()
+                numeric_mask = int(mask, 0) if re.fullmatch(r"(?:0[xX][0-9a-fA-F]+|[0-9]+)", mask) else None
+                if numeric_mask is not None and not has_default_mask:
+                    continue
+                for slot in (3, 4):
+                    if slot == 3 and numeric_mask is not None and numeric_mask & 8:
+                        continue
+                    characteristic = values.get(args[slot].strip())
+                    if characteristic:
+                        pairs.add((service, characteristic))
+    return pairs
+
+
 def scan_jadx_output(jadx_out_dir: str) -> dict[str, dict]:
     """Aggregate UUIDs from all .java files in jadx_out_dir, then run a
     cross-file usage trace to fix classifications when a UUID is *declared*
@@ -7229,6 +7508,57 @@ def scan_jadx_output(jadx_out_dir: str) -> dict[str, dict]:
                 if parent_uuid not in candidates:
                     candidates.append(parent_uuid)
 
+    # Sonos's ProtocolSpec has service, input, output and descriptor UUID
+    # slots. Its overloaded Kotlin mask constructor defeats the pair-only
+    # resolver, so use this exact cross-file BLE flow rather than the file's
+    # default service classification. Preserve stronger conflicting evidence.
+    sonos_protocol_pairs = _sonos_protocol_uuid_pairs(file_texts)
+    for service_uuid, characteristic_uuid in sorted(sonos_protocol_pairs):
+        service = all_uuids.get(service_uuid)
+        characteristic = all_uuids.get(characteristic_uuid)
+        if not service:
+            # GattSpec's small constants-only file can be skipped by the
+            # initial BLE heuristic even though the verified profile and
+            # typed consumer use this service. Keep it for parent validation;
+            # normal SIG/member filtering still decides whether to emit it.
+            service = {
+                "classification": "GATT Service",
+                "classification_source": "cross-file usage:sonos-protocol",
+                "field_name": None,
+                "snippets": [],
+                "parent_candidates": [],
+                "declaring_packages": {"com.sonos.sdk.bluetooth.protocol"},
+            }
+            all_uuids[service_uuid] = service
+        else:
+            merge_role_evidence(service, "GATT Service", "cross-file usage:sonos-protocol")
+        if not characteristic:
+            continue
+        merge_role_evidence(characteristic, "GATT Characteristic", "cross-file usage:sonos-protocol")
+        if (service and service.get("classification") == "GATT Service"
+                and characteristic.get("classification") == "GATT Characteristic"
+                and not characteristic.get("classification_source", "").startswith("ambiguous-")
+                and not service.get("classification_source", "").startswith("ambiguous-")):
+            parents = characteristic.setdefault("parent_candidates", [])
+            if service_uuid not in parents:
+                parents.append(service_uuid)
+
+    # The same Sonos profile explicitly assigns the standard CCCD to the
+    # descriptor slot. A name-only fallback can otherwise call this a GATT
+    # characteristic. Suppress just that occurrence when no other source
+    # file contains the exact literal; independent uses must remain eligible.
+    sonos_cccd = "00002902-0000-1000-8000-00805f9b34fb"
+    cccd_entry = all_uuids.get(sonos_cccd)
+    if sonos_protocol_pairs and cccd_entry:
+        occurrences = [path for path, text in file_texts.items()
+                       if sonos_cccd in text.lower()]
+        if (len(occurrences) == 1
+                and occurrences[0].replace("\\", "/").endswith(
+                    "/com/sonos/sdk/bluetooth/protocol/GattSpec.java")
+                and cccd_entry.get("classification_source", "").startswith(
+                    ("field-name:", "naming-convention", "file-level-default"))):
+            del all_uuids[sonos_cccd]
+
     # Apply source-proven role evidence from indexed profile arrays.
     # Conflicting service/characteristic roles are intentionally left alone;
     # one UUID can serve as a scan-filter service in one path and a
@@ -7585,11 +7915,8 @@ def filter_vendor_specific(
     out: dict[str, dict] = {}
     member_hits: set[str] = set()
     for uuid, entry in found.items():
-        # Phase-6 cache: hard-drop confirmed-non-BLE UUID-shaped tokens
-        # (Google Business Messages agent IDs, Gannett topic IDs, etc.)
-        # whether they appear as full UUID128 or as a SIG-collapsed short.
-        if uuid.lower() in KNOWN_NON_BLE_UUIDS:
-            continue
+        # Historical non-BLE values are source-context leads, not a global
+        # exclusion: a different app may use the exact value for Bluetooth.
         # Curated CLUES check is first because it applies to both UUID16
         # and UUID128 forms (collapsed and full). We check the full uuid
         # first, then the would-be-emitted short form if SIG-base wrapped.
@@ -7598,15 +7925,15 @@ def filter_vendor_specific(
         m = SIG_BASE_RE.match(uuid)
         if m:
             short = m.group(1).lower()
-            if is_standard_sig_uuid16(short):
-                continue
-            if short in KNOWN_NON_BLE_UUIDS:
+            if is_standard_sig_uuid16(short, entry.get("classification")):
                 continue
             if short in member_uuids:
-                # Already published in member_uuids.yaml — don't duplicate
-                # into CLUES output, but record the hit for company inference.
+                # Member assignments are service UUIDs. A typed characteristic
+                # may reuse the same short value in a different device, so do
+                # not erase it globally; retain the hit as a company lead only.
                 member_hits.add(short)
-                continue
+                if entry.get("classification") != "GATT Characteristic":
+                    continue
             if short in curated_uuids:
                 continue
             entry["_emit_as"] = short
@@ -7624,14 +7951,14 @@ def filter_vendor_specific(
 # ---------------------------------------------------------------------------
 # Phase-6 caches: lessons learned from prior Phase-5 runs.
 # ---------------------------------------------------------------------------
-# `KNOWN_NON_BLE_UUIDS` — UUID-shaped tokens that Phase 5 has confirmed are
-# NOT Bluetooth UUIDs (Google Business Messages agent IDs, Gannett topic IDs,
+# `KNOWN_NON_BLE_UUIDS` — historical UUID-shaped non-Bluetooth observations.
+# This set is retained for review provenance and is not a global filter.
+# The exact source contexts are non-Bluetooth UUIDs (Google Business Messages agent IDs, Gannett topic IDs,
 # Salesforce session IDs, etc.). These were caught by the Phase-1 regex
 # because they share UUID128 shape, but they live inside URLs / topic-ID
-# comparisons / non-BLE contexts. Filtering them at Phase 1 prevents the
-# false-positive record from being recreated on every re-scan of the same APK.
-# Stored lowercased, canonical form (with dashes for UUID128, bare hex for
-# UUID16). Add new entries via Phase 6.
+# comparisons / non-BLE contexts. Treat each occurrence independently, since
+# another APK can use the identical value in actual Bluetooth code.
+# Stored lowercased, canonical form for historical review provenance.
 KNOWN_NON_BLE_UUIDS: set[str] = {
     # Populated by Phase 6 as Phase 5 confirms false-positives.
     # Phase-5 false-positive review: this token is NOT a BLE UUID. It is the
@@ -8418,6 +8745,8 @@ def process_one_apk(
     member_uuids: dict[str, str] | None = None,
     curated_uuids: set[str] | None = None,
     predecompiled: tuple[str, ...] | None = (),
+    sdk_inventory_dir: str | None = None,
+    sdk_catalog: str | None = None,
 ) -> tuple[str, list[dict]]:
     """Returns (status_string, list_of_records).
     status_string is for logging — one of:
@@ -8452,6 +8781,18 @@ def process_one_apk(
             jadx, apk_path, scan_target, tmp_root, jadx_timeout_sec,
             predecompiled=predecompiled,
         )
+        if sdk_inventory_dir:
+            # Inventory the same source tree before it is discarded; never
+            # decompile a second time or change UUID/company conclusions.
+            import inventory_bt_sdks
+            from pathlib import Path
+            source_cache = (predecompiled_cache.find_predecompiled(apk_path, extra_roots=predecompiled)
+                            if reused and predecompiled_cache is not None else None)
+            inventory_bt_sdks.write_extraction_inventory(
+                Path(apk_path), Path(scan_target), Path(jadx_out) if jadx_out else None,
+                Path(sdk_inventory_dir), Path(sdk_catalog) if sdk_catalog else inventory_bt_sdks.DEFAULT_CATALOG,
+                _apk_sha1(apk_path), source_cache=source_cache,
+            )
         kept: dict[str, dict] = {}
         member_hits: dict = {}
         resolved_roles: dict[str, str] | None = None
@@ -8487,9 +8828,11 @@ def process_one_apk(
         for rec in managed_records:
             value = rec["UUID"].lower()
             sig_match = SIG_BASE_RE.match(value)
-            if value in DROP_OUTRIGHT_UUIDS or value in KNOWN_NON_BLE_UUIDS:
-                continue
-            if sig_match and is_standard_sig_uuid16(sig_match.group(1)):
+            # Managed records still need source-level review; a historical
+            # placeholder or DRM value can be reused in Bluetooth code.
+            roles = rec.get("UUID_usage_array", [])
+            role = roles[0] if len(roles) == 1 else None
+            if sig_match and is_standard_sig_uuid16(sig_match.group(1), role):
                 continue
             records = merge_records(records, [rec])
 
@@ -11059,6 +11402,11 @@ def main(argv: list[str]) -> int:
                         "writes is found automatically.")
     p.add_argument("--no-predecompiled", action="store_true",
                    help="Ignore predecompiled jadx output and run jadx for every APK.")
+    p.add_argument("--sdk-inventory-dir", default=None,
+                   help="Write source-scoped SDK identification reports here during extraction; "
+                        "reports are review leads and never filter or attribute UUIDs.")
+    p.add_argument("--sdk-catalog", default=None,
+                   help="Optional SDK indicator catalog for --sdk-inventory-dir.")
     p.add_argument("--member-uuids-yaml", default=DEFAULT_SIG_ASSIGNED_NUMBERS,
                    help=f"Path to Bluetooth SIG member_uuids.yaml. Used both to drop already-published UUID16s and to infer the per-APK company name. Default: {DEFAULT_SIG_ASSIGNED_NUMBERS}")
     p.add_argument("--curated-clues", default=DEFAULT_CURATED_CLUES,
@@ -11120,6 +11468,19 @@ def main(argv: list[str]) -> int:
 
     if args.self_test:
         return self_test()
+
+    if args.sdk_catalog and not args.sdk_inventory_dir:
+        p.error('--sdk-catalog requires --sdk-inventory-dir')
+    if args.sdk_inventory_dir and args.phase5_deep_re:
+        p.error('--sdk-inventory-dir is for extraction, not --phase5-deep-re')
+    if args.sdk_inventory_dir:
+        import inventory_bt_sdks
+        from pathlib import Path
+        args.sdk_catalog = str(Path(args.sdk_catalog or inventory_bt_sdks.DEFAULT_CATALOG).resolve())
+        try:
+            inventory_bt_sdks.load_catalog(Path(args.sdk_catalog))
+        except (OSError, ValueError) as exc:
+            p.error(f'invalid SDK catalog: {exc}')
 
     if not args.path and not args.search_unknown and not args.phase5_deep_re:
         p.error("at least one path is required (unless --self-test, --search-unknown, or --phase5-deep-re)")
@@ -11239,6 +11600,18 @@ def main(argv: list[str]) -> int:
             and prior.get("status", "").startswith("ok")
             and prior.get("path") == apk
         ):
+            if args.sdk_inventory_dir:
+                try:
+                    sdk_sha256 = inventory_bt_sdks.sha256_file(Path(apk))
+                    report = inventory_bt_sdks.report_path(Path(args.sdk_inventory_dir), sdk_sha256)
+                    sdk_cache = (predecompiled_cache.find_predecompiled(apk, extra_roots=predecompiled)
+                                 if predecompiled is not None and predecompiled_cache is not None else None)
+                    if not inventory_bt_sdks.report_is_current(report, sdk_sha256, Path(args.sdk_catalog), sdk_cache):
+                        inventory_bt_sdks.write_checkpoint_inventory(
+                            Path(apk), Path(args.sdk_inventory_dir), Path(args.sdk_catalog), sha, predecompiled)
+                except Exception as exc:
+                    print(f'[*] SDK inventory failed for {apk}: {exc}', file=sys.stderr)
+                    return 1
             skipped += 1
             continue
         to_process.append(apk)
@@ -11310,6 +11683,7 @@ def main(argv: list[str]) -> int:
                 apk, aapt, jadx, args.submitter, args.jadx_timeout_sec,
                 args.keep_tmp, member_uuids=member_uuids,
                 curated_uuids=curated_uuids, predecompiled=predecompiled,
+                sdk_inventory_dir=args.sdk_inventory_dir, sdk_catalog=args.sdk_catalog,
             )
             print(f"    -> {status}", file=sys.stderr)
             if not _is_successful_apk_status(status):
@@ -11346,6 +11720,7 @@ def main(argv: list[str]) -> int:
                     process_one_apk,
                     apk, aapt, jadx, args.submitter, args.jadx_timeout_sec,
                     args.keep_tmp, member_uuids, curated_uuids, predecompiled,
+                    args.sdk_inventory_dir, args.sdk_catalog,
                 ): apk
                 for apk in to_process
             }

@@ -61,6 +61,98 @@ final class BleConfig {
         self.assertIn(service_uuid, found)
         self.assertEqual(found[service_uuid]["classification"], "GATT Service")
 
+    def test_unassigned_values_in_sig_ranges_are_not_globally_dropped(self):
+        for short in ("1888", "1234"):
+            with self.subTest(uuid=short):
+                uuid = f"0000{short}-0000-1000-8000-00805f9b34fb"
+                kept, _ = extractor.filter_vendor_specific({uuid: {}}, {}, set())
+                self.assertIn(short, kept)
+        for assigned in ("180a", "2a19", "0000"):
+            with self.subTest(assigned=assigned):
+                uuid = f"0000{assigned}-0000-1000-8000-00805f9b34fb"
+                kept, _ = extractor.filter_vendor_specific({uuid: {}}, {}, set())
+                self.assertEqual(kept, {})
+
+    def test_assigned_protocol_value_can_be_a_vendor_gatt_characteristic(self):
+        value = "00000001-0000-1000-8000-00805f9b34fb"
+        source = f'''package example.ble;
+import java.util.UUID;
+import android.bluetooth.BluetoothGattService;
+import android.bluetooth.BluetoothGattCharacteristic;
+class Device {{
+    static final UUID LOCK_CHAR_UUID = UUID.fromString("{value}");
+    BluetoothGattCharacteristic lookup(BluetoothGattService service) {{
+        return service.getCharacteristic(LOCK_CHAR_UUID);
+    }}
+}}
+'''
+        found = self.scan(source)
+        self.assertEqual(found[value]["classification"], "GATT Characteristic")
+        kept, _ = extractor.filter_vendor_specific(found, {}, set())
+        self.assertIn("0001", kept)
+        self.assertTrue(extractor.is_standard_sig_uuid16("2a19", "GATT Characteristic"))
+        self.assertTrue(extractor.is_standard_sig_uuid16("180a", "GATT Service"))
+        self.assertFalse(extractor.is_standard_sig_uuid16("0001", "GATT Characteristic"))
+
+    def test_historical_placeholder_can_be_used_as_typed_gatt_uuid(self):
+        value = "12345678-1234-5678-1234-567812345678"
+        self.assertIn(value, extractor.DROP_OUTRIGHT_UUIDS)
+        source = f'''package example.ble;
+import java.util.UUID;
+import android.bluetooth.BluetoothGatt;
+import android.bluetooth.BluetoothGattService;
+class Device {{
+    static final UUID SERVICE_UUID = UUID.fromString("{value}");
+    BluetoothGattService lookup(BluetoothGatt gatt) {{
+        return gatt.getService(SERVICE_UUID);
+    }}
+}}
+'''
+        found = self.scan(source)
+        self.assertEqual(found[value]["classification"], "GATT Service")
+        kept, _ = extractor.filter_vendor_specific(found, {}, set())
+        self.assertIn(value, kept)
+
+    def test_member_service_value_can_be_a_gatt_characteristic_elsewhere(self):
+        value = "0000fff2-0000-1000-8000-00805f9b34fb"
+        source = f'''package example.ble;
+import java.util.UUID;
+import android.bluetooth.BluetoothGattService;
+import android.bluetooth.BluetoothGattCharacteristic;
+class Device {{
+    static final UUID RX_CHAR_UUID = UUID.fromString("{value}");
+    BluetoothGattCharacteristic lookup(BluetoothGattService service) {{
+        return service.getCharacteristic(RX_CHAR_UUID);
+    }}
+}}
+'''
+        found = self.scan(source)
+        self.assertEqual(found[value]["classification"], "GATT Characteristic")
+        kept, member_hits = extractor.filter_vendor_specific(found, {"fff2": "Aliro"}, set())
+        self.assertIn("fff2", kept)
+        self.assertIn("fff2", member_hits)
+        service, _ = extractor.filter_vendor_specific({value: {"classification": "GATT Service"}}, {"fff2": "Aliro"}, set())
+        self.assertNotIn("fff2", service)
+
+    def test_historical_non_ble_value_survives_a_typed_gatt_use(self):
+        value = "226cc854-a3fb-438e-bdbe-bc39f7045804"
+        self.assertIn(value, extractor.KNOWN_NON_BLE_UUIDS)
+        source = f'''package example.ble;
+import java.util.UUID;
+import android.bluetooth.BluetoothGatt;
+import android.bluetooth.BluetoothGattService;
+class Device {{
+    static final UUID SERVICE_UUID = UUID.fromString("{value}");
+    BluetoothGattService lookup(BluetoothGatt gatt) {{
+        return gatt.getService(SERVICE_UUID);
+    }}
+}}
+'''
+        found = self.scan(source)
+        self.assertEqual(found[value]["classification"], "GATT Service")
+        kept, _ = extractor.filter_vendor_specific(found, {}, set())
+        self.assertIn(value, kept)
+
     def test_investa_customer_id_is_filtered_without_global_uuid_drop(self):
         customer_uuid = "25289cfc-2c2c-4969-aee0-53f5c83813c3"
         source = f'''package io.bakerystud.login_insite.server.usecase;

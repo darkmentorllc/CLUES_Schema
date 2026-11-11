@@ -222,8 +222,11 @@ def _select_assemblies(assemblies: list[tuple[str, bytes]], package_id: str) -> 
     selected = []
     for name, data in assemblies:
         stem = pathlib.PurePosixPath(name).stem.lower()
-        own = any(t in stem for t in tokens)
         framework = stem.startswith(FRAMEWORK_ASSEMBLY_PREFIXES)
+        # The generic package suffix "droid" also matches Android in many
+        # Xamarin/Mono framework names. Keep it for non-framework app DLLs,
+        # but do not let it promote the whole framework into app candidates.
+        own = any(t in stem for t in tokens if t != "droid" or not framework)
         if not own and framework:
             continue
         # Keep existing app-name/UUID selection. As a conservative fallback,
