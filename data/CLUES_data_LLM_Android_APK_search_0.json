@@ -243572,9 +243572,9 @@
     },
     {
         "UUID": "01ff0102-ba5e-f4ee-5ca1-eb1e5e4b1ce0",
-        "company": "eXciteOSA",
-        "UUID_name": "NOTIFY_CHARACTERISTICS",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.snoozeal.app, declared as Java field `NOTIFY_CHARACTERISTICS_UUID`. Classification determined by usage:getCharacteristic.",
+        "company": "NXP Semiconductors",
+        "UUID_name": "EdgeFast Open Wireless UART read/notify stream",
+        "UUID_purpose": "NXP EdgeFast Open Wireless UART read/notify stream characteristic. Separately observed as `NOTIFY_CHARACTERISTICS_UUID` in the eXciteOSA-associated Android app com.snoozeal.app; that app sighting does not establish authorship of the UUID or chip silicon.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -243582,6 +243582,16 @@
             {
                 "description": "Found in decompiled DEX of com.snoozeal.app v4.2.0 (versionCode 374), in Java field `NOTIFY_CHARACTERISTICS_UUID`. Classification source: usage:getCharacteristic.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://github.com/nxp-mcuxpresso/edgefast-open/blob/2f9efb9b9b6960b2b7f526aab93da64ed8943453/include/zephyr/bluetooth/services/wu.h",
+                "description": "NXP public `wu.h` defines `WIRELESS_UART_RAED_STREAM` with these bytes in Bluetooth little-endian order; NXP `wus.c` registers it with read and notify properties. The spelling RAED is in the original macro.",
+                "submitter": "OpenAI Codex"
+            },
+            {
+                "URL": "https://github.com/nxp-mcuxpresso/edgefast-open/blob/2f9efb9b9b6960b2b7f526aab93da64ed8943453/source/bluetooth/services/wus.c",
+                "description": "NXP public source registers the Wireless UART read/notify characteristic under the service.",
+                "submitter": "OpenAI Codex"
             }
         ],
         "android_info_array": [
