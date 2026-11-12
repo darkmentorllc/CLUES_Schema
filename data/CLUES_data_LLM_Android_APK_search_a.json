@@ -97233,24 +97233,19 @@
     },
     {
         "UUID": "ad9dd28e-6bc9-42cd-a5c7-d8717d8a0c96",
-        "company": "Third-party SDK code (declared in Java package `q5` — distinct from host com.chamberlain.android.liftmaster.myq; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.chamberlain.android.liftmaster.myq but declared in third-party SDK package `q5`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "company": "The Chamberlain Group LLC",
+        "UUID_name": "MyQ hub status channel",
+        "UUID_purpose": "Reports hub provisioning status, including gateway and camera state and errors.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
-                "description": "Found in decompiled DEX of com.chamberlain.android.liftmaster.myq v5.249.1.75310 (versionCode 75310), declared in Java package `q5` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "Claude (Opus 4.7)"
+                "description": "The MyQ app and an observed MyQ device profile support this use.",
+                "submitter": "GPT-6 Luna"
             },
             {
-                "description": "Found in decompiled DEX of com.craftsman.myq v5.252.0.76183 (versionCode 76183), declared in Java package `q5` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.chamberlain.myq.pets v1.1.0.66495 (versionCode 66495), declared in Java package `r` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "Claude (Opus 4.7)"
+                "URL": "https://play.google.com/store/apps/details?id=com.chamberlain.android.liftmaster.myq"
             }
         ],
         "android_info_array": [
@@ -97259,21 +97254,28 @@
                 "version_code": 75310,
                 "version_name": "5.249.1.75310",
                 "package_path": "BLUUID_APKS/0555/5cbb5d1d19ed8f1d830c8e06d628d9bcde85c64fcfa6c788748f372a0f14306b/5cbb5d1d19ed8f1d830c8e06d628d9bcde85c64fcfa6c788748f372a0f14306b.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+                "description": "Earlier MyQ ecosystem app build."
             },
             {
                 "package_id": "com.craftsman.myq",
                 "version_code": 76183,
                 "version_name": "5.252.0.76183",
                 "package_path": "BLUUID_APKS/0854/3f0fe13eed4e5b4fe366e16f285540e9d85b647e88e6edd7ef4d6fdd4c76dd83/3f0fe13eed4e5b4fe366e16f285540e9d85b647e88e6edd7ef4d6fdd4c76dd83.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+                "description": "Earlier MyQ ecosystem app build."
             },
             {
                 "package_id": "com.chamberlain.myq.pets",
                 "version_code": 66495,
                 "version_name": "1.1.0.66495",
                 "package_path": "BLUUID_APKS/0929/97b22287bf1d081c6a42ad463dcacd5b5c589d049ef7b10db377bba14c98dfe9/97b22287bf1d081c6a42ad463dcacd5b5c589d049ef7b10db377bba14c98dfe9.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+                "description": "Earlier MyQ ecosystem app build."
+            },
+            {
+                "package_id": "com.chamberlain.android.liftmaster.myq",
+                "version_code": 1132341,
+                "version_name": "5.323.0.1132341",
+                "package_path": "/Users/user/Downloads/P1_BTIDES_UUID_research_20261111/myq/play_5.323.0_arm64/base.apk",
+                "description": "Used for MyQ hub Bluetooth setup and status."
             }
         ],
         "parent_UUID": "26d91a37-c279-4d0f-96a1-532ce41ce0f6"
@@ -120626,5 +120628,116 @@
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
             }
         ]
+    },
+    {
+        "UUID": "afd0",
+        "company": "KeepSmile",
+        "UUID_name": "Lighting control",
+        "UUID_purpose": "Supports Bluetooth control of compatible KeepSmile lights.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "The KeepSmile app and a KS03-compatible light support this role and parent.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.youzda.smartlight",
+                "version_code": 4,
+                "version_name": "1.3",
+                "package_path": "/Users/user/Downloads/P1_BTIDES_UUID_research_20261111/keepsmile/play_1.3_arm64/base.apk",
+                "description": "Contains this KeepSmile-compatible lighting profile."
+            }
+        ]
+    },
+    {
+        "UUID": "afd1",
+        "company": "KeepSmile",
+        "UUID_name": "Lighting commands",
+        "UUID_purpose": "Carries lighting control commands on compatible KS03 lights.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The KeepSmile app and a KS03-compatible light support this role and parent.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://github.com/RubixDev/keepsmile/blob/e2ea4ecf8379acdeeb08b42ebb30c6ee0b10d4ca/src/ks03.rs",
+                "description": "An independently inspected controller documents the KS03 command and notification channels."
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.youzda.smartlight",
+                "version_code": 4,
+                "version_name": "1.3",
+                "package_path": "/Users/user/Downloads/P1_BTIDES_UUID_research_20261111/keepsmile/play_1.3_arm64/base.apk",
+                "description": "Contains this KeepSmile-compatible lighting profile."
+            }
+        ],
+        "parent_UUID": "afd0"
+    },
+    {
+        "UUID": "afd2",
+        "company": "KeepSmile",
+        "UUID_name": "Light status",
+        "UUID_purpose": "Reports light status such as power, colour and brightness on compatible KS03 lights.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The KeepSmile app and a KS03-compatible light support this role and parent.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://github.com/RubixDev/keepsmile/blob/e2ea4ecf8379acdeeb08b42ebb30c6ee0b10d4ca/src/ks03.rs",
+                "description": "An independently inspected controller documents the KS03 command and notification channels."
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.youzda.smartlight",
+                "version_code": 4,
+                "version_name": "1.3",
+                "package_path": "/Users/user/Downloads/P1_BTIDES_UUID_research_20261111/keepsmile/play_1.3_arm64/base.apk",
+                "description": "Contains this KeepSmile-compatible lighting profile."
+            }
+        ],
+        "parent_UUID": "afd0"
+    },
+    {
+        "UUID": "afd3",
+        "company": "KeepSmile",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The KeepSmile app and a KS03-compatible light support this role and parent.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://github.com/adderalladmiral/ks-led-controller-android/blob/master/app/src/main/java/com/h4ch1net/ksled/model/DeviceProfile.kt",
+                "description": "A community controller also selects this UUID as an alternate command channel on related lights."
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.youzda.smartlight",
+                "version_code": 4,
+                "version_name": "1.3",
+                "package_path": "/Users/user/Downloads/P1_BTIDES_UUID_research_20261111/keepsmile/play_1.3_arm64/base.apk",
+                "description": "Contains this KeepSmile-compatible lighting profile."
+            }
+        ],
+        "parent_UUID": "afd0"
     }
 ]

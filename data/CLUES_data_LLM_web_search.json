@@ -2604,9 +2604,9 @@
     },
     {
         "UUID": "65786365-6c70-6f69-6e74-2e636f6d0000",
-        "company": "Excelpoint Technology Ltd.",
-        "UUID_name": "excelpoint.com demo/eval-kit UUID",
-        "UUID_purpose": "UUID bytes ASCII-decode to 'excelpoint.com\\x00\\x00'. Excelpoint is a Hong Kong-based Qualcomm/NXP-authorized Asia distributor that ships Bluetooth eval kits (QCC30xx/QCC50xx/QN90xx/NXH36xx). This UUID is the literal ASCII of their domain and is almost certainly a placeholder in their reference firmware/eval-kit BLE demo.",
+        "company": "Excelpoint",
+        "UUID_name": "Bluetooth audio control",
+        "UUID_purpose": "Supports Bluetooth audio control on products including JBL and Lovesac StealthTech systems.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -2615,6 +2615,10 @@
                 "URL": "https://raw.githubusercontent.com/pembem22/connect-plus/HEAD/app/src/main/java/me/andreww7985/connectplus/bluetooth/BleConnection.kt",
                 "description": "Literal UUID present in this file (verified via curl+grep, 2026-05-18 audit). UUID literally appears on this page as `65786365-6c70-6f69-6e74-2e636f6d0000`.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://stealthtech.app/docs/protocol-mapping.html",
+                "description": "Documents the service and its use in Lovesac audio control."
             }
         ]
     },
@@ -8484,22 +8488,32 @@
     },
     {
         "UUID": "00001533-1412-efde-1523-785feabcd123",
-        "company": "Unknown",
-        "UUID_name": "Nordic DFU-family customized service (1412 middle variant)",
-        "UUID_purpose": "Vendor-modified version of the Nordic Semiconductor proprietary base UUID family (Nordic DFU = 00001530-1212-EFDE-1523-785FEABCD123, Nordic LBS = 00001523-1212-EFDE-1523-785FEABCD123). This UUID differs by 1412 vs 1212 in the second group — vendor customization of a Nordic SDK sample. UUID 0x1533 in canonical form maps to a Nordic experimental/buttonless DFU characteristic.",
+        "company": "iFIT Inc.",
+        "UUID_name": "Treadmill control",
+        "UUID_purpose": "Supports Bluetooth control and status exchange with compatible NordicTrack and ProForm treadmills.",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
-                "URL": "https://raw.githubusercontent.com/cagnulein/qdomyos-zwift/HEAD/src/virtualdevices/virtualbike.cpp",
-                "description": "Literal UUID present in this file (verified via curl+grep, 2026-05-18 audit). UUID literally appears on this page as `00001533-1412-EFDE-1523-785FEABCD123`.",
-                "submitter": "Claude (Opus 4.7)"
+                "URL": "https://taylorbowland.com/posts/treadmill-sending-data/",
+                "description": "Documents this Bluetooth service and its command and response characteristics on a NordicTrack treadmill.",
+                "submitter": "GPT-6 Luna"
             },
             {
-                "URL": "None",
-                "submitter": "Claude (Opus 4.7)",
-                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (Nordic SDK derivative)"
+                "URL": "https://www3.ifit.com/en-gb/legal/california-supply-chains-act",
+                "description": "Identifies iFIT as the company behind NordicTrack and ProForm connected fitness products.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://shmaestro.com/projects/treadmill/",
+                "description": "Connects the I_TL device name and this service to NordicTrack and ProForm treadmills.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://raw.githubusercontent.com/cagnulein/qdomyos-zwift/HEAD/src/virtualdevices/virtualbike.cpp",
+                "description": "Contains the exact service UUID.",
+                "submitter": "Claude (Opus 4.7)"
             }
         ]
     },
@@ -8611,8 +8625,8 @@
     {
         "UUID": "00000000-0060-7990-5544-1cce81af42f0",
         "company": "Valve Corporation",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Proprietary service exposed by SteamVR Lighthouse 2.0 base stations; the exact role is not publicly identified.",
+        "UUID_name": "Lighthouse calibration service",
+        "UUID_purpose": "Exposes calibration data on SteamVR Lighthouse 2.0 base stations.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -8625,14 +8639,18 @@
                 "URL": "https://blog.hinaloe.net/2021/08/23/control-basestation-via-bluez/",
                 "description": "The exact service UUID appears in a complete GATT walk-through of a Valve Lighthouse 2.0 base station.",
                 "submitter": "Codex bt2-to-web research"
+            },
+            {
+                "description": "A Lighthouse GATT capture identifies calibration data in a characteristic under this service.",
+                "submitter": "GPT-6 Luna"
             }
         ]
     },
     {
         "UUID": "00000010-0060-7990-5544-1cce81af42f0",
         "company": "Valve Corporation",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Read-only characteristic of a proprietary SteamVR Lighthouse 2.0 base-station service; the exact value semantics are not publicly identified.",
+        "UUID_name": "Lighthouse calibration data",
+        "UUID_purpose": "Provides calibration data for SteamVR Lighthouse 2.0 base stations.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -8646,6 +8664,10 @@
                 "URL": "https://blog.hinaloe.net/2021/08/23/control-basestation-via-bluez/",
                 "description": "The exact characteristic UUID appears beneath 00000000-0060-7990-5544-1cce81af42f0 in a complete Valve Lighthouse 2.0 GATT walk-through and has read-only property 0x02.",
                 "submitter": "Codex bt2-to-web research"
+            },
+            {
+                "description": "A Lighthouse GATT capture labels this characteristic “Calibration Data”.",
+                "submitter": "GPT-6 Luna"
             }
         ]
     },
@@ -9419,6 +9441,102 @@
                 "URL": "https://github.com/u-blox/Android-u-blox-BLE/blob/master/app/src/main/java/com/ublox/BLE/utils/GattAttributes.java",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "UUID literally appears on this page as `2456e1b9-26e2-8f83-e744-f34f01e9d701`."
+            }
+        ]
+    },
+    {
+        "UUID": "00001534-1412-efde-1523-785feabcd123",
+        "company": "iFIT Inc.",
+        "UUID_name": "Treadmill commands",
+        "UUID_purpose": "Carries commands from a phone to compatible treadmills.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "URL": "https://taylorbowland.com/posts/treadmill-sending-data/",
+                "description": "Documents this Bluetooth service and its command and response characteristics on a NordicTrack treadmill.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://www3.ifit.com/en-gb/legal/california-supply-chains-act",
+                "description": "Identifies iFIT as the company behind NordicTrack and ProForm connected fitness products.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "parent_UUID": "00001533-1412-efde-1523-785feabcd123"
+    },
+    {
+        "UUID": "00001535-1412-efde-1523-785feabcd123",
+        "company": "iFIT Inc.",
+        "UUID_name": "Treadmill responses",
+        "UUID_purpose": "Carries treadmill responses and status notifications to the phone.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "URL": "https://taylorbowland.com/posts/treadmill-sending-data/",
+                "description": "Documents this Bluetooth service and its command and response characteristics on a NordicTrack treadmill.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://www3.ifit.com/en-gb/legal/california-supply-chains-act",
+                "description": "Identifies iFIT as the company behind NordicTrack and ProForm connected fitness products.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "parent_UUID": "00001533-1412-efde-1523-785feabcd123"
+    },
+    {
+        "UUID": "00000100-0004-1000-8000-001a11000101",
+        "company": "Google LLC",
+        "UUID_name": "Nearby Weave client transmit",
+        "UUID_purpose": "Carries data from a client to the server in Google Nearby Connections Weave.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "parent_UUID": "fef3",
+        "evidence_array": [
+            {
+                "URL": "https://chromium.googlesource.com/external/github.com/google/nearby-connections/+/eff9d2d50b2fe13875a65792a12fce547ac42096/internal/platform/implementation/apple/Mediums/BLE/Sockets/Tests/Peripheral/GNSPeripheralServiceManagerTest.m",
+                "description": "Google Nearby Connections identifies this characteristic in its Weave implementation.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://chromium.googlesource.com/chromium/src/+/f0d8d6ac72c8c/components/cryptauth/ble/bluetooth_low_energy_weave_client_connection.cc",
+                "description": "Chromium source documents the client-side transfer direction.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Observed beneath FEF3 in Android GATT profiles; other services may also use this characteristic.",
+                "submitter": "GPT-6 Luna"
+            }
+        ]
+    },
+    {
+        "UUID": "00000100-0004-1000-8000-001a11000102",
+        "company": "Google LLC",
+        "UUID_name": "Nearby Weave client receive",
+        "UUID_purpose": "Carries data from the server to a client in Google Nearby Connections Weave.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "parent_UUID": "fef3",
+        "evidence_array": [
+            {
+                "URL": "https://chromium.googlesource.com/external/github.com/google/nearby-connections/+/eff9d2d50b2fe13875a65792a12fce547ac42096/internal/platform/implementation/apple/Mediums/BLE/Sockets/Tests/Peripheral/GNSPeripheralServiceManagerTest.m",
+                "description": "Google Nearby Connections identifies this characteristic in its Weave implementation.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://chromium.googlesource.com/chromium/src/+/f0d8d6ac72c8c/components/cryptauth/ble/bluetooth_low_energy_weave_client_connection.cc",
+                "description": "Chromium source documents the client-side transfer direction.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Observed beneath FEF3 in Android GATT profiles; other services may also use this characteristic.",
+                "submitter": "GPT-6 Luna"
             }
         ]
     }

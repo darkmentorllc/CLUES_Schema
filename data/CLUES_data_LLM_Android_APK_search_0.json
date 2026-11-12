@@ -274189,10 +274189,11 @@
     {
         "UUID": "06aa1910-f22a-11e3-9daa-0002a5d5c51b",
         "company": "Nestlé Nespresso S.A.",
-        "UUID_name": "COFFEE_MACHINE_SERVICE",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.nespresso.activities, declared as Java field `COFFEE_MACHINE_SERVICE_UUID`. Classification determined by field-name:COFFEE_MACHINE_SERVICE_UUID.",
+        "UUID_name": "Coffee machine connection",
+        "UUID_purpose": "Supports coffee-machine identification, pairing, authentication and onboarding.",
         "UUID_usage_array": [
-            "GATT Service"
+            "GATT Service",
+            "Advertisement"
         ],
         "evidence_array": [
             {
@@ -274203,6 +274204,10 @@
                 "URL": "None",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (Switzerland) — Nespresso companion app; BLE for Expert/Lattissima/Atelier coffee machine pairing"
+            },
+            {
+                "description": "The app and observed Vertuo Pop+ profile support this service and its use in advertisements.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -274212,6 +274217,13 @@
                 "version_name": "3.34.1",
                 "package_path": "BLUUID_APKS/0275/52281005727209d6852867f728efac2faafd4ab0db94560417f3f8e68c26d073/52281005727209d6852867f728efac2faafd4ab0db94560417f3f8e68c26d073.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `COFFEE_MACHINE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.nespresso.activities",
+                "version_code": 34511,
+                "version_name": "3.42.3",
+                "package_path": "AndroZoo/apks/94/com.nespresso.activities_94E2F3FD272C10AA5D751355E44F161D46A8756F3B8D3A44895D9D34AB7714F9.apk",
+                "description": "Used by the Vertuo Pop+ Bluetooth feature path."
             }
         ]
     },
@@ -310214,5 +310226,530 @@
                 "package_path": "AndroZoo/apks/14/com.plunge.plungeapp_14A98D925791B8D7DB5D3FCAF34A6BB46767FE3CC0E025614BBFAF4C86669547.apk"
             }
         ]
+    },
+    {
+        "UUID": "06aa3a21-f22a-11e3-9daa-0002a5d5c51b",
+        "company": "Nestlé Nespresso S.A.",
+        "UUID_name": "Machine information",
+        "UUID_purpose": "Read machine information.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The Nespresso app binds this UUID in the Vertuo Pop+ feature path.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.nespresso.activities",
+                "version_code": 34511,
+                "version_name": "3.42.3",
+                "package_path": "AndroZoo/apks/94/com.nespresso.activities_94E2F3FD272C10AA5D751355E44F161D46A8756F3B8D3A44895D9D34AB7714F9.apk",
+                "description": "Used by the Vertuo Pop+ Bluetooth feature path."
+            }
+        ],
+        "parent_UUID": "06aa1910-f22a-11e3-9daa-0002a5d5c51b"
+    },
+    {
+        "UUID": "06aa3a31-f22a-11e3-9daa-0002a5d5c51b",
+        "company": "Nestlé Nespresso S.A.",
+        "UUID_name": "Machine serial number",
+        "UUID_purpose": "Read the machine serial number.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The Nespresso app binds this UUID in the Vertuo Pop+ feature path.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.nespresso.activities",
+                "version_code": 34511,
+                "version_name": "3.42.3",
+                "package_path": "AndroZoo/apks/94/com.nespresso.activities_94E2F3FD272C10AA5D751355E44F161D46A8756F3B8D3A44895D9D34AB7714F9.apk",
+                "description": "Used by the Vertuo Pop+ Bluetooth feature path."
+            }
+        ],
+        "parent_UUID": "06aa1910-f22a-11e3-9daa-0002a5d5c51b"
+    },
+    {
+        "UUID": "06aa3a41-f22a-11e3-9daa-0002a5d5c51b",
+        "company": "Nestlé Nespresso S.A.",
+        "UUID_name": "Authentication key",
+        "UUID_purpose": "Write the pairing key for machine authentication.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The Nespresso app binds this UUID in the Vertuo Pop+ feature path.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.nespresso.activities",
+                "version_code": 34511,
+                "version_name": "3.42.3",
+                "package_path": "AndroZoo/apks/94/com.nespresso.activities_94E2F3FD272C10AA5D751355E44F161D46A8756F3B8D3A44895D9D34AB7714F9.apk",
+                "description": "Used by the Vertuo Pop+ Bluetooth feature path."
+            }
+        ],
+        "parent_UUID": "06aa1910-f22a-11e3-9daa-0002a5d5c51b"
+    },
+    {
+        "UUID": "06aa3a51-f22a-11e3-9daa-0002a5d5c51b",
+        "company": "Nestlé Nespresso S.A.",
+        "UUID_name": "Pairing state",
+        "UUID_purpose": "Read or receive pairing-key state.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The Nespresso app binds this UUID in the Vertuo Pop+ feature path.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.nespresso.activities",
+                "version_code": 34511,
+                "version_name": "3.42.3",
+                "package_path": "AndroZoo/apks/94/com.nespresso.activities_94E2F3FD272C10AA5D751355E44F161D46A8756F3B8D3A44895D9D34AB7714F9.apk",
+                "description": "Used by the Vertuo Pop+ Bluetooth feature path."
+            }
+        ],
+        "parent_UUID": "06aa1910-f22a-11e3-9daa-0002a5d5c51b"
+    },
+    {
+        "UUID": "06aa3a61-f22a-11e3-9daa-0002a5d5c51b",
+        "company": "Nestlé Nespresso S.A.",
+        "UUID_name": "Onboarding transmit power",
+        "UUID_purpose": "Lower Bluetooth transmit power during onboarding.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The Nespresso app binds this UUID in the Vertuo Pop+ feature path.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.nespresso.activities",
+                "version_code": 34511,
+                "version_name": "3.42.3",
+                "package_path": "AndroZoo/apks/94/com.nespresso.activities_94E2F3FD272C10AA5D751355E44F161D46A8756F3B8D3A44895D9D34AB7714F9.apk",
+                "description": "Used by the Vertuo Pop+ Bluetooth feature path."
+            }
+        ],
+        "parent_UUID": "06aa1910-f22a-11e3-9daa-0002a5d5c51b"
+    },
+    {
+        "UUID": "06aa1920-f22a-11e3-9daa-0002a5d5c51b",
+        "company": "Nestlé Nespresso S.A.",
+        "UUID_name": "Machine status",
+        "UUID_purpose": "Machine-status service for CV6; the app also defines brew operations under this service for other machine modules.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "The Nespresso app binds this UUID in the Vertuo Pop+ feature path.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.nespresso.activities",
+                "version_code": 34511,
+                "version_name": "3.42.3",
+                "package_path": "AndroZoo/apks/94/com.nespresso.activities_94E2F3FD272C10AA5D751355E44F161D46A8756F3B8D3A44895D9D34AB7714F9.apk",
+                "description": "Used by the Vertuo Pop+ Bluetooth feature path."
+            }
+        ]
+    },
+    {
+        "UUID": "06aa3a12-f22a-11e3-9daa-0002a5d5c51b",
+        "company": "Nestlé Nespresso S.A.",
+        "UUID_name": "Machine status",
+        "UUID_purpose": "Read or receive machine-status data.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The Nespresso app binds this UUID in the Vertuo Pop+ feature path.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.nespresso.activities",
+                "version_code": 34511,
+                "version_name": "3.42.3",
+                "package_path": "AndroZoo/apks/94/com.nespresso.activities_94E2F3FD272C10AA5D751355E44F161D46A8756F3B8D3A44895D9D34AB7714F9.apk",
+                "description": "Used by the Vertuo Pop+ Bluetooth feature path."
+            }
+        ],
+        "parent_UUID": "06aa1920-f22a-11e3-9daa-0002a5d5c51b"
+    },
+    {
+        "UUID": "06aa3a22-f22a-11e3-9daa-0002a5d5c51b",
+        "company": "Nestlé Nespresso S.A.",
+        "UUID_name": "Machine monitoring",
+        "UUID_purpose": "Read or receive additional machine-monitoring data.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The Nespresso app binds this UUID in the Vertuo Pop+ feature path.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.nespresso.activities",
+                "version_code": 34511,
+                "version_name": "3.42.3",
+                "package_path": "AndroZoo/apks/94/com.nespresso.activities_94E2F3FD272C10AA5D751355E44F161D46A8756F3B8D3A44895D9D34AB7714F9.apk",
+                "description": "Used by the Vertuo Pop+ Bluetooth feature path."
+            }
+        ],
+        "parent_UUID": "06aa1920-f22a-11e3-9daa-0002a5d5c51b"
+    },
+    {
+        "UUID": "06aa1930-f22a-11e3-9daa-0002a5d5c51b",
+        "company": "Nestlé Nespresso S.A.",
+        "UUID_name": "Error retrieval",
+        "UUID_purpose": "Machine error retrieval.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "The Nespresso app binds this UUID in the Vertuo Pop+ feature path.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.nespresso.activities",
+                "version_code": 34511,
+                "version_name": "3.42.3",
+                "package_path": "AndroZoo/apks/94/com.nespresso.activities_94E2F3FD272C10AA5D751355E44F161D46A8756F3B8D3A44895D9D34AB7714F9.apk",
+                "description": "Used by the Vertuo Pop+ Bluetooth feature path."
+            }
+        ]
+    },
+    {
+        "UUID": "06aa3a13-f22a-11e3-9daa-0002a5d5c51b",
+        "company": "Nestlé Nespresso S.A.",
+        "UUID_name": "Error request",
+        "UUID_purpose": "Request machine error information.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The Nespresso app binds this UUID in the Vertuo Pop+ feature path.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.nespresso.activities",
+                "version_code": 34511,
+                "version_name": "3.42.3",
+                "package_path": "AndroZoo/apks/94/com.nespresso.activities_94E2F3FD272C10AA5D751355E44F161D46A8756F3B8D3A44895D9D34AB7714F9.apk",
+                "description": "Used by the Vertuo Pop+ Bluetooth feature path."
+            }
+        ],
+        "parent_UUID": "06aa1930-f22a-11e3-9daa-0002a5d5c51b"
+    },
+    {
+        "UUID": "06aa3a23-f22a-11e3-9daa-0002a5d5c51b",
+        "company": "Nestlé Nespresso S.A.",
+        "UUID_name": "Error information",
+        "UUID_purpose": "Read machine error information.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The Nespresso app binds this UUID in the Vertuo Pop+ feature path.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.nespresso.activities",
+                "version_code": 34511,
+                "version_name": "3.42.3",
+                "package_path": "AndroZoo/apks/94/com.nespresso.activities_94E2F3FD272C10AA5D751355E44F161D46A8756F3B8D3A44895D9D34AB7714F9.apk",
+                "description": "Used by the Vertuo Pop+ Bluetooth feature path."
+            }
+        ],
+        "parent_UUID": "06aa1930-f22a-11e3-9daa-0002a5d5c51b"
+    },
+    {
+        "UUID": "06aa1940-f22a-11e3-9daa-0002a5d5c51b",
+        "company": "Nestlé Nespresso S.A.",
+        "UUID_name": "Machine settings",
+        "UUID_purpose": "Machine settings and cup-size configuration.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "The Nespresso app binds this UUID in the Vertuo Pop+ feature path.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.nespresso.activities",
+                "version_code": 34511,
+                "version_name": "3.42.3",
+                "package_path": "AndroZoo/apks/94/com.nespresso.activities_94E2F3FD272C10AA5D751355E44F161D46A8756F3B8D3A44895D9D34AB7714F9.apk",
+                "description": "Used by the Vertuo Pop+ Bluetooth feature path."
+            }
+        ]
+    },
+    {
+        "UUID": "06aa3a14-f22a-11e3-9daa-0002a5d5c51b",
+        "company": "Nestlé Nespresso S.A.",
+        "UUID_name": "Cup-size selection",
+        "UUID_purpose": "Set the target cup-size mode.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The Nespresso app binds this UUID in the Vertuo Pop+ feature path.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.nespresso.activities",
+                "version_code": 34511,
+                "version_name": "3.42.3",
+                "package_path": "AndroZoo/apks/94/com.nespresso.activities_94E2F3FD272C10AA5D751355E44F161D46A8756F3B8D3A44895D9D34AB7714F9.apk",
+                "description": "Used by the Vertuo Pop+ Bluetooth feature path."
+            }
+        ],
+        "parent_UUID": "06aa1940-f22a-11e3-9daa-0002a5d5c51b"
+    },
+    {
+        "UUID": "06aa3a24-f22a-11e3-9daa-0002a5d5c51b",
+        "company": "Nestlé Nespresso S.A.",
+        "UUID_name": "Cup-size volume",
+        "UUID_purpose": "Read and set cup-size volume.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The Nespresso app binds this UUID in the Vertuo Pop+ feature path.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.nespresso.activities",
+                "version_code": 34511,
+                "version_name": "3.42.3",
+                "package_path": "AndroZoo/apks/94/com.nespresso.activities_94E2F3FD272C10AA5D751355E44F161D46A8756F3B8D3A44895D9D34AB7714F9.apk",
+                "description": "Used by the Vertuo Pop+ Bluetooth feature path."
+            }
+        ],
+        "parent_UUID": "06aa1940-f22a-11e3-9daa-0002a5d5c51b"
+    },
+    {
+        "UUID": "06aa3a44-f22a-11e3-9daa-0002a5d5c51b",
+        "company": "Nestlé Nespresso S.A.",
+        "UUID_name": "General machine settings",
+        "UUID_purpose": "Read and set standby delay and water hardness.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The Nespresso app binds this UUID in the Vertuo Pop+ feature path.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.nespresso.activities",
+                "version_code": 34511,
+                "version_name": "3.42.3",
+                "package_path": "AndroZoo/apks/94/com.nespresso.activities_94E2F3FD272C10AA5D751355E44F161D46A8756F3B8D3A44895D9D34AB7714F9.apk",
+                "description": "Used by the Vertuo Pop+ Bluetooth feature path."
+            }
+        ],
+        "parent_UUID": "06aa1940-f22a-11e3-9daa-0002a5d5c51b"
+    },
+    {
+        "UUID": "06aa1990-f22a-11e3-9daa-0002a5d5c51b",
+        "company": "Nestlé Nespresso S.A.",
+        "UUID_name": "Wi-Fi configuration",
+        "UUID_purpose": "Coffee-machine Wi-Fi setup and network configuration.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "The Nespresso app binds this UUID in the Vertuo Pop+ feature path.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.nespresso.activities",
+                "version_code": 34511,
+                "version_name": "3.42.3",
+                "package_path": "AndroZoo/apks/94/com.nespresso.activities_94E2F3FD272C10AA5D751355E44F161D46A8756F3B8D3A44895D9D34AB7714F9.apk",
+                "description": "Used by the Vertuo Pop+ Bluetooth feature path."
+            }
+        ]
+    },
+    {
+        "UUID": "06aa3a19-f22a-11e3-9daa-0002a5d5c51b",
+        "company": "Nestlé Nespresso S.A.",
+        "UUID_name": "Wi-Fi configuration",
+        "UUID_purpose": "Set the coffee machine’s Wi-Fi network configuration.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The Nespresso app binds this UUID in the Vertuo Pop+ feature path.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.nespresso.activities",
+                "version_code": 34511,
+                "version_name": "3.42.3",
+                "package_path": "AndroZoo/apks/94/com.nespresso.activities_94E2F3FD272C10AA5D751355E44F161D46A8756F3B8D3A44895D9D34AB7714F9.apk",
+                "description": "Used by the Vertuo Pop+ Bluetooth feature path."
+            }
+        ],
+        "parent_UUID": "06aa1990-f22a-11e3-9daa-0002a5d5c51b"
+    },
+    {
+        "UUID": "06aa3a29-f22a-11e3-9daa-0002a5d5c51b",
+        "company": "Nestlé Nespresso S.A.",
+        "UUID_name": "Current Wi-Fi configuration",
+        "UUID_purpose": "Read the coffee machine’s current Wi-Fi configuration.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The Nespresso app binds this UUID in the Vertuo Pop+ feature path.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.nespresso.activities",
+                "version_code": 34511,
+                "version_name": "3.42.3",
+                "package_path": "AndroZoo/apks/94/com.nespresso.activities_94E2F3FD272C10AA5D751355E44F161D46A8756F3B8D3A44895D9D34AB7714F9.apk",
+                "description": "Used by the Vertuo Pop+ Bluetooth feature path."
+            }
+        ],
+        "parent_UUID": "06aa1990-f22a-11e3-9daa-0002a5d5c51b"
+    },
+    {
+        "UUID": "06aa3a39-f22a-11e3-9daa-0002a5d5c51b",
+        "company": "Nestlé Nespresso S.A.",
+        "UUID_name": "Wi-Fi scan request",
+        "UUID_purpose": "Request a scan for available Wi-Fi networks.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The Nespresso app binds this UUID in the Vertuo Pop+ feature path.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.nespresso.activities",
+                "version_code": 34511,
+                "version_name": "3.42.3",
+                "package_path": "AndroZoo/apks/94/com.nespresso.activities_94E2F3FD272C10AA5D751355E44F161D46A8756F3B8D3A44895D9D34AB7714F9.apk",
+                "description": "Used by the Vertuo Pop+ Bluetooth feature path."
+            }
+        ],
+        "parent_UUID": "06aa1990-f22a-11e3-9daa-0002a5d5c51b"
+    },
+    {
+        "UUID": "06aa3a49-f22a-11e3-9daa-0002a5d5c51b",
+        "company": "Nestlé Nespresso S.A.",
+        "UUID_name": "Wi-Fi scan results",
+        "UUID_purpose": "Receive results from the Wi-Fi network scan.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The Nespresso app binds this UUID in the Vertuo Pop+ feature path.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.nespresso.activities",
+                "version_code": 34511,
+                "version_name": "3.42.3",
+                "package_path": "AndroZoo/apks/94/com.nespresso.activities_94E2F3FD272C10AA5D751355E44F161D46A8756F3B8D3A44895D9D34AB7714F9.apk",
+                "description": "Used by the Vertuo Pop+ Bluetooth feature path."
+            }
+        ],
+        "parent_UUID": "06aa1990-f22a-11e3-9daa-0002a5d5c51b"
+    },
+    {
+        "UUID": "06aa3a79-f22a-11e3-9daa-0002a5d5c51b",
+        "company": "Nestlé Nespresso S.A.",
+        "UUID_name": "Country configuration",
+        "UUID_purpose": "Read or set the machine country configuration.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The Nespresso app binds this UUID in the Vertuo Pop+ feature path.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://github.com/renaudallard/homeassistant_nespresso_smart/blob/master/docs/ble-protocol.md",
+                "description": "A Vertuo Next protocol reference calls this value the IoT market name; the inspected Pop+ app calls it country configuration."
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.nespresso.activities",
+                "version_code": 34511,
+                "version_name": "3.42.3",
+                "package_path": "AndroZoo/apks/94/com.nespresso.activities_94E2F3FD272C10AA5D751355E44F161D46A8756F3B8D3A44895D9D34AB7714F9.apk",
+                "description": "Used by the Vertuo Pop+ Bluetooth feature path."
+            }
+        ],
+        "parent_UUID": "06aa1990-f22a-11e3-9daa-0002a5d5c51b"
     }
 ]

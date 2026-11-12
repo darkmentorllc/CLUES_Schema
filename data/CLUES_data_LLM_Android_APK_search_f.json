@@ -7119,21 +7119,16 @@
     },
     {
         "UUID": "f000ffe1-0451-4000-b000-000000000000",
-        "company": "Third-party SDK code (declared in Java package `com.vesync.networkconfig.bluetooth.devices.wifible` — distinct from host com.etekcity.vesyncplatform; Phase-4 identification needed)",
-        "UUID_name": "WIFI_CONFIG_UUID_WRITE",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.etekcity.vesyncplatform but declared in third-party SDK package `com.vesync.networkconfig.bluetooth.devices.wifible` as Java field `WIFI_CONFIG_UUID_WRITE`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: cross-file usage:getCharacteristic(g).",
+        "company": "VeSync",
+        "UUID_name": "Wi-Fi setup write",
+        "UUID_purpose": "Sends Wi-Fi setup data to supported Levoit air purifiers and COSORI air fryers.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
-                "description": "Found in decompiled DEX of com.etekcity.vesyncplatform v5.0.70 (versionCode 501), in Java field `WIFI_CONFIG_UUID_WRITE`, declared in Java package `com.vesync.networkconfig.bluetooth.devices.wifible` (third-party SDK). Classification source: cross-file usage:getCharacteristic(g).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/etekcity/com.etekcity.vesyncplatform/versions",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
+                "description": "Current VeSync app source and two observed appliance profiles identify this characteristic under the Wi-Fi setup service. An older extraction listed a different parent without a verified binding.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -7142,28 +7137,30 @@
                 "version_code": 501,
                 "version_name": "5.0.70",
                 "package_path": "BLUUID_APKS/0315/c519b183fbc33f586d8eeb1c66188c87b3bf3e72cb321e125440cc1730fdc469/c519b183fbc33f586d8eeb1c66188c87b3bf3e72cb321e125440cc1730fdc469.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WIFI_CONFIG_UUID_WRITE`."
+                "description": "Earlier VeSync build; the original inferred binding remains unverified."
+            },
+            {
+                "package_id": "com.etekcity.vesyncplatform",
+                "version_code": 797,
+                "version_name": "6.0.10",
+                "package_path": "/Users/user/Downloads/P1_BTIDES_UUID_research_20261111/vesync/play_6.0.10_arm64/base.apk",
+                "description": "Uses this characteristic for Wi-Fi setup."
             }
         ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+        "parent_UUID": "f000ffe0-0451-4000-b000-000000000000"
     },
     {
         "UUID": "f000ffe2-0451-4000-b000-000000000000",
-        "company": "Third-party SDK code (declared in Java package `com.vesync.networkconfig.bluetooth.devices.wifible` — distinct from host com.etekcity.vesyncplatform; Phase-4 identification needed)",
-        "UUID_name": "WIFI_CONFIG_UUID_NOTIFY",
-        "UUID_purpose": "GATT Service observed in Android app com.etekcity.vesyncplatform but declared in third-party SDK package `com.vesync.networkconfig.bluetooth.devices.wifible` as Java field `WIFI_CONFIG_UUID_NOTIFY`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: cross-file usage:getService(a).",
+        "company": "VeSync",
+        "UUID_name": "Wi-Fi setup notifications",
+        "UUID_purpose": "Carries Wi-Fi setup notifications from supported Levoit air purifiers and COSORI air fryers.",
         "UUID_usage_array": [
-            "GATT Service"
+            "GATT Characteristic"
         ],
         "evidence_array": [
             {
-                "description": "Found in decompiled DEX of com.etekcity.vesyncplatform v5.0.70 (versionCode 501), in Java field `WIFI_CONFIG_UUID_NOTIFY`, declared in Java package `com.vesync.networkconfig.bluetooth.devices.wifible` (third-party SDK). Classification source: cross-file usage:getService(a).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/etekcity/com.etekcity.vesyncplatform/versions",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
+                "description": "Current VeSync app source and two observed appliance profiles identify this characteristic under the Wi-Fi setup service. An older extraction proposed a service role, but its source binding could not be verified.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -7172,9 +7169,17 @@
                 "version_code": 501,
                 "version_name": "5.0.70",
                 "package_path": "BLUUID_APKS/0315/c519b183fbc33f586d8eeb1c66188c87b3bf3e72cb321e125440cc1730fdc469/c519b183fbc33f586d8eeb1c66188c87b3bf3e72cb321e125440cc1730fdc469.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `WIFI_CONFIG_UUID_NOTIFY`."
+                "description": "Earlier VeSync build; the original inferred binding remains unverified."
+            },
+            {
+                "package_id": "com.etekcity.vesyncplatform",
+                "version_code": 797,
+                "version_name": "6.0.10",
+                "package_path": "/Users/user/Downloads/P1_BTIDES_UUID_research_20261111/vesync/play_6.0.10_arm64/base.apk",
+                "description": "Uses this characteristic for Wi-Fi setup."
             }
-        ]
+        ],
+        "parent_UUID": "f000ffe0-0451-4000-b000-000000000000"
     },
     {
         "UUID": "f000fff1-0451-4000-b000-000000000000",
@@ -280657,6 +280662,86 @@
                 "version_name": "R99.2",
                 "package_path": "AndroZoo/apks/04/vn.com.misa.amis_04AC5B01F03A9784B2337B55AF6233395AE6A7D62E65A9E3EA2F34A668E0770B.apk",
                 "description": "The extractor suggests a gatt characteristic in vn.com.misa.amis; the role is unverified."
+            }
+        ]
+    },
+    {
+        "UUID": "fe07",
+        "company": "Sonos, Inc.",
+        "UUID_name": "Sonos device control",
+        "UUID_purpose": "Provides Bluetooth communication for Sonos device setup and control, including lightweight playback control on supported players.",
+        "UUID_usage_array": [
+            "GATT Service",
+            "Advertisement"
+        ],
+        "evidence_array": [
+            {
+                "description": "The Sonos app defines this service for player and headphone Bluetooth protocols; it is also advertised by observed Sonos devices.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.sonos.acr2",
+                "version_code": 803000031,
+                "version_name": "80.30.31-release+20251002.416178a",
+                "package_path": "AndroZoo/apks/7a/com.sonos.acr2_7ACA1A94A911CDC9551A1162F8C98C319951331E4DB30CE52CF4F5E250EA3455.apk",
+                "description": "Uses this service for Sonos player and headphone Bluetooth protocols."
+            }
+        ]
+    },
+    {
+        "UUID": "fdb4",
+        "company": "HP Inc.",
+        "UUID_name": "Wi-Fi setup",
+        "UUID_purpose": "Supports Bluetooth-based Wi-Fi setup for compatible HP printers.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "The HP Android app selects this service during printer Wi-Fi setup.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.hp.printercontrol"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.hp.printercontrol",
+                "version_code": 6958,
+                "version_name": "26.4.2.6958",
+                "package_path": "/Users/user/Downloads/P1_BTIDES_UUID_research_20261111/hp/play_26.4.2_arm64/base.apk",
+                "description": "Uses this service for printer Wi-Fi setup."
+            }
+        ]
+    },
+    {
+        "UUID": "feb9",
+        "company": "LG Electronics",
+        "UUID_name": "LECCP",
+        "UUID_purpose": "Supports Bluetooth discovery and device registration for compatible LG devices, including webOS TVs.",
+        "UUID_usage_array": [
+            "GATT Service",
+            "Advertisement"
+        ],
+        "evidence_array": [
+            {
+                "description": "LG ThinQ uses this service for discovery and registration; an observed LG TV also advertises it.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://www.lg.com/us/support/help-library/how-to-set-up-the-lg-thinq-app-on-your-lg-smart-tv--20152745625356"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.lgeha.nuts",
+                "version_code": 52001314,
+                "version_name": "5.2.14331",
+                "package_path": "/Users/user/Downloads/P1_BTIDES_UUID_research_20261111/lg/play_5.2.14331_arm64/base.apk",
+                "description": "Uses this service for Bluetooth discovery and registration."
             }
         ]
     }
