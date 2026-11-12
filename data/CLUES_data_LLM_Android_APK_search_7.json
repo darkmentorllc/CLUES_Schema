@@ -27381,8 +27381,8 @@
     {
         "UUID": "73631912-6965-6e65-7269-736669727374",
         "company": "Sciener",
-        "UUID_name": "SERVICE_UUID / TELINK_OTA",
-        "UUID_purpose": "GATT Service observed in Android app space.smarteroffice.owner but declared in third-party SDK package `com.ttlock.bl.sdk.telink.ble` as Java field `SERVICE_UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "UUID_name": "Smart Lock Firmware Update",
+        "UUID_purpose": "Provides firmware-update communication for compatible TTLock devices.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -27507,6 +27507,10 @@
             },
             {
                 "description": "Target APK source: simple_jadx/sources/com/ttlock/bl/sdk/telink/ble/Device.java:239 initializes SERVICE_UUID from this literal; methods at lines 283, 302, 312, 326, 349, and 386 pass it as the service UUID for operations.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "ASC review of AndroZoo/apks/11/com.sello.smartlock_11CBFD9F7787CDAADF612E469FC721D414B760902D7DD60CDEE615E0AB5D5E7D.apk traced this profile through com.scaf.android.client.telink.ble.Device.",
                 "submitter": "GPT-6 Luna"
             }
         ],
@@ -27706,14 +27710,20 @@
                 "version_name": "1.1.38",
                 "package_path": "AndroZoo/apks/32/com.desi.roof_3250121F7C1F2156034DA1A8356CA3D6DC76C9DE9F9A286985B64FAF3C8E566B.apk",
                 "description": "DESi Smart; APK SHA-256 verified as 3250121f7c1f2156034da1a8356ca3d6dc76c9de9f9a286985b64faf3c8e566b; target-only GATT review."
+            },
+            {
+                "package_id": "com.sello.smartlock",
+                "version_code": 19,
+                "version_name": "2.4.0",
+                "package_path": "AndroZoo/apks/11/com.sello.smartlock_11CBFD9F7787CDAADF612E469FC721D414B760902D7DD60CDEE615E0AB5D5E7D.apk"
             }
         ]
     },
     {
         "UUID": "73632b12-6965-6e65-7269-736669727374",
         "company": "Sciener",
-        "UUID_name": "TTLock firmware update",
-        "UUID_purpose": "Carries firmware-update commands and data packets in the TTLock Bluetooth SDK.",
+        "UUID_name": "Smart Lock Firmware Data",
+        "UUID_purpose": "Receives firmware-update commands and data packets for compatible TTLock devices.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -27843,6 +27853,10 @@
             {
                 "description": "The Hunonic app’s TTLock SDK uses this characteristic under service 73631912-6965-6e65-7269-736669727374.",
                 "submitter": "GPT-6 Luna and GPT-6.1 Codex"
+            },
+            {
+                "description": "ASC review of AndroZoo/apks/11/com.sello.smartlock_11CBFD9F7787CDAADF612E469FC721D414B760902D7DD60CDEE615E0AB5D5E7D.apk traced this profile through com.scaf.android.client.telink.ble.Device.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -28047,8 +28061,15 @@
                 "version_code": 70827,
                 "version_name": "4.0.6.2",
                 "package_path": "AndroZoo/apks/12/com.iot.hunonic_1254617F5CE839C883F63E0258EFD0C8D46B6FC03F2F6B95F944524B2D428595.apk"
+            },
+            {
+                "package_id": "com.sello.smartlock",
+                "version_code": 19,
+                "version_name": "2.4.0",
+                "package_path": "AndroZoo/apks/11/com.sello.smartlock_11CBFD9F7787CDAADF612E469FC721D414B760902D7DD60CDEE615E0AB5D5E7D.apk"
             }
-        ]
+        ],
+        "parent_UUID": "73631912-6965-6e65-7269-736669727374"
     },
     {
         "UUID": "73647562-7a77-2e6e-6175-696a2e61746f",
@@ -67524,6 +67545,35 @@
                 "version_name": "1.0.4",
                 "package_path": "BLUUID_APKS/0614/d216e4b22d0f4207539539e448d78638c332ee1fe1fcab7a9c19091ee5386975/d216e4b22d0f4207539539e448d78638c332ee1fe1fcab7a9c19091ee5386975.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ]
+    },
+    {
+        "UUID": "7dd20001-f9c9-4aba-9074-c524187f203d",
+        "company": "ZTACOM Corp.",
+        "UUID_name": "iM Command",
+        "UUID_purpose": "Connects an iM device and sends it commands. The service and its command characteristic use the same UUID.",
+        "UUID_usage_array": [
+            "GATT Service",
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The app selects a service and its command characteristic with this same UUID in AndroZoo/apks_jadx/10/com.ztacom.mesi2_104846A1956C3DB0411E813AEB89530D0E36160CE95C1CD2B4E3AB7D4A900BA5.apk.jadx.tar.xz!/sources/com/ztacom/modules/ble/CustomBleCharacteristic.java and BleServiceIW.java.",
+                "submitter": "GPT-6.1 Sol (extra high)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.ztacom.mesi2",
+                "description": "ZTACOM describes its iM Plus Bluetooth messaging device and companion app.",
+                "submitter": "GPT-6.1 Sol (extra high)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ztacom.mesi2",
+                "version_code": 25103101,
+                "version_name": "4.1.0",
+                "package_path": "AndroZoo/apks/10/com.ztacom.mesi2_104846A1956C3DB0411E813AEB89530D0E36160CE95C1CD2B4E3AB7D4A900BA5.apk"
             }
         ]
     },

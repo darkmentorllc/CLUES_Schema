@@ -77893,11 +77893,11 @@
     },
     {
         "UUID": "6a4e2800-667b-11e3-949a-0800200c9a66",
-        "company": "Garmin / Tacx B.V. (Netherlands, Garmin subsidiary) — Tacx smart-trainer SDK / Garmin Connect IQ BLE for fitness equipment",
-        "UUID_name": "GARMIN_NOTIFY_CHARACTERISTIC",
-        "UUID_purpose": "GATT Characteristic observed in Android app tacx.android but declared in third-party SDK package `com.garmin.device.multilink` as Java field `MULTI_LINK_SERVICE_UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: cross-file usage:getCharacteristic(MULTI_LINK_SERVICE_UUID).",
+        "company": "Garmin Ltd.",
+        "UUID_name": "Multi-Link",
+        "UUID_purpose": "Provides information and data channels for Multi-Link communication with compatible Garmin devices.",
         "UUID_usage_array": [
-            "GATT Characteristic"
+            "GATT Service"
         ],
         "evidence_array": [
             {
@@ -77938,6 +77938,10 @@
             {
                 "description": "Deep Phase-5 UUID-name resolution: Deep Phase-5 RE recovered name from UUID-field dataflow, GATT alias usage, and nearby UI/log strings: CommandManager.java:133 write path; MultiLinkInfoQuery.java:100 write path; MultiLinkInfoQuery.java:88 read path; RegisterCharacteristicTask.java:116 notification subscription; RegisterCharacteristicTask.java:88 notification subscription; RoundRobinWriter.java:75 write path",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "The Garmin Multi-Link service and characteristic lookup are defined in BLUUID_APKS/0490/60cfa7a5c9cdeee40a1a30025f31b4d9e4c552b7cfde9007d28f02a58f5943cc/60cfa7a5c9cdeee40a1a30025f31b4d9e4c552b7cfde9007d28f02a58f5943cc.apk, com/garmin/device/multilink/MultiLinkInfoQuery.java and com/garmin/device/ble/BleCommunication.java.",
+                "submitter": "GPT-6.1 Sol (extra high)"
             }
         ],
         "android_info_array": [
@@ -77945,32 +77949,27 @@
                 "package_id": "tacx.android",
                 "version_code": 41775,
                 "version_name": "4.51.5",
-                "package_path": "BLUUID_APKS/0069/116e3a64e55be5039ca4ca18d7dd0b57997449da28a0fd5436787bc7beb4f9da/116e3a64e55be5039ca4ca18d7dd0b57997449da28a0fd5436787bc7beb4f9da.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MULTI_LINK_SERVICE_UUID`."
+                "package_path": "BLUUID_APKS/0069/116e3a64e55be5039ca4ca18d7dd0b57997449da28a0fd5436787bc7beb4f9da/116e3a64e55be5039ca4ca18d7dd0b57997449da28a0fd5436787bc7beb4f9da.apk"
             },
             {
                 "package_id": "com.garmin.android.apps.switcher",
                 "version_code": 20506000,
                 "version_name": "2.05.06 (2023-06-22 08:29:01)",
-                "package_path": "BLUUID_APKS/0490/60cfa7a5c9cdeee40a1a30025f31b4d9e4c552b7cfde9007d28f02a58f5943cc/60cfa7a5c9cdeee40a1a30025f31b4d9e4c552b7cfde9007d28f02a58f5943cc.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MULTI_LINK_SERVICE_UUID`."
+                "package_path": "BLUUID_APKS/0490/60cfa7a5c9cdeee40a1a30025f31b4d9e4c552b7cfde9007d28f02a58f5943cc/60cfa7a5c9cdeee40a1a30025f31b4d9e4c552b7cfde9007d28f02a58f5943cc.apk"
             },
             {
                 "package_id": "com.inspirezone.bluetoothpair",
                 "version_code": 5,
                 "version_name": "1.4",
-                "package_path": "BLUUID_APKS/0551/945ab50d207b236a933c372294f8365eb8d94469f4bdc5be4678ba0b8e67ea5f/945ab50d207b236a933c372294f8365eb8d94469f4bdc5be4678ba0b8e67ea5f.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+                "package_path": "BLUUID_APKS/0551/945ab50d207b236a933c372294f8365eb8d94469f4bdc5be4678ba0b8e67ea5f/945ab50d207b236a933c372294f8365eb8d94469f4bdc5be4678ba0b8e67ea5f.apk"
             },
             {
                 "package_id": "com.digcy.pilot",
                 "version_code": 8040302,
                 "version_name": "8.4.3",
-                "package_path": "BLUUID_APKS/0736/62b146a6de00edb3eb6a10e2744b60275ef6784a0da8efd73c39bba13616fb19/62b146a6de00edb3eb6a10e2744b60275ef6784a0da8efd73c39bba13616fb19.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MULTILINK_SERVICE_UUID_V2`."
+                "package_path": "BLUUID_APKS/0736/62b146a6de00edb3eb6a10e2744b60275ef6784a0da8efd73c39bba13616fb19/62b146a6de00edb3eb6a10e2744b60275ef6784a0da8efd73c39bba13616fb19.apk"
             }
-        ],
-        "parent_UUID": "00001001-7791-11e2-9452-f23c91aec05e"
+        ]
     },
     {
         "UUID": "6a4e2803-667b-11e3-949a-0800200c9a66",
@@ -78352,11 +78351,11 @@
     },
     {
         "UUID": "6a4e3200-667b-11e3-949a-0800200c9a66",
-        "company": "Third-party SDK code (declared in Java package `coil` — distinct from host menion.android.locus; Phase-4 identification needed)",
-        "UUID_name": "GARMIN_VARIA",
-        "UUID_purpose": "GATT Characteristic observed in Android app menion.android.locus but declared in third-party SDK package `coil` as Java field `uuidFromString8`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
+        "company": "Garmin Ltd.",
+        "UUID_name": "Varia Radar",
+        "UUID_purpose": "Connects to compatible devices, including Varia cycling radars, to exchange device data.",
         "UUID_usage_array": [
-            "GATT Characteristic",
+            "GATT Service",
             "Advertisement"
         ],
         "evidence_array": [
@@ -78387,6 +78386,11 @@
             {
                 "description": "The com.corefortech.app.prod2 app uses this UUID to filter or match advertisements.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://forums.garmin.com/developer/connect-iq/f/discussion/240452/bluetooth-profile-for-garmin-varia-rtl515/1224946",
+                "description": "A Varia RTL515 client reports this UUID as a discovered service.",
+                "submitter": "GPT-6.1 Codex"
             }
         ],
         "android_info_array": [
@@ -78394,36 +78398,31 @@
                 "package_id": "menion.android.locus",
                 "version_code": 1124,
                 "version_name": "4.21.1",
-                "package_path": "BLUUID_APKS/0088/a9bde329fb57ef437532d580f7e27528bf4c2cb16a828f47166253731e3e60ea/a9bde329fb57ef437532d580f7e27528bf4c2cb16a828f47166253731e3e60ea.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `uuidFromString8`."
+                "package_path": "BLUUID_APKS/0088/a9bde329fb57ef437532d580f7e27528bf4c2cb16a828f47166253731e3e60ea/a9bde329fb57ef437532d580f7e27528bf4c2cb16a828f47166253731e3e60ea.apk"
             },
             {
                 "package_id": "net.lastowski.eucworld",
                 "version_code": 2020400000,
                 "version_name": "2.40.0",
-                "package_path": "BLUUID_APKS/0193/4709760549291b89351befb69ac9202dba1e1c4f664c2780ad2c4adb913d6637/4709760549291b89351befb69ac9202dba1e1c4f664c2780ad2c4adb913d6637.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f13521s`."
+                "package_path": "BLUUID_APKS/0193/4709760549291b89351befb69ac9202dba1e1c4f664c2780ad2c4adb913d6637/4709760549291b89351befb69ac9202dba1e1c4f664c2780ad2c4adb913d6637.apk"
             },
             {
                 "package_id": "com.bostonscientific.nightfall",
                 "version_code": 10802011,
                 "version_name": "1.8.2",
-                "package_path": "BLUUID_APKS/0213/9be59f0260d8ded3e6ba9dbb2d3df40ad5a2daf6dedb2c3e04de281002e978e9/9be59f0260d8ded3e6ba9dbb2d3df40ad5a2daf6dedb2c3e04de281002e978e9.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `E`."
+                "package_path": "BLUUID_APKS/0213/9be59f0260d8ded3e6ba9dbb2d3df40ad5a2daf6dedb2c3e04de281002e978e9/9be59f0260d8ded3e6ba9dbb2d3df40ad5a2daf6dedb2c3e04de281002e978e9.apk"
             },
             {
                 "package_id": "com.ridewithgps.mobile",
                 "version_code": 3407099,
                 "version_name": "3.4.7",
-                "package_path": "BLUUID_APKS/0241/bdda8091ef1140a9027777287b02e100456c3fde206bb9454ffd1f7c6bb2d193/bdda8091ef1140a9027777287b02e100456c3fde206bb9454ffd1f7c6bb2d193.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f18306g`."
+                "package_path": "BLUUID_APKS/0241/bdda8091ef1140a9027777287b02e100456c3fde206bb9454ffd1f7c6bb2d193/bdda8091ef1140a9027777287b02e100456c3fde206bb9454ffd1f7c6bb2d193.apk"
             },
             {
                 "package_id": "menion.android.locus.gis",
                 "version_code": 177,
                 "version_name": "1.21.4",
-                "package_path": "BLUUID_APKS/0348/83025a39a33d5eccf7d5edfda06f0768ae77293958b2b1b16c6840ec6ac9e5cf/83025a39a33d5eccf7d5edfda06f0768ae77293958b2b1b16c6840ec6ac9e5cf.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `GARMIN_VARIA`."
+                "package_path": "BLUUID_APKS/0348/83025a39a33d5eccf7d5edfda06f0768ae77293958b2b1b16c6840ec6ac9e5cf/83025a39a33d5eccf7d5edfda06f0768ae77293958b2b1b16c6840ec6ac9e5cf.apk"
             },
             {
                 "package_id": "de.qurasoft.saniq",
@@ -78439,8 +78438,7 @@
                 "package_path": "AndroZoo/apks/f7/com.corefortech.app.prod2_F7A89813589247F353F25A4B78CB58BA0D8D94D6644293BFE50D2DA64AE342B3.apk",
                 "description": "The app uses this UUID to filter or match advertisements."
             }
-        ],
-        "parent_UUID": "00420000-8f59-4420-870d-84f3b617e493"
+        ]
     },
     {
         "UUID": "6a4e3203-667b-11e3-949a-0800200c9a66",
@@ -158378,8 +158376,8 @@
     {
         "UUID": "6e400001-b5a3-f393-e0a9-e50e24dcca1e",
         "company": "Sciener",
-        "UUID_name": "WRISTBAND_PROFILE",
-        "UUID_purpose": "GATT Service observed in Android app es.mobail.stay_free but declared in third-party SDK package `com.smartlock.bl.sdk.api`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "BONG Wristband Communication",
+        "UUID_purpose": "Connects a compatible BONG wristband for Bluetooth data exchange.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -158516,6 +158514,10 @@
             },
             {
                 "description": "Target APK source: simple_jadx/sources/com/ttlock/bl/sdk/api/BluetoothImpl.java:437 assigns this UUID to a1, which is passed to BluetoothGatt.getService at line 463.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "ASC review of AndroZoo/apks/11/com.sello.smartlock_11CBFD9F7787CDAADF612E469FC721D414B760902D7DD60CDEE615E0AB5D5E7D.apk traced this profile through com.ttlock.bl.sdk.service.BluetoothLeService.",
                 "submitter": "GPT-6 Luna"
             }
         ],
@@ -158736,6 +158738,12 @@
                 "version_name": "1.1.38",
                 "package_path": "AndroZoo/apks/32/com.desi.roof_3250121F7C1F2156034DA1A8356CA3D6DC76C9DE9F9A286985B64FAF3C8E566B.apk",
                 "description": "DESi Smart; APK SHA-256 verified as 3250121f7c1f2156034da1a8356ca3d6dc76c9de9f9a286985b64faf3c8e566b; target-only GATT review."
+            },
+            {
+                "package_id": "com.sello.smartlock",
+                "version_code": 19,
+                "version_name": "2.4.0",
+                "package_path": "AndroZoo/apks/11/com.sello.smartlock_11CBFD9F7787CDAADF612E469FC721D414B760902D7DD60CDEE615E0AB5D5E7D.apk"
             }
         ]
     },
@@ -160548,8 +160556,8 @@
     {
         "UUID": "6e400002-b5a3-f393-e0a9-e50e24dcca1e",
         "company": "Sciener",
-        "UUID_name": "WRISTBAND_WRITE / BONG_WRITE",
-        "UUID_purpose": "GATT Characteristic observed in Android app es.mobail.stay_free but declared in third-party SDK package `com.smartlock.bl.sdk.api`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "BONG Wristband Command",
+        "UUID_purpose": "Sends commands to a compatible BONG wristband.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -160706,6 +160714,10 @@
             },
             {
                 "description": "Source review identified this as a gatt characteristic in rocks.keyless.app.android.progress. In this app, the characteristic belongs to service 6e400001-b5a3-f393-e0a9-e50e24dcca1e.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "ASC review of AndroZoo/apks/11/com.sello.smartlock_11CBFD9F7787CDAADF612E469FC721D414B760902D7DD60CDEE615E0AB5D5E7D.apk traced this profile through com.ttlock.bl.sdk.service.BluetoothLeService.",
                 "submitter": "GPT-6 Luna"
             }
         ],
@@ -160961,6 +160973,12 @@
                 "version_name": "18.1.0",
                 "package_path": "AndroZoo/apks/f7/rocks.keyless.app.android.progress_F7631980DE76852FE160D5AFA3F97CFE7E8AF9774298A1EDBEBFF198642E9DE8.apk",
                 "description": "Source review identified a gatt characteristic in this app."
+            },
+            {
+                "package_id": "com.sello.smartlock",
+                "version_code": 19,
+                "version_name": "2.4.0",
+                "package_path": "AndroZoo/apks/11/com.sello.smartlock_11CBFD9F7787CDAADF612E469FC721D414B760902D7DD60CDEE615E0AB5D5E7D.apk"
             }
         ],
         "parent_UUID": "6e400001-b5a3-f393-e0a9-e50e24dcca1e"
@@ -162590,8 +162608,8 @@
     {
         "UUID": "6e400003-b5a3-f393-e0a9-e50e24dcca1e",
         "company": "Sciener",
-        "UUID_name": "WRISTBAND_NOTIFY / BONG_READ",
-        "UUID_purpose": "GATT Characteristic observed in Android app es.mobail.stay_free but declared in third-party SDK package `com.smartlock.bl.sdk.api`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "BONG Wristband Response",
+        "UUID_purpose": "Receives notifications from a compatible BONG wristband.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -162748,6 +162766,10 @@
             },
             {
                 "description": "Source review identified this as a gatt characteristic in rocks.keyless.app.android.progress. In this app, the characteristic belongs to service 6e400001-b5a3-f393-e0a9-e50e24dcca1e.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "ASC review of AndroZoo/apks/11/com.sello.smartlock_11CBFD9F7787CDAADF612E469FC721D414B760902D7DD60CDEE615E0AB5D5E7D.apk traced this profile through com.ttlock.bl.sdk.service.BluetoothLeService.",
                 "submitter": "GPT-6 Luna"
             }
         ],
@@ -163003,6 +163025,12 @@
                 "version_name": "18.1.0",
                 "package_path": "AndroZoo/apks/f7/rocks.keyless.app.android.progress_F7631980DE76852FE160D5AFA3F97CFE7E8AF9774298A1EDBEBFF198642E9DE8.apk",
                 "description": "Source review identified a gatt characteristic in this app."
+            },
+            {
+                "package_id": "com.sello.smartlock",
+                "version_code": 19,
+                "version_name": "2.4.0",
+                "package_path": "AndroZoo/apks/11/com.sello.smartlock_11CBFD9F7787CDAADF612E469FC721D414B760902D7DD60CDEE615E0AB5D5E7D.apk"
             }
         ],
         "parent_UUID": "6e400001-b5a3-f393-e0a9-e50e24dcca1e"
