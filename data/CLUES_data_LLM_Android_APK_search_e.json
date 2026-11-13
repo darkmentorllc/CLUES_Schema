@@ -322764,7 +322764,7 @@
         "UUID": "e49a25e0-f69a-11e8-8eb2-f2801f1b9fd1",
         "company": "Actions Technology Co., Ltd.",
         "UUID_name": "OTA RX",
-        "UUID_purpose": "ATS3089 watch OTA firmware update: OTA RX characteristic.",
+        "UUID_purpose": "Carries firmware-update commands and data to a device.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -322851,6 +322851,10 @@
                 "URL": "https://github.com/linhui200699/ats3089/blob/master/application/bt_watch/src/ota/ota_app_foreground.c",
                 "description": "Vendor SDK source defines OTA RX as a GATT characteristic. UUID bytes and role checked against the profile implementation; SDK lineage is not proof of the physical chip.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "The SpaceSight app uses the ICaseKit firmware-update profile. The app context does not identify the peripheral manufacturer.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -322979,6 +322983,13 @@
                 "version_name": "3.0.6",
                 "package_path": "AndroZoo/apks/c0/com.bushnell.golf_C0C616C0C3578AA66261D9A14AC7138F8A554F8EE7D60F3B1EEC6738D08DF503.apk",
                 "description": "Target-build-only evidence reviewed from the simple_jadx source tree; canonical CLUES data was not modified."
+            },
+            {
+                "package_id": "im.whale.isd",
+                "version_code": 3006000,
+                "version_name": "3.6.0",
+                "package_path": "AndroZoo/apks/10/im.whale.isd_109E2225B6FA37927CE4AF4604033C8D84C37F47810D2D7ADD11BC21784E87D0.apk",
+                "description": "ICaseKit writes firmware-update commands and data through this characteristic."
             }
         ],
         "parent_UUID": "e49a25f8-f69a-11e8-8eb2-f2801f1b9fd1"
@@ -323015,7 +323026,7 @@
         "UUID": "e49a25f8-f69a-11e8-8eb2-f2801f1b9fd1",
         "company": "Actions Technology Co., Ltd.",
         "UUID_name": "OTA",
-        "UUID_purpose": "ATS3089 watch OTA firmware update: service.",
+        "UUID_purpose": "Supports over-the-air firmware updates for devices using this profile.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -323098,6 +323109,10 @@
                 "URL": "https://github.com/linhui200699/ats3089/blob/master/application/bt_watch/src/ota/ota_app_foreground.c",
                 "description": "Vendor SDK source defines OTA as a GATT service. UUID bytes and role checked against the profile implementation; SDK lineage is not proof of the physical chip.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "The SpaceSight app uses the ICaseKit firmware-update profile. The app context does not identify the peripheral manufacturer.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -323219,6 +323234,13 @@
                 "version_name": "3.0.6",
                 "package_path": "AndroZoo/apks/c0/com.bushnell.golf_C0C616C0C3578AA66261D9A14AC7138F8A554F8EE7D60F3B1EEC6738D08DF503.apk",
                 "description": "Target-build-only evidence reviewed from the simple_jadx source tree; canonical CLUES data was not modified."
+            },
+            {
+                "package_id": "im.whale.isd",
+                "version_code": 3006000,
+                "version_name": "3.6.0",
+                "package_path": "AndroZoo/apks/10/im.whale.isd_109E2225B6FA37927CE4AF4604033C8D84C37F47810D2D7ADD11BC21784E87D0.apk",
+                "description": "ICaseKit uses this service for over-the-air firmware updates."
             }
         ]
     },
@@ -323226,7 +323248,7 @@
         "UUID": "e49a28e1-f69a-11e8-8eb2-f2801f1b9fd1",
         "company": "Actions Technology Co., Ltd.",
         "UUID_name": "OTA TX",
-        "UUID_purpose": "ATS3089 watch OTA firmware update: OTA TX characteristic.",
+        "UUID_purpose": "Reports firmware-update responses from a device through notifications.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -323317,6 +323339,10 @@
                 "URL": "https://github.com/linhui200699/ats3089/blob/master/application/bt_watch/src/ota/ota_app_foreground.c",
                 "description": "Vendor SDK source defines OTA TX as a GATT characteristic. UUID bytes and role checked against the profile implementation; SDK lineage is not proof of the physical chip.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "The SpaceSight app uses the ICaseKit firmware-update profile. The app context does not identify the peripheral manufacturer.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -323452,6 +323478,13 @@
                 "version_name": "3.0.6",
                 "package_path": "AndroZoo/apks/c0/com.bushnell.golf_C0C616C0C3578AA66261D9A14AC7138F8A554F8EE7D60F3B1EEC6738D08DF503.apk",
                 "description": "Target-build-only evidence reviewed from the simple_jadx source tree; canonical CLUES data was not modified."
+            },
+            {
+                "package_id": "im.whale.isd",
+                "version_code": 3006000,
+                "version_name": "3.6.0",
+                "package_path": "AndroZoo/apks/10/im.whale.isd_109E2225B6FA37927CE4AF4604033C8D84C37F47810D2D7ADD11BC21784E87D0.apk",
+                "description": "ICaseKit receives firmware-update responses through this characteristic."
             }
         ],
         "parent_UUID": "e49a25f8-f69a-11e8-8eb2-f2801f1b9fd1"
@@ -340169,9 +340202,9 @@
     },
     {
         "UUID": "ec09",
-        "company": "Third-party SDK code (declared in Java package `com.onecoder.fitblekit.Ble.FBKBleDevice` — distinct from host net.punchlab.app; Phase-4 identification needed)",
-        "UUID_name": "ECG_NOTIFY",
-        "UUID_purpose": "GATT Characteristic observed in Android app net.punchlab.app but declared in third-party SDK package `com.onecoder.fitblekit.Ble.FBKBleDevice` as Java field `ECG_NOTIFY_UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: cross-file usage:getCharacteristic(ECG_NOTIFY_UUID).",
+        "company": "Yuan Mei Corp. (EDEN context)",
+        "UUID_name": "ECG Notify / EDEN Update Time",
+        "UUID_purpose": "In EDEN water timers, sets the device clock; fitness devices also use this UUID for ECG notifications.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -340196,6 +340229,15 @@
             {
                 "description": "FBKBleUuids.java:6 defines ECG_NOTIFY_UUID; FBKProtocolECG.java:219 compares an incoming BluetoothGattCharacteristic UUID against it, and FBKBleFunction.java:68 checks it in a List<BluetoothGattCharacteristic>.",
                 "submitter": "GPT-6.1 Sol"
+            },
+            {
+                "description": "In the EDEN Water Timer app, writes the water timer clock. The app does not establish a parent service for this use.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://edengarden.com/products/timers/2-zone-bluetooth-smart-water-timer/",
+                "description": "EDEN describes a Bluetooth water timer controlled with its Water Timer app.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -340226,15 +340268,21 @@
                 "version_name": "4.8.36",
                 "package_path": "AndroZoo/apks/fa/net.punchlab.app_FA7B6AD4C21F13547DDB81B32FC76CC3E8092D97D1EA1DFD774CD7106321845D.apk",
                 "description": "Detected by apk-clues-extract scan; usage GATT Characteristic; Java field `ECG_NOTIFY_UUID`."
+            },
+            {
+                "package_id": "com.eden.app",
+                "version_code": 224,
+                "version_name": "1.0.18",
+                "package_path": "AndroZoo/apks/10/com.eden.app_1039FFA064CB00B15A42DBE607EB8F4DE7242D62F3B7FF808D453EE25FB3ECD8.apk",
+                "description": "Writes the water timer clock."
             }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+        ]
     },
     {
         "UUID": "ec0a",
-        "company": "Third-party SDK code (declared in Java package `com.onecoder.fitblekit.Ble.FBKBleDevice` — distinct from host net.punchlab.app; Phase-4 identification needed)",
-        "UUID_name": "ECG_WRITE",
-        "UUID_purpose": "GATT Characteristic observed in Android app net.punchlab.app but declared in third-party SDK package `com.onecoder.fitblekit.Ble.FBKBleDevice` as Java field `ECG_WRITE_UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "company": "Yuan Mei Corp. (EDEN context)",
+        "UUID_name": "ECG Write / EDEN On-Off",
+        "UUID_purpose": "In EDEN water timers, writes the irrigation on/off setting; fitness devices also use this UUID in an ECG profile.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -340259,6 +340307,15 @@
             {
                 "description": "FBKBleUuids.java:8 defines ECG_WRITE_UUID in the GATT profile table. Its explicit WRITE role is clear, but no direct reference outside that table was found in the recovery source tree.",
                 "submitter": "GPT-6.1 Sol"
+            },
+            {
+                "description": "In the EDEN Water Timer app, writes the irrigation timer on/off setting. The app does not establish a parent service for this use.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://edengarden.com/products/timers/2-zone-bluetooth-smart-water-timer/",
+                "description": "EDEN describes a Bluetooth water timer controlled with its Water Timer app.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -340289,9 +340346,15 @@
                 "version_name": "4.8.36",
                 "package_path": "AndroZoo/apks/fa/net.punchlab.app_FA7B6AD4C21F13547DDB81B32FC76CC3E8092D97D1EA1DFD774CD7106321845D.apk",
                 "description": "Detected by apk-clues-extract scan; usage GATT Characteristic; Java field `ECG_WRITE_UUID`."
+            },
+            {
+                "package_id": "com.eden.app",
+                "version_code": 224,
+                "version_name": "1.0.18",
+                "package_path": "AndroZoo/apks/10/com.eden.app_1039FFA064CB00B15A42DBE607EB8F4DE7242D62F3B7FF808D453EE25FB3ECD8.apk",
+                "description": "Writes the irrigation timer on/off setting."
             }
-        ],
-        "parent_UUID": "ec00"
+        ]
     },
     {
         "UUID": "ec0a883a-4d24-11e7-b114-b2f933d5fe66",
@@ -342599,11 +342662,12 @@
     },
     {
         "UUID": "ed01",
-        "company": "Sysgration Ltd",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.sumII.tpms.app, declared as Java field `d`. Classification determined by file-level-default.",
+        "company": "Sysgration Ltd; Yuan Mei Corp. (EDEN)",
+        "UUID_name": "Sysgration voice-dongle service / EDEN sensor node",
+        "UUID_purpose": "Supports voice and alarm dongle communication in Sysgration products; in EDEN water timers, reads a sensor-node value.",
         "UUID_usage_array": [
-            "GATT Service"
+            "GATT Service",
+            "GATT Characteristic"
         ],
         "evidence_array": [
             {
@@ -342621,6 +342685,19 @@
             {
                 "description": "Found in decompiled DEX of com.sysgration.tpms.app v2.6.7 (versionCode 259), in Java field `f7918d`. Classification source: file-level-default.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "In the EDEN Water Timer app, reads the water timer sensor-node value. The app does not establish a parent service for this use.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://edengarden.com/products/timers/2-zone-bluetooth-smart-water-timer/",
+                "description": "EDEN describes a Bluetooth water timer controlled with its Water Timer app.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Independent source review confirmed ED01 is a GATT service in Sysgration voice/alarm dongles and a characteristic in EDEN water timers.",
+                "submitter": "GPT-6.1 Sol"
             }
         ],
         "android_info_array": [
@@ -342651,6 +342728,13 @@
                 "version_name": "2.6.7",
                 "package_path": "BLUUID_APKS/0835/53bc3b009fdf9a6dbc74528047de06879e9bb4476a1a2455f9c6b27049ab8440/53bc3b009fdf9a6dbc74528047de06879e9bb4476a1a2455f9c6b27049ab8440.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f7918d`."
+            },
+            {
+                "package_id": "com.eden.app",
+                "version_code": 224,
+                "version_name": "1.0.18",
+                "package_path": "AndroZoo/apks/10/com.eden.app_1039FFA064CB00B15A42DBE607EB8F4DE7242D62F3B7FF808D453EE25FB3ECD8.apk",
+                "description": "Reads the water timer sensor-node value."
             }
         ]
     },
@@ -346155,9 +346239,9 @@
     },
     {
         "UUID": "ee01",
-        "company": "Third-party SDK code (declared in Java package `de` — distinct from host com.mzbots.android.powerbot; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.mzbots.android.powerbot but declared in third-party SDK package `de` as Java field `f10451a`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: cross-file usage:getService(f10451a).",
+        "company": "Gotion High-Tech (Gendome app context)",
+        "UUID_name": "Gendome device communication service",
+        "UUID_purpose": "Supports communication with devices used by the Gendome app.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -346177,6 +346261,15 @@
             {
                 "URL": "https://play.google.com/store/apps/details?id=com.RHPConnect",
                 "description": "Publisher attribution for com.RHPConnect: Google Play lists the publisher as t2Fi and identifies T2FI LLC in developer details. This source does not establish that it distributes the scanned APK build.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "The Gendome app uses EE01 as a device communication service.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://www.gendome.com/pages/app-downloads-1",
+                "description": "Gendome provides its app for its products; the app context does not establish exclusive UUID ownership.",
                 "submitter": "GPT-6 Luna"
             }
         ],
@@ -346201,14 +346294,21 @@
                 "version_name": "7.02.12.4",
                 "package_path": "AndroZoo/apks/00/com.RHPConnect_0027E02172661A1FBBFA071CC684F41BCF5A4A0E80089719C0DE489820822A86.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `PROFILE_E_UUID`."
+            },
+            {
+                "package_id": "com.gotion.gendome",
+                "version_code": 66,
+                "version_name": "2.12.0",
+                "package_path": "AndroZoo/apks/10/com.gotion.gendome_109A4D309C3E269909CC40DDB3C1AF27592587D0A12C2123B39E5453AE39B444.apk",
+                "description": "The Gendome app uses EE01 as a device communication service."
             }
         ]
     },
     {
         "UUID": "ee02",
-        "company": "Third-party SDK code (declared in Java package `ee` — distinct from host com.mzbots.android.powerbot; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.mzbots.android.powerbot but declared in third-party SDK package `ee` as Java field `f10452b`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: cross-file usage:getCharacteristic(f10452b).",
+        "company": "Gotion High-Tech (Gendome app context)",
+        "UUID_name": "Gendome device data notifications",
+        "UUID_purpose": "Reports device data and responses to the Gendome app.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -346216,6 +346316,15 @@
             {
                 "description": "Found in decompiled DEX of com.mzbots.android.powerbot v1.1.3 (versionCode 44), in Java field `f10452b`, declared in Java package `ee` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f10452b).",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "The Gendome app receives device data and replies through EE02 under service EE01.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://www.gendome.com/pages/app-downloads-1",
+                "description": "Gendome provides its app for its products; the app context does not establish exclusive UUID ownership.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -346225,15 +346334,22 @@
                 "version_name": "1.1.3",
                 "package_path": "BLUUID_APKS/0396/7b3a1cf087dda1b14b9671b03187ae7ea8d028150bf50011f46caa4c1998dce3/7b3a1cf087dda1b14b9671b03187ae7ea8d028150bf50011f46caa4c1998dce3.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f10452b`."
+            },
+            {
+                "package_id": "com.gotion.gendome",
+                "version_code": 66,
+                "version_name": "2.12.0",
+                "package_path": "AndroZoo/apks/10/com.gotion.gendome_109A4D309C3E269909CC40DDB3C1AF27592587D0A12C2123B39E5453AE39B444.apk",
+                "description": "The Gendome app receives device data and replies through EE02 under service EE01."
             }
         ],
         "parent_UUID": "ee01"
     },
     {
         "UUID": "ee03",
-        "company": "Third-party SDK code (declared in Java package `ee` — distinct from host com.mzbots.android.powerbot; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.mzbots.android.powerbot but declared in third-party SDK package `ee` as Java field `f10453c`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: cross-file usage:getCharacteristic(f10453c).",
+        "company": "Gotion High-Tech (Gendome app context)",
+        "UUID_name": "Gendome device command",
+        "UUID_purpose": "Carries encrypted commands and data from the Gendome app to a device.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -346241,6 +346357,15 @@
             {
                 "description": "Found in decompiled DEX of com.mzbots.android.powerbot v1.1.3 (versionCode 44), in Java field `f10453c`, declared in Java package `ee` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f10453c).",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "The Gendome app writes encrypted commands and data through EE03 under service EE01.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://www.gendome.com/pages/app-downloads-1",
+                "description": "Gendome provides its app for its products; the app context does not establish exclusive UUID ownership.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -346250,6 +346375,13 @@
                 "version_name": "1.1.3",
                 "package_path": "BLUUID_APKS/0396/7b3a1cf087dda1b14b9671b03187ae7ea8d028150bf50011f46caa4c1998dce3/7b3a1cf087dda1b14b9671b03187ae7ea8d028150bf50011f46caa4c1998dce3.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f10453c`."
+            },
+            {
+                "package_id": "com.gotion.gendome",
+                "version_code": 66,
+                "version_name": "2.12.0",
+                "package_path": "AndroZoo/apks/10/com.gotion.gendome_109A4D309C3E269909CC40DDB3C1AF27592587D0A12C2123B39E5453AE39B444.apk",
+                "description": "The Gendome app writes encrypted commands and data through EE03 under service EE01."
             }
         ],
         "parent_UUID": "ee01"
