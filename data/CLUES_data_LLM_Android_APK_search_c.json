@@ -43476,9 +43476,9 @@
     },
     {
         "UUID": "cacc07ff-ffff-4c48-8fae-a9ef71b75e26",
-        "company": "Prizmos",
+        "company": "Prizmos; UBCO Ltd. (vehicle profile)",
         "UUID_name": "getReadCharacteristic",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.prizmos.carista, declared as Java field `getReadCharacteristicUuid`. Classification determined by cross-file usage:getCharacteristic(getReadCharacteristicUuid).",
+        "UUID_purpose": "Bike-to-app notification channel; app also writes fast acknowledgements; parent varies by Gen4 model.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -43503,6 +43503,10 @@
                 "URL": "None",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (Bulgarian OBD-II diagnostic-tool vendor; Carista BLE-OBD adapter for VW/BMW/Audi)"
+            },
+            {
+                "description": "In com.ubcobikes.gen5, the source-supported parent context is Gen4 V1: 9ac586cc-3e7f-11e7-a919-92ebcb67fe33, Gen4 V2: 175f8f23-a570-49bd-9627-815a6a27de2a.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -43533,9 +43537,15 @@
                 "version_name": "1.4.1",
                 "package_path": "BLUUID_APKS/0985/b7aabe103a38b3b422b91baff49bb01966d8db152b796b1febc27619f31f1166/b7aabe103a38b3b422b91baff49bb01966d8db152b796b1febc27619f31f1166.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.ubcobikes.gen5",
+                "version_code": 1331,
+                "version_name": "2.3.0.1331",
+                "package_path": "AndroZoo/apks/11/com.ubcobikes.gen5_1179386A959BD291CF3B623769C1E9E7CD6D35F4B436EE604B54493C97DA87B9.apk",
+                "description": "Bike-to-app notification channel; app also writes fast acknowledgements; parent varies by Gen4 model."
             }
-        ],
-        "parent_UUID": "fff0"
+        ]
     },
     {
         "UUID": "cad0",
@@ -59009,9 +59019,9 @@
     },
     {
         "UUID": "cdeacb80-5235-4c07-8846-93a37ee6b86d",
-        "company": "AiTmed",
+        "company": "AiTmed; ANDESFIT LIMITED",
         "UUID_name": "MY_UUID_SERVICE / SERVICE_UUID / jumperThermometerService",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.aitmed.care, declared as Java field `SERVICE_ID`. Classification determined by usage:getService.",
+        "UUID_purpose": "Supports transfer of readings from Andesfit ADF-B06 pulse oximeters.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -59257,6 +59267,11 @@
             {
                 "URL": "https://play.google.com/store/apps/details?id=connected.healthcare.checkupasia",
                 "description": "Verified current Google Play listing for connected.healthcare.checkupasia. This listing does not establish that archived APK version 50.8.21 is available to download.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://www.medm.com/assets/files/sensors/manuals/AndesFit_ADF-B06_User_manual.pdf",
+                "description": "Andesfit documents the ADF-B06 Bluetooth pulse oximeter.",
                 "submitter": "GPT-6 Luna"
             }
         ],
@@ -59631,14 +59646,21 @@
                 "version_name": "3.7.0",
                 "package_path": "AndroZoo/apks/c1/healthcare.sentinel.mobile_C1716376392C07F2E68F4EA5696D942609C4F53DD2FF531FFC39411A1726C6A3.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BLOODSUGAR_DEVICE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.gullivernet.mdc.android.gui.rhenus",
+                "version_code": 29644,
+                "version_name": "6.1.2.23542",
+                "package_path": "AndroZoo/apks/11/com.gullivernet.mdc.android.gui.rhenus_1163CB25F5F9EAECF23CC1F64113585638201E0612877386D56E5DB82DFC0682.apk",
+                "description": "The app uses this UUID in its ADF-B06 pulse oximeter profile."
             }
         ]
     },
     {
         "UUID": "cdeacb81-5235-4c07-8846-93a37ee6b86d",
-        "company": "AiTmed",
+        "company": "AiTmed; ANDESFIT LIMITED",
         "UUID_name": "CHARACTERISTIC_DATA / READ_CH_ID / MY_UUID_NOTIFY / jumperThermometerChar",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.aitmed.care, declared as Java field `READ_CH_ID`. Classification determined by usage:getCharacteristic.",
+        "UUID_purpose": "Reports pulse rate, blood oxygen saturation, perfusion index and pulse waveform data for Andesfit ADF-B06 oximeters.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -59885,6 +59907,19 @@
             {
                 "description": "Found in decompiled DEX of com.trumedic.app v1.1.2-0 (versionCode 10102000), in Java field `PULSE_OXIMETER_NOTIFICATION_CHARACTERISTIC`. Classification source: field-name:PULSE_OXIMETER_NOTIFICATION_CHARACTERISTIC.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "In the ADF-B06 profile, this characteristic is under service cdeacb80-5235-4c07-8846-93a37ee6b86d. A previously recorded parent in the AiTmed context could not be verified.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://www.medm.com/assets/files/sensors/manuals/AndesFit_ADF-B06_User_manual.pdf",
+                "description": "Andesfit documents the ADF-B06 Bluetooth pulse oximeter.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "In the AiTmed oximeter profile, this characteristic is under service cdeacb80-5235-4c07-8846-93a37ee6b86d. The MDS Telehealth app also receives pulse-oximeter notifications, but does not establish the sensor manufacturer or parent service.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -60258,9 +60293,22 @@
                 "version_name": "1.1.2-0",
                 "package_path": "AndroZoo/apks/01/com.trumedic.app_015E7B8A9A22955B6AACA76A5F324B520692DECA0E8EA69CC6798257B04F35B3.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PULSE_OXIMETER_NOTIFICATION_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "com.gullivernet.mdc.android.gui.rhenus",
+                "version_code": 29644,
+                "version_name": "6.1.2.23542",
+                "package_path": "AndroZoo/apks/11/com.gullivernet.mdc.android.gui.rhenus_1163CB25F5F9EAECF23CC1F64113585638201E0612877386D56E5DB82DFC0682.apk",
+                "description": "The app uses this UUID in its ADF-B06 pulse oximeter profile."
+            },
+            {
+                "package_id": "com.mdstelehealth.provider",
+                "version_code": 9,
+                "version_name": "1.0.8",
+                "package_path": "AndroZoo/apks/11/com.mdstelehealth.provider_117BEEB96B8EE92FE99190FD43DB9BDCF5CB87F1BACC6F6AFA56752EDEBA2604.apk",
+                "description": "Receives pulse-oximeter measurement notifications; the sensor model and manufacturer are not established."
             }
-        ],
-        "parent_UUID": "49535343-1e4d-4bd9-ba61-23c647249616"
+        ]
     },
     {
         "UUID": "cdeacb82-5235-4c07-8846-93a37ee6b86d",
@@ -60906,33 +60954,31 @@
     },
     {
         "UUID": "ce060000-43e5-11e4-916c-0800200c9a66",
-        "company": "Third-party SDK code (declared in Java package `yh` — distinct from host com.concept2.ergdata; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "The purpose is unknown.",
+        "company": "Concept2, Inc. (PM5 discovery context)",
+        "UUID_name": "Concept2 PM5 discovery UUID",
+        "UUID_purpose": "Helps apps discover compatible Concept2 rowing monitors through Bluetooth advertisements.",
         "UUID_usage_array": [
-            "GATT Service"
+            "Advertisement"
         ],
         "evidence_array": [
             {
-                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
+                "URL": "https://www.concept2.co.uk/files/pdf/us/monitors/PM5_BluetoothSmartInterfaceDefinition.pdf",
+                "description": "Concept2 documents this base UUID for PM5 discovery in Bluetooth scan responses.",
+                "submitter": "GPT-6 Luna"
             },
             {
-                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
-            },
-            {
-                "description": "APK source review and GitHub search did not establish this UUID’s purpose.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+                "URL": "https://github.com/GoogleChromeLabs/rowing-monitor/blob/main/src/js/pm5.js#L733-L819",
+                "description": "The rowing-monitor client filters device discovery using this UUID.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
             {
-                "package_id": "com.concept2.ergdata",
-                "version_code": 274,
-                "version_name": "2.2.19 (274)",
-                "package_path": "BLUUID_APKS/0294/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_id": "rs.rowe.android.qrscanner",
+                "version_code": 18,
+                "version_name": "1.2.0",
+                "package_path": "AndroZoo/apks/12/rs.rowe.android.qrscanner_127C0D4B09FED47FE4EB3889F632D6614FA451B57F0538B173D3C18704F30731.apk",
+                "description": "Ludum Live uses this identifier to discover compatible rowing monitors."
             }
         ]
     },
@@ -62965,16 +63011,25 @@
     },
     {
         "UUID": "ced91115-6692-4a12-87d5-6f2764762b2a",
-        "company": "Third-party SDK code (declared in Java package `com.latch.android` — distinct from host com.getflamingo.INTROCleveland; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.getflamingo.INTROCleveland but declared in third-party SDK package `com.latch.android` as Java field `f13810b`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
+        "company": "Latch (OpenKit smart-access SDK context)",
+        "UUID_name": "Latch nonce notification characteristic",
+        "UUID_purpose": "Delivers nonce bytes to the app for signing during authentication.",
         "UUID_usage_array": [
-            "GATT Service"
+            "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.getflamingo.INTROCleveland v7.3.10 (versionCode 1784553949), in Java field `f13810b`, declared in Java package `com.latch.android` (third-party SDK). Classification source: file-level-default.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "Source review identifies this as a characteristic in the Latch OpenKit smart-access flow; its parent service is not established.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://support.latch.com/hc/en-us/articles/19238744501143-Managing-OpenKit-Partners-Access-to-Latch",
+                "description": "Latch describes OpenKit as an SDK for partner smart-access integrations.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -62983,22 +63038,38 @@
                 "version_code": 1784553949,
                 "version_name": "7.3.10",
                 "package_path": "AndroZoo/apks/01/com.getflamingo.INTROCleveland_01C25783650B2928586B4223178AE77DCA990ECD4E43E72B690B97E3C50A9251.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f13810b`."
+                "description": "Delivers nonce bytes to the app for signing during authentication."
+            },
+            {
+                "package_id": "com.getflamingo.RiverworksEasternWharf",
+                "version_code": 1784584637,
+                "version_name": "7.3.10",
+                "package_path": "AndroZoo/apks/12/com.getflamingo.RiverworksEasternWharf_122FD1B13ACBB03D3C294424CB6E331EABDB43A3720495F4F81E5057251503CD.apk",
+                "description": "Delivers nonce bytes to the app for signing during authentication."
             }
         ]
     },
     {
         "UUID": "ced91234-6692-4a12-87d5-6f2764762b2a",
-        "company": "Third-party SDK code (declared in Java package `com.latch.android` — distinct from host com.getflamingo.INTROCleveland; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.getflamingo.INTROCleveland but declared in third-party SDK package `com.latch.android` as Java field `f13812g`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
+        "company": "Latch (OpenKit smart-access SDK context)",
+        "UUID_name": "Latch synchronization data characteristic",
+        "UUID_purpose": "Carries data from the lock and receives acknowledgments during synchronization.",
         "UUID_usage_array": [
-            "GATT Service"
+            "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.getflamingo.INTROCleveland v7.3.10 (versionCode 1784553949), in Java field `f13812g`, declared in Java package `com.latch.android` (third-party SDK). Classification source: file-level-default.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "Source review identifies this as a characteristic in the Latch OpenKit smart-access flow; its parent service is not established.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://support.latch.com/hc/en-us/articles/19238744501143-Managing-OpenKit-Partners-Access-to-Latch",
+                "description": "Latch describes OpenKit as an SDK for partner smart-access integrations.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -63007,22 +63078,38 @@
                 "version_code": 1784553949,
                 "version_name": "7.3.10",
                 "package_path": "AndroZoo/apks/01/com.getflamingo.INTROCleveland_01C25783650B2928586B4223178AE77DCA990ECD4E43E72B690B97E3C50A9251.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f13812g`."
+                "description": "Carries data from the lock and receives acknowledgments during synchronization."
+            },
+            {
+                "package_id": "com.getflamingo.RiverworksEasternWharf",
+                "version_code": 1784584637,
+                "version_name": "7.3.10",
+                "package_path": "AndroZoo/apks/12/com.getflamingo.RiverworksEasternWharf_122FD1B13ACBB03D3C294424CB6E331EABDB43A3720495F4F81E5057251503CD.apk",
+                "description": "Carries data from the lock and receives acknowledgments during synchronization."
             }
         ]
     },
     {
         "UUID": "ced916fa-6692-4a12-87d5-6f2764762b2a",
-        "company": "Third-party SDK code (declared in Java package `com.latch.android` — distinct from host com.getflamingo.INTROCleveland; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.getflamingo.INTROCleveland but declared in third-party SDK package `com.latch.android` as Java field `f13809a`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
+        "company": "Latch (OpenKit smart-access SDK context)",
+        "UUID_name": "Latch operation status characteristic",
+        "UUID_purpose": "Returns status messages for authentication and synchronization operations.",
         "UUID_usage_array": [
-            "GATT Service"
+            "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.getflamingo.INTROCleveland v7.3.10 (versionCode 1784553949), in Java field `f13809a`, declared in Java package `com.latch.android` (third-party SDK). Classification source: file-level-default.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "Source review identifies this as a characteristic in the Latch OpenKit smart-access flow; its parent service is not established.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://support.latch.com/hc/en-us/articles/19238744501143-Managing-OpenKit-Partners-Access-to-Latch",
+                "description": "Latch describes OpenKit as an SDK for partner smart-access integrations.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -63031,22 +63118,38 @@
                 "version_code": 1784553949,
                 "version_name": "7.3.10",
                 "package_path": "AndroZoo/apks/01/com.getflamingo.INTROCleveland_01C25783650B2928586B4223178AE77DCA990ECD4E43E72B690B97E3C50A9251.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f13809a`."
+                "description": "Returns status messages for authentication and synchronization operations."
+            },
+            {
+                "package_id": "com.getflamingo.RiverworksEasternWharf",
+                "version_code": 1784584637,
+                "version_name": "7.3.10",
+                "package_path": "AndroZoo/apks/12/com.getflamingo.RiverworksEasternWharf_122FD1B13ACBB03D3C294424CB6E331EABDB43A3720495F4F81E5057251503CD.apk",
+                "description": "Returns status messages for authentication and synchronization operations."
             }
         ]
     },
     {
         "UUID": "ced927b4-6692-4a12-87d5-6f2764762b2a",
-        "company": "Third-party SDK code (declared in Java package `com.latch.android` — distinct from host com.getflamingo.INTROCleveland; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.getflamingo.INTROCleveland but declared in third-party SDK package `com.latch.android` as Java field `i`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: cross-file usage:getService(i).",
+        "company": "Latch (OpenKit smart-access SDK context)",
+        "UUID_name": "Latch unlock authorization characteristic",
+        "UUID_purpose": "Receives the signed access request and BLE authorization code during unlock.",
         "UUID_usage_array": [
-            "GATT Service"
+            "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.getflamingo.INTROCleveland v7.3.10 (versionCode 1784553949), in Java field `i`, declared in Java package `com.latch.android` (third-party SDK). Classification source: cross-file usage:getService(i).",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "Source review identifies this as a characteristic in the Latch OpenKit smart-access flow; its parent service is not established.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://support.latch.com/hc/en-us/articles/19238744501143-Managing-OpenKit-Partners-Access-to-Latch",
+                "description": "Latch describes OpenKit as an SDK for partner smart-access integrations.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -63055,22 +63158,38 @@
                 "version_code": 1784553949,
                 "version_name": "7.3.10",
                 "package_path": "AndroZoo/apks/01/com.getflamingo.INTROCleveland_01C25783650B2928586B4223178AE77DCA990ECD4E43E72B690B97E3C50A9251.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `i`."
+                "description": "Receives the signed access request and BLE authorization code during unlock."
+            },
+            {
+                "package_id": "com.getflamingo.RiverworksEasternWharf",
+                "version_code": 1784584637,
+                "version_name": "7.3.10",
+                "package_path": "AndroZoo/apks/12/com.getflamingo.RiverworksEasternWharf_122FD1B13ACBB03D3C294424CB6E331EABDB43A3720495F4F81E5057251503CD.apk",
+                "description": "Receives the signed access request and BLE authorization code during unlock."
             }
         ]
     },
     {
         "UUID": "ced94321-6692-4a12-87d5-6f2764762b2a",
-        "company": "Third-party SDK code (declared in Java package `com.latch.android` — distinct from host com.getflamingo.INTROCleveland; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.getflamingo.INTROCleveland but declared in third-party SDK package `com.latch.android` as Java field `f`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
+        "company": "Latch (OpenKit smart-access SDK context)",
+        "UUID_name": "Latch synchronization packet characteristic",
+        "UUID_purpose": "Carries synchronization packets and returns feedback to the app.",
         "UUID_usage_array": [
-            "GATT Service"
+            "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.getflamingo.INTROCleveland v7.3.10 (versionCode 1784553949), in Java field `f`, declared in Java package `com.latch.android` (third-party SDK). Classification source: file-level-default.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "Source review identifies this as a characteristic in the Latch OpenKit smart-access flow; its parent service is not established.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://support.latch.com/hc/en-us/articles/19238744501143-Managing-OpenKit-Partners-Access-to-Latch",
+                "description": "Latch describes OpenKit as an SDK for partner smart-access integrations.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -63079,22 +63198,38 @@
                 "version_code": 1784553949,
                 "version_name": "7.3.10",
                 "package_path": "AndroZoo/apks/01/com.getflamingo.INTROCleveland_01C25783650B2928586B4223178AE77DCA990ECD4E43E72B690B97E3C50A9251.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f`."
+                "description": "Carries synchronization packets and returns feedback to the app."
+            },
+            {
+                "package_id": "com.getflamingo.RiverworksEasternWharf",
+                "version_code": 1784584637,
+                "version_name": "7.3.10",
+                "package_path": "AndroZoo/apks/12/com.getflamingo.RiverworksEasternWharf_122FD1B13ACBB03D3C294424CB6E331EABDB43A3720495F4F81E5057251503CD.apk",
+                "description": "Carries synchronization packets and returns feedback to the app."
             }
         ]
     },
     {
         "UUID": "ced9607f-6692-4a12-87d5-6f2764762b2a",
-        "company": "Third-party SDK code (declared in Java package `com.latch.android` — distinct from host com.getflamingo.INTROCleveland; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.getflamingo.INTROCleveland but declared in third-party SDK package `com.latch.android` as Java field `f13811c`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
+        "company": "Latch (OpenKit smart-access SDK context)",
+        "UUID_name": "Latch nonce signature characteristic",
+        "UUID_purpose": "Receives the app’s signature for the lock’s nonce challenge.",
         "UUID_usage_array": [
-            "GATT Service"
+            "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.getflamingo.INTROCleveland v7.3.10 (versionCode 1784553949), in Java field `f13811c`, declared in Java package `com.latch.android` (third-party SDK). Classification source: file-level-default.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "Source review identifies this as a characteristic in the Latch OpenKit smart-access flow; its parent service is not established.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://support.latch.com/hc/en-us/articles/19238744501143-Managing-OpenKit-Partners-Access-to-Latch",
+                "description": "Latch describes OpenKit as an SDK for partner smart-access integrations.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -63103,22 +63238,38 @@
                 "version_code": 1784553949,
                 "version_name": "7.3.10",
                 "package_path": "AndroZoo/apks/01/com.getflamingo.INTROCleveland_01C25783650B2928586B4223178AE77DCA990ECD4E43E72B690B97E3C50A9251.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f13811c`."
+                "description": "Receives the app’s signature for the lock’s nonce challenge."
+            },
+            {
+                "package_id": "com.getflamingo.RiverworksEasternWharf",
+                "version_code": 1784584637,
+                "version_name": "7.3.10",
+                "package_path": "AndroZoo/apks/12/com.getflamingo.RiverworksEasternWharf_122FD1B13ACBB03D3C294424CB6E331EABDB43A3720495F4F81E5057251503CD.apk",
+                "description": "Receives the app’s signature for the lock’s nonce challenge."
             }
         ]
     },
     {
         "UUID": "ced9d5d8-6692-4a12-87d5-6f2764762b2a",
-        "company": "Third-party SDK code (declared in Java package `com.latch.android` — distinct from host com.getflamingo.INTROCleveland; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.getflamingo.INTROCleveland but declared in third-party SDK package `com.latch.android` as Java field `j`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
+        "company": "Latch (OpenKit smart-access SDK context)",
+        "UUID_name": "Latch unlock challenge characteristic",
+        "UUID_purpose": "Notifies the app of the lock’s nonce challenge during unlock.",
         "UUID_usage_array": [
-            "GATT Service"
+            "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.getflamingo.INTROCleveland v7.3.10 (versionCode 1784553949), in Java field `j`, declared in Java package `com.latch.android` (third-party SDK). Classification source: file-level-default.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "Source review identifies this as a characteristic in the Latch OpenKit smart-access flow; its parent service is not established.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://support.latch.com/hc/en-us/articles/19238744501143-Managing-OpenKit-Partners-Access-to-Latch",
+                "description": "Latch describes OpenKit as an SDK for partner smart-access integrations.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -63127,7 +63278,14 @@
                 "version_code": 1784553949,
                 "version_name": "7.3.10",
                 "package_path": "AndroZoo/apks/01/com.getflamingo.INTROCleveland_01C25783650B2928586B4223178AE77DCA990ECD4E43E72B690B97E3C50A9251.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `j`."
+                "description": "Notifies the app of the lock’s nonce challenge during unlock."
+            },
+            {
+                "package_id": "com.getflamingo.RiverworksEasternWharf",
+                "version_code": 1784584637,
+                "version_name": "7.3.10",
+                "package_path": "AndroZoo/apks/12/com.getflamingo.RiverworksEasternWharf_122FD1B13ACBB03D3C294424CB6E331EABDB43A3720495F4F81E5057251503CD.apk",
+                "description": "Notifies the app of the lock’s nonce challenge during unlock."
             }
         ]
     },
@@ -65802,6 +65960,13 @@
                 "version_name": "6.7.3",
                 "package_path": "AndroZoo/apks/10/com.technogym.topfysiotherapie_10C684F9BB4E30EEDF07401C9015497336C4CF359936C0B625313C6ED6C4F929.apk",
                 "description": "Carries login data and a status used to accept or reject equipment connection setup."
+            },
+            {
+                "package_id": "com.technogym.mywellness.myjims",
+                "version_code": 34,
+                "version_name": "6.7.7",
+                "package_path": "AndroZoo/apks/12/com.technogym.mywellness.myjims_1285CEBB28BB85C410DE69016F27368280324BB58945B097DC30B9F3BE9D42CA.apk",
+                "description": "Exchanges login data with fitness equipment."
             }
         ]
     },

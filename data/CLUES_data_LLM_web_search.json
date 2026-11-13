@@ -5285,17 +5285,22 @@
     },
     {
         "UUID": "ce060000-43e5-11e4-916c-0800200c9a66",
-        "company": "Nuki Home Solutions GmbH",
-        "UUID_name": "Nuki Keyturner BLE service (sibling)",
-        "UUID_purpose": "Probable Nuki Keyturner BLE service. Shares the same UUIDv1 node 0800200c9a66 and 11e4 timestamp family as documented Nuki services (e.g. a92ee000-5501-11e4-916c-0800200c9a66). 0800200c9a66 is the RFC 4122 sample MAC, used by Nuki's UUIDv1 generator.",
+        "company": "Concept2, Inc. (PM5 discovery context)",
+        "UUID_name": "Concept2 PM5 discovery UUID",
+        "UUID_purpose": "Helps apps discover compatible Concept2 rowing monitors through Bluetooth advertisements.",
         "UUID_usage_array": [
-            "GATT Service"
+            "Advertisement"
         ],
         "evidence_array": [
             {
-                "URL": "https://raw.githubusercontent.com/cagnulein/qdomyos-zwift/HEAD/QZ_ESP32/ftms_rower.ino/ftms_rower.ino.ino",
-                "description": "Literal UUID present in this file (verified via curl+grep, 2026-05-18 audit). UUID literally appears on this page as `CE060000-43E5-11E4-916C-0800200C9A66`.",
-                "submitter": "Claude (Opus 4.7)"
+                "URL": "https://www.concept2.co.uk/files/pdf/us/monitors/PM5_BluetoothSmartInterfaceDefinition.pdf",
+                "description": "Concept2 documents this base UUID for PM5 discovery in Bluetooth scan responses.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://github.com/GoogleChromeLabs/rowing-monitor/blob/main/src/js/pm5.js#L733-L819",
+                "description": "The rowing-monitor client filters device discovery using this UUID.",
+                "submitter": "GPT-6 Luna"
             }
         ]
     },

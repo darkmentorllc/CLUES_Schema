@@ -4282,15 +4282,19 @@
     },
     {
         "UUID": "503a5d70-b443-466e-9aeb-c342802b184e",
-        "company": "Unknown",
+        "company": "UBCO Ltd. (vehicle profile)",
         "UUID_name": "OTA data characteristic",
-        "UUID_purpose": "GATT Characteristic identified in Android app code.",
+        "UUID_purpose": "Receives firmware-update data packets under the OTA service.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Source review identified a gatt characteristic in com.asiaudio.threedme.android.bt.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "In com.ubcobikes.gen5, the source-supported parent context is 169b52a0-b7fd-40da-998c-dd9238327e55.",
                 "submitter": "GPT-6 Luna"
             }
         ],
@@ -4301,6 +4305,13 @@
                 "version_name": "3.6.28",
                 "package_path": "AndroZoo/apks/04/com.asiaudio.threedme.android.bt_04B4048672C49E5A6B57490103B1BC672093ACFEDED65385D2D75D2879EF0B7D.apk",
                 "description": "Source review identified a gatt characteristic in com.asiaudio.threedme.android.bt."
+            },
+            {
+                "package_id": "com.ubcobikes.gen5",
+                "version_code": 1331,
+                "version_name": "2.3.0.1331",
+                "package_path": "AndroZoo/apks/11/com.ubcobikes.gen5_1179386A959BD291CF3B623769C1E9E7CD6D35F4B436EE604B54493C97DA87B9.apk",
+                "description": "Receives firmware-update data packets under the OTA service."
             }
         ]
     },
@@ -60038,11 +60049,12 @@
     },
     {
         "UUID": "53300001-0023-4bd4-bbd5-a6920e4c5653",
-        "company": "Third-party SDK code (declared in Java package `com.teach.frame10.constants` — distinct from host com.eybond.smartvalue; Phase-4 identification needed)",
-        "UUID_name": "rw_uuid_chara",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.eybond.smartvalue but declared in third-party SDK package `com.teach.frame10.constants` as Java field `WRITE_UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "company": "Shenzhen Eybond Co., Ltd.; XiaoTeng Inc. (FOLOVE app context)",
+        "UUID_name": "Eybond write / FOLOVE control service",
+        "UUID_purpose": "Carries Eybond device commands and groups FOLOVE product-control channels.",
         "UUID_usage_array": [
-            "GATT Characteristic"
+            "GATT Characteristic",
+            "GATT Service"
         ],
         "evidence_array": [
             {
@@ -60064,6 +60076,19 @@
             {
                 "description": "Found in decompiled DEX of com.eybond.smartclient v3.30.0.0 (versionCode 132), in Java field `rw_uuid_chara`. Classification source: field-name:rw_uuid_chara.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "FOLOVE uses this service for product control and response notifications.",
+                "submitter": "GPT-6.1 Sol"
+            },
+            {
+                "URL": "https://support.doiting.com/index/getOneArticle?id=134",
+                "description": "The FOLOVE privacy notice identifies XiaoTeng and describes Bluetooth device control.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Independent source review confirmed separate Eybond characteristic and FOLOVE service uses.",
+                "submitter": "GPT-6.1 Sol"
             }
         ],
         "android_info_array": [
@@ -60101,17 +60126,23 @@
                 "version_name": "3.30.0.0",
                 "package_path": "BLUUID_APKS/0539/9e6c7b565340570ff3ce92b7238d38bb60e314febee87759d599b10620474b13/9e6c7b565340570ff3ce92b7238d38bb60e314febee87759d599b10620474b13.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `rw_uuid_chara`."
+            },
+            {
+                "package_id": "com.xiaoteng.ble.foloveyou",
+                "version_code": 86,
+                "version_name": "1.2.49",
+                "package_path": "AndroZoo/apks/11/com.xiaoteng.ble.foloveyou_11EF618EE170B15A6B614D29DF5FBB0639FB6013D178FC24711CA68B7E037014.apk",
+                "description": "FOLOVE uses this service for product control and response notifications."
             }
-        ],
-        "parent_UUID": "53300000-0023-4bd4-bbd5-a6920e4c5653"
+        ]
     },
     {
         "UUID": "53300002-0023-4bd4-bbd5-a6920e4c5653",
-        "company": "Eybond Inc.",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.eybond.smartvalue. No Java field-name hint available (likely an obfuscated identifier).",
+        "company": "Shenzhen Eybond Co., Ltd.; XiaoTeng Inc. (FOLOVE app context)",
+        "UUID_name": "Eybond status / FOLOVE control",
+        "UUID_purpose": "Reports Eybond device status and carries FOLOVE control and battery commands.",
         "UUID_usage_array": [
-            "GATT Service"
+            "GATT Characteristic"
         ],
         "evidence_array": [
             {
@@ -60130,6 +60161,15 @@
                 "URL": "None",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (Chinese solar-monitoring vendor; SmartValue BLE app for solar-inverter pairing)"
+            },
+            {
+                "description": "FOLOVE writes control and battery commands under service 53300001-0023-4bd4-bbd5-a6920e4c5653.",
+                "submitter": "GPT-6.1 Sol"
+            },
+            {
+                "URL": "https://support.doiting.com/index/getOneArticle?id=134",
+                "description": "The FOLOVE privacy notice identifies XiaoTeng and describes Bluetooth device control.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -60137,22 +60177,26 @@
                 "package_id": "com.eybond.smartvalue",
                 "version_code": 67,
                 "version_name": "2.7.3.1",
-                "package_path": "BLUUID_APKS/0246/288d692238d42d48ab6aecd3d4a727c59a48349abe386063943e188795f89f8f/288d692238d42d48ab6aecd3d4a727c59a48349abe386063943e188795f89f8f.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0246/288d692238d42d48ab6aecd3d4a727c59a48349abe386063943e188795f89f8f/288d692238d42d48ab6aecd3d4a727c59a48349abe386063943e188795f89f8f.apk"
             },
             {
                 "package_id": "com.eybond.smartclient.energymate",
                 "version_code": 19,
                 "version_name": "1.8.0.1",
-                "package_path": "BLUUID_APKS/0377/dc14def80a37297526e0d4decaab75c782fc7647df521ac41e0f8a57a09621d0/dc14def80a37297526e0d4decaab75c782fc7647df521ac41e0f8a57a09621d0.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0377/dc14def80a37297526e0d4decaab75c782fc7647df521ac41e0f8a57a09621d0/dc14def80a37297526e0d4decaab75c782fc7647df521ac41e0f8a57a09621d0.apk"
             },
             {
                 "package_id": "com.eybond.smartclient",
                 "version_code": 132,
                 "version_name": "3.30.0.0",
-                "package_path": "BLUUID_APKS/0539/9e6c7b565340570ff3ce92b7238d38bb60e314febee87759d599b10620474b13/9e6c7b565340570ff3ce92b7238d38bb60e314febee87759d599b10620474b13.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0539/9e6c7b565340570ff3ce92b7238d38bb60e314febee87759d599b10620474b13/9e6c7b565340570ff3ce92b7238d38bb60e314febee87759d599b10620474b13.apk"
+            },
+            {
+                "package_id": "com.xiaoteng.ble.foloveyou",
+                "version_code": 86,
+                "version_name": "1.2.49",
+                "package_path": "AndroZoo/apks/11/com.xiaoteng.ble.foloveyou_11EF618EE170B15A6B614D29DF5FBB0639FB6013D178FC24711CA68B7E037014.apk",
+                "description": "FOLOVE writes control and battery commands under service 53300001-0023-4bd4-bbd5-a6920e4c5653."
             }
         ]
     },
@@ -104460,5 +104504,35 @@
                 "description": "Found by automated APK extraction; the GATT role needs source review."
             }
         ]
+    },
+    {
+        "UUID": "53300003-0023-4bd4-bbd5-a6920e4c5653",
+        "company": "XiaoTeng Inc. (FOLOVE app context)",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "parent_UUID": "53300001-0023-4bd4-bbd5-a6920e4c5653",
+        "evidence_array": [
+            {
+                "description": "FOLOVE receives responses and battery notifications under service 53300001-0023-4bd4-bbd5-a6920e4c5653.",
+                "submitter": "GPT-6.1 Sol"
+            },
+            {
+                "URL": "https://support.doiting.com/index/getOneArticle?id=134",
+                "description": "The FOLOVE privacy notice identifies XiaoTeng and describes Bluetooth device control.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.xiaoteng.ble.foloveyou",
+                "version_code": 86,
+                "version_name": "1.2.49",
+                "package_path": "AndroZoo/apks/11/com.xiaoteng.ble.foloveyou_11EF618EE170B15A6B614D29DF5FBB0639FB6013D178FC24711CA68B7E037014.apk",
+                "description": "FOLOVE receives responses and battery notifications under service 53300001-0023-4bd4-bbd5-a6920e4c5653."
+            }
+        ],
+        "UUID_name": "FOLOVE response notifications",
+        "UUID_purpose": "Reports FOLOVE device responses and battery status."
     }
 ]

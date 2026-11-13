@@ -1208,8 +1208,8 @@
     {
         "UUID": "60269c9a-28b5-4ff6-87ba-2d1bed78d7d7",
         "company": "eero LLC",
-        "UUID_name": "PPPOE_STATUS_CHARACTERISTIC",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.eero.android, declared as Java field `PPPOE_STATUS_CHARACTERISTIC`. Classification determined by naming-convention.",
+        "UUID_name": "PPPoE Status",
+        "UUID_purpose": "Returns PPPoE connection status for the eero gateway.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -1217,6 +1217,11 @@
             {
                 "description": "Found in decompiled DEX of com.eero.android v6.39.0.36635 (versionCode 36635), in Java field `PPPOE_STATUS_CHARACTERISTIC`. Classification source: naming-convention.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.eero.tmobile.fiber",
+                "description": "The app manages eero devices supplied with T-Mobile Fiber.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -1226,8 +1231,16 @@
                 "version_name": "6.39.0.36635",
                 "package_path": "BLUUID_APKS/0740/7099250c31e1cc1b31df384a727d77a0c2d7f6cd4cd17f9a3321d37dcf95a443/7099250c31e1cc1b31df384a727d77a0c2d7f6cd4cd17f9a3321d37dcf95a443.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PPPOE_STATUS_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "com.eero.tmobile.fiber",
+                "version_code": 200036,
+                "version_name": "26.3.0.200036",
+                "package_path": "AndroZoo/apks/11/com.eero.tmobile.fiber_117622F961E85EEEB56D5199C276FE80186411AB555B94F713D8EFF2ED8CB932.apk",
+                "description": "The app uses this UUID to set up and manage an eero gateway."
             }
-        ]
+        ],
+        "parent_UUID": "d99a3d3f-c1ef-4533-809d-82de05d509ca"
     },
     {
         "UUID": "6026c1e0-9d52-11e5-a81d-0002a5d5c51b",
@@ -3735,9 +3748,9 @@
     },
     {
         "UUID": "61c8849c-f639-4765-946e-5c3419bebb2a",
-        "company": "Govee",
+        "company": "Govee; Renesas Electronics (SUOTA SDK context)",
         "UUID_name": "SUOTA_L2CAP_PSM",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.govee.home, declared as Java field `f99940l`. Classification determined by cross-file usage:getCharacteristic(f100822l).",
+        "UUID_purpose": "Reports the dynamic L2CAP channel number used for SUOTA firmware updates.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -3799,6 +3812,15 @@
             },
             {
                 "description": "Source review identified this as a gatt characteristic in com.ambrosia.linkblucon. In this app, the characteristic belongs to service 42c3dfdd-77be-4d9c-8454-8f875267fb3b.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "The Linktop SDK reads this SUOTA L2CAP PSM characteristic under service FEF5.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://lpccs-docs.renesas.com/um-b-160-da1459x_software_platform_reference/User_guides/User_guides.html",
+                "description": "Renesas documents SUOTA firmware updates over an L2CAP channel.",
                 "submitter": "GPT-6 Luna"
             }
         ],
@@ -3872,9 +3894,15 @@
                 "version_name": "1.0.96",
                 "package_path": "AndroZoo/apks/01/com.pucheng.bracelet_01C83E9ED82A633B298BF00A4379A904ACB7B07C3F5962812B735652F67FFE0A.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SUOTA_L2CAP_PSM_UUID`."
+            },
+            {
+                "package_id": "com.eastcommerce.smartring",
+                "version_code": 1726306200,
+                "version_name": "1.0.0",
+                "package_path": "AndroZoo/apks/12/com.eastcommerce.smartring_12BD68FB1A871062195F915A8677BFB0E67C2403280D39030B66CEE7EF2374F7.apk",
+                "description": "The Linktop SDK reads this SUOTA L2CAP PSM characteristic under service FEF5."
             }
-        ],
-        "parent_UUID": "02f00000-0000-0000-0000-00000000fe00"
+        ]
     },
     {
         "UUID": "61d1154a-2103-4370-94d9-1ac79b6db979",
@@ -64649,10 +64677,10 @@
     {
         "UUID": "66fe",
         "company": "Xiamen Linktop Technology Co., Ltd.",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.linktop.nexring, declared as Java field `f9852c`. Classification determined by file-level-default.",
+        "UUID_name": "Linktop health-data notifications",
+        "UUID_purpose": "Reports health measurements from compatible Linktop devices to the app.",
         "UUID_usage_array": [
-            "GATT Service"
+            "GATT Characteristic"
         ],
         "evidence_array": [
             {
@@ -64663,35 +64691,15 @@
                 "URL": "None",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (Chinese telehealth device maker; Linktop 6-in-1 remote BLE health monitor — temp / BP / HR / SpO2 / ECG / glucose)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.linktop.nexring",
-                "version_code": 1706083200,
-                "version_name": "2.1.0",
-                "package_path": "BLUUID_APKS/0326/ad5371330406b64d5b5d8922c4ee74037f874475061375451a5ee2c03d977fba/ad5371330406b64d5b5d8922c4ee74037f874475061375451a5ee2c03d977fba.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f9852c`."
-            }
-        ]
-    },
-    {
-        "UUID": "66ff",
-        "company": "Xiamen Linktop Technology Co., Ltd.",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.linktop.nexring, declared as Java field `f9851b`. Classification determined by file-level-default.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.linktop.nexring v2.1.0 (versionCode 1706083200), in Java field `f9851b`. Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
             },
             {
-                "URL": "None",
-                "submitter": "Claude (Opus 4.7)",
-                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (Chinese telehealth device maker; Linktop 6-in-1 remote BLE health monitor — temp / BP / HR / SpO2 / ECG / glucose)"
+                "description": "The Linktop SDK receives health-data notifications through 66FE under service 1822.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://linktop.com/product/cardio-ring-ecg-smart-ring/",
+                "description": "Linktop describes its connected health-monitoring ring.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -64700,7 +64708,14 @@
                 "version_code": 1706083200,
                 "version_name": "2.1.0",
                 "package_path": "BLUUID_APKS/0326/ad5371330406b64d5b5d8922c4ee74037f874475061375451a5ee2c03d977fba/ad5371330406b64d5b5d8922c4ee74037f874475061375451a5ee2c03d977fba.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f9851b`."
+                "description": "The app receives Linktop health-data notifications through this characteristic."
+            },
+            {
+                "package_id": "com.eastcommerce.smartring",
+                "version_code": 1726306200,
+                "version_name": "1.0.0",
+                "package_path": "AndroZoo/apks/12/com.eastcommerce.smartring_12BD68FB1A871062195F915A8677BFB0E67C2403280D39030B66CEE7EF2374F7.apk",
+                "description": "The Linktop SDK receives health-data notifications through 66FE under service 1822."
             }
         ]
     },
@@ -71459,9 +71474,9 @@
     },
     {
         "UUID": "6a4e2500-667b-11e3-949a-0800200c9a66",
-        "company": "Mywellness",
+        "company": "Technogym S.p.A. (Mywellness app context)",
         "UUID_name": "SERVICE_HEART_RATE_GARMIN / REAL_TIME_SERVICE",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.technogym.mywellness.minfysioterapi, declared as Java field `uuidFromString2`. Classification determined by naming-convention.",
+        "UUID_purpose": "Supports heart-rate device communication in the Mywellness fitness app.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -73268,6 +73283,13 @@
                 "version_name": "6.7.3",
                 "package_path": "AndroZoo/apks/01/com.technogym.mywellness.benefitness_01B659B7A1EC1FA8317D524527D9A018703485B0288522188620B7BD4CD1323A.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_HEART_RATE_GARMIN_UUID`."
+            },
+            {
+                "package_id": "com.technogym.mywellness.myjims",
+                "version_code": 34,
+                "version_name": "6.7.7",
+                "package_path": "AndroZoo/apks/12/com.technogym.mywellness.myjims_1285CEBB28BB85C410DE69016F27368280324BB58945B097DC30B9F3BE9D42CA.apk",
+                "description": "The app selects this service for heart-rate device communication."
             }
         ]
     },
@@ -73308,7 +73330,7 @@
         "UUID": "6a4e2501-667b-11e3-949a-0800200c9a66",
         "company": "Mywellness",
         "UUID_name": "REAL_TIME_HEART_RATE_CHARACTERISTIC / CHARACTERISTIC_HEART_RATE_MEASUREMENT_GARMIN",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.technogym.mywellness.minfysioterapi, declared as Java field `uuidFromString4`. Classification determined by naming-convention.",
+        "UUID_purpose": "Reports heart-rate measurements to compatible fitness apps.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -73997,6 +74019,10 @@
             },
             {
                 "description": "Source review identified this as a gatt characteristic in com.corefortech.app.prod2.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "The reviewed fitness app resolves this characteristic under service 6a4e2500-667b-11e3-949a-0800200c9a66.",
                 "submitter": "GPT-6 Luna"
             }
         ],
@@ -75141,9 +75167,15 @@
                 "version_name": "4.0.2",
                 "package_path": "AndroZoo/apks/f7/com.corefortech.app.prod2_F7A89813589247F353F25A4B78CB58BA0D8D94D6644293BFE50D2DA64AE342B3.apk",
                 "description": "Source review identified a gatt characteristic in this app."
+            },
+            {
+                "package_id": "com.technogym.mywellness.myjims",
+                "version_code": 34,
+                "version_name": "6.7.7",
+                "package_path": "AndroZoo/apks/12/com.technogym.mywellness.myjims_1285CEBB28BB85C410DE69016F27368280324BB58945B097DC30B9F3BE9D42CA.apk",
+                "description": "The app uses this UUID to receive heart-rate measurements."
             }
-        ],
-        "parent_UUID": "7aa9f224-d71e-4758-8f60-aa013261b9ac"
+        ]
     },
     {
         "UUID": "6a4e2502-667b-11e3-949a-0800200c9a66",
@@ -80321,6 +80353,13 @@
                 "version_name": "6.7.3",
                 "package_path": "AndroZoo/apks/10/com.technogym.topfysiotherapie_10C684F9BB4E30EEDF07401C9015497336C4CF359936C0B625313C6ED6C4F929.apk",
                 "description": "The app matches this UUID in heart-rate device advertisements."
+            },
+            {
+                "package_id": "com.technogym.mywellness.myjims",
+                "version_code": 34,
+                "version_name": "6.7.7",
+                "package_path": "AndroZoo/apks/12/com.technogym.mywellness.myjims_1285CEBB28BB85C410DE69016F27368280324BB58945B097DC30B9F3BE9D42CA.apk",
+                "description": "The app filters advertisements for compatible heart-rate devices using this UUID."
             }
         ]
     },
@@ -156519,9 +156558,9 @@
         "UUID": "6dfe2064-5186-11ea-8dfe-4b73218bf946",
         "company": "Kisi",
         "UUID_name": "KISI_BEACON_UUID_1",
-        "UUID_purpose": "GATT Service observed in Android app com.nexudusspaces.hubco but declared in third-party SDK package `de.kisi.android.nearby`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_purpose": "Identifies a nearby Kisi reader for lock identification and proximity proof.",
         "UUID_usage_array": [
-            "GATT Service"
+            "Advertisement"
         ],
         "evidence_array": [
             {
@@ -157047,6 +157086,11 @@
                 "URL": "None",
                 "submitter": "GPT-6.1 Terra",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name; source: shard 01 source review): (German cloud-based access-control company)"
+            },
+            {
+                "URL": "https://docs.kisi.io/platform/sdks/proximity_proof/",
+                "description": "Kisi documents this UUID as one of its reader iBeacon identifiers used for proximity proof.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -157054,841 +157098,735 @@
                 "package_id": "com.nexudusspaces.hubco",
                 "version_code": 320221206,
                 "version_name": "3.2.8",
-                "package_path": "BLUUID_APKS/0008/3e8001177f4effc93775e9bf363cf7ca2de5a2a6471929660d121b646eca8e8d/3e8001177f4effc93775e9bf363cf7ca2de5a2a6471929660d121b646eca8e8d.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0008/3e8001177f4effc93775e9bf363cf7ca2de5a2a6471929660d121b646eca8e8d/3e8001177f4effc93775e9bf363cf7ca2de5a2a6471929660d121b646eca8e8d.apk"
             },
             {
                 "package_id": "com.nexudusspaces.tradestars",
                 "version_code": 320230905,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0011/7674640b7532253bd43a94c71d6ad4e857fa3f9628ec64c4c9dd125ebee30146/7674640b7532253bd43a94c71d6ad4e857fa3f9628ec64c4c9dd125ebee30146.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0011/7674640b7532253bd43a94c71d6ad4e857fa3f9628ec64c4c9dd125ebee30146/7674640b7532253bd43a94c71d6ad4e857fa3f9628ec64c4c9dd125ebee30146.apk"
             },
             {
                 "package_id": "com.nexudusspaces.centrum",
                 "version_code": 320240109,
                 "version_name": "3.3.8",
-                "package_path": "BLUUID_APKS/0011/a422247b8234a38f00845d16591fb032ac1b5438f28d1aaf9d5dae0ffd108086/a422247b8234a38f00845d16591fb032ac1b5438f28d1aaf9d5dae0ffd108086.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0011/a422247b8234a38f00845d16591fb032ac1b5438f28d1aaf9d5dae0ffd108086/a422247b8234a38f00845d16591fb032ac1b5438f28d1aaf9d5dae0ffd108086.apk"
             },
             {
                 "package_id": "com.nexudusspaces.platformcalgary",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0014/9a7d6252ee2e94744f2601b291f48bbc7f7a111c6f6705c353ef08a37c1c281b/9a7d6252ee2e94744f2601b291f48bbc7f7a111c6f6705c353ef08a37c1c281b.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0014/9a7d6252ee2e94744f2601b291f48bbc7f7a111c6f6705c353ef08a37c1c281b/9a7d6252ee2e94744f2601b291f48bbc7f7a111c6f6705c353ef08a37c1c281b.apk"
             },
             {
                 "package_id": "com.nexudusspaces.qhubchemnitz",
                 "version_code": 320231025,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0023/1871ee34276cdbf37d3aa9058876a525ec6a7c13e33eda66b9420e203b765f34/1871ee34276cdbf37d3aa9058876a525ec6a7c13e33eda66b9420e203b765f34.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0023/1871ee34276cdbf37d3aa9058876a525ec6a7c13e33eda66b9420e203b765f34/1871ee34276cdbf37d3aa9058876a525ec6a7c13e33eda66b9420e203b765f34.apk"
             },
             {
                 "package_id": "com.nexudusspaces.swisscapitals",
                 "version_code": 320231112,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0023/bab0a913ec2c336d797ac26fa905b1813d2972c7b402e72c50d8e16123f9a5db/bab0a913ec2c336d797ac26fa905b1813d2972c7b402e72c50d8e16123f9a5db.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0023/bab0a913ec2c336d797ac26fa905b1813d2972c7b402e72c50d8e16123f9a5db/bab0a913ec2c336d797ac26fa905b1813d2972c7b402e72c50d8e16123f9a5db.apk"
             },
             {
                 "package_id": "com.nexudusspaces.bold",
                 "version_code": 320230622,
                 "version_name": "3.2.24",
-                "package_path": "BLUUID_APKS/0040/f4482b2e3bc2e0b797d7b4bdd0b24d2c7734f5b489ed79dad573bede1625c7cd/f4482b2e3bc2e0b797d7b4bdd0b24d2c7734f5b489ed79dad573bede1625c7cd.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0040/f4482b2e3bc2e0b797d7b4bdd0b24d2c7734f5b489ed79dad573bede1625c7cd/f4482b2e3bc2e0b797d7b4bdd0b24d2c7734f5b489ed79dad573bede1625c7cd.apk"
             },
             {
                 "package_id": "com.nexudusspaces.dayclubmodern",
                 "version_code": 320231116,
                 "version_name": "3.3.5",
-                "package_path": "BLUUID_APKS/0043/ad48f7fa21a2f48a12128e1c318d6363e03744ea2b19d6735686e3328dd87381/ad48f7fa21a2f48a12128e1c318d6363e03744ea2b19d6735686e3328dd87381.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0043/ad48f7fa21a2f48a12128e1c318d6363e03744ea2b19d6735686e3328dd87381/ad48f7fa21a2f48a12128e1c318d6363e03744ea2b19d6735686e3328dd87381.apk"
             },
             {
                 "package_id": "com.nexudusspaces.haabproject",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0049/5c10d1f93d92c29258a303671a948835f0cea08dde3156bc1f26033776b90af0/5c10d1f93d92c29258a303671a948835f0cea08dde3156bc1f26033776b90af0.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0049/5c10d1f93d92c29258a303671a948835f0cea08dde3156bc1f26033776b90af0/5c10d1f93d92c29258a303671a948835f0cea08dde3156bc1f26033776b90af0.apk"
             },
             {
                 "package_id": "com.nexudusspaces.havencollective",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0075/20397641c82d6ef58c4ae181bced2c7ad691764d59f0bb1ef569a2dc6190e1e7/20397641c82d6ef58c4ae181bced2c7ad691764d59f0bb1ef569a2dc6190e1e7.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0075/20397641c82d6ef58c4ae181bced2c7ad691764d59f0bb1ef569a2dc6190e1e7/20397641c82d6ef58c4ae181bced2c7ad691764d59f0bb1ef569a2dc6190e1e7.apk"
             },
             {
                 "package_id": "com.nexudusspaces.cirquebycenturia",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0077/1140586a3319730274ff7234db7f0375cb04b9b6dd287e38f6d328879a89d688/1140586a3319730274ff7234db7f0375cb04b9b6dd287e38f6d328879a89d688.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0077/1140586a3319730274ff7234db7f0375cb04b9b6dd287e38f6d328879a89d688/1140586a3319730274ff7234db7f0375cb04b9b6dd287e38f6d328879a89d688.apk"
             },
             {
                 "package_id": "com.nexudusspaces.qg",
                 "version_code": 320221025,
                 "version_name": "3.2.2",
-                "package_path": "BLUUID_APKS/0078/718d875a2020fc41b0ff3c05627f34f9e828432c0b3f64fc2a08cef676ceebd7/718d875a2020fc41b0ff3c05627f34f9e828432c0b3f64fc2a08cef676ceebd7.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0078/718d875a2020fc41b0ff3c05627f34f9e828432c0b3f64fc2a08cef676ceebd7/718d875a2020fc41b0ff3c05627f34f9e828432c0b3f64fc2a08cef676ceebd7.apk"
             },
             {
                 "package_id": "com.nexudusspaces.clubcocoworking",
                 "version_code": 320230927,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0101/229278b75c55dee71c5cdb4c539a190bb8838e9595a37d49bd8e774a0149a1b3/229278b75c55dee71c5cdb4c539a190bb8838e9595a37d49bd8e774a0149a1b3.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0101/229278b75c55dee71c5cdb4c539a190bb8838e9595a37d49bd8e774a0149a1b3/229278b75c55dee71c5cdb4c539a190bb8838e9595a37d49bd8e774a0149a1b3.apk"
             },
             {
                 "package_id": "com.nexudusspaces.bureau",
                 "version_code": 320230317,
                 "version_name": "3.2.15",
-                "package_path": "BLUUID_APKS/0102/a059eb0cf8f49c8a16e5023080a047087bb096a0755ba5b2233ac513f0aeeedf/a059eb0cf8f49c8a16e5023080a047087bb096a0755ba5b2233ac513f0aeeedf.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0102/a059eb0cf8f49c8a16e5023080a047087bb096a0755ba5b2233ac513f0aeeedf/a059eb0cf8f49c8a16e5023080a047087bb096a0755ba5b2233ac513f0aeeedf.apk"
             },
             {
                 "package_id": "com.nexudusspaces.createhub",
                 "version_code": 320240110,
                 "version_name": "3.3.8",
-                "package_path": "BLUUID_APKS/0111/b2bde2bd834b6e696e7deb9e7ad147f546f592ea9ed0bae61d3f88e9d3500ae5/b2bde2bd834b6e696e7deb9e7ad147f546f592ea9ed0bae61d3f88e9d3500ae5.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0111/b2bde2bd834b6e696e7deb9e7ad147f546f592ea9ed0bae61d3f88e9d3500ae5/b2bde2bd834b6e696e7deb9e7ad147f546f592ea9ed0bae61d3f88e9d3500ae5.apk"
             },
             {
                 "package_id": "com.nexudusspaces.beautysalonbnb",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0114/33c24b76e89d9fb79fe723c982e2e3d47f5226acb054ff28967d5ec6636490f5/33c24b76e89d9fb79fe723c982e2e3d47f5226acb054ff28967d5ec6636490f5.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0114/33c24b76e89d9fb79fe723c982e2e3d47f5226acb054ff28967d5ec6636490f5/33c24b76e89d9fb79fe723c982e2e3d47f5226acb054ff28967d5ec6636490f5.apk"
             },
             {
                 "package_id": "com.nexudusspaces.iaworkspace",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0119/e2e21da4ab8c57ef196e8d88fa45eb7acd7a3c9a9b39830de1f9c30ac19c2b97/e2e21da4ab8c57ef196e8d88fa45eb7acd7a3c9a9b39830de1f9c30ac19c2b97.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0119/e2e21da4ab8c57ef196e8d88fa45eb7acd7a3c9a9b39830de1f9c30ac19c2b97/e2e21da4ab8c57ef196e8d88fa45eb7acd7a3c9a9b39830de1f9c30ac19c2b97.apk"
             },
             {
                 "package_id": "com.nexudusspaces.tradespace",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0125/1292ab9eb0d1f3c4c3c08760fd4128f2ae6ab3a778cdcbd2e3873332722aba77/1292ab9eb0d1f3c4c3c08760fd4128f2ae6ab3a778cdcbd2e3873332722aba77.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0125/1292ab9eb0d1f3c4c3c08760fd4128f2ae6ab3a778cdcbd2e3873332722aba77/1292ab9eb0d1f3c4c3c08760fd4128f2ae6ab3a778cdcbd2e3873332722aba77.apk"
             },
             {
                 "package_id": "com.nexudusspaces.creativecubes",
                 "version_code": 320230905,
                 "version_name": "3.3.2",
-                "package_path": "BLUUID_APKS/0130/975a29839580854122956854214438e70e3c4db5b3575f3964d9e294cea670c0/975a29839580854122956854214438e70e3c4db5b3575f3964d9e294cea670c0.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0130/975a29839580854122956854214438e70e3c4db5b3575f3964d9e294cea670c0/975a29839580854122956854214438e70e3c4db5b3575f3964d9e294cea670c0.apk"
             },
             {
                 "package_id": "com.nexudusspaces.urbancollective",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0140/56488aec62e8c598461958fe5792a87a3802c9cd358035eb7767dc9bc7345265/56488aec62e8c598461958fe5792a87a3802c9cd358035eb7767dc9bc7345265.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0140/56488aec62e8c598461958fe5792a87a3802c9cd358035eb7767dc9bc7345265/56488aec62e8c598461958fe5792a87a3802c9cd358035eb7767dc9bc7345265.apk"
             },
             {
                 "package_id": "com.nexudusspaces.xchg",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0153/6aaa8e082e8b1daf30b4091f8a47899323a4282d82fc451586613360e7f33407/6aaa8e082e8b1daf30b4091f8a47899323a4282d82fc451586613360e7f33407.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0153/6aaa8e082e8b1daf30b4091f8a47899323a4282d82fc451586613360e7f33407/6aaa8e082e8b1daf30b4091f8a47899323a4282d82fc451586613360e7f33407.apk"
             },
             {
                 "package_id": "com.nexudusspaces.fcr",
                 "version_code": 320231114,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0157/375974fe13b3f79e22f0a67ff29c6364efbdbaaf0eeb0c6c37d13826c4221150/375974fe13b3f79e22f0a67ff29c6364efbdbaaf0eeb0c6c37d13826c4221150.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0157/375974fe13b3f79e22f0a67ff29c6364efbdbaaf0eeb0c6c37d13826c4221150/375974fe13b3f79e22f0a67ff29c6364efbdbaaf0eeb0c6c37d13826c4221150.apk"
             },
             {
                 "package_id": "com.nexudusspaces.staplesstudio",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0168/706d893b97c9fb9301be2e143a1a47543e3bad53daa9f4c79854056181affbea/706d893b97c9fb9301be2e143a1a47543e3bad53daa9f4c79854056181affbea.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0168/706d893b97c9fb9301be2e143a1a47543e3bad53daa9f4c79854056181affbea/706d893b97c9fb9301be2e143a1a47543e3bad53daa9f4c79854056181affbea.apk"
             },
             {
                 "package_id": "com.nexudusspaces.downtown",
                 "version_code": 320231215,
                 "version_name": "3.3.8",
-                "package_path": "BLUUID_APKS/0184/d15a37a2b80ccaebf862acf4272333e98b1eef9cebd144bba5c8dac60b366101/d15a37a2b80ccaebf862acf4272333e98b1eef9cebd144bba5c8dac60b366101.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0184/d15a37a2b80ccaebf862acf4272333e98b1eef9cebd144bba5c8dac60b366101/d15a37a2b80ccaebf862acf4272333e98b1eef9cebd144bba5c8dac60b366101.apk"
             },
             {
                 "package_id": "com.nexudusspaces.workcave",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0190/ae12b08dc08ebc5ac0a95cf7a08917ba5b6b47310d9eb47e602082f751108cfb/ae12b08dc08ebc5ac0a95cf7a08917ba5b6b47310d9eb47e602082f751108cfb.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0190/ae12b08dc08ebc5ac0a95cf7a08917ba5b6b47310d9eb47e602082f751108cfb/ae12b08dc08ebc5ac0a95cf7a08917ba5b6b47310d9eb47e602082f751108cfb.apk"
             },
             {
                 "package_id": "com.nexudusspaces.grafter",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0192/584558f3ca096e7ed5afeb1cb1516a97a164b2edf752aff1aa3154733519da4e/584558f3ca096e7ed5afeb1cb1516a97a164b2edf752aff1aa3154733519da4e.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0192/584558f3ca096e7ed5afeb1cb1516a97a164b2edf752aff1aa3154733519da4e/584558f3ca096e7ed5afeb1cb1516a97a164b2edf752aff1aa3154733519da4e.apk"
             },
             {
                 "package_id": "com.nexudusspaces.loom",
                 "version_code": 320230925,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0196/b4888befe29afb2fa2781d306fef56df3d1ba280459a66eee1f01ef4477e912c/b4888befe29afb2fa2781d306fef56df3d1ba280459a66eee1f01ef4477e912c.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0196/b4888befe29afb2fa2781d306fef56df3d1ba280459a66eee1f01ef4477e912c/b4888befe29afb2fa2781d306fef56df3d1ba280459a66eee1f01ef4477e912c.apk"
             },
             {
                 "package_id": "com.nexudusspaces.humlegarden",
                 "version_code": 320231201,
                 "version_name": "3.3.6",
-                "package_path": "BLUUID_APKS/0198/1fffdeeb0bfa5ef4f74d3566fb5a5955a50bd4c9017882a5d0f534ad06993c87/1fffdeeb0bfa5ef4f74d3566fb5a5955a50bd4c9017882a5d0f534ad06993c87.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0198/1fffdeeb0bfa5ef4f74d3566fb5a5955a50bd4c9017882a5d0f534ad06993c87/1fffdeeb0bfa5ef4f74d3566fb5a5955a50bd4c9017882a5d0f534ad06993c87.apk"
             },
             {
                 "package_id": "com.nexudusspaces.orbiz",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0208/f15d602f268ab7c6467478a39cea6c74e3ad22342b1c0a8e025c4660e85db83d/f15d602f268ab7c6467478a39cea6c74e3ad22342b1c0a8e025c4660e85db83d.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0208/f15d602f268ab7c6467478a39cea6c74e3ad22342b1c0a8e025c4660e85db83d/f15d602f268ab7c6467478a39cea6c74e3ad22342b1c0a8e025c4660e85db83d.apk"
             },
             {
                 "package_id": "com.nexudusspaces.cow",
                 "version_code": 320231116,
                 "version_name": "3.3.5",
-                "package_path": "BLUUID_APKS/0221/365a76f3e0b7e13b2351202a081117a322c1c4610f5360bf0982daad372fd211/365a76f3e0b7e13b2351202a081117a322c1c4610f5360bf0982daad372fd211.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0221/365a76f3e0b7e13b2351202a081117a322c1c4610f5360bf0982daad372fd211/365a76f3e0b7e13b2351202a081117a322c1c4610f5360bf0982daad372fd211.apk"
             },
             {
                 "package_id": "com.nexudusspaces.patchwork",
                 "version_code": 320230217,
                 "version_name": "3.2.12",
-                "package_path": "BLUUID_APKS/0227/55e3db5a8b9e02c694d38044a4c0f5c0e3d8774e0c7d9ec366c14958d6ee1963/55e3db5a8b9e02c694d38044a4c0f5c0e3d8774e0c7d9ec366c14958d6ee1963.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0227/55e3db5a8b9e02c694d38044a4c0f5c0e3d8774e0c7d9ec366c14958d6ee1963/55e3db5a8b9e02c694d38044a4c0f5c0e3d8774e0c7d9ec366c14958d6ee1963.apk"
             },
             {
                 "package_id": "com.nexudusspaces.great2work",
                 "version_code": 320230929,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0256/63c9ba0b7472d01e29f6b1b6cbeebbc59b4e04b017e991c0ea1ab5b9c6428722/63c9ba0b7472d01e29f6b1b6cbeebbc59b4e04b017e991c0ea1ab5b9c6428722.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0256/63c9ba0b7472d01e29f6b1b6cbeebbc59b4e04b017e991c0ea1ab5b9c6428722/63c9ba0b7472d01e29f6b1b6cbeebbc59b4e04b017e991c0ea1ab5b9c6428722.apk"
             },
             {
                 "package_id": "com.nexudusspaces.hqhope",
                 "version_code": 320230926,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0273/5beeb43bb57035e358152652d84c789a06f3c8429043a77836fb042c0cc6e8a2/5beeb43bb57035e358152652d84c789a06f3c8429043a77836fb042c0cc6e8a2.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0273/5beeb43bb57035e358152652d84c789a06f3c8429043a77836fb042c0cc6e8a2/5beeb43bb57035e358152652d84c789a06f3c8429043a77836fb042c0cc6e8a2.apk"
             },
             {
                 "package_id": "com.nexudusspaces.springplace",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0296/c87c1119d3fffd5c02326b18e484f7d4a9ec88e9f92e37b49964ff48baa1f156/c87c1119d3fffd5c02326b18e484f7d4a9ec88e9f92e37b49964ff48baa1f156.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0296/c87c1119d3fffd5c02326b18e484f7d4a9ec88e9f92e37b49964ff48baa1f156/c87c1119d3fffd5c02326b18e484f7d4a9ec88e9f92e37b49964ff48baa1f156.apk"
             },
             {
                 "package_id": "com.nexudusspaces.carspace",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0300/3fd8231de7d6ee09df9b459e6c415e9d76846593f471ef44ec2a559ee102b9f6/3fd8231de7d6ee09df9b459e6c415e9d76846593f471ef44ec2a559ee102b9f6.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0300/3fd8231de7d6ee09df9b459e6c415e9d76846593f471ef44ec2a559ee102b9f6/3fd8231de7d6ee09df9b459e6c415e9d76846593f471ef44ec2a559ee102b9f6.apk"
             },
             {
                 "package_id": "com.nexudusspaces.freedomworks",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0301/d75a42e4c2ad3ed0c80ccf14603d46c0e1c1d84cf965034d793501c04143e600/d75a42e4c2ad3ed0c80ccf14603d46c0e1c1d84cf965034d793501c04143e600.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0301/d75a42e4c2ad3ed0c80ccf14603d46c0e1c1d84cf965034d793501c04143e600/d75a42e4c2ad3ed0c80ccf14603d46c0e1c1d84cf965034d793501c04143e600.apk"
             },
             {
                 "package_id": "com.nexudusspaces.huna",
                 "version_code": 320230817,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0319/877ed35271711156a4491dcabbf12872d883948cd9ec13750ad5ed41da41d017/877ed35271711156a4491dcabbf12872d883948cd9ec13750ad5ed41da41d017.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0319/877ed35271711156a4491dcabbf12872d883948cd9ec13750ad5ed41da41d017/877ed35271711156a4491dcabbf12872d883948cd9ec13750ad5ed41da41d017.apk"
             },
             {
                 "package_id": "com.nexudusspaces.officewerft",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0329/755878a754604df039275d9662a6d15d2dc81f1e9590147b188a1166014950ad/755878a754604df039275d9662a6d15d2dc81f1e9590147b188a1166014950ad.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0329/755878a754604df039275d9662a6d15d2dc81f1e9590147b188a1166014950ad/755878a754604df039275d9662a6d15d2dc81f1e9590147b188a1166014950ad.apk"
             },
             {
                 "package_id": "com.nexudusspaces.point",
                 "version_code": 320221025,
                 "version_name": "3.2.2",
-                "package_path": "BLUUID_APKS/0336/4b04e3c62276f48bdfc9cbd3e27e03a39de44dfc3e5bbc785b2f32eb5ef54763/4b04e3c62276f48bdfc9cbd3e27e03a39de44dfc3e5bbc785b2f32eb5ef54763.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0336/4b04e3c62276f48bdfc9cbd3e27e03a39de44dfc3e5bbc785b2f32eb5ef54763/4b04e3c62276f48bdfc9cbd3e27e03a39de44dfc3e5bbc785b2f32eb5ef54763.apk"
             },
             {
                 "package_id": "com.nexudusspaces.soundunion",
                 "version_code": 320230928,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0376/7e156b43b4ecffade43e2101d32b4d4f8332d8d7b7b398f422967e7f522c81a9/7e156b43b4ecffade43e2101d32b4d4f8332d8d7b7b398f422967e7f522c81a9.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0376/7e156b43b4ecffade43e2101d32b4d4f8332d8d7b7b398f422967e7f522c81a9/7e156b43b4ecffade43e2101d32b4d4f8332d8d7b7b398f422967e7f522c81a9.apk"
             },
             {
                 "package_id": "com.nexudusspaces.ncgdigital",
                 "version_code": 320230907,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0376/b08ee50a20e798570565e1380a17a9f89f5cacb4c13f7fcad74525964171e5e0/b08ee50a20e798570565e1380a17a9f89f5cacb4c13f7fcad74525964171e5e0.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0376/b08ee50a20e798570565e1380a17a9f89f5cacb4c13f7fcad74525964171e5e0/b08ee50a20e798570565e1380a17a9f89f5cacb4c13f7fcad74525964171e5e0.apk"
             },
             {
                 "package_id": "com.nexudusspaces.innovationcity",
                 "version_code": 320230920,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0381/0c1507571cdc8756929f9e7e6ac09505af330051a3b918448bd02f971fa462ad/0c1507571cdc8756929f9e7e6ac09505af330051a3b918448bd02f971fa462ad.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0381/0c1507571cdc8756929f9e7e6ac09505af330051a3b918448bd02f971fa462ad/0c1507571cdc8756929f9e7e6ac09505af330051a3b918448bd02f971fa462ad.apk"
             },
             {
                 "package_id": "com.nexudusspaces.emspaced",
                 "version_code": 320230919,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0390/3b484e9a375f64fa2633178cf3db02062bf66aa720d94744faa8a94d043be97e/3b484e9a375f64fa2633178cf3db02062bf66aa720d94744faa8a94d043be97e.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0390/3b484e9a375f64fa2633178cf3db02062bf66aa720d94744faa8a94d043be97e/3b484e9a375f64fa2633178cf3db02062bf66aa720d94744faa8a94d043be97e.apk"
             },
             {
                 "package_id": "com.nexudusspaces.loloft",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0390/5f72d67c027bc7c6d6c9ccff44f91dda75223c3efe991456bd6447d915380227/5f72d67c027bc7c6d6c9ccff44f91dda75223c3efe991456bd6447d915380227.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0390/5f72d67c027bc7c6d6c9ccff44f91dda75223c3efe991456bd6447d915380227/5f72d67c027bc7c6d6c9ccff44f91dda75223c3efe991456bd6447d915380227.apk"
             },
             {
                 "package_id": "com.nexudusspaces.workspaceatlantic",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0416/7a481926a78a49a4d2d250e0a05f169d8b135ccdf158a9e93328150019432771/7a481926a78a49a4d2d250e0a05f169d8b135ccdf158a9e93328150019432771.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0416/7a481926a78a49a4d2d250e0a05f169d8b135ccdf158a9e93328150019432771/7a481926a78a49a4d2d250e0a05f169d8b135ccdf158a9e93328150019432771.apk"
             },
             {
                 "package_id": "com.nexudusspaces.werqwise",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0422/a3892f6bc316f6ea8ddf2fa90037e8ad0882b15fe59cd62b055fe4ccdcf112b4/a3892f6bc316f6ea8ddf2fa90037e8ad0882b15fe59cd62b055fe4ccdcf112b4.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0422/a3892f6bc316f6ea8ddf2fa90037e8ad0882b15fe59cd62b055fe4ccdcf112b4/a3892f6bc316f6ea8ddf2fa90037e8ad0882b15fe59cd62b055fe4ccdcf112b4.apk"
             },
             {
                 "package_id": "com.nexudusspaces.journey",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0425/5db664924c09ab94dfcd4ca5fcd125098ce79f4fb89f651ae655997191dd931d/5db664924c09ab94dfcd4ca5fcd125098ce79f4fb89f651ae655997191dd931d.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0425/5db664924c09ab94dfcd4ca5fcd125098ce79f4fb89f651ae655997191dd931d/5db664924c09ab94dfcd4ca5fcd125098ce79f4fb89f651ae655997191dd931d.apk"
             },
             {
                 "package_id": "com.nexudusspaces.patch",
                 "version_code": 320230907,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0442/e548dd1967eecd5b9e3e569ee1f772c73161b33da34b40ff38c5482dc85c8c02/e548dd1967eecd5b9e3e569ee1f772c73161b33da34b40ff38c5482dc85c8c02.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0442/e548dd1967eecd5b9e3e569ee1f772c73161b33da34b40ff38c5482dc85c8c02/e548dd1967eecd5b9e3e569ee1f772c73161b33da34b40ff38c5482dc85c8c02.apk"
             },
             {
                 "package_id": "com.nexudusspaces.unity",
                 "version_code": 320221116,
                 "version_name": "3.2.7",
-                "package_path": "BLUUID_APKS/0451/11f8328aabfdf8e56d6cd5c8cd0a9b18ed8b3fc9e24fc7894d7168faf3399ebd/11f8328aabfdf8e56d6cd5c8cd0a9b18ed8b3fc9e24fc7894d7168faf3399ebd.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0451/11f8328aabfdf8e56d6cd5c8cd0a9b18ed8b3fc9e24fc7894d7168faf3399ebd/11f8328aabfdf8e56d6cd5c8cd0a9b18ed8b3fc9e24fc7894d7168faf3399ebd.apk"
             },
             {
                 "package_id": "com.nexudusspaces.theedgehub",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0453/4fd7d5e9b2a42dfdfb7dede8c5f619756125693c917c5197f11d93585f3b5b61/4fd7d5e9b2a42dfdfb7dede8c5f619756125693c917c5197f11d93585f3b5b61.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0453/4fd7d5e9b2a42dfdfb7dede8c5f619756125693c917c5197f11d93585f3b5b61/4fd7d5e9b2a42dfdfb7dede8c5f619756125693c917c5197f11d93585f3b5b61.apk"
             },
             {
                 "package_id": "com.nexudusspaces.heirloom",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0458/a9b692ccf390824fc3cb9e1579ac0dc6491e7e0f8f92462bc4d4f72045092a3e/a9b692ccf390824fc3cb9e1579ac0dc6491e7e0f8f92462bc4d4f72045092a3e.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0458/a9b692ccf390824fc3cb9e1579ac0dc6491e7e0f8f92462bc4d4f72045092a3e/a9b692ccf390824fc3cb9e1579ac0dc6491e7e0f8f92462bc4d4f72045092a3e.apk"
             },
             {
                 "package_id": "com.nexudusspaces.missionworks",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0463/a8e1f3f617fe9880648bce816e029cdbc8e0c4508935ee811db04afb45449707/a8e1f3f617fe9880648bce816e029cdbc8e0c4508935ee811db04afb45449707.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0463/a8e1f3f617fe9880648bce816e029cdbc8e0c4508935ee811db04afb45449707/a8e1f3f617fe9880648bce816e029cdbc8e0c4508935ee811db04afb45449707.apk"
             },
             {
                 "package_id": "com.nexudusspaces.cecil",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0481/d04f132d59b387def44babdb722a96e1505d97c6a3418d466361252ecbf98105/d04f132d59b387def44babdb722a96e1505d97c6a3418d466361252ecbf98105.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0481/d04f132d59b387def44babdb722a96e1505d97c6a3418d466361252ecbf98105/d04f132d59b387def44babdb722a96e1505d97c6a3418d466361252ecbf98105.apk"
             },
             {
                 "package_id": "com.nexudusspaces.mhp",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0483/8976a3911a0a5e500f7dada65f78f8265f53da891015982c7f5c14ae8a8a6ad5/8976a3911a0a5e500f7dada65f78f8265f53da891015982c7f5c14ae8a8a6ad5.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0483/8976a3911a0a5e500f7dada65f78f8265f53da891015982c7f5c14ae8a8a6ad5/8976a3911a0a5e500f7dada65f78f8265f53da891015982c7f5c14ae8a8a6ad5.apk"
             },
             {
                 "package_id": "com.nexudusspaces.framework",
                 "version_code": 320231115,
                 "version_name": "3.3.5",
-                "package_path": "BLUUID_APKS/0488/f0503e3c58852460e1f708e4e417406c1d45bbcd2508065b17bb413b2fc8633a/f0503e3c58852460e1f708e4e417406c1d45bbcd2508065b17bb413b2fc8633a.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0488/f0503e3c58852460e1f708e4e417406c1d45bbcd2508065b17bb413b2fc8633a/f0503e3c58852460e1f708e4e417406c1d45bbcd2508065b17bb413b2fc8633a.apk"
             },
             {
                 "package_id": "com.nexudusspaces.thirtysixdegreesnorth",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0496/5b8dcd7dd3389b926f12c49c56e679e62dbf92b064d013496d81bfccf788880a/5b8dcd7dd3389b926f12c49c56e679e62dbf92b064d013496d81bfccf788880a.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0496/5b8dcd7dd3389b926f12c49c56e679e62dbf92b064d013496d81bfccf788880a/5b8dcd7dd3389b926f12c49c56e679e62dbf92b064d013496d81bfccf788880a.apk"
             },
             {
                 "package_id": "com.nexudusspaces.vanderbilt",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0497/8de3509722e714a5af16a9f86285e7756839e3c3576a7f451070b9f2dba597b6/8de3509722e714a5af16a9f86285e7756839e3c3576a7f451070b9f2dba597b6.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0497/8de3509722e714a5af16a9f86285e7756839e3c3576a7f451070b9f2dba597b6/8de3509722e714a5af16a9f86285e7756839e3c3576a7f451070b9f2dba597b6.apk"
             },
             {
                 "package_id": "com.nexudusspaces.thecommerceclubwichita",
                 "version_code": 320231102,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0505/db793c1e368352ae616e313d886d9717bafafdb709b591c3e84a2e1c0f4d9794/db793c1e368352ae616e313d886d9717bafafdb709b591c3e84a2e1c0f4d9794.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0505/db793c1e368352ae616e313d886d9717bafafdb709b591c3e84a2e1c0f4d9794/db793c1e368352ae616e313d886d9717bafafdb709b591c3e84a2e1c0f4d9794.apk"
             },
             {
                 "package_id": "com.nexudusspaces.venturexuk",
                 "version_code": 320221115,
                 "version_name": "3.2.7",
-                "package_path": "BLUUID_APKS/0515/19705b934014e33c5f45fd632f4296918390ac2887f4dd0e55515f7f978e3e4e/19705b934014e33c5f45fd632f4296918390ac2887f4dd0e55515f7f978e3e4e.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0515/19705b934014e33c5f45fd632f4296918390ac2887f4dd0e55515f7f978e3e4e/19705b934014e33c5f45fd632f4296918390ac2887f4dd0e55515f7f978e3e4e.apk"
             },
             {
                 "package_id": "com.nexudusspaces.thebureau",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0517/ac93eb9ea330f74e46c5a98c9d1224eb5e5c14599d934ef7eb2c9e3980ce35ab/ac93eb9ea330f74e46c5a98c9d1224eb5e5c14599d934ef7eb2c9e3980ce35ab.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0517/ac93eb9ea330f74e46c5a98c9d1224eb5e5c14599d934ef7eb2c9e3980ce35ab/ac93eb9ea330f74e46c5a98c9d1224eb5e5c14599d934ef7eb2c9e3980ce35ab.apk"
             },
             {
                 "package_id": "com.nexudusspaces.ernestready",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0518/930f3a2cbf57d352c0c57d7508f00051946c845bdf0ccab76c939a429eab51e9/930f3a2cbf57d352c0c57d7508f00051946c845bdf0ccab76c939a429eab51e9.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0518/930f3a2cbf57d352c0c57d7508f00051946c845bdf0ccab76c939a429eab51e9/930f3a2cbf57d352c0c57d7508f00051946c845bdf0ccab76c939a429eab51e9.apk"
             },
             {
                 "package_id": "com.nexudusspaces.work2gether",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0541/7ca46adcf9c2c8a539e2f4f295f997d726b717ec479d020db9950ab42ae12a72/7ca46adcf9c2c8a539e2f4f295f997d726b717ec479d020db9950ab42ae12a72.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0541/7ca46adcf9c2c8a539e2f4f295f997d726b717ec479d020db9950ab42ae12a72/7ca46adcf9c2c8a539e2f4f295f997d726b717ec479d020db9950ab42ae12a72.apk"
             },
             {
                 "package_id": "com.nexudusspaces.aestima",
                 "version_code": 320220928,
                 "version_name": "3.2.2",
-                "package_path": "BLUUID_APKS/0546/06456ea50467696079f4d8aa3ea22545709992b57a6d6ea41b7b4720fab2dca6/06456ea50467696079f4d8aa3ea22545709992b57a6d6ea41b7b4720fab2dca6.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0546/06456ea50467696079f4d8aa3ea22545709992b57a6d6ea41b7b4720fab2dca6/06456ea50467696079f4d8aa3ea22545709992b57a6d6ea41b7b4720fab2dca6.apk"
             },
             {
                 "package_id": "com.nexudusspaces.dropgym",
                 "version_code": 320240110,
                 "version_name": "3.3.8",
-                "package_path": "BLUUID_APKS/0550/c38be21bb8bdbc820fd69205278359a8d1e78cd3a7e40605cdd644be13ee5087/c38be21bb8bdbc820fd69205278359a8d1e78cd3a7e40605cdd644be13ee5087.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0550/c38be21bb8bdbc820fd69205278359a8d1e78cd3a7e40605cdd644be13ee5087/c38be21bb8bdbc820fd69205278359a8d1e78cd3a7e40605cdd644be13ee5087.apk"
             },
             {
                 "package_id": "com.nexudusspaces.innovationcampus",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0558/8f8bd17d5011cc72eb714f69240a0b0e70eae3b00a3e4d47314bc83dccae50aa/8f8bd17d5011cc72eb714f69240a0b0e70eae3b00a3e4d47314bc83dccae50aa.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0558/8f8bd17d5011cc72eb714f69240a0b0e70eae3b00a3e4d47314bc83dccae50aa/8f8bd17d5011cc72eb714f69240a0b0e70eae3b00a3e4d47314bc83dccae50aa.apk"
             },
             {
                 "package_id": "com.nexudusspaces.thecompoundgallery",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0574/3a26d26bfaeddf2e4344bad7221f320713a82b02edd0525a3ea2d0545e36189e/3a26d26bfaeddf2e4344bad7221f320713a82b02edd0525a3ea2d0545e36189e.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0574/3a26d26bfaeddf2e4344bad7221f320713a82b02edd0525a3ea2d0545e36189e/3a26d26bfaeddf2e4344bad7221f320713a82b02edd0525a3ea2d0545e36189e.apk"
             },
             {
                 "package_id": "com.nexudusspaces.nomadom",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0585/bf57483fa41f7ad82269997975de77a84d85c95d424de53e058781c4bab73a5d/bf57483fa41f7ad82269997975de77a84d85c95d424de53e058781c4bab73a5d.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0585/bf57483fa41f7ad82269997975de77a84d85c95d424de53e058781c4bab73a5d/bf57483fa41f7ad82269997975de77a84d85c95d424de53e058781c4bab73a5d.apk"
             },
             {
                 "package_id": "com.nexudusspaces.coinagehouse",
                 "version_code": 320231013,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0594/5f1da5aea5083c3981c93a2136b83535529b525e5b2df8112cf1bc4cd1672f8b/5f1da5aea5083c3981c93a2136b83535529b525e5b2df8112cf1bc4cd1672f8b.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0594/5f1da5aea5083c3981c93a2136b83535529b525e5b2df8112cf1bc4cd1672f8b/5f1da5aea5083c3981c93a2136b83535529b525e5b2df8112cf1bc4cd1672f8b.apk"
             },
             {
                 "package_id": "com.nexudusspaces.maekfriends",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0619/eac9f1377a03e4efd33dc63e3ae011124796bb2d8f41fee0ca692aa3b413dbe6/eac9f1377a03e4efd33dc63e3ae011124796bb2d8f41fee0ca692aa3b413dbe6.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0619/eac9f1377a03e4efd33dc63e3ae011124796bb2d8f41fee0ca692aa3b413dbe6/eac9f1377a03e4efd33dc63e3ae011124796bb2d8f41fee0ca692aa3b413dbe6.apk"
             },
             {
                 "package_id": "com.nexudusspaces.thestudios",
                 "version_code": 320230516,
                 "version_name": "3.2.18",
-                "package_path": "BLUUID_APKS/0619/ee8f9fe8cfcf1fb4c647b937438aeab975352a6f95a610f634ad707ab7769ece/ee8f9fe8cfcf1fb4c647b937438aeab975352a6f95a610f634ad707ab7769ece.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0619/ee8f9fe8cfcf1fb4c647b937438aeab975352a6f95a610f634ad707ab7769ece/ee8f9fe8cfcf1fb4c647b937438aeab975352a6f95a610f634ad707ab7769ece.apk"
             },
             {
                 "package_id": "com.nexudusspaces.scope",
                 "version_code": 320231213,
                 "version_name": "3.3.8",
-                "package_path": "BLUUID_APKS/0631/4c3693ca6dbe617d9d8caf8015f8d78b2ae71127802dfac46a76660bdea95c2c/4c3693ca6dbe617d9d8caf8015f8d78b2ae71127802dfac46a76660bdea95c2c.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0631/4c3693ca6dbe617d9d8caf8015f8d78b2ae71127802dfac46a76660bdea95c2c/4c3693ca6dbe617d9d8caf8015f8d78b2ae71127802dfac46a76660bdea95c2c.apk"
             },
             {
                 "package_id": "com.nexudusspaces.workcollective",
                 "version_code": 320231214,
                 "version_name": "3.3.8",
-                "package_path": "BLUUID_APKS/0632/313564373505d8020dd5f0d0401bf75332851fe8bb6539c30a2353be4220faba/313564373505d8020dd5f0d0401bf75332851fe8bb6539c30a2353be4220faba.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0632/313564373505d8020dd5f0d0401bf75332851fe8bb6539c30a2353be4220faba/313564373505d8020dd5f0d0401bf75332851fe8bb6539c30a2353be4220faba.apk"
             },
             {
                 "package_id": "com.nexudusspaces.shoreditchexchange",
                 "version_code": 320231215,
                 "version_name": "3.3.8",
-                "package_path": "BLUUID_APKS/0632/aa2b4c3bc83487798032c30d188711b6a0a23ac6fd354d99c9b1dde39bd872df/aa2b4c3bc83487798032c30d188711b6a0a23ac6fd354d99c9b1dde39bd872df.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0632/aa2b4c3bc83487798032c30d188711b6a0a23ac6fd354d99c9b1dde39bd872df/aa2b4c3bc83487798032c30d188711b6a0a23ac6fd354d99c9b1dde39bd872df.apk"
             },
             {
                 "package_id": "com.nexudusspaces.kingstreetstudios",
                 "version_code": 320231031,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0652/15e87ed7a0a32675fd3143de86ec1ed492fa22063d00627722e7655caecd381d/15e87ed7a0a32675fd3143de86ec1ed492fa22063d00627722e7655caecd381d.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0652/15e87ed7a0a32675fd3143de86ec1ed492fa22063d00627722e7655caecd381d/15e87ed7a0a32675fd3143de86ec1ed492fa22063d00627722e7655caecd381d.apk"
             },
             {
                 "package_id": "com.nexudusspaces.swivl",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0655/67cf622b21c0ba2e40db4c5ddb38fde4e3a8808510f99327a52371c66c7e8ccc/67cf622b21c0ba2e40db4c5ddb38fde4e3a8808510f99327a52371c66c7e8ccc.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0655/67cf622b21c0ba2e40db4c5ddb38fde4e3a8808510f99327a52371c66c7e8ccc/67cf622b21c0ba2e40db4c5ddb38fde4e3a8808510f99327a52371c66c7e8ccc.apk"
             },
             {
                 "package_id": "com.nexudusspaces.youroffice",
                 "version_code": 320231220,
                 "version_name": "3.3.8",
-                "package_path": "BLUUID_APKS/0657/3165c6d964f2718b2404119f8061110cfd9d99c07415ad9e6c165d3f5ae78df3/3165c6d964f2718b2404119f8061110cfd9d99c07415ad9e6c165d3f5ae78df3.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0657/3165c6d964f2718b2404119f8061110cfd9d99c07415ad9e6c165d3f5ae78df3/3165c6d964f2718b2404119f8061110cfd9d99c07415ad9e6c165d3f5ae78df3.apk"
             },
             {
                 "package_id": "com.nexudusspaces.myhost",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0666/51f7614e5a9afdabb38ea7c1f098e5be530e87479b7bfd5e60eda3add8dce1b5/51f7614e5a9afdabb38ea7c1f098e5be530e87479b7bfd5e60eda3add8dce1b5.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0666/51f7614e5a9afdabb38ea7c1f098e5be530e87479b7bfd5e60eda3add8dce1b5/51f7614e5a9afdabb38ea7c1f098e5be530e87479b7bfd5e60eda3add8dce1b5.apk"
             },
             {
                 "package_id": "com.nexudusspaces.urbanhublgd",
                 "version_code": 320231117,
                 "version_name": "3.3.5",
-                "package_path": "BLUUID_APKS/0669/c4032ebb74641748e0fbf8d9386250cf42e4dff311cda89dc6d6b652d94858c9/c4032ebb74641748e0fbf8d9386250cf42e4dff311cda89dc6d6b652d94858c9.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0669/c4032ebb74641748e0fbf8d9386250cf42e4dff311cda89dc6d6b652d94858c9/c4032ebb74641748e0fbf8d9386250cf42e4dff311cda89dc6d6b652d94858c9.apk"
             },
             {
                 "package_id": "com.nexudusspaces.westfieldworks",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0676/0b997af7d4db3b3297859ef0f29b4cac702f82114b6d7777be00b9da6fb4ff19/0b997af7d4db3b3297859ef0f29b4cac702f82114b6d7777be00b9da6fb4ff19.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0676/0b997af7d4db3b3297859ef0f29b4cac702f82114b6d7777be00b9da6fb4ff19/0b997af7d4db3b3297859ef0f29b4cac702f82114b6d7777be00b9da6fb4ff19.apk"
             },
             {
                 "package_id": "com.nexudusspaces.nbcconnect",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0681/2e498308f4ad15dede7e658c6748f5ea54f386a9c40bf675466027b0db61c68f/2e498308f4ad15dede7e658c6748f5ea54f386a9c40bf675466027b0db61c68f.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0681/2e498308f4ad15dede7e658c6748f5ea54f386a9c40bf675466027b0db61c68f/2e498308f4ad15dede7e658c6748f5ea54f386a9c40bf675466027b0db61c68f.apk"
             },
             {
                 "package_id": "com.nexudusspaces.psquared",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0686/65e11503fe4e3ab19fb2876d2e288a5f285a58dec6c923d5375f2943e3bc1204/65e11503fe4e3ab19fb2876d2e288a5f285a58dec6c923d5375f2943e3bc1204.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0686/65e11503fe4e3ab19fb2876d2e288a5f285a58dec6c923d5375f2943e3bc1204/65e11503fe4e3ab19fb2876d2e288a5f285a58dec6c923d5375f2943e3bc1204.apk"
             },
             {
                 "package_id": "com.nexudusspaces.jilani",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0696/bff309cc54f349be8099be33cc391c433ccf805a90377bca8bc320f0abb56bb4/bff309cc54f349be8099be33cc391c433ccf805a90377bca8bc320f0abb56bb4.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0696/bff309cc54f349be8099be33cc391c433ccf805a90377bca8bc320f0abb56bb4/bff309cc54f349be8099be33cc391c433ccf805a90377bca8bc320f0abb56bb4.apk"
             },
             {
                 "package_id": "com.nexudusspaces.aster",
                 "version_code": 320230202,
                 "version_name": "3.2.9",
-                "package_path": "BLUUID_APKS/0696/cac21ab053362478320e8ba7bee2ac91075f802470af0eb0fbd2ad2c97691aea/cac21ab053362478320e8ba7bee2ac91075f802470af0eb0fbd2ad2c97691aea.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0696/cac21ab053362478320e8ba7bee2ac91075f802470af0eb0fbd2ad2c97691aea/cac21ab053362478320e8ba7bee2ac91075f802470af0eb0fbd2ad2c97691aea.apk"
             },
             {
                 "package_id": "com.nexudusspaces.novazbrojovka",
                 "version_code": 320231220,
                 "version_name": "3.3.8",
-                "package_path": "BLUUID_APKS/0701/46880cd4662e90e909ed87a5d9e9969ed839182c1eabb1e3da74f2668ae1a44c/46880cd4662e90e909ed87a5d9e9969ed839182c1eabb1e3da74f2668ae1a44c.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0701/46880cd4662e90e909ed87a5d9e9969ed839182c1eabb1e3da74f2668ae1a44c/46880cd4662e90e909ed87a5d9e9969ed839182c1eabb1e3da74f2668ae1a44c.apk"
             },
             {
                 "package_id": "com.nexudusspaces.mrgreen",
                 "version_code": 320240112,
                 "version_name": "3.3.8",
-                "package_path": "BLUUID_APKS/0702/e222998cbe09817c1e79e2a32ff97c9248f3cbf47d482a7d3e9c7b89a834a9fc/e222998cbe09817c1e79e2a32ff97c9248f3cbf47d482a7d3e9c7b89a834a9fc.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0702/e222998cbe09817c1e79e2a32ff97c9248f3cbf47d482a7d3e9c7b89a834a9fc/e222998cbe09817c1e79e2a32ff97c9248f3cbf47d482a7d3e9c7b89a834a9fc.apk"
             },
             {
                 "package_id": "com.nexudusspaces.youhq",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0716/4f820c1c5439fd46a0eaf6b0abeb4c6a8ad5dae87de194e3e4e804331682a34b/4f820c1c5439fd46a0eaf6b0abeb4c6a8ad5dae87de194e3e4e804331682a34b.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0716/4f820c1c5439fd46a0eaf6b0abeb4c6a8ad5dae87de194e3e4e804331682a34b/4f820c1c5439fd46a0eaf6b0abeb4c6a8ad5dae87de194e3e4e804331682a34b.apk"
             },
             {
                 "package_id": "com.nexudusspaces.successspace",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0745/887c74ab4dc74709b3b785326b704708a3155a8dd566fe8458a7a5691d2dc253/887c74ab4dc74709b3b785326b704708a3155a8dd566fe8458a7a5691d2dc253.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0745/887c74ab4dc74709b3b785326b704708a3155a8dd566fe8458a7a5691d2dc253/887c74ab4dc74709b3b785326b704708a3155a8dd566fe8458a7a5691d2dc253.apk"
             },
             {
                 "package_id": "com.nexudusspaces.wayco",
                 "version_code": 320230608,
                 "version_name": "3.2.21",
-                "package_path": "BLUUID_APKS/0746/3482df364bcfdb370f0571bebf6a65b863030a03e596895360e4e3d5b1179504/3482df364bcfdb370f0571bebf6a65b863030a03e596895360e4e3d5b1179504.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0746/3482df364bcfdb370f0571bebf6a65b863030a03e596895360e4e3d5b1179504/3482df364bcfdb370f0571bebf6a65b863030a03e596895360e4e3d5b1179504.apk"
             },
             {
                 "package_id": "com.nexudusspaces.workco",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0751/0d644feed326fc80191ccc5ffa09feeb21ee06845b261fd642ef63a7d9b06fc9/0d644feed326fc80191ccc5ffa09feeb21ee06845b261fd642ef63a7d9b06fc9.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0751/0d644feed326fc80191ccc5ffa09feeb21ee06845b261fd642ef63a7d9b06fc9/0d644feed326fc80191ccc5ffa09feeb21ee06845b261fd642ef63a7d9b06fc9.apk"
             },
             {
                 "package_id": "com.nexudusspaces.bahnhof",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0751/29669949f0664d555d65fa5f06400f89c7f812fd534895d0e33280683c106118/29669949f0664d555d65fa5f06400f89c7f812fd534895d0e33280683c106118.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0751/29669949f0664d555d65fa5f06400f89c7f812fd534895d0e33280683c106118/29669949f0664d555d65fa5f06400f89c7f812fd534895d0e33280683c106118.apk"
             },
             {
                 "package_id": "com.nexudusspaces.bayspace",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0753/bde5b154cb3d64147f0594255e48ffbc4db862a93e23625e813a2edabb7da3ca/bde5b154cb3d64147f0594255e48ffbc4db862a93e23625e813a2edabb7da3ca.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0753/bde5b154cb3d64147f0594255e48ffbc4db862a93e23625e813a2edabb7da3ca/bde5b154cb3d64147f0594255e48ffbc4db862a93e23625e813a2edabb7da3ca.apk"
             },
             {
                 "package_id": "com.nexudusspaces.aticco",
                 "version_code": 320231013,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0756/0dd29520a717f9ad0525b451fe3978799b9fe3e369e606e90db798c64337ca53/0dd29520a717f9ad0525b451fe3978799b9fe3e369e606e90db798c64337ca53.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0756/0dd29520a717f9ad0525b451fe3978799b9fe3e369e606e90db798c64337ca53/0dd29520a717f9ad0525b451fe3978799b9fe3e369e606e90db798c64337ca53.apk"
             },
             {
                 "package_id": "com.nexudusspaces.fleksi",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0779/e067ef1bc6e11d451d8fd6aa54b13ac1607bcbceea19581d4d27ad9fd008ae6c/e067ef1bc6e11d451d8fd6aa54b13ac1607bcbceea19581d4d27ad9fd008ae6c.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0779/e067ef1bc6e11d451d8fd6aa54b13ac1607bcbceea19581d4d27ad9fd008ae6c/e067ef1bc6e11d451d8fd6aa54b13ac1607bcbceea19581d4d27ad9fd008ae6c.apk"
             },
             {
                 "package_id": "com.nexudusspaces.awl",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0782/0b2160bec7da27f36d9f8810d2a0f71b9cbfa514af666a81342f7c9da9ff218f/0b2160bec7da27f36d9f8810d2a0f71b9cbfa514af666a81342f7c9da9ff218f.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0782/0b2160bec7da27f36d9f8810d2a0f71b9cbfa514af666a81342f7c9da9ff218f/0b2160bec7da27f36d9f8810d2a0f71b9cbfa514af666a81342f7c9da9ff218f.apk"
             },
             {
                 "package_id": "com.nexudusspaces.workplay",
                 "version_code": 320231019,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0797/361407131c66e8ea3293113881199b5088ae2426c611b1343f1f5dba94746c7e/361407131c66e8ea3293113881199b5088ae2426c611b1343f1f5dba94746c7e.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0797/361407131c66e8ea3293113881199b5088ae2426c611b1343f1f5dba94746c7e/361407131c66e8ea3293113881199b5088ae2426c611b1343f1f5dba94746c7e.apk"
             },
             {
                 "package_id": "com.nexudusspaces",
                 "version_code": 320231212,
                 "version_name": "3.3.8",
-                "package_path": "BLUUID_APKS/0800/8e7edf3aa5e1d8bb608565dc7cdd7a668f653fe4010f3079c355601f8d00928f/8e7edf3aa5e1d8bb608565dc7cdd7a668f653fe4010f3079c355601f8d00928f.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0800/8e7edf3aa5e1d8bb608565dc7cdd7a668f653fe4010f3079c355601f8d00928f/8e7edf3aa5e1d8bb608565dc7cdd7a668f653fe4010f3079c355601f8d00928f.apk"
             },
             {
                 "package_id": "com.nexudusspaces.myo",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0806/cc2901f4f6810964a8c1b2ac77984f65ab00daf80198ed327f330f1e450939eb/cc2901f4f6810964a8c1b2ac77984f65ab00daf80198ed327f330f1e450939eb.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0806/cc2901f4f6810964a8c1b2ac77984f65ab00daf80198ed327f330f1e450939eb/cc2901f4f6810964a8c1b2ac77984f65ab00daf80198ed327f330f1e450939eb.apk"
             },
             {
                 "package_id": "com.nexudusspaces.flex",
                 "version_code": 320231115,
                 "version_name": "3.3.5",
-                "package_path": "BLUUID_APKS/0808/34bc1e42e1c8b7861b7d905d3d049965b9dbdc2ed8a732002bcbe33ce599c671/34bc1e42e1c8b7861b7d905d3d049965b9dbdc2ed8a732002bcbe33ce599c671.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0808/34bc1e42e1c8b7861b7d905d3d049965b9dbdc2ed8a732002bcbe33ce599c671/34bc1e42e1c8b7861b7d905d3d049965b9dbdc2ed8a732002bcbe33ce599c671.apk"
             },
             {
                 "package_id": "com.nexudusspaces.artisans",
                 "version_code": 320221116,
                 "version_name": "3.2.7",
-                "package_path": "BLUUID_APKS/0814/e9d15203ab494420c2004ae6a33c57766863c37baae93ffe4982114b37fb76ce/e9d15203ab494420c2004ae6a33c57766863c37baae93ffe4982114b37fb76ce.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0814/e9d15203ab494420c2004ae6a33c57766863c37baae93ffe4982114b37fb76ce/e9d15203ab494420c2004ae6a33c57766863c37baae93ffe4982114b37fb76ce.apk"
             },
             {
                 "package_id": "com.nexudusspaces.phoenix",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0822/8f23f38bf4ef6ff923a4dd44fdadf74db59037ef3cf997a6c1f040e046598910/8f23f38bf4ef6ff923a4dd44fdadf74db59037ef3cf997a6c1f040e046598910.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0822/8f23f38bf4ef6ff923a4dd44fdadf74db59037ef3cf997a6c1f040e046598910/8f23f38bf4ef6ff923a4dd44fdadf74db59037ef3cf997a6c1f040e046598910.apk"
             },
             {
                 "package_id": "com.nexudusspaces.tengrand",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0823/2519d23545b615a268dd0ba8bcecabd227b81c48800446968722dfaae37b47a5/2519d23545b615a268dd0ba8bcecabd227b81c48800446968722dfaae37b47a5.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0823/2519d23545b615a268dd0ba8bcecabd227b81c48800446968722dfaae37b47a5/2519d23545b615a268dd0ba8bcecabd227b81c48800446968722dfaae37b47a5.apk"
             },
             {
                 "package_id": "com.nexudusspaces.huckletree",
                 "version_code": 320231116,
                 "version_name": "3.3.5",
-                "package_path": "BLUUID_APKS/0836/771ef20972f974445da429359d112ae7d372ea6befcabfb59dfa8fa9136a9d47/771ef20972f974445da429359d112ae7d372ea6befcabfb59dfa8fa9136a9d47.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0836/771ef20972f974445da429359d112ae7d372ea6befcabfb59dfa8fa9136a9d47/771ef20972f974445da429359d112ae7d372ea6befcabfb59dfa8fa9136a9d47.apk"
             },
             {
                 "package_id": "com.nexudusspaces.epicenter",
                 "version_code": 320231220,
                 "version_name": "3.3.8",
-                "package_path": "BLUUID_APKS/0837/105e9d3d6f57d6dbe5ba941cb18da59e3b778b4785a01aabebd58133b52e5286/105e9d3d6f57d6dbe5ba941cb18da59e3b778b4785a01aabebd58133b52e5286.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0837/105e9d3d6f57d6dbe5ba941cb18da59e3b778b4785a01aabebd58133b52e5286/105e9d3d6f57d6dbe5ba941cb18da59e3b778b4785a01aabebd58133b52e5286.apk"
             },
             {
                 "package_id": "com.nexudusspaces.loginbusiness",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0863/ad7c10358e61fad631187e3034b1abca259bb0bd9a532bc6701c4d5cef3b01b5/ad7c10358e61fad631187e3034b1abca259bb0bd9a532bc6701c4d5cef3b01b5.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0863/ad7c10358e61fad631187e3034b1abca259bb0bd9a532bc6701c4d5cef3b01b5/ad7c10358e61fad631187e3034b1abca259bb0bd9a532bc6701c4d5cef3b01b5.apk"
             },
             {
                 "package_id": "com.nexudusspaces.exetersciencepark",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0864/ce2d76ec2398b13f069f4d6127d79d2aacec8674b73700fd17729690f309cf9c/ce2d76ec2398b13f069f4d6127d79d2aacec8674b73700fd17729690f309cf9c.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0864/ce2d76ec2398b13f069f4d6127d79d2aacec8674b73700fd17729690f309cf9c/ce2d76ec2398b13f069f4d6127d79d2aacec8674b73700fd17729690f309cf9c.apk"
             },
             {
                 "package_id": "com.nexudusspaces.mod",
                 "version_code": 320231016,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0865/062bd90310162e6b69b5ef8487d5d4bd91ac3c7905abc8c0431094f7098bbb08/062bd90310162e6b69b5ef8487d5d4bd91ac3c7905abc8c0431094f7098bbb08.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0865/062bd90310162e6b69b5ef8487d5d4bd91ac3c7905abc8c0431094f7098bbb08/062bd90310162e6b69b5ef8487d5d4bd91ac3c7905abc8c0431094f7098bbb08.apk"
             },
             {
                 "package_id": "com.nexudusspaces.creativehouse",
                 "version_code": 320231006,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0867/e4c1796ab9d48ae1760a901e46ba6246332d08203fe1a9c76b204d2ea4d3a63e/e4c1796ab9d48ae1760a901e46ba6246332d08203fe1a9c76b204d2ea4d3a63e.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0867/e4c1796ab9d48ae1760a901e46ba6246332d08203fe1a9c76b204d2ea4d3a63e/e4c1796ab9d48ae1760a901e46ba6246332d08203fe1a9c76b204d2ea4d3a63e.apk"
             },
             {
                 "package_id": "com.nexudusspaces.thepool",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0877/071e6bf2ff0030017c9bcbb8c22bfe80edb5846c9561dda34ee835c1f91c14ef/071e6bf2ff0030017c9bcbb8c22bfe80edb5846c9561dda34ee835c1f91c14ef.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0877/071e6bf2ff0030017c9bcbb8c22bfe80edb5846c9561dda34ee835c1f91c14ef/071e6bf2ff0030017c9bcbb8c22bfe80edb5846c9561dda34ee835c1f91c14ef.apk"
             },
             {
                 "package_id": "com.nexudusspaces.valvetcoworking",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0887/488d5c245281fb6b937f8ea0770456024112f75200d4703ea7bef63ed492c782/488d5c245281fb6b937f8ea0770456024112f75200d4703ea7bef63ed492c782.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0887/488d5c245281fb6b937f8ea0770456024112f75200d4703ea7bef63ed492c782/488d5c245281fb6b937f8ea0770456024112f75200d4703ea7bef63ed492c782.apk"
             },
             {
                 "package_id": "com.nexudusspaces.whoorks",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0890/f28995cb64a95812e49a0a4ba86707bed7960f4b51edcdc8d283788717cf7a57/f28995cb64a95812e49a0a4ba86707bed7960f4b51edcdc8d283788717cf7a57.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0890/f28995cb64a95812e49a0a4ba86707bed7960f4b51edcdc8d283788717cf7a57/f28995cb64a95812e49a0a4ba86707bed7960f4b51edcdc8d283788717cf7a57.apk"
             },
             {
                 "package_id": "com.nexudusspaces.tarranetwork",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0893/cc0f96f10a9e52c5bc25cf9a84df2bbabec2b39e732faeb53057063b6d4e7d41/cc0f96f10a9e52c5bc25cf9a84df2bbabec2b39e732faeb53057063b6d4e7d41.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0893/cc0f96f10a9e52c5bc25cf9a84df2bbabec2b39e732faeb53057063b6d4e7d41/cc0f96f10a9e52c5bc25cf9a84df2bbabec2b39e732faeb53057063b6d4e7d41.apk"
             },
             {
                 "package_id": "com.nexudusspaces.woods",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0939/4c3195b5060d72ac616160b444c2ffac4fbf8c71a1cd4de52ed64c2921281cfb/4c3195b5060d72ac616160b444c2ffac4fbf8c71a1cd4de52ed64c2921281cfb.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0939/4c3195b5060d72ac616160b444c2ffac4fbf8c71a1cd4de52ed64c2921281cfb/4c3195b5060d72ac616160b444c2ffac4fbf8c71a1cd4de52ed64c2921281cfb.apk"
             },
             {
                 "package_id": "com.nexudusspaces.runway",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0967/780cacf886cdfe79c2ae1f20a595ba48464ed1bb7cfe7f7d1e8df3fba4934fed/780cacf886cdfe79c2ae1f20a595ba48464ed1bb7cfe7f7d1e8df3fba4934fed.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0967/780cacf886cdfe79c2ae1f20a595ba48464ed1bb7cfe7f7d1e8df3fba4934fed/780cacf886cdfe79c2ae1f20a595ba48464ed1bb7cfe7f7d1e8df3fba4934fed.apk"
             },
             {
                 "package_id": "com.nexudusspaces.proteinstudios",
                 "version_code": 320231016,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0974/04ff3ba6d72e759eb5b494c26226379b439fef645dbbaccf813124936ab37ef4/04ff3ba6d72e759eb5b494c26226379b439fef645dbbaccf813124936ab37ef4.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0974/04ff3ba6d72e759eb5b494c26226379b439fef645dbbaccf813124936ab37ef4/04ff3ba6d72e759eb5b494c26226379b439fef645dbbaccf813124936ab37ef4.apk"
             },
             {
                 "package_id": "com.nexudusspaces.sebspace",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0975/aea01dfb0061ae9b8385073c593f5b4dd386ef2a295e9dd4058ada133809047e/aea01dfb0061ae9b8385073c593f5b4dd386ef2a295e9dd4058ada133809047e.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0975/aea01dfb0061ae9b8385073c593f5b4dd386ef2a295e9dd4058ada133809047e/aea01dfb0061ae9b8385073c593f5b4dd386ef2a295e9dd4058ada133809047e.apk"
             },
             {
                 "package_id": "com.nexudusspaces.khospace",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0991/b065f94eda8bd1d67c41868a3bfa12d09cec1dac33502d601a31bcc932cbb7d8/b065f94eda8bd1d67c41868a3bfa12d09cec1dac33502d601a31bcc932cbb7d8.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0991/b065f94eda8bd1d67c41868a3bfa12d09cec1dac33502d601a31bcc932cbb7d8/b065f94eda8bd1d67c41868a3bfa12d09cec1dac33502d601a31bcc932cbb7d8.apk"
             },
             {
                 "package_id": "com.nexudusspaces.hejworkshop",
                 "version_code": 320231019,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0997/1fb198839ac2414eba6b2ede270fb2ccbfdbb53d7eae9b589ff4cc68fe01b3e4/1fb198839ac2414eba6b2ede270fb2ccbfdbb53d7eae9b589ff4cc68fe01b3e4.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0997/1fb198839ac2414eba6b2ede270fb2ccbfdbb53d7eae9b589ff4cc68fe01b3e4/1fb198839ac2414eba6b2ede270fb2ccbfdbb53d7eae9b589ff4cc68fe01b3e4.apk"
             },
             {
                 "package_id": "com.nexudusspaces.bureau",
                 "version_code": 320250909,
                 "version_name": "3.8.2",
-                "package_path": "AndroZoo/apks/00/com.nexudusspaces.bureau_004EDABD20675654DACA1DDCB05997326C949941D2262B984AABB3E35979FA0E.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "AndroZoo/apks/00/com.nexudusspaces.bureau_004EDABD20675654DACA1DDCB05997326C949941D2262B984AABB3E35979FA0E.apk"
             },
             {
                 "package_id": "com.nexudusspaces.impacthubmadrid",
                 "version_code": 320251013,
                 "version_name": "3.8.5",
-                "package_path": "AndroZoo/apks/00/com.nexudusspaces.impacthubmadrid_00ED594E6D414F7BE7012243770BF18FBEF1F4B94ADCFDAEC7523C5726BBA4E5.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "AndroZoo/apks/00/com.nexudusspaces.impacthubmadrid_00ED594E6D414F7BE7012243770BF18FBEF1F4B94ADCFDAEC7523C5726BBA4E5.apk"
             },
             {
                 "package_id": "com.bsport_1476",
                 "version_code": 177617864,
                 "version_name": "8.3.6",
-                "package_path": "AndroZoo/apks/01/com.bsport_1476_016D097FBE0E851B231A1E537B450B36BD49B12AC51B444913B18F346616C1BA.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "AndroZoo/apks/01/com.bsport_1476_016D097FBE0E851B231A1E537B450B36BD49B12AC51B444913B18F346616C1BA.apk"
+            },
+            {
+                "package_id": "com.bsport_1087",
+                "version_code": 177617863,
+                "version_name": "7.34.1",
+                "package_path": "AndroZoo/apks/12/com.bsport_1087_12997F5F00A611B2638AA3647D5AB69EFAF3019F42C80E95BBDE6F481254A38B.apk",
+                "description": "Uses the Kisi SDK to detect reader proximity beacons."
+            },
+            {
+                "package_id": "com.bsport_7__1091",
+                "version_code": 177063381,
+                "version_name": "7.33.0",
+                "package_path": "AndroZoo/apks/11/com.bsport_7__1091_1149F36DDE27578465625D8BF7129AEF844DA25E03908C36A7129CE255246D62.apk",
+                "description": "Detects a Kisi reader beacon for lock identification and proximity proof."
             }
         ]
     },
@@ -165382,9 +165320,9 @@
     },
     {
         "UUID": "6e400005-b5a3-f393-e0a9-e50e24dcca9e",
-        "company": "Nordic Semiconductor — Nordic UART Service (NUS) vendor extension (6e400005 is outside Nordic's officially-published 0001/0002/0003 set)",
-        "UUID_name": "NORDIC_UART_VENDOR_EXT_6E400005",
-        "UUID_purpose": "In Clake LVS-S005, controls motor modes and output values. The specific function of its ELD characteristic use is unknown.",
+        "company": "Saint Sual S.L.; Pacific Track, LLC",
+        "UUID_name": "Virgite A1 control service / Pacific Track TX_BIN characteristic",
+        "UUID_purpose": "Supports Virgite A1 device control; the Pacific Track characteristic’s specific purpose is unknown.",
         "UUID_usage_array": [
             "GATT Characteristic",
             "GATT Service"
@@ -165610,6 +165548,16 @@
             },
             {
                 "description": "Source review establishes the stated device-specific function; other uses can have different purposes.",
+                "submitter": "GPT-6.1 Sol"
+            },
+            {
+                "URL": "https://www.saintsual.com/gb/tienda/content/quienes-somos",
+                "description": "Saint Sual identifies Virgite as one of its brands; the Virgite app associates this service with its A1 device.",
+                "submitter": "GPT-6.1 Sol"
+            },
+            {
+                "URL": "https://pacifictrack.com/solutions/",
+                "description": "Pacific Track provides device SDKs; an ELD app resolves this UUID as a characteristic under service 6e400001-b5a3-f393-e0a9-e50e24dcca9e.",
                 "submitter": "GPT-6.1 Sol"
             }
         ],
@@ -165964,8 +165912,7 @@
                 "package_path": "AndroZoo/apks/dd/com.virgite_DD036A2C3BAE6687FB5F3182072C75E7DD4FAF05261158EDDB08F8ED302E2345.apk",
                 "description": "Source review identified a gatt service in this app."
             }
-        ],
-        "parent_UUID": "6e400001-b5a3-f393-e0a9-e50e24dcca9e"
+        ]
     },
     {
         "UUID": "6e400006-204d-616e-7469-732054656368",
@@ -166068,9 +166015,9 @@
     },
     {
         "UUID": "6e400006-b5a3-f393-e0a9-e50e24dcca9e",
-        "company": "Third-party SDK code (declared in Java package `a.a.a.a` — distinct from host com.njj.mactivepro; Phase-4 identification needed)",
-        "UUID_name": "UUID_WRITE_FOOT",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.njj.mactivepro but declared in third-party SDK package `a.a.a.a` as Java field `n`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "company": "WPS Software Pte. Ltd. (WPS Office app context)",
+        "UUID_name": "WPS recording-file transfer / UUID_WRITE_FOOT",
+        "UUID_purpose": "Delivers a selected recording file to WPS Office during Bluetooth download; other devices may use the UUID differently.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -166086,6 +166033,10 @@
             {
                 "description": "Found in decompiled DEX of dk.meew.curve v1.1.8 (versionCode 62), declared in Java package `b` (third-party SDK). Classification source: file-level-default.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "WPS Office receives recording-file data through this characteristic under service 6e400001-b5a3-f393-e0a9-e50e24dcca9e. The app context does not establish the peripheral manufacturer.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -166109,9 +166060,15 @@
                 "version_name": "1.1.8",
                 "package_path": "BLUUID_APKS/0888/16bcc927d84abff5b10380e7a4297f15b8a9eb4e634fd9140ca8a1c46f400b0f/16bcc927d84abff5b10380e7a4297f15b8a9eb4e634fd9140ca8a1c46f400b0f.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "cn.wps.moffice_i18n",
+                "version_code": 1632,
+                "version_name": "26.9.0",
+                "package_path": "AndroZoo/apks/12/cn.wps.moffice_i18n_127EAFAF5D75D44BD5CCAE12FBB7FADCC06DC67F9809ACCB2C0C23E7926C5341.apk",
+                "description": "WPS Office receives recording-file data through this characteristic under service 6e400001-b5a3-f393-e0a9-e50e24dcca9e."
             }
-        ],
-        "parent_UUID": "000001ff-3c17-d293-8e48-14fe2e4da212"
+        ]
     },
     {
         "UUID": "6e400007-b5a3-f393-e0a9-e50e24dcca42",
@@ -166139,9 +166096,9 @@
     },
     {
         "UUID": "6e400007-b5a3-f393-e0a9-e50e24dcca9e",
-        "company": "Third-party SDK code (declared in Java package `a.a.a.a` — distinct from host com.njj.mactivepro; Phase-4 identification needed)",
-        "UUID_name": "UUID_READ_FOOT",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.njj.mactivepro but declared in third-party SDK package `a.a.a.a` as Java field `o`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: cross-file usage:getCharacteristic(o).",
+        "company": "Chauvet & Sons (BTAir app/product context)",
+        "UUID_name": "BTAir foot-switch control / device data",
+        "UUID_purpose": "Carries lighting foot-switch commands in BTAir, device data in MActivePro, and orientation data in a separate sensor project.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -166155,8 +166112,18 @@
                 "submitter": "Claude (Opus 4.7)"
             },
             {
-                "description": "Found in decompiled DEX of dk.meew.curve v1.1.8 (versionCode 62), declared in Java package `b` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
+                "description": "BTAir and MActivePro use this characteristic under different services; BTAir product attribution does not identify the foot-switch manufacturer.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://github.com/paazmaya/heman-sword-sensor/blob/772ae935a86bf1e8be6b7ee696e53e105fe3ce3e/src/firmware/ble.rs#L41",
+                "description": "A separate sensor project uses the same characteristic for orientation notifications under service 6e400001-b5a3-f393-e0a9-e50e24dcca9e.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.witer.bluetoothlight",
+                "description": "BTAir is associated with CHAUVET DJ lighting products.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -166165,24 +166132,16 @@
                 "version_code": 15701,
                 "version_name": "1.5.7",
                 "package_path": "BLUUID_APKS/0534/9ff1724935a8837b28e326c39558cc8e99c210184d4b5cf08bb87d3444541d1f/9ff1724935a8837b28e326c39558cc8e99c210184d4b5cf08bb87d3444541d1f.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `o`."
+                "description": "Receives sleep and device data through this characteristic under service 6e400004-b5a3-f393-e0a9-e50e24dcca9e."
             },
             {
                 "package_id": "com.witer.bluetoothlight",
                 "version_code": 13,
                 "version_name": "2.2",
                 "package_path": "BLUUID_APKS/0550/2692b77883d5ca51ae69195ac7d34c9d06da592c92b989dd3530834fbf45d16b/2692b77883d5ca51ae69195ac7d34c9d06da592c92b989dd3530834fbf45d16b.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_READ_FOOT`."
-            },
-            {
-                "package_id": "dk.meew.curve",
-                "version_code": 62,
-                "version_name": "1.1.8",
-                "package_path": "BLUUID_APKS/0888/16bcc927d84abff5b10380e7a4297f15b8a9eb4e634fd9140ca8a1c46f400b0f/16bcc927d84abff5b10380e7a4297f15b8a9eb4e634fd9140ca8a1c46f400b0f.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+                "description": "Carries foot-switch lighting controls under service 6e400005-b5a3-f393-e0a9-e50e24dcca9e."
             }
-        ],
-        "parent_UUID": "000001ff-3c17-d293-8e48-14fe2e4da212"
+        ]
     },
     {
         "UUID": "6e400008-b5a3-f393-e0a9-e50e24dcca42",
@@ -169305,6 +169264,10 @@
             {
                 "description": "Source review identified this as a gatt characteristic in es.antplus.xproject.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "In cc.join.cycling, the source-supported parent context is 6e40fec1-b5a3-f393-e0a9-e50e24dcca9e.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -169328,6 +169291,13 @@
                 "version_name": "2.965",
                 "package_path": "AndroZoo/apks/dd/es.antplus.xproject_DD34AE1F27B7AC2B73EAF16F7DD4378DD9E559DB41FB950595CF9EA5338F8B83.apk",
                 "description": "Source review identified a gatt characteristic in this app."
+            },
+            {
+                "package_id": "cc.join.cycling",
+                "version_code": 2607170,
+                "version_name": "10.3.1",
+                "package_path": "AndroZoo/apks/11/cc.join.cycling_11660BA6F5B06E3C5081CFFB6474520D1608FA6E6A954C946993F29CB188E269.apk",
+                "description": "Reports Tacx trainer speed, cadence, power, and other fitness equipment telemetry as ANT-over-BLE messages."
             }
         ],
         "parent_UUID": "6e40fec1-b5a3-f393-e0a9-e50e24dcca9e"
@@ -169374,6 +169344,10 @@
             {
                 "description": "Source review identified this as a gatt characteristic in es.antplus.xproject.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "In cc.join.cycling, the source-supported parent context is 6e40fec1-b5a3-f393-e0a9-e50e24dcca9e.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -169397,6 +169371,13 @@
                 "version_name": "2.965",
                 "package_path": "AndroZoo/apks/dd/es.antplus.xproject_DD34AE1F27B7AC2B73EAF16F7DD4378DD9E559DB41FB950595CF9EA5338F8B83.apk",
                 "description": "Source review identified a gatt characteristic in this app."
+            },
+            {
+                "package_id": "cc.join.cycling",
+                "version_code": 2607170,
+                "version_name": "10.3.1",
+                "package_path": "AndroZoo/apks/11/cc.join.cycling_11660BA6F5B06E3C5081CFFB6474520D1608FA6E6A954C946993F29CB188E269.apk",
+                "description": "Accepts ANT-over-BLE trainer control messages, including simulated slope and target power."
             }
         ],
         "parent_UUID": "6e40fec1-b5a3-f393-e0a9-e50e24dcca9e"
@@ -176242,9 +176223,9 @@
         "UUID": "6f9e62a8-5186-11ea-8ed0-4314341d01dd",
         "company": "Kisi",
         "UUID_name": "KISI_BEACON_UUID_2",
-        "UUID_purpose": "GATT Service observed in Android app com.nexudusspaces.hubco but declared in third-party SDK package `de.kisi.android.nearby`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_purpose": "Identifies a nearby Kisi reader for lock identification and proximity proof.",
         "UUID_usage_array": [
-            "GATT Service"
+            "Advertisement"
         ],
         "evidence_array": [
             {
@@ -176770,6 +176751,11 @@
                 "URL": "None",
                 "submitter": "GPT-6.1 Terra",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name; source: shard 01 source review): (German cloud-based access-control company)"
+            },
+            {
+                "URL": "https://docs.kisi.io/platform/sdks/proximity_proof/",
+                "description": "Kisi documents this UUID as one of its reader iBeacon identifiers used for proximity proof.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -176777,841 +176763,735 @@
                 "package_id": "com.nexudusspaces.hubco",
                 "version_code": 320221206,
                 "version_name": "3.2.8",
-                "package_path": "BLUUID_APKS/0008/3e8001177f4effc93775e9bf363cf7ca2de5a2a6471929660d121b646eca8e8d/3e8001177f4effc93775e9bf363cf7ca2de5a2a6471929660d121b646eca8e8d.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0008/3e8001177f4effc93775e9bf363cf7ca2de5a2a6471929660d121b646eca8e8d/3e8001177f4effc93775e9bf363cf7ca2de5a2a6471929660d121b646eca8e8d.apk"
             },
             {
                 "package_id": "com.nexudusspaces.tradestars",
                 "version_code": 320230905,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0011/7674640b7532253bd43a94c71d6ad4e857fa3f9628ec64c4c9dd125ebee30146/7674640b7532253bd43a94c71d6ad4e857fa3f9628ec64c4c9dd125ebee30146.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0011/7674640b7532253bd43a94c71d6ad4e857fa3f9628ec64c4c9dd125ebee30146/7674640b7532253bd43a94c71d6ad4e857fa3f9628ec64c4c9dd125ebee30146.apk"
             },
             {
                 "package_id": "com.nexudusspaces.centrum",
                 "version_code": 320240109,
                 "version_name": "3.3.8",
-                "package_path": "BLUUID_APKS/0011/a422247b8234a38f00845d16591fb032ac1b5438f28d1aaf9d5dae0ffd108086/a422247b8234a38f00845d16591fb032ac1b5438f28d1aaf9d5dae0ffd108086.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0011/a422247b8234a38f00845d16591fb032ac1b5438f28d1aaf9d5dae0ffd108086/a422247b8234a38f00845d16591fb032ac1b5438f28d1aaf9d5dae0ffd108086.apk"
             },
             {
                 "package_id": "com.nexudusspaces.platformcalgary",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0014/9a7d6252ee2e94744f2601b291f48bbc7f7a111c6f6705c353ef08a37c1c281b/9a7d6252ee2e94744f2601b291f48bbc7f7a111c6f6705c353ef08a37c1c281b.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0014/9a7d6252ee2e94744f2601b291f48bbc7f7a111c6f6705c353ef08a37c1c281b/9a7d6252ee2e94744f2601b291f48bbc7f7a111c6f6705c353ef08a37c1c281b.apk"
             },
             {
                 "package_id": "com.nexudusspaces.qhubchemnitz",
                 "version_code": 320231025,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0023/1871ee34276cdbf37d3aa9058876a525ec6a7c13e33eda66b9420e203b765f34/1871ee34276cdbf37d3aa9058876a525ec6a7c13e33eda66b9420e203b765f34.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0023/1871ee34276cdbf37d3aa9058876a525ec6a7c13e33eda66b9420e203b765f34/1871ee34276cdbf37d3aa9058876a525ec6a7c13e33eda66b9420e203b765f34.apk"
             },
             {
                 "package_id": "com.nexudusspaces.swisscapitals",
                 "version_code": 320231112,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0023/bab0a913ec2c336d797ac26fa905b1813d2972c7b402e72c50d8e16123f9a5db/bab0a913ec2c336d797ac26fa905b1813d2972c7b402e72c50d8e16123f9a5db.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0023/bab0a913ec2c336d797ac26fa905b1813d2972c7b402e72c50d8e16123f9a5db/bab0a913ec2c336d797ac26fa905b1813d2972c7b402e72c50d8e16123f9a5db.apk"
             },
             {
                 "package_id": "com.nexudusspaces.bold",
                 "version_code": 320230622,
                 "version_name": "3.2.24",
-                "package_path": "BLUUID_APKS/0040/f4482b2e3bc2e0b797d7b4bdd0b24d2c7734f5b489ed79dad573bede1625c7cd/f4482b2e3bc2e0b797d7b4bdd0b24d2c7734f5b489ed79dad573bede1625c7cd.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0040/f4482b2e3bc2e0b797d7b4bdd0b24d2c7734f5b489ed79dad573bede1625c7cd/f4482b2e3bc2e0b797d7b4bdd0b24d2c7734f5b489ed79dad573bede1625c7cd.apk"
             },
             {
                 "package_id": "com.nexudusspaces.dayclubmodern",
                 "version_code": 320231116,
                 "version_name": "3.3.5",
-                "package_path": "BLUUID_APKS/0043/ad48f7fa21a2f48a12128e1c318d6363e03744ea2b19d6735686e3328dd87381/ad48f7fa21a2f48a12128e1c318d6363e03744ea2b19d6735686e3328dd87381.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0043/ad48f7fa21a2f48a12128e1c318d6363e03744ea2b19d6735686e3328dd87381/ad48f7fa21a2f48a12128e1c318d6363e03744ea2b19d6735686e3328dd87381.apk"
             },
             {
                 "package_id": "com.nexudusspaces.haabproject",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0049/5c10d1f93d92c29258a303671a948835f0cea08dde3156bc1f26033776b90af0/5c10d1f93d92c29258a303671a948835f0cea08dde3156bc1f26033776b90af0.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0049/5c10d1f93d92c29258a303671a948835f0cea08dde3156bc1f26033776b90af0/5c10d1f93d92c29258a303671a948835f0cea08dde3156bc1f26033776b90af0.apk"
             },
             {
                 "package_id": "com.nexudusspaces.havencollective",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0075/20397641c82d6ef58c4ae181bced2c7ad691764d59f0bb1ef569a2dc6190e1e7/20397641c82d6ef58c4ae181bced2c7ad691764d59f0bb1ef569a2dc6190e1e7.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0075/20397641c82d6ef58c4ae181bced2c7ad691764d59f0bb1ef569a2dc6190e1e7/20397641c82d6ef58c4ae181bced2c7ad691764d59f0bb1ef569a2dc6190e1e7.apk"
             },
             {
                 "package_id": "com.nexudusspaces.cirquebycenturia",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0077/1140586a3319730274ff7234db7f0375cb04b9b6dd287e38f6d328879a89d688/1140586a3319730274ff7234db7f0375cb04b9b6dd287e38f6d328879a89d688.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0077/1140586a3319730274ff7234db7f0375cb04b9b6dd287e38f6d328879a89d688/1140586a3319730274ff7234db7f0375cb04b9b6dd287e38f6d328879a89d688.apk"
             },
             {
                 "package_id": "com.nexudusspaces.qg",
                 "version_code": 320221025,
                 "version_name": "3.2.2",
-                "package_path": "BLUUID_APKS/0078/718d875a2020fc41b0ff3c05627f34f9e828432c0b3f64fc2a08cef676ceebd7/718d875a2020fc41b0ff3c05627f34f9e828432c0b3f64fc2a08cef676ceebd7.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0078/718d875a2020fc41b0ff3c05627f34f9e828432c0b3f64fc2a08cef676ceebd7/718d875a2020fc41b0ff3c05627f34f9e828432c0b3f64fc2a08cef676ceebd7.apk"
             },
             {
                 "package_id": "com.nexudusspaces.clubcocoworking",
                 "version_code": 320230927,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0101/229278b75c55dee71c5cdb4c539a190bb8838e9595a37d49bd8e774a0149a1b3/229278b75c55dee71c5cdb4c539a190bb8838e9595a37d49bd8e774a0149a1b3.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0101/229278b75c55dee71c5cdb4c539a190bb8838e9595a37d49bd8e774a0149a1b3/229278b75c55dee71c5cdb4c539a190bb8838e9595a37d49bd8e774a0149a1b3.apk"
             },
             {
                 "package_id": "com.nexudusspaces.bureau",
                 "version_code": 320230317,
                 "version_name": "3.2.15",
-                "package_path": "BLUUID_APKS/0102/a059eb0cf8f49c8a16e5023080a047087bb096a0755ba5b2233ac513f0aeeedf/a059eb0cf8f49c8a16e5023080a047087bb096a0755ba5b2233ac513f0aeeedf.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0102/a059eb0cf8f49c8a16e5023080a047087bb096a0755ba5b2233ac513f0aeeedf/a059eb0cf8f49c8a16e5023080a047087bb096a0755ba5b2233ac513f0aeeedf.apk"
             },
             {
                 "package_id": "com.nexudusspaces.createhub",
                 "version_code": 320240110,
                 "version_name": "3.3.8",
-                "package_path": "BLUUID_APKS/0111/b2bde2bd834b6e696e7deb9e7ad147f546f592ea9ed0bae61d3f88e9d3500ae5/b2bde2bd834b6e696e7deb9e7ad147f546f592ea9ed0bae61d3f88e9d3500ae5.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0111/b2bde2bd834b6e696e7deb9e7ad147f546f592ea9ed0bae61d3f88e9d3500ae5/b2bde2bd834b6e696e7deb9e7ad147f546f592ea9ed0bae61d3f88e9d3500ae5.apk"
             },
             {
                 "package_id": "com.nexudusspaces.beautysalonbnb",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0114/33c24b76e89d9fb79fe723c982e2e3d47f5226acb054ff28967d5ec6636490f5/33c24b76e89d9fb79fe723c982e2e3d47f5226acb054ff28967d5ec6636490f5.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0114/33c24b76e89d9fb79fe723c982e2e3d47f5226acb054ff28967d5ec6636490f5/33c24b76e89d9fb79fe723c982e2e3d47f5226acb054ff28967d5ec6636490f5.apk"
             },
             {
                 "package_id": "com.nexudusspaces.iaworkspace",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0119/e2e21da4ab8c57ef196e8d88fa45eb7acd7a3c9a9b39830de1f9c30ac19c2b97/e2e21da4ab8c57ef196e8d88fa45eb7acd7a3c9a9b39830de1f9c30ac19c2b97.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0119/e2e21da4ab8c57ef196e8d88fa45eb7acd7a3c9a9b39830de1f9c30ac19c2b97/e2e21da4ab8c57ef196e8d88fa45eb7acd7a3c9a9b39830de1f9c30ac19c2b97.apk"
             },
             {
                 "package_id": "com.nexudusspaces.tradespace",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0125/1292ab9eb0d1f3c4c3c08760fd4128f2ae6ab3a778cdcbd2e3873332722aba77/1292ab9eb0d1f3c4c3c08760fd4128f2ae6ab3a778cdcbd2e3873332722aba77.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0125/1292ab9eb0d1f3c4c3c08760fd4128f2ae6ab3a778cdcbd2e3873332722aba77/1292ab9eb0d1f3c4c3c08760fd4128f2ae6ab3a778cdcbd2e3873332722aba77.apk"
             },
             {
                 "package_id": "com.nexudusspaces.creativecubes",
                 "version_code": 320230905,
                 "version_name": "3.3.2",
-                "package_path": "BLUUID_APKS/0130/975a29839580854122956854214438e70e3c4db5b3575f3964d9e294cea670c0/975a29839580854122956854214438e70e3c4db5b3575f3964d9e294cea670c0.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0130/975a29839580854122956854214438e70e3c4db5b3575f3964d9e294cea670c0/975a29839580854122956854214438e70e3c4db5b3575f3964d9e294cea670c0.apk"
             },
             {
                 "package_id": "com.nexudusspaces.urbancollective",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0140/56488aec62e8c598461958fe5792a87a3802c9cd358035eb7767dc9bc7345265/56488aec62e8c598461958fe5792a87a3802c9cd358035eb7767dc9bc7345265.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0140/56488aec62e8c598461958fe5792a87a3802c9cd358035eb7767dc9bc7345265/56488aec62e8c598461958fe5792a87a3802c9cd358035eb7767dc9bc7345265.apk"
             },
             {
                 "package_id": "com.nexudusspaces.xchg",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0153/6aaa8e082e8b1daf30b4091f8a47899323a4282d82fc451586613360e7f33407/6aaa8e082e8b1daf30b4091f8a47899323a4282d82fc451586613360e7f33407.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0153/6aaa8e082e8b1daf30b4091f8a47899323a4282d82fc451586613360e7f33407/6aaa8e082e8b1daf30b4091f8a47899323a4282d82fc451586613360e7f33407.apk"
             },
             {
                 "package_id": "com.nexudusspaces.fcr",
                 "version_code": 320231114,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0157/375974fe13b3f79e22f0a67ff29c6364efbdbaaf0eeb0c6c37d13826c4221150/375974fe13b3f79e22f0a67ff29c6364efbdbaaf0eeb0c6c37d13826c4221150.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0157/375974fe13b3f79e22f0a67ff29c6364efbdbaaf0eeb0c6c37d13826c4221150/375974fe13b3f79e22f0a67ff29c6364efbdbaaf0eeb0c6c37d13826c4221150.apk"
             },
             {
                 "package_id": "com.nexudusspaces.staplesstudio",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0168/706d893b97c9fb9301be2e143a1a47543e3bad53daa9f4c79854056181affbea/706d893b97c9fb9301be2e143a1a47543e3bad53daa9f4c79854056181affbea.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0168/706d893b97c9fb9301be2e143a1a47543e3bad53daa9f4c79854056181affbea/706d893b97c9fb9301be2e143a1a47543e3bad53daa9f4c79854056181affbea.apk"
             },
             {
                 "package_id": "com.nexudusspaces.downtown",
                 "version_code": 320231215,
                 "version_name": "3.3.8",
-                "package_path": "BLUUID_APKS/0184/d15a37a2b80ccaebf862acf4272333e98b1eef9cebd144bba5c8dac60b366101/d15a37a2b80ccaebf862acf4272333e98b1eef9cebd144bba5c8dac60b366101.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0184/d15a37a2b80ccaebf862acf4272333e98b1eef9cebd144bba5c8dac60b366101/d15a37a2b80ccaebf862acf4272333e98b1eef9cebd144bba5c8dac60b366101.apk"
             },
             {
                 "package_id": "com.nexudusspaces.workcave",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0190/ae12b08dc08ebc5ac0a95cf7a08917ba5b6b47310d9eb47e602082f751108cfb/ae12b08dc08ebc5ac0a95cf7a08917ba5b6b47310d9eb47e602082f751108cfb.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0190/ae12b08dc08ebc5ac0a95cf7a08917ba5b6b47310d9eb47e602082f751108cfb/ae12b08dc08ebc5ac0a95cf7a08917ba5b6b47310d9eb47e602082f751108cfb.apk"
             },
             {
                 "package_id": "com.nexudusspaces.grafter",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0192/584558f3ca096e7ed5afeb1cb1516a97a164b2edf752aff1aa3154733519da4e/584558f3ca096e7ed5afeb1cb1516a97a164b2edf752aff1aa3154733519da4e.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0192/584558f3ca096e7ed5afeb1cb1516a97a164b2edf752aff1aa3154733519da4e/584558f3ca096e7ed5afeb1cb1516a97a164b2edf752aff1aa3154733519da4e.apk"
             },
             {
                 "package_id": "com.nexudusspaces.loom",
                 "version_code": 320230925,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0196/b4888befe29afb2fa2781d306fef56df3d1ba280459a66eee1f01ef4477e912c/b4888befe29afb2fa2781d306fef56df3d1ba280459a66eee1f01ef4477e912c.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0196/b4888befe29afb2fa2781d306fef56df3d1ba280459a66eee1f01ef4477e912c/b4888befe29afb2fa2781d306fef56df3d1ba280459a66eee1f01ef4477e912c.apk"
             },
             {
                 "package_id": "com.nexudusspaces.humlegarden",
                 "version_code": 320231201,
                 "version_name": "3.3.6",
-                "package_path": "BLUUID_APKS/0198/1fffdeeb0bfa5ef4f74d3566fb5a5955a50bd4c9017882a5d0f534ad06993c87/1fffdeeb0bfa5ef4f74d3566fb5a5955a50bd4c9017882a5d0f534ad06993c87.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0198/1fffdeeb0bfa5ef4f74d3566fb5a5955a50bd4c9017882a5d0f534ad06993c87/1fffdeeb0bfa5ef4f74d3566fb5a5955a50bd4c9017882a5d0f534ad06993c87.apk"
             },
             {
                 "package_id": "com.nexudusspaces.orbiz",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0208/f15d602f268ab7c6467478a39cea6c74e3ad22342b1c0a8e025c4660e85db83d/f15d602f268ab7c6467478a39cea6c74e3ad22342b1c0a8e025c4660e85db83d.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0208/f15d602f268ab7c6467478a39cea6c74e3ad22342b1c0a8e025c4660e85db83d/f15d602f268ab7c6467478a39cea6c74e3ad22342b1c0a8e025c4660e85db83d.apk"
             },
             {
                 "package_id": "com.nexudusspaces.cow",
                 "version_code": 320231116,
                 "version_name": "3.3.5",
-                "package_path": "BLUUID_APKS/0221/365a76f3e0b7e13b2351202a081117a322c1c4610f5360bf0982daad372fd211/365a76f3e0b7e13b2351202a081117a322c1c4610f5360bf0982daad372fd211.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0221/365a76f3e0b7e13b2351202a081117a322c1c4610f5360bf0982daad372fd211/365a76f3e0b7e13b2351202a081117a322c1c4610f5360bf0982daad372fd211.apk"
             },
             {
                 "package_id": "com.nexudusspaces.patchwork",
                 "version_code": 320230217,
                 "version_name": "3.2.12",
-                "package_path": "BLUUID_APKS/0227/55e3db5a8b9e02c694d38044a4c0f5c0e3d8774e0c7d9ec366c14958d6ee1963/55e3db5a8b9e02c694d38044a4c0f5c0e3d8774e0c7d9ec366c14958d6ee1963.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0227/55e3db5a8b9e02c694d38044a4c0f5c0e3d8774e0c7d9ec366c14958d6ee1963/55e3db5a8b9e02c694d38044a4c0f5c0e3d8774e0c7d9ec366c14958d6ee1963.apk"
             },
             {
                 "package_id": "com.nexudusspaces.great2work",
                 "version_code": 320230929,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0256/63c9ba0b7472d01e29f6b1b6cbeebbc59b4e04b017e991c0ea1ab5b9c6428722/63c9ba0b7472d01e29f6b1b6cbeebbc59b4e04b017e991c0ea1ab5b9c6428722.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0256/63c9ba0b7472d01e29f6b1b6cbeebbc59b4e04b017e991c0ea1ab5b9c6428722/63c9ba0b7472d01e29f6b1b6cbeebbc59b4e04b017e991c0ea1ab5b9c6428722.apk"
             },
             {
                 "package_id": "com.nexudusspaces.hqhope",
                 "version_code": 320230926,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0273/5beeb43bb57035e358152652d84c789a06f3c8429043a77836fb042c0cc6e8a2/5beeb43bb57035e358152652d84c789a06f3c8429043a77836fb042c0cc6e8a2.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0273/5beeb43bb57035e358152652d84c789a06f3c8429043a77836fb042c0cc6e8a2/5beeb43bb57035e358152652d84c789a06f3c8429043a77836fb042c0cc6e8a2.apk"
             },
             {
                 "package_id": "com.nexudusspaces.springplace",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0296/c87c1119d3fffd5c02326b18e484f7d4a9ec88e9f92e37b49964ff48baa1f156/c87c1119d3fffd5c02326b18e484f7d4a9ec88e9f92e37b49964ff48baa1f156.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0296/c87c1119d3fffd5c02326b18e484f7d4a9ec88e9f92e37b49964ff48baa1f156/c87c1119d3fffd5c02326b18e484f7d4a9ec88e9f92e37b49964ff48baa1f156.apk"
             },
             {
                 "package_id": "com.nexudusspaces.carspace",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0300/3fd8231de7d6ee09df9b459e6c415e9d76846593f471ef44ec2a559ee102b9f6/3fd8231de7d6ee09df9b459e6c415e9d76846593f471ef44ec2a559ee102b9f6.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0300/3fd8231de7d6ee09df9b459e6c415e9d76846593f471ef44ec2a559ee102b9f6/3fd8231de7d6ee09df9b459e6c415e9d76846593f471ef44ec2a559ee102b9f6.apk"
             },
             {
                 "package_id": "com.nexudusspaces.freedomworks",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0301/d75a42e4c2ad3ed0c80ccf14603d46c0e1c1d84cf965034d793501c04143e600/d75a42e4c2ad3ed0c80ccf14603d46c0e1c1d84cf965034d793501c04143e600.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0301/d75a42e4c2ad3ed0c80ccf14603d46c0e1c1d84cf965034d793501c04143e600/d75a42e4c2ad3ed0c80ccf14603d46c0e1c1d84cf965034d793501c04143e600.apk"
             },
             {
                 "package_id": "com.nexudusspaces.huna",
                 "version_code": 320230817,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0319/877ed35271711156a4491dcabbf12872d883948cd9ec13750ad5ed41da41d017/877ed35271711156a4491dcabbf12872d883948cd9ec13750ad5ed41da41d017.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0319/877ed35271711156a4491dcabbf12872d883948cd9ec13750ad5ed41da41d017/877ed35271711156a4491dcabbf12872d883948cd9ec13750ad5ed41da41d017.apk"
             },
             {
                 "package_id": "com.nexudusspaces.officewerft",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0329/755878a754604df039275d9662a6d15d2dc81f1e9590147b188a1166014950ad/755878a754604df039275d9662a6d15d2dc81f1e9590147b188a1166014950ad.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0329/755878a754604df039275d9662a6d15d2dc81f1e9590147b188a1166014950ad/755878a754604df039275d9662a6d15d2dc81f1e9590147b188a1166014950ad.apk"
             },
             {
                 "package_id": "com.nexudusspaces.point",
                 "version_code": 320221025,
                 "version_name": "3.2.2",
-                "package_path": "BLUUID_APKS/0336/4b04e3c62276f48bdfc9cbd3e27e03a39de44dfc3e5bbc785b2f32eb5ef54763/4b04e3c62276f48bdfc9cbd3e27e03a39de44dfc3e5bbc785b2f32eb5ef54763.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0336/4b04e3c62276f48bdfc9cbd3e27e03a39de44dfc3e5bbc785b2f32eb5ef54763/4b04e3c62276f48bdfc9cbd3e27e03a39de44dfc3e5bbc785b2f32eb5ef54763.apk"
             },
             {
                 "package_id": "com.nexudusspaces.soundunion",
                 "version_code": 320230928,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0376/7e156b43b4ecffade43e2101d32b4d4f8332d8d7b7b398f422967e7f522c81a9/7e156b43b4ecffade43e2101d32b4d4f8332d8d7b7b398f422967e7f522c81a9.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0376/7e156b43b4ecffade43e2101d32b4d4f8332d8d7b7b398f422967e7f522c81a9/7e156b43b4ecffade43e2101d32b4d4f8332d8d7b7b398f422967e7f522c81a9.apk"
             },
             {
                 "package_id": "com.nexudusspaces.ncgdigital",
                 "version_code": 320230907,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0376/b08ee50a20e798570565e1380a17a9f89f5cacb4c13f7fcad74525964171e5e0/b08ee50a20e798570565e1380a17a9f89f5cacb4c13f7fcad74525964171e5e0.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0376/b08ee50a20e798570565e1380a17a9f89f5cacb4c13f7fcad74525964171e5e0/b08ee50a20e798570565e1380a17a9f89f5cacb4c13f7fcad74525964171e5e0.apk"
             },
             {
                 "package_id": "com.nexudusspaces.innovationcity",
                 "version_code": 320230920,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0381/0c1507571cdc8756929f9e7e6ac09505af330051a3b918448bd02f971fa462ad/0c1507571cdc8756929f9e7e6ac09505af330051a3b918448bd02f971fa462ad.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0381/0c1507571cdc8756929f9e7e6ac09505af330051a3b918448bd02f971fa462ad/0c1507571cdc8756929f9e7e6ac09505af330051a3b918448bd02f971fa462ad.apk"
             },
             {
                 "package_id": "com.nexudusspaces.emspaced",
                 "version_code": 320230919,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0390/3b484e9a375f64fa2633178cf3db02062bf66aa720d94744faa8a94d043be97e/3b484e9a375f64fa2633178cf3db02062bf66aa720d94744faa8a94d043be97e.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0390/3b484e9a375f64fa2633178cf3db02062bf66aa720d94744faa8a94d043be97e/3b484e9a375f64fa2633178cf3db02062bf66aa720d94744faa8a94d043be97e.apk"
             },
             {
                 "package_id": "com.nexudusspaces.loloft",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0390/5f72d67c027bc7c6d6c9ccff44f91dda75223c3efe991456bd6447d915380227/5f72d67c027bc7c6d6c9ccff44f91dda75223c3efe991456bd6447d915380227.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0390/5f72d67c027bc7c6d6c9ccff44f91dda75223c3efe991456bd6447d915380227/5f72d67c027bc7c6d6c9ccff44f91dda75223c3efe991456bd6447d915380227.apk"
             },
             {
                 "package_id": "com.nexudusspaces.workspaceatlantic",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0416/7a481926a78a49a4d2d250e0a05f169d8b135ccdf158a9e93328150019432771/7a481926a78a49a4d2d250e0a05f169d8b135ccdf158a9e93328150019432771.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0416/7a481926a78a49a4d2d250e0a05f169d8b135ccdf158a9e93328150019432771/7a481926a78a49a4d2d250e0a05f169d8b135ccdf158a9e93328150019432771.apk"
             },
             {
                 "package_id": "com.nexudusspaces.werqwise",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0422/a3892f6bc316f6ea8ddf2fa90037e8ad0882b15fe59cd62b055fe4ccdcf112b4/a3892f6bc316f6ea8ddf2fa90037e8ad0882b15fe59cd62b055fe4ccdcf112b4.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0422/a3892f6bc316f6ea8ddf2fa90037e8ad0882b15fe59cd62b055fe4ccdcf112b4/a3892f6bc316f6ea8ddf2fa90037e8ad0882b15fe59cd62b055fe4ccdcf112b4.apk"
             },
             {
                 "package_id": "com.nexudusspaces.journey",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0425/5db664924c09ab94dfcd4ca5fcd125098ce79f4fb89f651ae655997191dd931d/5db664924c09ab94dfcd4ca5fcd125098ce79f4fb89f651ae655997191dd931d.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0425/5db664924c09ab94dfcd4ca5fcd125098ce79f4fb89f651ae655997191dd931d/5db664924c09ab94dfcd4ca5fcd125098ce79f4fb89f651ae655997191dd931d.apk"
             },
             {
                 "package_id": "com.nexudusspaces.patch",
                 "version_code": 320230907,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0442/e548dd1967eecd5b9e3e569ee1f772c73161b33da34b40ff38c5482dc85c8c02/e548dd1967eecd5b9e3e569ee1f772c73161b33da34b40ff38c5482dc85c8c02.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0442/e548dd1967eecd5b9e3e569ee1f772c73161b33da34b40ff38c5482dc85c8c02/e548dd1967eecd5b9e3e569ee1f772c73161b33da34b40ff38c5482dc85c8c02.apk"
             },
             {
                 "package_id": "com.nexudusspaces.unity",
                 "version_code": 320221116,
                 "version_name": "3.2.7",
-                "package_path": "BLUUID_APKS/0451/11f8328aabfdf8e56d6cd5c8cd0a9b18ed8b3fc9e24fc7894d7168faf3399ebd/11f8328aabfdf8e56d6cd5c8cd0a9b18ed8b3fc9e24fc7894d7168faf3399ebd.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0451/11f8328aabfdf8e56d6cd5c8cd0a9b18ed8b3fc9e24fc7894d7168faf3399ebd/11f8328aabfdf8e56d6cd5c8cd0a9b18ed8b3fc9e24fc7894d7168faf3399ebd.apk"
             },
             {
                 "package_id": "com.nexudusspaces.theedgehub",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0453/4fd7d5e9b2a42dfdfb7dede8c5f619756125693c917c5197f11d93585f3b5b61/4fd7d5e9b2a42dfdfb7dede8c5f619756125693c917c5197f11d93585f3b5b61.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0453/4fd7d5e9b2a42dfdfb7dede8c5f619756125693c917c5197f11d93585f3b5b61/4fd7d5e9b2a42dfdfb7dede8c5f619756125693c917c5197f11d93585f3b5b61.apk"
             },
             {
                 "package_id": "com.nexudusspaces.heirloom",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0458/a9b692ccf390824fc3cb9e1579ac0dc6491e7e0f8f92462bc4d4f72045092a3e/a9b692ccf390824fc3cb9e1579ac0dc6491e7e0f8f92462bc4d4f72045092a3e.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0458/a9b692ccf390824fc3cb9e1579ac0dc6491e7e0f8f92462bc4d4f72045092a3e/a9b692ccf390824fc3cb9e1579ac0dc6491e7e0f8f92462bc4d4f72045092a3e.apk"
             },
             {
                 "package_id": "com.nexudusspaces.missionworks",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0463/a8e1f3f617fe9880648bce816e029cdbc8e0c4508935ee811db04afb45449707/a8e1f3f617fe9880648bce816e029cdbc8e0c4508935ee811db04afb45449707.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0463/a8e1f3f617fe9880648bce816e029cdbc8e0c4508935ee811db04afb45449707/a8e1f3f617fe9880648bce816e029cdbc8e0c4508935ee811db04afb45449707.apk"
             },
             {
                 "package_id": "com.nexudusspaces.cecil",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0481/d04f132d59b387def44babdb722a96e1505d97c6a3418d466361252ecbf98105/d04f132d59b387def44babdb722a96e1505d97c6a3418d466361252ecbf98105.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0481/d04f132d59b387def44babdb722a96e1505d97c6a3418d466361252ecbf98105/d04f132d59b387def44babdb722a96e1505d97c6a3418d466361252ecbf98105.apk"
             },
             {
                 "package_id": "com.nexudusspaces.mhp",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0483/8976a3911a0a5e500f7dada65f78f8265f53da891015982c7f5c14ae8a8a6ad5/8976a3911a0a5e500f7dada65f78f8265f53da891015982c7f5c14ae8a8a6ad5.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0483/8976a3911a0a5e500f7dada65f78f8265f53da891015982c7f5c14ae8a8a6ad5/8976a3911a0a5e500f7dada65f78f8265f53da891015982c7f5c14ae8a8a6ad5.apk"
             },
             {
                 "package_id": "com.nexudusspaces.framework",
                 "version_code": 320231115,
                 "version_name": "3.3.5",
-                "package_path": "BLUUID_APKS/0488/f0503e3c58852460e1f708e4e417406c1d45bbcd2508065b17bb413b2fc8633a/f0503e3c58852460e1f708e4e417406c1d45bbcd2508065b17bb413b2fc8633a.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0488/f0503e3c58852460e1f708e4e417406c1d45bbcd2508065b17bb413b2fc8633a/f0503e3c58852460e1f708e4e417406c1d45bbcd2508065b17bb413b2fc8633a.apk"
             },
             {
                 "package_id": "com.nexudusspaces.thirtysixdegreesnorth",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0496/5b8dcd7dd3389b926f12c49c56e679e62dbf92b064d013496d81bfccf788880a/5b8dcd7dd3389b926f12c49c56e679e62dbf92b064d013496d81bfccf788880a.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0496/5b8dcd7dd3389b926f12c49c56e679e62dbf92b064d013496d81bfccf788880a/5b8dcd7dd3389b926f12c49c56e679e62dbf92b064d013496d81bfccf788880a.apk"
             },
             {
                 "package_id": "com.nexudusspaces.vanderbilt",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0497/8de3509722e714a5af16a9f86285e7756839e3c3576a7f451070b9f2dba597b6/8de3509722e714a5af16a9f86285e7756839e3c3576a7f451070b9f2dba597b6.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0497/8de3509722e714a5af16a9f86285e7756839e3c3576a7f451070b9f2dba597b6/8de3509722e714a5af16a9f86285e7756839e3c3576a7f451070b9f2dba597b6.apk"
             },
             {
                 "package_id": "com.nexudusspaces.thecommerceclubwichita",
                 "version_code": 320231102,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0505/db793c1e368352ae616e313d886d9717bafafdb709b591c3e84a2e1c0f4d9794/db793c1e368352ae616e313d886d9717bafafdb709b591c3e84a2e1c0f4d9794.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0505/db793c1e368352ae616e313d886d9717bafafdb709b591c3e84a2e1c0f4d9794/db793c1e368352ae616e313d886d9717bafafdb709b591c3e84a2e1c0f4d9794.apk"
             },
             {
                 "package_id": "com.nexudusspaces.venturexuk",
                 "version_code": 320221115,
                 "version_name": "3.2.7",
-                "package_path": "BLUUID_APKS/0515/19705b934014e33c5f45fd632f4296918390ac2887f4dd0e55515f7f978e3e4e/19705b934014e33c5f45fd632f4296918390ac2887f4dd0e55515f7f978e3e4e.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0515/19705b934014e33c5f45fd632f4296918390ac2887f4dd0e55515f7f978e3e4e/19705b934014e33c5f45fd632f4296918390ac2887f4dd0e55515f7f978e3e4e.apk"
             },
             {
                 "package_id": "com.nexudusspaces.thebureau",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0517/ac93eb9ea330f74e46c5a98c9d1224eb5e5c14599d934ef7eb2c9e3980ce35ab/ac93eb9ea330f74e46c5a98c9d1224eb5e5c14599d934ef7eb2c9e3980ce35ab.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0517/ac93eb9ea330f74e46c5a98c9d1224eb5e5c14599d934ef7eb2c9e3980ce35ab/ac93eb9ea330f74e46c5a98c9d1224eb5e5c14599d934ef7eb2c9e3980ce35ab.apk"
             },
             {
                 "package_id": "com.nexudusspaces.ernestready",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0518/930f3a2cbf57d352c0c57d7508f00051946c845bdf0ccab76c939a429eab51e9/930f3a2cbf57d352c0c57d7508f00051946c845bdf0ccab76c939a429eab51e9.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0518/930f3a2cbf57d352c0c57d7508f00051946c845bdf0ccab76c939a429eab51e9/930f3a2cbf57d352c0c57d7508f00051946c845bdf0ccab76c939a429eab51e9.apk"
             },
             {
                 "package_id": "com.nexudusspaces.work2gether",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0541/7ca46adcf9c2c8a539e2f4f295f997d726b717ec479d020db9950ab42ae12a72/7ca46adcf9c2c8a539e2f4f295f997d726b717ec479d020db9950ab42ae12a72.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0541/7ca46adcf9c2c8a539e2f4f295f997d726b717ec479d020db9950ab42ae12a72/7ca46adcf9c2c8a539e2f4f295f997d726b717ec479d020db9950ab42ae12a72.apk"
             },
             {
                 "package_id": "com.nexudusspaces.aestima",
                 "version_code": 320220928,
                 "version_name": "3.2.2",
-                "package_path": "BLUUID_APKS/0546/06456ea50467696079f4d8aa3ea22545709992b57a6d6ea41b7b4720fab2dca6/06456ea50467696079f4d8aa3ea22545709992b57a6d6ea41b7b4720fab2dca6.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0546/06456ea50467696079f4d8aa3ea22545709992b57a6d6ea41b7b4720fab2dca6/06456ea50467696079f4d8aa3ea22545709992b57a6d6ea41b7b4720fab2dca6.apk"
             },
             {
                 "package_id": "com.nexudusspaces.dropgym",
                 "version_code": 320240110,
                 "version_name": "3.3.8",
-                "package_path": "BLUUID_APKS/0550/c38be21bb8bdbc820fd69205278359a8d1e78cd3a7e40605cdd644be13ee5087/c38be21bb8bdbc820fd69205278359a8d1e78cd3a7e40605cdd644be13ee5087.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0550/c38be21bb8bdbc820fd69205278359a8d1e78cd3a7e40605cdd644be13ee5087/c38be21bb8bdbc820fd69205278359a8d1e78cd3a7e40605cdd644be13ee5087.apk"
             },
             {
                 "package_id": "com.nexudusspaces.innovationcampus",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0558/8f8bd17d5011cc72eb714f69240a0b0e70eae3b00a3e4d47314bc83dccae50aa/8f8bd17d5011cc72eb714f69240a0b0e70eae3b00a3e4d47314bc83dccae50aa.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0558/8f8bd17d5011cc72eb714f69240a0b0e70eae3b00a3e4d47314bc83dccae50aa/8f8bd17d5011cc72eb714f69240a0b0e70eae3b00a3e4d47314bc83dccae50aa.apk"
             },
             {
                 "package_id": "com.nexudusspaces.thecompoundgallery",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0574/3a26d26bfaeddf2e4344bad7221f320713a82b02edd0525a3ea2d0545e36189e/3a26d26bfaeddf2e4344bad7221f320713a82b02edd0525a3ea2d0545e36189e.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0574/3a26d26bfaeddf2e4344bad7221f320713a82b02edd0525a3ea2d0545e36189e/3a26d26bfaeddf2e4344bad7221f320713a82b02edd0525a3ea2d0545e36189e.apk"
             },
             {
                 "package_id": "com.nexudusspaces.nomadom",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0585/bf57483fa41f7ad82269997975de77a84d85c95d424de53e058781c4bab73a5d/bf57483fa41f7ad82269997975de77a84d85c95d424de53e058781c4bab73a5d.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0585/bf57483fa41f7ad82269997975de77a84d85c95d424de53e058781c4bab73a5d/bf57483fa41f7ad82269997975de77a84d85c95d424de53e058781c4bab73a5d.apk"
             },
             {
                 "package_id": "com.nexudusspaces.coinagehouse",
                 "version_code": 320231013,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0594/5f1da5aea5083c3981c93a2136b83535529b525e5b2df8112cf1bc4cd1672f8b/5f1da5aea5083c3981c93a2136b83535529b525e5b2df8112cf1bc4cd1672f8b.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0594/5f1da5aea5083c3981c93a2136b83535529b525e5b2df8112cf1bc4cd1672f8b/5f1da5aea5083c3981c93a2136b83535529b525e5b2df8112cf1bc4cd1672f8b.apk"
             },
             {
                 "package_id": "com.nexudusspaces.maekfriends",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0619/eac9f1377a03e4efd33dc63e3ae011124796bb2d8f41fee0ca692aa3b413dbe6/eac9f1377a03e4efd33dc63e3ae011124796bb2d8f41fee0ca692aa3b413dbe6.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0619/eac9f1377a03e4efd33dc63e3ae011124796bb2d8f41fee0ca692aa3b413dbe6/eac9f1377a03e4efd33dc63e3ae011124796bb2d8f41fee0ca692aa3b413dbe6.apk"
             },
             {
                 "package_id": "com.nexudusspaces.thestudios",
                 "version_code": 320230516,
                 "version_name": "3.2.18",
-                "package_path": "BLUUID_APKS/0619/ee8f9fe8cfcf1fb4c647b937438aeab975352a6f95a610f634ad707ab7769ece/ee8f9fe8cfcf1fb4c647b937438aeab975352a6f95a610f634ad707ab7769ece.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0619/ee8f9fe8cfcf1fb4c647b937438aeab975352a6f95a610f634ad707ab7769ece/ee8f9fe8cfcf1fb4c647b937438aeab975352a6f95a610f634ad707ab7769ece.apk"
             },
             {
                 "package_id": "com.nexudusspaces.scope",
                 "version_code": 320231213,
                 "version_name": "3.3.8",
-                "package_path": "BLUUID_APKS/0631/4c3693ca6dbe617d9d8caf8015f8d78b2ae71127802dfac46a76660bdea95c2c/4c3693ca6dbe617d9d8caf8015f8d78b2ae71127802dfac46a76660bdea95c2c.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0631/4c3693ca6dbe617d9d8caf8015f8d78b2ae71127802dfac46a76660bdea95c2c/4c3693ca6dbe617d9d8caf8015f8d78b2ae71127802dfac46a76660bdea95c2c.apk"
             },
             {
                 "package_id": "com.nexudusspaces.workcollective",
                 "version_code": 320231214,
                 "version_name": "3.3.8",
-                "package_path": "BLUUID_APKS/0632/313564373505d8020dd5f0d0401bf75332851fe8bb6539c30a2353be4220faba/313564373505d8020dd5f0d0401bf75332851fe8bb6539c30a2353be4220faba.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0632/313564373505d8020dd5f0d0401bf75332851fe8bb6539c30a2353be4220faba/313564373505d8020dd5f0d0401bf75332851fe8bb6539c30a2353be4220faba.apk"
             },
             {
                 "package_id": "com.nexudusspaces.shoreditchexchange",
                 "version_code": 320231215,
                 "version_name": "3.3.8",
-                "package_path": "BLUUID_APKS/0632/aa2b4c3bc83487798032c30d188711b6a0a23ac6fd354d99c9b1dde39bd872df/aa2b4c3bc83487798032c30d188711b6a0a23ac6fd354d99c9b1dde39bd872df.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0632/aa2b4c3bc83487798032c30d188711b6a0a23ac6fd354d99c9b1dde39bd872df/aa2b4c3bc83487798032c30d188711b6a0a23ac6fd354d99c9b1dde39bd872df.apk"
             },
             {
                 "package_id": "com.nexudusspaces.kingstreetstudios",
                 "version_code": 320231031,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0652/15e87ed7a0a32675fd3143de86ec1ed492fa22063d00627722e7655caecd381d/15e87ed7a0a32675fd3143de86ec1ed492fa22063d00627722e7655caecd381d.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0652/15e87ed7a0a32675fd3143de86ec1ed492fa22063d00627722e7655caecd381d/15e87ed7a0a32675fd3143de86ec1ed492fa22063d00627722e7655caecd381d.apk"
             },
             {
                 "package_id": "com.nexudusspaces.swivl",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0655/67cf622b21c0ba2e40db4c5ddb38fde4e3a8808510f99327a52371c66c7e8ccc/67cf622b21c0ba2e40db4c5ddb38fde4e3a8808510f99327a52371c66c7e8ccc.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0655/67cf622b21c0ba2e40db4c5ddb38fde4e3a8808510f99327a52371c66c7e8ccc/67cf622b21c0ba2e40db4c5ddb38fde4e3a8808510f99327a52371c66c7e8ccc.apk"
             },
             {
                 "package_id": "com.nexudusspaces.youroffice",
                 "version_code": 320231220,
                 "version_name": "3.3.8",
-                "package_path": "BLUUID_APKS/0657/3165c6d964f2718b2404119f8061110cfd9d99c07415ad9e6c165d3f5ae78df3/3165c6d964f2718b2404119f8061110cfd9d99c07415ad9e6c165d3f5ae78df3.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0657/3165c6d964f2718b2404119f8061110cfd9d99c07415ad9e6c165d3f5ae78df3/3165c6d964f2718b2404119f8061110cfd9d99c07415ad9e6c165d3f5ae78df3.apk"
             },
             {
                 "package_id": "com.nexudusspaces.myhost",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0666/51f7614e5a9afdabb38ea7c1f098e5be530e87479b7bfd5e60eda3add8dce1b5/51f7614e5a9afdabb38ea7c1f098e5be530e87479b7bfd5e60eda3add8dce1b5.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0666/51f7614e5a9afdabb38ea7c1f098e5be530e87479b7bfd5e60eda3add8dce1b5/51f7614e5a9afdabb38ea7c1f098e5be530e87479b7bfd5e60eda3add8dce1b5.apk"
             },
             {
                 "package_id": "com.nexudusspaces.urbanhublgd",
                 "version_code": 320231117,
                 "version_name": "3.3.5",
-                "package_path": "BLUUID_APKS/0669/c4032ebb74641748e0fbf8d9386250cf42e4dff311cda89dc6d6b652d94858c9/c4032ebb74641748e0fbf8d9386250cf42e4dff311cda89dc6d6b652d94858c9.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0669/c4032ebb74641748e0fbf8d9386250cf42e4dff311cda89dc6d6b652d94858c9/c4032ebb74641748e0fbf8d9386250cf42e4dff311cda89dc6d6b652d94858c9.apk"
             },
             {
                 "package_id": "com.nexudusspaces.westfieldworks",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0676/0b997af7d4db3b3297859ef0f29b4cac702f82114b6d7777be00b9da6fb4ff19/0b997af7d4db3b3297859ef0f29b4cac702f82114b6d7777be00b9da6fb4ff19.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0676/0b997af7d4db3b3297859ef0f29b4cac702f82114b6d7777be00b9da6fb4ff19/0b997af7d4db3b3297859ef0f29b4cac702f82114b6d7777be00b9da6fb4ff19.apk"
             },
             {
                 "package_id": "com.nexudusspaces.nbcconnect",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0681/2e498308f4ad15dede7e658c6748f5ea54f386a9c40bf675466027b0db61c68f/2e498308f4ad15dede7e658c6748f5ea54f386a9c40bf675466027b0db61c68f.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0681/2e498308f4ad15dede7e658c6748f5ea54f386a9c40bf675466027b0db61c68f/2e498308f4ad15dede7e658c6748f5ea54f386a9c40bf675466027b0db61c68f.apk"
             },
             {
                 "package_id": "com.nexudusspaces.psquared",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0686/65e11503fe4e3ab19fb2876d2e288a5f285a58dec6c923d5375f2943e3bc1204/65e11503fe4e3ab19fb2876d2e288a5f285a58dec6c923d5375f2943e3bc1204.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0686/65e11503fe4e3ab19fb2876d2e288a5f285a58dec6c923d5375f2943e3bc1204/65e11503fe4e3ab19fb2876d2e288a5f285a58dec6c923d5375f2943e3bc1204.apk"
             },
             {
                 "package_id": "com.nexudusspaces.jilani",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0696/bff309cc54f349be8099be33cc391c433ccf805a90377bca8bc320f0abb56bb4/bff309cc54f349be8099be33cc391c433ccf805a90377bca8bc320f0abb56bb4.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0696/bff309cc54f349be8099be33cc391c433ccf805a90377bca8bc320f0abb56bb4/bff309cc54f349be8099be33cc391c433ccf805a90377bca8bc320f0abb56bb4.apk"
             },
             {
                 "package_id": "com.nexudusspaces.aster",
                 "version_code": 320230202,
                 "version_name": "3.2.9",
-                "package_path": "BLUUID_APKS/0696/cac21ab053362478320e8ba7bee2ac91075f802470af0eb0fbd2ad2c97691aea/cac21ab053362478320e8ba7bee2ac91075f802470af0eb0fbd2ad2c97691aea.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0696/cac21ab053362478320e8ba7bee2ac91075f802470af0eb0fbd2ad2c97691aea/cac21ab053362478320e8ba7bee2ac91075f802470af0eb0fbd2ad2c97691aea.apk"
             },
             {
                 "package_id": "com.nexudusspaces.novazbrojovka",
                 "version_code": 320231220,
                 "version_name": "3.3.8",
-                "package_path": "BLUUID_APKS/0701/46880cd4662e90e909ed87a5d9e9969ed839182c1eabb1e3da74f2668ae1a44c/46880cd4662e90e909ed87a5d9e9969ed839182c1eabb1e3da74f2668ae1a44c.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0701/46880cd4662e90e909ed87a5d9e9969ed839182c1eabb1e3da74f2668ae1a44c/46880cd4662e90e909ed87a5d9e9969ed839182c1eabb1e3da74f2668ae1a44c.apk"
             },
             {
                 "package_id": "com.nexudusspaces.mrgreen",
                 "version_code": 320240112,
                 "version_name": "3.3.8",
-                "package_path": "BLUUID_APKS/0702/e222998cbe09817c1e79e2a32ff97c9248f3cbf47d482a7d3e9c7b89a834a9fc/e222998cbe09817c1e79e2a32ff97c9248f3cbf47d482a7d3e9c7b89a834a9fc.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0702/e222998cbe09817c1e79e2a32ff97c9248f3cbf47d482a7d3e9c7b89a834a9fc/e222998cbe09817c1e79e2a32ff97c9248f3cbf47d482a7d3e9c7b89a834a9fc.apk"
             },
             {
                 "package_id": "com.nexudusspaces.youhq",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0716/4f820c1c5439fd46a0eaf6b0abeb4c6a8ad5dae87de194e3e4e804331682a34b/4f820c1c5439fd46a0eaf6b0abeb4c6a8ad5dae87de194e3e4e804331682a34b.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0716/4f820c1c5439fd46a0eaf6b0abeb4c6a8ad5dae87de194e3e4e804331682a34b/4f820c1c5439fd46a0eaf6b0abeb4c6a8ad5dae87de194e3e4e804331682a34b.apk"
             },
             {
                 "package_id": "com.nexudusspaces.successspace",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0745/887c74ab4dc74709b3b785326b704708a3155a8dd566fe8458a7a5691d2dc253/887c74ab4dc74709b3b785326b704708a3155a8dd566fe8458a7a5691d2dc253.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0745/887c74ab4dc74709b3b785326b704708a3155a8dd566fe8458a7a5691d2dc253/887c74ab4dc74709b3b785326b704708a3155a8dd566fe8458a7a5691d2dc253.apk"
             },
             {
                 "package_id": "com.nexudusspaces.wayco",
                 "version_code": 320230608,
                 "version_name": "3.2.21",
-                "package_path": "BLUUID_APKS/0746/3482df364bcfdb370f0571bebf6a65b863030a03e596895360e4e3d5b1179504/3482df364bcfdb370f0571bebf6a65b863030a03e596895360e4e3d5b1179504.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0746/3482df364bcfdb370f0571bebf6a65b863030a03e596895360e4e3d5b1179504/3482df364bcfdb370f0571bebf6a65b863030a03e596895360e4e3d5b1179504.apk"
             },
             {
                 "package_id": "com.nexudusspaces.workco",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0751/0d644feed326fc80191ccc5ffa09feeb21ee06845b261fd642ef63a7d9b06fc9/0d644feed326fc80191ccc5ffa09feeb21ee06845b261fd642ef63a7d9b06fc9.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0751/0d644feed326fc80191ccc5ffa09feeb21ee06845b261fd642ef63a7d9b06fc9/0d644feed326fc80191ccc5ffa09feeb21ee06845b261fd642ef63a7d9b06fc9.apk"
             },
             {
                 "package_id": "com.nexudusspaces.bahnhof",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0751/29669949f0664d555d65fa5f06400f89c7f812fd534895d0e33280683c106118/29669949f0664d555d65fa5f06400f89c7f812fd534895d0e33280683c106118.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0751/29669949f0664d555d65fa5f06400f89c7f812fd534895d0e33280683c106118/29669949f0664d555d65fa5f06400f89c7f812fd534895d0e33280683c106118.apk"
             },
             {
                 "package_id": "com.nexudusspaces.bayspace",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0753/bde5b154cb3d64147f0594255e48ffbc4db862a93e23625e813a2edabb7da3ca/bde5b154cb3d64147f0594255e48ffbc4db862a93e23625e813a2edabb7da3ca.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0753/bde5b154cb3d64147f0594255e48ffbc4db862a93e23625e813a2edabb7da3ca/bde5b154cb3d64147f0594255e48ffbc4db862a93e23625e813a2edabb7da3ca.apk"
             },
             {
                 "package_id": "com.nexudusspaces.aticco",
                 "version_code": 320231013,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0756/0dd29520a717f9ad0525b451fe3978799b9fe3e369e606e90db798c64337ca53/0dd29520a717f9ad0525b451fe3978799b9fe3e369e606e90db798c64337ca53.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0756/0dd29520a717f9ad0525b451fe3978799b9fe3e369e606e90db798c64337ca53/0dd29520a717f9ad0525b451fe3978799b9fe3e369e606e90db798c64337ca53.apk"
             },
             {
                 "package_id": "com.nexudusspaces.fleksi",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0779/e067ef1bc6e11d451d8fd6aa54b13ac1607bcbceea19581d4d27ad9fd008ae6c/e067ef1bc6e11d451d8fd6aa54b13ac1607bcbceea19581d4d27ad9fd008ae6c.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0779/e067ef1bc6e11d451d8fd6aa54b13ac1607bcbceea19581d4d27ad9fd008ae6c/e067ef1bc6e11d451d8fd6aa54b13ac1607bcbceea19581d4d27ad9fd008ae6c.apk"
             },
             {
                 "package_id": "com.nexudusspaces.awl",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0782/0b2160bec7da27f36d9f8810d2a0f71b9cbfa514af666a81342f7c9da9ff218f/0b2160bec7da27f36d9f8810d2a0f71b9cbfa514af666a81342f7c9da9ff218f.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0782/0b2160bec7da27f36d9f8810d2a0f71b9cbfa514af666a81342f7c9da9ff218f/0b2160bec7da27f36d9f8810d2a0f71b9cbfa514af666a81342f7c9da9ff218f.apk"
             },
             {
                 "package_id": "com.nexudusspaces.workplay",
                 "version_code": 320231019,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0797/361407131c66e8ea3293113881199b5088ae2426c611b1343f1f5dba94746c7e/361407131c66e8ea3293113881199b5088ae2426c611b1343f1f5dba94746c7e.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0797/361407131c66e8ea3293113881199b5088ae2426c611b1343f1f5dba94746c7e/361407131c66e8ea3293113881199b5088ae2426c611b1343f1f5dba94746c7e.apk"
             },
             {
                 "package_id": "com.nexudusspaces",
                 "version_code": 320231212,
                 "version_name": "3.3.8",
-                "package_path": "BLUUID_APKS/0800/8e7edf3aa5e1d8bb608565dc7cdd7a668f653fe4010f3079c355601f8d00928f/8e7edf3aa5e1d8bb608565dc7cdd7a668f653fe4010f3079c355601f8d00928f.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0800/8e7edf3aa5e1d8bb608565dc7cdd7a668f653fe4010f3079c355601f8d00928f/8e7edf3aa5e1d8bb608565dc7cdd7a668f653fe4010f3079c355601f8d00928f.apk"
             },
             {
                 "package_id": "com.nexudusspaces.myo",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0806/cc2901f4f6810964a8c1b2ac77984f65ab00daf80198ed327f330f1e450939eb/cc2901f4f6810964a8c1b2ac77984f65ab00daf80198ed327f330f1e450939eb.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0806/cc2901f4f6810964a8c1b2ac77984f65ab00daf80198ed327f330f1e450939eb/cc2901f4f6810964a8c1b2ac77984f65ab00daf80198ed327f330f1e450939eb.apk"
             },
             {
                 "package_id": "com.nexudusspaces.flex",
                 "version_code": 320231115,
                 "version_name": "3.3.5",
-                "package_path": "BLUUID_APKS/0808/34bc1e42e1c8b7861b7d905d3d049965b9dbdc2ed8a732002bcbe33ce599c671/34bc1e42e1c8b7861b7d905d3d049965b9dbdc2ed8a732002bcbe33ce599c671.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0808/34bc1e42e1c8b7861b7d905d3d049965b9dbdc2ed8a732002bcbe33ce599c671/34bc1e42e1c8b7861b7d905d3d049965b9dbdc2ed8a732002bcbe33ce599c671.apk"
             },
             {
                 "package_id": "com.nexudusspaces.artisans",
                 "version_code": 320221116,
                 "version_name": "3.2.7",
-                "package_path": "BLUUID_APKS/0814/e9d15203ab494420c2004ae6a33c57766863c37baae93ffe4982114b37fb76ce/e9d15203ab494420c2004ae6a33c57766863c37baae93ffe4982114b37fb76ce.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0814/e9d15203ab494420c2004ae6a33c57766863c37baae93ffe4982114b37fb76ce/e9d15203ab494420c2004ae6a33c57766863c37baae93ffe4982114b37fb76ce.apk"
             },
             {
                 "package_id": "com.nexudusspaces.phoenix",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0822/8f23f38bf4ef6ff923a4dd44fdadf74db59037ef3cf997a6c1f040e046598910/8f23f38bf4ef6ff923a4dd44fdadf74db59037ef3cf997a6c1f040e046598910.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0822/8f23f38bf4ef6ff923a4dd44fdadf74db59037ef3cf997a6c1f040e046598910/8f23f38bf4ef6ff923a4dd44fdadf74db59037ef3cf997a6c1f040e046598910.apk"
             },
             {
                 "package_id": "com.nexudusspaces.tengrand",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0823/2519d23545b615a268dd0ba8bcecabd227b81c48800446968722dfaae37b47a5/2519d23545b615a268dd0ba8bcecabd227b81c48800446968722dfaae37b47a5.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0823/2519d23545b615a268dd0ba8bcecabd227b81c48800446968722dfaae37b47a5/2519d23545b615a268dd0ba8bcecabd227b81c48800446968722dfaae37b47a5.apk"
             },
             {
                 "package_id": "com.nexudusspaces.huckletree",
                 "version_code": 320231116,
                 "version_name": "3.3.5",
-                "package_path": "BLUUID_APKS/0836/771ef20972f974445da429359d112ae7d372ea6befcabfb59dfa8fa9136a9d47/771ef20972f974445da429359d112ae7d372ea6befcabfb59dfa8fa9136a9d47.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0836/771ef20972f974445da429359d112ae7d372ea6befcabfb59dfa8fa9136a9d47/771ef20972f974445da429359d112ae7d372ea6befcabfb59dfa8fa9136a9d47.apk"
             },
             {
                 "package_id": "com.nexudusspaces.epicenter",
                 "version_code": 320231220,
                 "version_name": "3.3.8",
-                "package_path": "BLUUID_APKS/0837/105e9d3d6f57d6dbe5ba941cb18da59e3b778b4785a01aabebd58133b52e5286/105e9d3d6f57d6dbe5ba941cb18da59e3b778b4785a01aabebd58133b52e5286.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0837/105e9d3d6f57d6dbe5ba941cb18da59e3b778b4785a01aabebd58133b52e5286/105e9d3d6f57d6dbe5ba941cb18da59e3b778b4785a01aabebd58133b52e5286.apk"
             },
             {
                 "package_id": "com.nexudusspaces.loginbusiness",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0863/ad7c10358e61fad631187e3034b1abca259bb0bd9a532bc6701c4d5cef3b01b5/ad7c10358e61fad631187e3034b1abca259bb0bd9a532bc6701c4d5cef3b01b5.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0863/ad7c10358e61fad631187e3034b1abca259bb0bd9a532bc6701c4d5cef3b01b5/ad7c10358e61fad631187e3034b1abca259bb0bd9a532bc6701c4d5cef3b01b5.apk"
             },
             {
                 "package_id": "com.nexudusspaces.exetersciencepark",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0864/ce2d76ec2398b13f069f4d6127d79d2aacec8674b73700fd17729690f309cf9c/ce2d76ec2398b13f069f4d6127d79d2aacec8674b73700fd17729690f309cf9c.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0864/ce2d76ec2398b13f069f4d6127d79d2aacec8674b73700fd17729690f309cf9c/ce2d76ec2398b13f069f4d6127d79d2aacec8674b73700fd17729690f309cf9c.apk"
             },
             {
                 "package_id": "com.nexudusspaces.mod",
                 "version_code": 320231016,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0865/062bd90310162e6b69b5ef8487d5d4bd91ac3c7905abc8c0431094f7098bbb08/062bd90310162e6b69b5ef8487d5d4bd91ac3c7905abc8c0431094f7098bbb08.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0865/062bd90310162e6b69b5ef8487d5d4bd91ac3c7905abc8c0431094f7098bbb08/062bd90310162e6b69b5ef8487d5d4bd91ac3c7905abc8c0431094f7098bbb08.apk"
             },
             {
                 "package_id": "com.nexudusspaces.creativehouse",
                 "version_code": 320231006,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0867/e4c1796ab9d48ae1760a901e46ba6246332d08203fe1a9c76b204d2ea4d3a63e/e4c1796ab9d48ae1760a901e46ba6246332d08203fe1a9c76b204d2ea4d3a63e.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0867/e4c1796ab9d48ae1760a901e46ba6246332d08203fe1a9c76b204d2ea4d3a63e/e4c1796ab9d48ae1760a901e46ba6246332d08203fe1a9c76b204d2ea4d3a63e.apk"
             },
             {
                 "package_id": "com.nexudusspaces.thepool",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0877/071e6bf2ff0030017c9bcbb8c22bfe80edb5846c9561dda34ee835c1f91c14ef/071e6bf2ff0030017c9bcbb8c22bfe80edb5846c9561dda34ee835c1f91c14ef.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0877/071e6bf2ff0030017c9bcbb8c22bfe80edb5846c9561dda34ee835c1f91c14ef/071e6bf2ff0030017c9bcbb8c22bfe80edb5846c9561dda34ee835c1f91c14ef.apk"
             },
             {
                 "package_id": "com.nexudusspaces.valvetcoworking",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0887/488d5c245281fb6b937f8ea0770456024112f75200d4703ea7bef63ed492c782/488d5c245281fb6b937f8ea0770456024112f75200d4703ea7bef63ed492c782.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0887/488d5c245281fb6b937f8ea0770456024112f75200d4703ea7bef63ed492c782/488d5c245281fb6b937f8ea0770456024112f75200d4703ea7bef63ed492c782.apk"
             },
             {
                 "package_id": "com.nexudusspaces.whoorks",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0890/f28995cb64a95812e49a0a4ba86707bed7960f4b51edcdc8d283788717cf7a57/f28995cb64a95812e49a0a4ba86707bed7960f4b51edcdc8d283788717cf7a57.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0890/f28995cb64a95812e49a0a4ba86707bed7960f4b51edcdc8d283788717cf7a57/f28995cb64a95812e49a0a4ba86707bed7960f4b51edcdc8d283788717cf7a57.apk"
             },
             {
                 "package_id": "com.nexudusspaces.tarranetwork",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0893/cc0f96f10a9e52c5bc25cf9a84df2bbabec2b39e732faeb53057063b6d4e7d41/cc0f96f10a9e52c5bc25cf9a84df2bbabec2b39e732faeb53057063b6d4e7d41.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0893/cc0f96f10a9e52c5bc25cf9a84df2bbabec2b39e732faeb53057063b6d4e7d41/cc0f96f10a9e52c5bc25cf9a84df2bbabec2b39e732faeb53057063b6d4e7d41.apk"
             },
             {
                 "package_id": "com.nexudusspaces.woods",
                 "version_code": 320230818,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0939/4c3195b5060d72ac616160b444c2ffac4fbf8c71a1cd4de52ed64c2921281cfb/4c3195b5060d72ac616160b444c2ffac4fbf8c71a1cd4de52ed64c2921281cfb.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0939/4c3195b5060d72ac616160b444c2ffac4fbf8c71a1cd4de52ed64c2921281cfb/4c3195b5060d72ac616160b444c2ffac4fbf8c71a1cd4de52ed64c2921281cfb.apk"
             },
             {
                 "package_id": "com.nexudusspaces.runway",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0967/780cacf886cdfe79c2ae1f20a595ba48464ed1bb7cfe7f7d1e8df3fba4934fed/780cacf886cdfe79c2ae1f20a595ba48464ed1bb7cfe7f7d1e8df3fba4934fed.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0967/780cacf886cdfe79c2ae1f20a595ba48464ed1bb7cfe7f7d1e8df3fba4934fed/780cacf886cdfe79c2ae1f20a595ba48464ed1bb7cfe7f7d1e8df3fba4934fed.apk"
             },
             {
                 "package_id": "com.nexudusspaces.proteinstudios",
                 "version_code": 320231016,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0974/04ff3ba6d72e759eb5b494c26226379b439fef645dbbaccf813124936ab37ef4/04ff3ba6d72e759eb5b494c26226379b439fef645dbbaccf813124936ab37ef4.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0974/04ff3ba6d72e759eb5b494c26226379b439fef645dbbaccf813124936ab37ef4/04ff3ba6d72e759eb5b494c26226379b439fef645dbbaccf813124936ab37ef4.apk"
             },
             {
                 "package_id": "com.nexudusspaces.sebspace",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0975/aea01dfb0061ae9b8385073c593f5b4dd386ef2a295e9dd4058ada133809047e/aea01dfb0061ae9b8385073c593f5b4dd386ef2a295e9dd4058ada133809047e.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0975/aea01dfb0061ae9b8385073c593f5b4dd386ef2a295e9dd4058ada133809047e/aea01dfb0061ae9b8385073c593f5b4dd386ef2a295e9dd4058ada133809047e.apk"
             },
             {
                 "package_id": "com.nexudusspaces.khospace",
                 "version_code": 320230816,
                 "version_name": "3.3.1",
-                "package_path": "BLUUID_APKS/0991/b065f94eda8bd1d67c41868a3bfa12d09cec1dac33502d601a31bcc932cbb7d8/b065f94eda8bd1d67c41868a3bfa12d09cec1dac33502d601a31bcc932cbb7d8.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0991/b065f94eda8bd1d67c41868a3bfa12d09cec1dac33502d601a31bcc932cbb7d8/b065f94eda8bd1d67c41868a3bfa12d09cec1dac33502d601a31bcc932cbb7d8.apk"
             },
             {
                 "package_id": "com.nexudusspaces.hejworkshop",
                 "version_code": 320231019,
                 "version_name": "3.3.3",
-                "package_path": "BLUUID_APKS/0997/1fb198839ac2414eba6b2ede270fb2ccbfdbb53d7eae9b589ff4cc68fe01b3e4/1fb198839ac2414eba6b2ede270fb2ccbfdbb53d7eae9b589ff4cc68fe01b3e4.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "BLUUID_APKS/0997/1fb198839ac2414eba6b2ede270fb2ccbfdbb53d7eae9b589ff4cc68fe01b3e4/1fb198839ac2414eba6b2ede270fb2ccbfdbb53d7eae9b589ff4cc68fe01b3e4.apk"
             },
             {
                 "package_id": "com.nexudusspaces.bureau",
                 "version_code": 320250909,
                 "version_name": "3.8.2",
-                "package_path": "AndroZoo/apks/00/com.nexudusspaces.bureau_004EDABD20675654DACA1DDCB05997326C949941D2262B984AABB3E35979FA0E.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "AndroZoo/apks/00/com.nexudusspaces.bureau_004EDABD20675654DACA1DDCB05997326C949941D2262B984AABB3E35979FA0E.apk"
             },
             {
                 "package_id": "com.nexudusspaces.impacthubmadrid",
                 "version_code": 320251013,
                 "version_name": "3.8.5",
-                "package_path": "AndroZoo/apks/00/com.nexudusspaces.impacthubmadrid_00ED594E6D414F7BE7012243770BF18FBEF1F4B94ADCFDAEC7523C5726BBA4E5.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "AndroZoo/apks/00/com.nexudusspaces.impacthubmadrid_00ED594E6D414F7BE7012243770BF18FBEF1F4B94ADCFDAEC7523C5726BBA4E5.apk"
             },
             {
                 "package_id": "com.bsport_1476",
                 "version_code": 177617864,
                 "version_name": "8.3.6",
-                "package_path": "AndroZoo/apks/01/com.bsport_1476_016D097FBE0E851B231A1E537B450B36BD49B12AC51B444913B18F346616C1BA.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "AndroZoo/apks/01/com.bsport_1476_016D097FBE0E851B231A1E537B450B36BD49B12AC51B444913B18F346616C1BA.apk"
+            },
+            {
+                "package_id": "com.bsport_1087",
+                "version_code": 177617863,
+                "version_name": "7.34.1",
+                "package_path": "AndroZoo/apks/12/com.bsport_1087_12997F5F00A611B2638AA3647D5AB69EFAF3019F42C80E95BBDE6F481254A38B.apk",
+                "description": "Uses the Kisi SDK to detect reader proximity beacons."
+            },
+            {
+                "package_id": "com.bsport_7__1091",
+                "version_code": 177063381,
+                "version_name": "7.33.0",
+                "package_path": "AndroZoo/apks/11/com.bsport_7__1091_1149F36DDE27578465625D8BF7129AEF844DA25E03908C36A7129CE255246D62.apk",
+                "description": "Detects a Kisi reader beacon for lock identification and proximity proof."
             }
         ]
     },

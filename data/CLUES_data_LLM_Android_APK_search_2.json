@@ -1288,8 +1288,8 @@
     {
         "UUID": "2011",
         "company": "Vulog",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.vulog.android.carsharing.vancouver, declared as Java field `y`. Classification determined by usage:getService.",
+        "UUID_name": "Vulog command service",
+        "UUID_purpose": "Supports commands from a car-sharing app to a compatible vehicle.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -1326,6 +1326,10 @@
                 "URL": "None",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (French carsharing platform — provides BLE-based vehicle access to Modo carshare in Vancouver and other operators)"
+            },
+            {
+                "description": "The Vulog profile uses 2011 for vehicle commands.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -1377,6 +1381,13 @@
                 "version_name": "2.23.0",
                 "package_path": "BLUUID_APKS/0488/aad3b2e48dd8b49fde00431b5813199479553aa499c434f450ca1a722ed59433/aad3b2e48dd8b49fde00431b5813199479553aa499c434f450ca1a722ed59433.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `y`."
+            },
+            {
+                "package_id": "com.c4mprod.voiturelib",
+                "version_code": 21664,
+                "version_name": "26.36.0",
+                "package_path": "AndroZoo/apks/11/com.c4mprod.voiturelib_1114BC7CE2F5C154AFC55ECF626022EE0E036A77EBC2019D0AE894FF15A88E7D.apk",
+                "description": "The Vulog profile uses 2011 for vehicle commands."
             }
         ]
     },
@@ -1647,8 +1658,8 @@
     {
         "UUID": "2021",
         "company": "Vulog",
-        "UUID_name": "BOOTING_DATA",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.vulog.android.carsharing.vancouver, declared as Java field `A`. Classification determined by usage:getCharacteristic.",
+        "UUID_name": "Vulog command characteristic",
+        "UUID_purpose": "Carries vehicle-control commands from a car-sharing app.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -1711,6 +1722,10 @@
                 "URL": "None",
                 "submitter": "GPT-6.1 Terra",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name; source: shard 01 source review): (French carsharing platform — provides BLE-based vehicle access to Modo carshare in Vancouver and other operators)"
+            },
+            {
+                "description": "The Vulog profile writes vehicle commands through 2021 under service 2011.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -1790,9 +1805,15 @@
                 "version_name": "9.16.1",
                 "package_path": "AndroZoo/apks/01/com.vulog.android.carsharing.vancouver_014A653F0359EB097757C98E05240A4F09D5D81A237D8C7C90CED2BD730FCFCB.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `C`."
+            },
+            {
+                "package_id": "com.c4mprod.voiturelib",
+                "version_code": 21664,
+                "version_name": "26.36.0",
+                "package_path": "AndroZoo/apks/11/com.c4mprod.voiturelib_1114BC7CE2F5C154AFC55ECF626022EE0E036A77EBC2019D0AE894FF15A88E7D.apk",
+                "description": "The Vulog profile writes vehicle commands through 2021 under service 2011."
             }
-        ],
-        "parent_UUID": "1911"
+        ]
     },
     {
         "UUID": "20219604-bcad-4dd6-ab4f-5d127bcf94c6",
@@ -2457,9 +2478,9 @@
     },
     {
         "UUID": "20b9794f-da1a-4d14-8014-a0fb9cefb2f7",
-        "company": "Third-party SDK code (declared in Java package `f6` — distinct from host com.hptuners.tdn; Phase-4 identification needed)",
+        "company": "UBCO Ltd. (vehicle profile)",
         "UUID_name": "HPTUNERS_NOTIFY_CHARACTERISTIC",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.hptuners.tdn but declared in third-party SDK package `f6` as Java field `J`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "UUID_purpose": "Receives one-byte command-mode switching writes; parent varies by Gen4 model.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -2475,6 +2496,10 @@
             {
                 "description": "Deep Phase-5 UUID-name resolution: Deep Phase-5 RE recovered name from UUID-field dataflow, GATT alias usage, and nearby UI/log strings: d.java:174 getCharacteristic(J); r.java:261 getCharacteristic(O); r.java:261 notification subscription",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "In com.ubcobikes.gen5, the source-supported parent context is Gen4 V1: 9ac586cc-3e7f-11e7-a919-92ebcb67fe33, Gen4 V2: 175f8f23-a570-49bd-9627-815a6a27de2a.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -2491,9 +2516,15 @@
                 "version_name": "1.4.1",
                 "package_path": "BLUUID_APKS/0985/b7aabe103a38b3b422b91baff49bb01966d8db152b796b1febc27619f31f1166/b7aabe103a38b3b422b91baff49bb01966d8db152b796b1febc27619f31f1166.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.ubcobikes.gen5",
+                "version_code": 1331,
+                "version_name": "2.3.0.1331",
+                "package_path": "AndroZoo/apks/11/com.ubcobikes.gen5_1179386A959BD291CF3B623769C1E9E7CD6D35F4B436EE604B54493C97DA87B9.apk",
+                "description": "Receives one-byte command-mode switching writes; parent varies by Gen4 model."
             }
-        ],
-        "parent_UUID": "01234567-89ab-cdef-0123-456789abcdef"
+        ]
     },
     {
         "UUID": "20c1",
@@ -20073,24 +20104,16 @@
     },
     {
         "UUID": "2600",
-        "company": "BlueX Micro",
-        "UUID_name": "CHARACTERISTIC_SERVICE_WNF",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.bluexmicro.freewear, declared as Java field `SERVICE_BX_OTA`. Classification determined by field-name:SERVICE_BX_OTA.",
+        "company": "BlueX Microelectronics Co., Ltd.",
+        "UUID_name": "BlueX OTA Service (WNF profile)",
+        "UUID_purpose": "Used for firmware updates in the BlueX OTA SDK and in HMD OffGrid and Bullitt Wave profiles.",
         "UUID_usage_array": [
-            "GATT Characteristic"
+            "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.bluexmicro.freewear v1.0.6 (versionCode 10006), in Java field `SERVICE_BX_OTA`. Classification source: field-name:SERVICE_BX_OTA.",
                 "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.bullitt.wave v2.8.29 (versionCode 108), in Java field `CHARACTERISTIC_SERVICE_WNF / serviceUUID`, declared in Java package `com.tinno.dw.device.mt6825` (third-party SDK). Classification source: cross-file usage:getCharacteristic(serviceUUID).",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "description": "Found in decompiled DEX of com.hmdglobal.mobile.offgrid v2.6.30 (versionCode 105), in Java field `CHARACTERISTIC_SERVICE_WNF / serviceUUID`, declared in Java package `com.bullitt.sdk.platform.device.ble.update` (third-party SDK). Classification source: cross-file usage:getCharacteristic(serviceUUID).",
-                "submitter": "GPT-6 Sol"
             },
             {
                 "URL": "https://play.google.com/store/apps/details?id=com.bullitt.wave",
@@ -20101,6 +20124,15 @@
                 "URL": "https://play.google.com/store/apps/details?id=com.hmdglobal.mobile.offgrid",
                 "description": "Verified current Google Play listing for com.hmdglobal.mobile.offgrid. This listing does not establish that archived APK version 2.6.30 is available to download.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "In the HMD and Bullitt apps, this UUID selects the firmware-update service; an earlier helper-argument classification incorrectly treated it as a characteristic.",
+                "submitter": "GPT-6.1 Sol"
+            },
+            {
+                "URL": "https://gitee.com/bluexmicro/Android-OTA-Library/blob/d49cd1ec090f285394595eb37047e29c6ccf7fb1/library_ota/src/main/java/com/bluexmicro/android/ota/entity/Constant.java",
+                "description": "The BlueX OTA SDK defines this service and its update characteristics; this identifies the SDK provider.",
+                "submitter": "GPT-6.1 Sol"
             }
         ],
         "android_info_array": [
@@ -20116,17 +20148,16 @@
                 "version_code": 108,
                 "version_name": "2.8.29",
                 "package_path": "AndroZoo/apks/c0/com.bullitt.wave_C0441A9C19369537B85BD5906BB1886054C85EED018ED5A783DF0A36F732DFFB.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CHARACTERISTIC_SERVICE_WNF / serviceUUID`."
+                "description": "The app uses this service for firmware updates."
             },
             {
                 "package_id": "com.hmdglobal.mobile.offgrid",
                 "version_code": 105,
                 "version_name": "2.6.30",
                 "package_path": "AndroZoo/apks/10/com.hmdglobal.mobile.offgrid_1054BD7BE9A320D9A772CC73EEDB53454A60D83E6436DEE5949999A8AD1F8E0D.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CHARACTERISTIC_SERVICE_WNF / serviceUUID`."
+                "description": "The app uses this service for firmware updates."
             }
-        ],
-        "parent_UUID": "c598cfbc-2232-11ed-861d-0242ac120002"
+        ]
     },
     {
         "UUID": "26078ae0-dfe6-4657-9427-178458b911a1",

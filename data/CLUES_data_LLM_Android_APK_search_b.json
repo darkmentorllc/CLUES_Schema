@@ -19724,9 +19724,9 @@
     },
     {
         "UUID": "b38312c0-aa89-11e3-9cef-0002a5d5c51b",
-        "company": "Third-party SDK code (declared in Java package `com.igt.systems.cardlessconnect.sdk.services.ble` — distinct from host com.joingo.emer; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.joingo.emer but declared in third-party SDK package `com.igt.systems.cardlessconnect.sdk.services.ble`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "company": "Mobiltex Data Ltd. (LTE Swap app/product context); IGT (Cardless Connect SDK context)",
+        "UUID_name": "Serial data over BLE",
+        "UUID_purpose": "Carries serial data between the Mobiltex LTE Swap app and a compatible programmer.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -19734,6 +19734,20 @@
             {
                 "description": "Found in decompiled DEX of com.joingo.emer v3.2.231002 (versionCode 2501), declared in Java package `com.igt.systems.cardlessconnect.sdk.services.ble` (third-party SDK). Classification source: naming-convention.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "LTE Swap uses this characteristic for programmer packets and incoming serial data; its parent service is not established in this app. In the separate Joingo app, its parent is e079c6a0-aa8b-11e3-a903-0002a5d5c51b.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://www.mobiltex.com/support/software-documents/",
+                "description": "Mobiltex lists LTE Swap among its corTalk software.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://www.igt.com/products-and-services/gaming/systems/mobile/mobile-player",
+                "description": "IGT describes Cardless Connect and identifies JOINGO as an integration partner.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -19743,6 +19757,13 @@
                 "version_name": "3.2.231002",
                 "package_path": "BLUUID_APKS/0538/f1a3bfa8a33626a1568ec7bdc1d2e6311e2eb0fdd2c1ecaa6a47827eb62a8ffa/f1a3bfa8a33626a1568ec7bdc1d2e6311e2eb0fdd2c1ecaa6a47827eb62a8ffa.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.mobiltex.lte_swap",
+                "version_code": 1010203,
+                "version_name": "1.1.2",
+                "package_path": "AndroZoo/apks/12/com.mobiltex.lte_swap_127C79D1612ABAB7503221B793F331624BBE5B2869EDDAA0B010FE575FAE4910.apk",
+                "description": "LTE Swap uses this characteristic for programmer packets and incoming serial data; its parent service is not established in this app."
             }
         ]
     },
@@ -39699,6 +39720,10 @@
             {
                 "description": "The Salto JustIN Mobile SDK in the Kanopian app uses this UUID for electronic-lock access.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "The OfficeRnD JAGA app invokes the embedded Salto JustIN digital-key flow. The app uses this Salto JustIN service to send digital keys to locks.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -47316,6 +47341,13 @@
                 "version_code": 10,
                 "version_name": "1.18",
                 "package_path": "AndroZoo/apks/10/it.flexipass.app.kanopian_10C0A09C9620A509DD0FA09CB6DE9338A688942753BACF60F4F7E50B221AE796.apk"
+            },
+            {
+                "package_id": "com.officernd.jaga",
+                "version_code": 312,
+                "version_name": "2.20.1",
+                "package_path": "AndroZoo/apks/11/com.officernd.jaga_1183F1458D663501025244A852C970D61017312AEAAEF3B7E429E871327D2DC7.apk",
+                "description": "The app uses this Salto JustIN service to send digital keys to locks."
             }
         ]
     },
@@ -52551,6 +52583,10 @@
             },
             {
                 "description": "The Salto JustIN Mobile SDK in the Kanopian app uses this UUID for electronic-lock access.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "The OfficeRnD JAGA app invokes the embedded Salto JustIN digital-key flow. The app reads protocol information and receives lock indications through this Salto characteristic.",
                 "submitter": "GPT-6 Luna"
             }
         ],
@@ -60169,6 +60205,13 @@
                 "version_code": 10,
                 "version_name": "1.18",
                 "package_path": "AndroZoo/apks/10/it.flexipass.app.kanopian_10C0A09C9620A509DD0FA09CB6DE9338A688942753BACF60F4F7E50B221AE796.apk"
+            },
+            {
+                "package_id": "com.officernd.jaga",
+                "version_code": 312,
+                "version_name": "2.20.1",
+                "package_path": "AndroZoo/apks/11/com.officernd.jaga_1183F1458D663501025244A852C970D61017312AEAAEF3B7E429E871327D2DC7.apk",
+                "description": "The app reads protocol information and receives lock indications through this Salto characteristic."
             }
         ],
         "parent_UUID": "b6e60001-e2e3-bc82-4c72-929d0d29ca17"
@@ -65409,6 +65452,10 @@
             },
             {
                 "description": "The Salto JustIN Mobile SDK in the Kanopian app uses this UUID for electronic-lock access.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "The OfficeRnD JAGA app invokes the embedded Salto JustIN digital-key flow. The app writes digital-key and authentication data through this Salto characteristic.",
                 "submitter": "GPT-6 Luna"
             }
         ],
@@ -73027,6 +73074,13 @@
                 "version_code": 10,
                 "version_name": "1.18",
                 "package_path": "AndroZoo/apks/10/it.flexipass.app.kanopian_10C0A09C9620A509DD0FA09CB6DE9338A688942753BACF60F4F7E50B221AE796.apk"
+            },
+            {
+                "package_id": "com.officernd.jaga",
+                "version_code": 312,
+                "version_name": "2.20.1",
+                "package_path": "AndroZoo/apks/11/com.officernd.jaga_1183F1458D663501025244A852C970D61017312AEAAEF3B7E429E871327D2DC7.apk",
+                "description": "The app writes digital-key and authentication data through this Salto characteristic."
             }
         ],
         "parent_UUID": "b6e60001-e2e3-bc82-4c72-929d0d29ca17"
@@ -73236,8 +73290,8 @@
     {
         "UUID": "b703c297-a677-4d47-b3fa-325027a333b6",
         "company": "eero LLC",
-        "UUID_name": "PLACEMENT_RATING_CHARACTERISTIC",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.eero.android, declared as Java field `PLACEMENT_RATING_CHARACTERISTIC`. Classification determined by naming-convention.",
+        "UUID_name": "Placement Rating",
+        "UUID_purpose": "Returns an eero gateway placement rating used by the placement test.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -73245,6 +73299,11 @@
             {
                 "description": "Found in decompiled DEX of com.eero.android v6.39.0.36635 (versionCode 36635), in Java field `PLACEMENT_RATING_CHARACTERISTIC`. Classification source: naming-convention.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.eero.tmobile.fiber",
+                "description": "The app manages eero devices supplied with T-Mobile Fiber.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -73254,8 +73313,16 @@
                 "version_name": "6.39.0.36635",
                 "package_path": "BLUUID_APKS/0740/7099250c31e1cc1b31df384a727d77a0c2d7f6cd4cd17f9a3321d37dcf95a443/7099250c31e1cc1b31df384a727d77a0c2d7f6cd4cd17f9a3321d37dcf95a443.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PLACEMENT_RATING_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "com.eero.tmobile.fiber",
+                "version_code": 200036,
+                "version_name": "26.3.0.200036",
+                "package_path": "AndroZoo/apks/11/com.eero.tmobile.fiber_117622F961E85EEEB56D5199C276FE80186411AB555B94F713D8EFF2ED8CB932.apk",
+                "description": "The app uses this UUID to set up and manage an eero gateway."
             }
-        ]
+        ],
+        "parent_UUID": "d99a3d3f-c1ef-4533-809d-82de05d509ca"
     },
     {
         "UUID": "b70cc4eb-dfd8-4adf-80d7-ea0d8dab6bf6",
@@ -240458,9 +240525,9 @@
     },
     {
         "UUID": "bbb0",
-        "company": "OPPO",
+        "company": "OPPO; Opulinks (OPL provisioning profile)",
         "UUID_name": "CHARACTERISTIC_UUID_WIFI_TX / CHARACTERISTIC_TX",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.rpmhealthcare.ghgc but declared in third-party SDK package `com.lifesense.plugin.ble.device.proto` as Java field `CHARACTERISTIC_UUID_WIFI_TX_UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:CHARACTERISTIC_UUID_WIFI_TX_UUID. Phase-4 SDK identification: OPPO Bluetooth AT-command BLE service.",
+        "UUID_purpose": "Carries Wi-Fi provisioning requests from the app to an Opulinks device; other profiles reuse this UUID.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -240755,6 +240822,11 @@
             {
                 "description": "Found in decompiled DEX of com.elinkthings.ailink.health v2.34.02 (versionCode 2340280), in Java field `CHARACTERISTIC_TX_UUID`. Classification source: cross-file usage:getCharacteristic(CHARACTERISTIC_TX_UUID).",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "URL": "https://opulinks-tech.github.io/QuickDev-Framework-User-Guide/application-guide/wifi_provision_via_ble.html",
+                "description": "Opulinks documents the AAAA service and BBB0/BBB1 data channels for BLE Wi-Fi provisioning.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -241030,15 +241102,21 @@
                 "version_name": "2.34.02",
                 "package_path": "AndroZoo/apks/01/com.elinkthings.ailink.health_01CEA43B3A9E04A387FE90B60D3A13CE63D3D9EFF3B8823C418045FA30E33D7F.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CHARACTERISTIC_TX_UUID`."
+            },
+            {
+                "package_id": "com.mkcz.stavix",
+                "version_code": 152,
+                "version_name": "2.7.8",
+                "package_path": "AndroZoo/apks/11/com.mkcz.stavix_11F3B12B328AF8D3B39F528FDF7372B47DBE70C39C5628DCEEFDDA8DA4DF8A08.apk",
+                "description": "Carries Wi-Fi provisioning requests from the app to an Opulinks device; other profiles reuse this UUID."
             }
-        ],
-        "parent_UUID": "000001ff-3c17-d293-8e48-14fe2e4da212"
+        ]
     },
     {
         "UUID": "bbb1",
-        "company": "OPPO",
+        "company": "OPPO; Opulinks (OPL provisioning profile)",
         "UUID_name": "CHARACTERISTIC_UUID_WIFI_RX / CHARACTERISTIC_RX",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.rpmhealthcare.ghgc but declared in third-party SDK package `com.lifesense.plugin.ble.device.proto` as Java field `CHARACTERISTIC_UUID_WIFI_RX_UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:CHARACTERISTIC_UUID_WIFI_RX_UUID. Phase-4 SDK identification: OPPO Bluetooth AT-command BLE service.",
+        "UUID_purpose": "Reports Wi-Fi provisioning responses from an Opulinks device; other profiles reuse this UUID.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -241329,6 +241407,11 @@
             {
                 "description": "Found in decompiled DEX of com.elinkthings.ailink.health v2.34.02 (versionCode 2340280), in Java field `CHARACTERISTIC_RX_UUID`. Classification source: cross-file usage:getCharacteristic(CHARACTERISTIC_RX_UUID).",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "URL": "https://opulinks-tech.github.io/QuickDev-Framework-User-Guide/application-guide/wifi_provision_via_ble.html",
+                "description": "Opulinks documents the AAAA service and BBB0/BBB1 data channels for BLE Wi-Fi provisioning.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -241597,9 +241680,15 @@
                 "version_name": "2.34.02",
                 "package_path": "AndroZoo/apks/01/com.elinkthings.ailink.health_01CEA43B3A9E04A387FE90B60D3A13CE63D3D9EFF3B8823C418045FA30E33D7F.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CHARACTERISTIC_RX_UUID`."
+            },
+            {
+                "package_id": "com.mkcz.stavix",
+                "version_code": 152,
+                "version_name": "2.7.8",
+                "package_path": "AndroZoo/apks/11/com.mkcz.stavix_11F3B12B328AF8D3B39F528FDF7372B47DBE70C39C5628DCEEFDDA8DA4DF8A08.apk",
+                "description": "Reports Wi-Fi provisioning responses from an Opulinks device; other profiles reuse this UUID."
             }
-        ],
-        "parent_UUID": "000001ff-3c17-d293-8e48-14fe2e4da212"
+        ]
     },
     {
         "UUID": "bbb1b3f1-ff67-4806-900e-120fccd3c35d",
@@ -255084,8 +255173,8 @@
     {
         "UUID": "bdf1fc70-203f-48b7-a6cf-e14a9668d47a",
         "company": "eero LLC",
-        "UUID_name": "ETHERNET_STATUS_CHARACTERISTIC",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.eero.android, declared as Java field `ETHERNET_STATUS_CHARACTERISTIC`. Classification determined by naming-convention.",
+        "UUID_name": "Ethernet Status",
+        "UUID_purpose": "Returns Ethernet connection status for the eero gateway.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -255093,6 +255182,11 @@
             {
                 "description": "Found in decompiled DEX of com.eero.android v6.39.0.36635 (versionCode 36635), in Java field `ETHERNET_STATUS_CHARACTERISTIC`. Classification source: naming-convention.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.eero.tmobile.fiber",
+                "description": "The app manages eero devices supplied with T-Mobile Fiber.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -255102,8 +255196,16 @@
                 "version_name": "6.39.0.36635",
                 "package_path": "BLUUID_APKS/0740/7099250c31e1cc1b31df384a727d77a0c2d7f6cd4cd17f9a3321d37dcf95a443/7099250c31e1cc1b31df384a727d77a0c2d7f6cd4cd17f9a3321d37dcf95a443.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `ETHERNET_STATUS_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "com.eero.tmobile.fiber",
+                "version_code": 200036,
+                "version_name": "26.3.0.200036",
+                "package_path": "AndroZoo/apks/11/com.eero.tmobile.fiber_117622F961E85EEEB56D5199C276FE80186411AB555B94F713D8EFF2ED8CB932.apk",
+                "description": "The app uses this UUID to set up and manage an eero gateway."
             }
-        ]
+        ],
+        "parent_UUID": "d99a3d3f-c1ef-4533-809d-82de05d509ca"
     },
     {
         "UUID": "bdf50001-3920-f3b1-9a26-4ac40100f55d",

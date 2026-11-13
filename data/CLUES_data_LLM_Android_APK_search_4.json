@@ -3351,7 +3351,7 @@
         "UUID": "4192dc87-9124-4ba0-ba1a-6038ea79f4c1",
         "company": "pittasoft",
         "UUID_name": "READ",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app comb.blackvuec, declared as Java field `READ_UUID`. Classification determined by naming-convention.",
+        "UUID_purpose": "Returns data read from a BlackVue dash camera.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -3359,6 +3359,15 @@
             {
                 "description": "Found in decompiled DEX of comb.blackvuec v3.54 (versionCode 35400), in Java field `READ_UUID`. Classification source: naming-convention.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "In the Toyota BlackVue app, this characteristic is under service 4ac29e0a-98e2-4bde-bfb0-936e9d964009.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://cat01.blackvuecloud.com/download/Manuals/Toyota_Owners_Manual.pdf",
+                "description": "The Toyota BlackVue manual describes Bluetooth connection to the dash camera.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -3368,6 +3377,13 @@
                 "version_name": "3.54",
                 "package_path": "BLUUID_APKS/0686/722e51119838d5ed1b49b2cef25efeb5df78d342be944ec4b20f8145761f3392/722e51119838d5ed1b49b2cef25efeb5df78d342be944ec4b20f8145761f3392.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `READ_UUID`."
+            },
+            {
+                "package_id": "comb.blackvuec.toyota",
+                "version_code": 10202,
+                "version_name": "1.02",
+                "package_path": "AndroZoo/apks/11/comb.blackvuec.toyota_11B16727BDFD3F683197AAE644F41EC33689B24966602BFF0EDF5D22839553B0.apk",
+                "description": "Returns data read from a BlackVue dash camera."
             }
         ],
         "parent_UUID": "4ac29e0a-98e2-4bde-bfb0-936e9d964009"
@@ -14557,9 +14573,9 @@
     },
     {
         "UUID": "436a0c82-082e-4ce8-a08b-01d81f195b24",
-        "company": "Third-party SDK code (declared in Java package `l3` — distinct from host com.mydiabetes; Phase-4 identification needed)",
-        "UUID_name": "MYDIABETES_PROXY_WRITE_CHARACTERISTIC",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.mydiabetes but declared in third-party SDK package `l3` as Java field `Z`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "company": "Ambrosia Systems Inc.",
+        "UUID_name": "BluCon TX Characteristic",
+        "UUID_purpose": "Reports BluCon responses, including glucose readings and sensor status, to the app.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -14584,6 +14600,20 @@
             {
                 "description": "Source review identified this as a gatt characteristic in com.ambrosia.linkblucon.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Ambrosia Champions uses this UUID in its NightRider BluCon glucose-transmitter profile. In this app the parent service is 436a62c0-082e-4ce8-a08b-01d81f195b24.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://github.com/NightscoutFoundation/xDrip/blob/10739aa79c257f4fe5bacea705b0904ded0c1a27/app/src/main/java/com/eveningoutpost/dexdrip/utilitymodels/HM10Attributes.java#L25",
+                "description": "The xDrip client identifies the same service and characteristic UUIDs as BluCon identifiers.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://fitness.ambrosiasys.com/our-products/blucon/",
+                "description": "Ambrosia identifies BluCon as its glucose-monitoring transmitter.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -14600,15 +14630,21 @@
                 "version_name": "6.0.9",
                 "package_path": "AndroZoo/apks/e3/com.ambrosia.linkblucon_E3EC805C351FCB5C4EA2A2990AAE1BAD2D90837273D788B97FA47F9C6E6FFDC9.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `TX_CHAR_UUID`."
+            },
+            {
+                "package_id": "com.ambrosia.champions",
+                "version_code": 103,
+                "version_name": "1.8.1",
+                "package_path": "AndroZoo/apks/12/com.ambrosia.champions_129F62F5B910AB0761A8306AF53AF038594FEA8604C0511E032D824B230266AA.apk",
+                "description": "Reports BluCon responses, including glucose readings and sensor status, to the app."
             }
-        ],
-        "parent_UUID": "42c3dfdd-77be-4d9c-8454-8f875267fb3b"
+        ]
     },
     {
         "UUID": "436a62c0-082e-4ce8-a08b-01d81f195b24",
-        "company": "Third-party SDK code (declared in Java package `l3` — distinct from host com.mydiabetes; Phase-4 identification needed)",
-        "UUID_name": "MYDIABETES_PROXY_WRITE_CHARACTERISTIC",
-        "UUID_purpose": "GATT Service observed in Android app com.mydiabetes but declared in third-party SDK package `l3` as Java field `X`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "company": "Ambrosia Systems Inc.",
+        "UUID_name": "BluCon Service",
+        "UUID_purpose": "Supports communication with Ambrosia BluCon glucose-monitoring transmitters.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -14629,6 +14665,20 @@
                 "URL": "https://play.google.com/store/apps/details?id=com.ambrosia.linkblucon",
                 "description": "Verified current Google Play listing for com.ambrosia.linkblucon. This listing does not establish that archived APK version 6.0.9 is available to download.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Ambrosia Champions uses this UUID in its NightRider BluCon glucose-transmitter profile.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://github.com/NightscoutFoundation/xDrip/blob/10739aa79c257f4fe5bacea705b0904ded0c1a27/app/src/main/java/com/eveningoutpost/dexdrip/utilitymodels/HM10Attributes.java#L25",
+                "description": "The xDrip client identifies the same service and characteristic UUIDs as BluCon identifiers.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://fitness.ambrosiasys.com/our-products/blucon/",
+                "description": "Ambrosia identifies BluCon as its glucose-monitoring transmitter.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -14637,7 +14687,7 @@
                 "version_code": 248,
                 "version_name": "9.0.5",
                 "package_path": "BLUUID_APKS/0739/fa18bcb084af0cf51a85e4e2f0526657fdc4d6f1200bac992e2cc8a617dbef6b/fa18bcb084af0cf51a85e4e2f0526657fdc4d6f1200bac992e2cc8a617dbef6b.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `X`."
+                "description": "Detected in the myDiabetes app in Java field X; its role in this app is unverified."
             },
             {
                 "package_id": "com.ambrosia.linkblucon",
@@ -14645,14 +14695,21 @@
                 "version_name": "6.0.9",
                 "package_path": "AndroZoo/apks/e3/com.ambrosia.linkblucon_E3EC805C351FCB5C4EA2A2990AAE1BAD2D90837273D788B97FA47F9C6E6FFDC9.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `RX_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.ambrosia.champions",
+                "version_code": 103,
+                "version_name": "1.8.1",
+                "package_path": "AndroZoo/apks/12/com.ambrosia.champions_129F62F5B910AB0761A8306AF53AF038594FEA8604C0511E032D824B230266AA.apk",
+                "description": "Supports communication with Ambrosia BluCon glucose-monitoring transmitters."
             }
         ]
     },
     {
         "UUID": "436aa6e9-082e-4ce8-a08b-01d81f195b24",
-        "company": "Third-party SDK code (declared in Java package `l3` — distinct from host com.mydiabetes; Phase-4 identification needed)",
-        "UUID_name": "MYDIABETES_PROXY_WRITE_CHARACTERISTIC",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.mydiabetes but declared in third-party SDK package `l3` as Java field `Y`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "company": "Ambrosia Systems Inc.",
+        "UUID_name": "BluCon RX Characteristic",
+        "UUID_purpose": "Carries commands from the app to an Ambrosia BluCon transmitter.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -14677,6 +14734,20 @@
             {
                 "description": "Source review identified this as a gatt characteristic in com.ambrosia.linkblucon.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Ambrosia Champions uses this UUID in its NightRider BluCon glucose-transmitter profile. In this app the parent service is 436a62c0-082e-4ce8-a08b-01d81f195b24.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://github.com/NightscoutFoundation/xDrip/blob/10739aa79c257f4fe5bacea705b0904ded0c1a27/app/src/main/java/com/eveningoutpost/dexdrip/utilitymodels/HM10Attributes.java#L25",
+                "description": "The xDrip client identifies the same service and characteristic UUIDs as BluCon identifiers.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://fitness.ambrosiasys.com/our-products/blucon/",
+                "description": "Ambrosia identifies BluCon as its glucose-monitoring transmitter.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -14693,9 +14764,15 @@
                 "version_name": "6.0.9",
                 "package_path": "AndroZoo/apks/e3/com.ambrosia.linkblucon_E3EC805C351FCB5C4EA2A2990AAE1BAD2D90837273D788B97FA47F9C6E6FFDC9.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `RX_CHAR_UUID`."
+            },
+            {
+                "package_id": "com.ambrosia.champions",
+                "version_code": 103,
+                "version_name": "1.8.1",
+                "package_path": "AndroZoo/apks/12/com.ambrosia.champions_129F62F5B910AB0761A8306AF53AF038594FEA8604C0511E032D824B230266AA.apk",
+                "description": "Carries commands from the app to an Ambrosia BluCon transmitter."
             }
-        ],
-        "parent_UUID": "42c3dfdd-77be-4d9c-8454-8f875267fb3b"
+        ]
     },
     {
         "UUID": "43706b4f-9afe-4d4d-bca6-820a6e8dd0a6",
@@ -42464,6 +42541,24 @@
             {
                 "description": "Source review identified this as a gatt characteristic in com.uni_t.multimeter. In this app, the characteristic belongs to service 49535343-fe7d-4ae5-8fa9-9fafd205e455.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://github.com/ISSC/BLETR/blob/0c8e6906e6221e14ccb754111cc8344171bb6d10/BLETR/UUID.h#L27",
+                "description": "The ISSC BLETR profile identifies this as a connection-parameter characteristic under service 49535343-fe7d-4ae5-8fa9-9fafd205e455.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "In the Dspread SDK, this characteristic reports payment-terminal readiness under service 49535343-fe7d-4ae5-8fa9-9fafd205e455.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://www.dspread.com/development/howterminalworks",
+                "description": "Dspread describes its payment-terminal SDK; this does not establish the specific peripheral model or manufacturer.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "The Dspread reader SDK reads terminal readiness under service 49535343-fe7d-4ae5-8fa9-9fafd205e455.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -45861,6 +45956,13 @@
                 "version_name": "1.2.411",
                 "package_path": "AndroZoo/apks/dd/com.uni_t.multimeter_DDAB16377581E2332E3BF30F5C58640C82B31413C0795B5E20399AC60B529A04.apk",
                 "description": "Source review identified a gatt characteristic in this app."
+            },
+            {
+                "package_id": "com.raven.raven_pos_manager",
+                "version_code": 441,
+                "version_name": "2.5.41",
+                "package_path": "AndroZoo/apks/12/com.raven.raven_pos_manager_129C08FD8D4CEB0C6F90EA81578934603B5E92756513C19D7A6306433C41E484.apk",
+                "description": "In the Dspread SDK, this characteristic reports payment-terminal readiness under service 49535343-fe7d-4ae5-8fa9-9fafd205e455."
             },
             {
                 "package_id": "com.acharyashri.paybingo",
@@ -49381,7 +49483,7 @@
         "UUID": "4ac29e0a-98e2-4bde-bfb0-936c9a9f4d0e",
         "company": "pittasoft",
         "UUID_name": "NOTI",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app comb.blackvuec, declared as Java field `NOTI`. Classification determined by naming-convention.",
+        "UUID_purpose": "Sends notifications from a BlackVue dash camera to the app.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -49389,6 +49491,15 @@
             {
                 "description": "Found in decompiled DEX of comb.blackvuec v3.54 (versionCode 35400), in Java field `NOTI`. Classification source: naming-convention.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "In the Toyota BlackVue app, this characteristic is under service 4ac29e0a-98e2-4bde-bfb0-936e9d964009.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://cat01.blackvuecloud.com/download/Manuals/Toyota_Owners_Manual.pdf",
+                "description": "The Toyota BlackVue manual describes Bluetooth connection to the dash camera.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -49398,6 +49509,13 @@
                 "version_name": "3.54",
                 "package_path": "BLUUID_APKS/0686/722e51119838d5ed1b49b2cef25efeb5df78d342be944ec4b20f8145761f3392/722e51119838d5ed1b49b2cef25efeb5df78d342be944ec4b20f8145761f3392.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `NOTI`."
+            },
+            {
+                "package_id": "comb.blackvuec.toyota",
+                "version_code": 10202,
+                "version_name": "1.02",
+                "package_path": "AndroZoo/apks/11/comb.blackvuec.toyota_11B16727BDFD3F683197AAE644F41EC33689B24966602BFF0EDF5D22839553B0.apk",
+                "description": "Sends notifications from a BlackVue dash camera to the app."
             }
         ],
         "parent_UUID": "4ac29e0a-98e2-4bde-bfb0-936e9d964009"
@@ -49405,10 +49523,10 @@
     {
         "UUID": "4ac29e0a-98e2-4bde-bfb0-936e9d964009",
         "company": "pittasoft",
-        "UUID_name": "COMB_IBEACON_OUTPUT_NOTIFY_CHARACTERISTIC",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app comb.blackvuec, declared as Java field `SERVICE`. Classification determined by usage:getService.",
+        "UUID_name": "BlackVue C Bluetooth Service",
+        "UUID_purpose": "Supports Bluetooth communication with BlackVue dash cameras.",
         "UUID_usage_array": [
-            "GATT Characteristic"
+            "GATT Service"
         ],
         "evidence_array": [
             {
@@ -49416,8 +49534,8 @@
                 "submitter": "Claude (Opus 4.7)"
             },
             {
-                "description": "Deep Phase-5 UUID-name resolution: Deep Phase-5 RE recovered name from UUID-field dataflow, GATT alias usage, and nearby UI/log strings: BluetoothConnectionManager.java:101 changed value broadcast/handler",
-                "submitter": "Claude (Opus 4.7)"
+                "description": "The Toyota BlackVue app selects this UUID as a service; its notification characteristic uses a different UUID.",
+                "submitter": "GPT-6.1 Sol"
             }
         ],
         "android_info_array": [
@@ -49426,7 +49544,14 @@
                 "version_code": 35400,
                 "version_name": "3.54",
                 "package_path": "BLUUID_APKS/0686/722e51119838d5ed1b49b2cef25efeb5df78d342be944ec4b20f8145761f3392/722e51119838d5ed1b49b2cef25efeb5df78d342be944ec4b20f8145761f3392.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SERVICE`."
+                "description": "The recorded field is SERVICE; the original APK needs review to confirm its role."
+            },
+            {
+                "package_id": "comb.blackvuec.toyota",
+                "version_code": 10202,
+                "version_name": "1.02",
+                "package_path": "AndroZoo/apks/11/comb.blackvuec.toyota_11B16727BDFD3F683197AAE644F41EC33689B24966602BFF0EDF5D22839553B0.apk",
+                "description": "The app uses this service to communicate with a BlackVue dash camera."
             }
         ]
     },

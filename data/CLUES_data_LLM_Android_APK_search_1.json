@@ -1258,11 +1258,12 @@
     },
     {
         "UUID": "1004fd87-820f-438a-b757-7ac2c15c2d57",
-        "company": "Invixium Access Inc.",
-        "UUID_name": "SERVICE_UUID",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.invixium.vitals, declared as Java field `SERVICE_UUID`. Classification determined by naming-convention.",
+        "company": "Invixium Access Inc.; Hyperlayer Limited (HyperJar app context)",
+        "UUID_name": "HyperJar profile-sharing service / SERVICE_UUID",
+        "UUID_purpose": "Supports nearby HyperJar profile sharing; other apps also use this UUID.",
         "UUID_usage_array": [
-            "GATT Service"
+            "GATT Service",
+            "Advertisement"
         ],
         "evidence_array": [
             {
@@ -1277,6 +1278,10 @@
                 "URL": "None",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (Canada; biometric access-control / time-attendance; Vitals BLE health-screening kiosk)"
+            },
+            {
+                "description": "HyperJar advertises this service and uses it to share a profile ID, username and image URL nearby.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -1293,6 +1298,13 @@
                 "version_name": "9.1.1",
                 "package_path": "BLUUID_APKS/0988/30d7e9b869124b95de52b500ee9a1c1cb0c804f74a371139bccb773c375a8428/30d7e9b869124b95de52b500ee9a1c1cb0c804f74a371139bccb773c375a8428.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.tractr.hyperjar",
+                "version_code": 363,
+                "version_name": "4.25.1.363",
+                "package_path": "AndroZoo/apks/11/com.tractr.hyperjar_11F67CB5D0075213B682BAC42A0F144324CA9669E80F4ABA7FE3971A0E39FBF1.apk",
+                "description": "HyperJar advertises this service and uses it to share a profile ID, username and image URL nearby."
             }
         ]
     },
@@ -34138,9 +34150,9 @@
     },
     {
         "UUID": "1530",
-        "company": "Third-party SDK code (declared in Java package `com.onecoder.fitblekit.Ble.FBKBleScan` — distinct from host net.punchlab.app; Phase-4 identification needed)",
+        "company": "Guangdong Wolai Technology Co., Ltd. (ICOMON SDK context)",
         "UUID_name": "OTA_MODE_UUID_ARRAY / OTA_SERVICE_ID",
-        "UUID_purpose": "GATT Service observed in Android app net.punchlab.app but declared in third-party SDK package `com.onecoder.fitblekit.Ble.FBKBleScan` as Java field `OTA_MODE_UUID_ARRAY`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
+        "UUID_purpose": "Helps ICOMON apps identify devices advertising a firmware-update mode; other SDK uses may differ.",
         "UUID_usage_array": [
             "GATT Service",
             "Advertisement"
@@ -34295,6 +34307,15 @@
             },
             {
                 "description": "The com.sportconsulting.umagym app uses this UUID to filter or match advertisements.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://www.fitdays.cn/",
+                "description": "Wolai identifies ICOMON and Fitdays among its app and Bluetooth SDK offerings. The SDK association does not establish the scale manufacturer.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "The ICOMON SDK uses 1530 in advertisements as a firmware-update selection marker; its actual update service uses a different 128-bit UUID.",
                 "submitter": "GPT-6 Luna"
             }
         ],
@@ -34466,6 +34487,13 @@
                 "version_name": "1.0.12",
                 "package_path": "AndroZoo/apks/e3/com.sportconsulting.umagym_E356A067AF01004F56F9718FC6AA3F9A1B9DAF433D52F848CA14357E59729D0B.apk",
                 "description": "The app uses this UUID to filter or match advertisements."
+            },
+            {
+                "package_id": "cn.icomon.fitdayspro",
+                "version_code": 66,
+                "version_name": "1.14.1",
+                "package_path": "AndroZoo/apks/11/cn.icomon.fitdayspro_1152385D6B01604D18850FA9B2AE7D83DEC1C75FCEE0B86C0A00D296441B6F99.apk",
+                "description": "The ICOMON SDK uses 1530 in advertisements as a firmware-update selection marker; its actual update service uses a different 128-bit UUID."
             }
         ]
     },
@@ -38679,9 +38707,9 @@
     },
     {
         "UUID": "169b52a0-b7fd-40da-998c-dd9238327e55",
-        "company": "Unknown",
+        "company": "UBCO Ltd. (vehicle profile)",
         "UUID_name": "OTA service",
-        "UUID_purpose": "GATT Service identified in Android app code.",
+        "UUID_purpose": "UBCO Bluetooth OTA firmware-update service.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -38698,6 +38726,13 @@
                 "version_name": "3.6.28",
                 "package_path": "AndroZoo/apks/04/com.asiaudio.threedme.android.bt_04B4048672C49E5A6B57490103B1BC672093ACFEDED65385D2D75D2879EF0B7D.apk",
                 "description": "Source review identified a gatt service in com.asiaudio.threedme.android.bt."
+            },
+            {
+                "package_id": "com.ubcobikes.gen5",
+                "version_code": 1331,
+                "version_name": "2.3.0.1331",
+                "package_path": "AndroZoo/apks/11/com.ubcobikes.gen5_1179386A959BD291CF3B623769C1E9E7CD6D35F4B436EE604B54493C97DA87B9.apk",
+                "description": "UBCO Bluetooth OTA firmware-update service."
             }
         ]
     },
@@ -40308,9 +40343,9 @@
     },
     {
         "UUID": "175f8f23-a570-49bd-9627-815a6a27de2a",
-        "company": "Third-party SDK code (declared in Java package `o` — distinct from host com.philips.servicetag; Phase-4 identification needed)",
+        "company": "UBCO Ltd. (vehicle profile)",
         "UUID_name": "BLUETOOTH_LE_TRUCONNECT_SERVICE / confirmationCancellation",
-        "UUID_purpose": "GATT Service observed in Android app com.philips.servicetag but declared in third-party SDK package `o` as Java field `confirmationCancellation`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
+        "UUID_purpose": "UBCO Gen4 V2 vehicle communications service for commands, notifications, and bike telemetry.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -40360,6 +40395,13 @@
                 "version_name": "v2.3.7-2",
                 "package_path": "BLUUID_APKS/0999/feb392e9caad302bd23406b528471a6ee465a891795c1b0801ff242c6851472d/feb392e9caad302bd23406b528471a6ee465a891795c1b0801ff242c6851472d.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BLUETOOTH_LE_TRUCONNECT_SERVICE`."
+            },
+            {
+                "package_id": "com.ubcobikes.gen5",
+                "version_code": 1331,
+                "version_name": "2.3.0.1331",
+                "package_path": "AndroZoo/apks/11/com.ubcobikes.gen5_1179386A959BD291CF3B623769C1E9E7CD6D35F4B436EE604B54493C97DA87B9.apk",
+                "description": "UBCO Gen4 V2 vehicle communications service for commands, notifications, and bike telemetry."
             }
         ]
     },
@@ -47326,14 +47368,21 @@
                 "version_code": 19,
                 "version_name": "2.4.0",
                 "package_path": "AndroZoo/apks/11/com.sello.smartlock_11CBFD9F7787CDAADF612E469FC721D414B760902D7DD60CDEE615E0AB5D5E7D.apk"
+            },
+            {
+                "package_id": "com.tracking.connectplus",
+                "version_code": 271,
+                "version_name": "2.99.0",
+                "package_path": "AndroZoo/apks/11/com.tracking.connectplus_11EBC748D21807B6FAF02FC7352F2943BDEE99833E8702C7BA94497264C31C25.apk",
+                "description": "Active TTLock-compatible local lock-control GATT service used by this host app."
             }
         ]
     },
     {
         "UUID": "1911",
-        "company": "Sciener",
-        "UUID_name": "Gateway Communication",
-        "UUID_purpose": "Exchanges commands and responses with a TTLock G2 gateway.",
+        "company": "Sciener; Vulog (car-sharing SDK context)",
+        "UUID_name": "Gateway Communication / Vulog notification service",
+        "UUID_purpose": "Exchanges commands with TTLock G2 gateways and supports car-sharing notifications in the Vulog profile.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -47503,6 +47552,10 @@
             },
             {
                 "description": "ASC review of AndroZoo/apks/11/com.sello.smartlock_11CBFD9F7787CDAADF612E469FC721D414B760902D7DD60CDEE615E0AB5D5E7D.apk traced this profile through com.ttlock.gateway.sdk.callback.GattCallbackHelper.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "The Vulog profile uses 1911 for vehicle notifications.",
                 "submitter": "GPT-6 Luna"
             }
         ],
@@ -47771,6 +47824,13 @@
                 "version_code": 19,
                 "version_name": "2.4.0",
                 "package_path": "AndroZoo/apks/11/com.sello.smartlock_11CBFD9F7787CDAADF612E469FC721D414B760902D7DD60CDEE615E0AB5D5E7D.apk"
+            },
+            {
+                "package_id": "com.c4mprod.voiturelib",
+                "version_code": 21664,
+                "version_name": "26.36.0",
+                "package_path": "AndroZoo/apks/11/com.c4mprod.voiturelib_1114BC7CE2F5C154AFC55ECF626022EE0E036A77EBC2019D0AE894FF15A88E7D.apk",
+                "description": "The Vulog profile uses 1911 for vehicle notifications."
             }
         ]
     },
@@ -53494,8 +53554,8 @@
     {
         "UUID": "1921",
         "company": "Vulog",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.vulog.android.carsharing.vancouver, declared as Java field `z`. Classification determined by usage:getCharacteristic.",
+        "UUID_name": "Vulog notification characteristic",
+        "UUID_purpose": "Reports vehicle status and command responses to a car-sharing app.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -53541,6 +53601,10 @@
                 "URL": "None",
                 "submitter": "GPT-6.1 Terra",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name; source: shard 01 source review): (French carsharing platform — provides BLE-based vehicle access to Modo carshare in Vancouver and other operators)"
+            },
+            {
+                "description": "The Vulog profile receives vehicle notifications through 1921 under service 1911.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -53599,6 +53663,13 @@
                 "version_name": "9.16.1",
                 "package_path": "AndroZoo/apks/01/com.vulog.android.carsharing.vancouver_014A653F0359EB097757C98E05240A4F09D5D81A237D8C7C90CED2BD730FCFCB.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `B`."
+            },
+            {
+                "package_id": "com.c4mprod.voiturelib",
+                "version_code": 21664,
+                "version_name": "26.36.0",
+                "package_path": "AndroZoo/apks/11/com.c4mprod.voiturelib_1114BC7CE2F5C154AFC55ECF626022EE0E036A77EBC2019D0AE894FF15A88E7D.apk",
+                "description": "The Vulog profile receives vehicle notifications through 1921 under service 1911."
             }
         ],
         "parent_UUID": "1911"
@@ -80378,9 +80449,9 @@
     },
     {
         "UUID": "1cce1ea8-bd34-4813-a00a-c76e028fadcb",
-        "company": "Prizmos",
+        "company": "Prizmos; UBCO Ltd. (vehicle profile)",
         "UUID_name": "getWriteCharacteristic",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.prizmos.carista, declared as Java field `getWriteCharacteristicUuid`. Classification determined by method-name:getWriteCharacteristicUuid.",
+        "UUID_purpose": "Receives app-to-bike command and data writes; exact profile parent varies by Gen4 model.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -80405,6 +80476,10 @@
                 "URL": "None",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (Bulgarian OBD-II diagnostic-tool vendor; Carista BLE-OBD adapter for VW/BMW/Audi)"
+            },
+            {
+                "description": "In com.ubcobikes.gen5, the source-supported parent context is Gen4 V1: 9ac586cc-3e7f-11e7-a919-92ebcb67fe33, Gen4 V2: 175f8f23-a570-49bd-9627-815a6a27de2a.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -80435,9 +80510,15 @@
                 "version_name": "1.4.1",
                 "package_path": "BLUUID_APKS/0985/b7aabe103a38b3b422b91baff49bb01966d8db152b796b1febc27619f31f1166/b7aabe103a38b3b422b91baff49bb01966d8db152b796b1febc27619f31f1166.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.ubcobikes.gen5",
+                "version_code": 1331,
+                "version_name": "2.3.0.1331",
+                "package_path": "AndroZoo/apks/11/com.ubcobikes.gen5_1179386A959BD291CF3B623769C1E9E7CD6D35F4B436EE604B54493C97DA87B9.apk",
+                "description": "Receives app-to-bike command and data writes; exact profile parent varies by Gen4 model."
             }
-        ],
-        "parent_UUID": "fff0"
+        ]
     },
     {
         "UUID": "1ccfb2de-23cd-4966-802d-2b7237980910",
@@ -82793,6 +82874,13 @@
                 "version_name": "6.7.3",
                 "package_path": "AndroZoo/apks/10/com.technogym.topfysiotherapie_10C684F9BB4E30EEDF07401C9015497336C4CF359936C0B625313C6ED6C4F929.apk",
                 "description": "Reports an equipment identity string during connection setup."
+            },
+            {
+                "package_id": "com.technogym.mywellness.myjims",
+                "version_code": 34,
+                "version_name": "6.7.7",
+                "package_path": "AndroZoo/apks/12/com.technogym.mywellness.myjims_1285CEBB28BB85C410DE69016F27368280324BB58945B097DC30B9F3BE9D42CA.apk",
+                "description": "Receives an equipment identity string during login."
             }
         ]
     },
@@ -90677,6 +90765,31 @@
                 "version_name": "1.6.3",
                 "package_path": "BLUUID_APKS/0798/ab7644fd14dc86041f0e9368bcfb0a6cca2c5323a5940f0b617e5413283c0c66/ab7644fd14dc86041f0e9368bcfb0a6cca2c5323a5940f0b617e5413283c0c66.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `hubsUUID`."
+            }
+        ]
+    },
+    {
+        "UUID": "1104fd87-820f-438a-b757-7ac2c15c2d56",
+        "company": "Hyperlayer Limited (HyperJar app context)",
+        "UUID_name": "HyperJar shared profile",
+        "UUID_purpose": "Provides a HyperJar profile ID, username and image URL to a nearby peer.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "parent_UUID": "1004fd87-820f-438a-b757-7ac2c15c2d57",
+        "evidence_array": [
+            {
+                "description": "The HyperJar app serves this readable profile-sharing characteristic to nearby peers.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.tractr.hyperjar",
+                "version_code": 363,
+                "version_name": "4.25.1.363",
+                "package_path": "AndroZoo/apks/11/com.tractr.hyperjar_11F67CB5D0075213B682BAC42A0F144324CA9669E80F4ABA7FE3971A0E39FBF1.apk",
+                "description": "Provides a HyperJar profile ID, username and image URL to a nearby peer."
             }
         ]
     }
