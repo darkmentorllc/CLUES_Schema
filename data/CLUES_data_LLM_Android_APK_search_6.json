@@ -3114,9 +3114,9 @@
     },
     {
         "UUID": "61353090-8231-49cc-b57a-886370740041",
-        "company": "Third-party SDK code (declared in Java package `com.movesense.mds.internal.connectivity` — distinct from host de.sportpark; Phase-4 identification needed)",
+        "company": "Movesense Ltd",
         "UUID_name": "NG_SERVICE",
-        "UUID_purpose": "GATT Service observed in Android app de.sportpark but declared in third-party SDK package `com.movesense.mds.internal.connectivity` as Java field `NG_SERVICE_UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "UUID_purpose": "Movesense MDS NG profile service used by the app's wearable sensor discovery and data-transport SDK.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -3402,6 +3402,13 @@
                 "version_name": "1.9.29",
                 "package_path": "AndroZoo/apks/dd/ai.runeasi.physio_DD28404957D099FF0AFE813F65B153ADF6553EE1D01CD24F6D6E4E07E441A3C4.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `NG_SERVICE_UUID`."
+            },
+            {
+                "package_id": "nl.proathletics",
+                "version_name": "2.23.28.1",
+                "version_code": 312232801,
+                "package_path": "AndroZoo/apks/13/nl.proathletics_131C2D00E5472EB896A9ACD2EEA28CFC595110696C429EEB10E668C11A29658A.apk",
+                "description": "Movesense MDS NG profile service used by the app's wearable sensor discovery and data-transport SDK."
             }
         ]
     },
@@ -4076,45 +4083,16 @@
     {
         "UUID": "6217ff49-ac7b-547e-eecf-016a06970ba9",
         "company": "Polar Electro",
-        "UUID_name": "POLAR_H7_SETTINGS_CHAR_FF49",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.idzyns.nf1app. This UUID is in the Phase-4 KNOWN_SDK_UUIDS table — it belongs to a third-party SDK shipped by many host apps. Polar Electro Android communications SDK",
+        "UUID_name": "H7 Settings Service",
+        "UUID_purpose": "Provides access to Polar H7 broadcast and 5 kHz transmission settings.",
         "UUID_usage_array": [
-            "GATT Characteristic"
+            "GATT Service"
         ],
         "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.idzyns.nf1app v3.2.33 (versionCode 75), in Java field `H7_SETTINGS_SERVICE`, declared in Java package `com.polar.androidcommunications.api.ble.model.gatt.client` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "Claude (Opus 4.7)"
-            },
             {
                 "URL": "https://apkpure.net/nf1-idzyns/com.idzyns.nf1app/versions",
                 "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
                 "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.webappclouds.bodymetrx v1.2 (versionCode 3), in Java field `H7_SETTINGS_SERVICE`, declared in Java package `com.polar.androidcommunications.api.ble.model.gatt.client` (third-party SDK). Classification source: field-name:H7_SETTINGS_SERVICE.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.powerwave v1.9.6 (versionCode 196), in Java field `H7_SETTINGS_SERVICE`, declared in Java package `com.polar.androidcommunications.api.ble.model.gatt.client` (third-party SDK). Classification source: field-name:H7_SETTINGS_SERVICE.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of fi.polar.equine v1.2.2 (versionCode 12200), in Java field `H7_SETTINGS_SERVICE`. Classification source: field-name:H7_SETTINGS_SERVICE.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "None",
-                "submitter": "Claude (Opus 4.7)",
-                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (heart-rate / fitness sensor BLE protocol; com.polar.androidcommunications SDK)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.dHealth v33.26.218 (versionCode 5995), in Java field `H7_SETTINGS_SERVICE`, declared in Java package `com.polar.androidcommunications.api.ble.model.gatt.client` (third-party SDK). Classification source: field-name:H7_SETTINGS_SERVICE.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "description": "Found in decompiled DEX of com.ouderenzorg v33.26.163 (versionCode 4449), in Java field `H7_SETTINGS_SERVICE`, declared in Java package `com.polar.androidcommunications.api.ble.model.gatt.client` (third-party SDK). Classification source: field-name:H7_SETTINGS_SERVICE.",
-                "submitter": "GPT-6 Sol"
             },
             {
                 "URL": "https://play.google.com/store/apps/details?id=com.dHealth",
@@ -4125,10 +4103,6 @@
                 "URL": "https://play.google.com/store/apps/details?id=com.ouderenzorg",
                 "description": "Verified current Google Play listing for com.ouderenzorg. This listing does not establish that archived APK version 33.26.163 is available to download.",
                 "submitter": "GPT-6 Luna"
-            },
-            {
-                "description": "Found in decompiled DEX of com.neosafe.neoprotect v1.1.3 (versionCode 6), in Java field `H7_SETTINGS_SERVICE`, declared in Java package `com.polar.androidcommunications.api.ble.model.gatt.client` (third-party SDK). Classification source: field-name:H7_SETTINGS_SERVICE.",
-                "submitter": "GPT-6.1 Terra"
             }
         ],
         "android_info_array": [
@@ -4136,50 +4110,43 @@
                 "package_id": "com.idzyns.nf1app",
                 "version_code": 75,
                 "version_name": "3.2.33",
-                "package_path": "BLUUID_APKS/0019/1ac6d0a58ac84cdf6076db5de292cc8b0213cf07a150f07560b4775b9a307f45/1ac6d0a58ac84cdf6076db5de292cc8b0213cf07a150f07560b4775b9a307f45.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `H7_SETTINGS_SERVICE`."
+                "package_path": "BLUUID_APKS/0019/1ac6d0a58ac84cdf6076db5de292cc8b0213cf07a150f07560b4775b9a307f45/1ac6d0a58ac84cdf6076db5de292cc8b0213cf07a150f07560b4775b9a307f45.apk"
             },
             {
                 "package_id": "com.webappclouds.bodymetrx",
                 "version_code": 3,
                 "version_name": "1.2",
-                "package_path": "BLUUID_APKS/0197/1257a2045f4e35dc30bf824aa34ca80eb0092a117a9eef1ead76cb7c48e0006c/1257a2045f4e35dc30bf824aa34ca80eb0092a117a9eef1ead76cb7c48e0006c.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `H7_SETTINGS_SERVICE`."
+                "package_path": "BLUUID_APKS/0197/1257a2045f4e35dc30bf824aa34ca80eb0092a117a9eef1ead76cb7c48e0006c/1257a2045f4e35dc30bf824aa34ca80eb0092a117a9eef1ead76cb7c48e0006c.apk"
             },
             {
                 "package_id": "com.powerwave",
                 "version_code": 196,
                 "version_name": "1.9.6",
-                "package_path": "BLUUID_APKS/0451/ccf422a43a52b15895ff888d4394c5b4e5bec7fdc4e36dd396ad1850a6e996cd/ccf422a43a52b15895ff888d4394c5b4e5bec7fdc4e36dd396ad1850a6e996cd.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `H7_SETTINGS_SERVICE`."
+                "package_path": "BLUUID_APKS/0451/ccf422a43a52b15895ff888d4394c5b4e5bec7fdc4e36dd396ad1850a6e996cd/ccf422a43a52b15895ff888d4394c5b4e5bec7fdc4e36dd396ad1850a6e996cd.apk"
             },
             {
                 "package_id": "fi.polar.equine",
                 "version_code": 12200,
                 "version_name": "1.2.2",
-                "package_path": "BLUUID_APKS/0724/371cecad784c870a5e2ef3eee2f0a97c2df46793987c5b6df21cdca4cfae3728/371cecad784c870a5e2ef3eee2f0a97c2df46793987c5b6df21cdca4cfae3728.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `H7_SETTINGS_SERVICE`."
+                "package_path": "BLUUID_APKS/0724/371cecad784c870a5e2ef3eee2f0a97c2df46793987c5b6df21cdca4cfae3728/371cecad784c870a5e2ef3eee2f0a97c2df46793987c5b6df21cdca4cfae3728.apk"
             },
             {
                 "package_id": "com.dHealth",
                 "version_code": 5995,
                 "version_name": "33.26.218",
-                "package_path": "AndroZoo/apks/c2/com.dHealth_C2CD0BD88DEFD3419542654635436990099590190D9D0A908CBA11B6F9AFC471.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `H7_SETTINGS_SERVICE`."
+                "package_path": "AndroZoo/apks/c2/com.dHealth_C2CD0BD88DEFD3419542654635436990099590190D9D0A908CBA11B6F9AFC471.apk"
             },
             {
                 "package_id": "com.ouderenzorg",
                 "version_code": 4449,
                 "version_name": "33.26.163",
-                "package_path": "AndroZoo/apks/61/com.ouderenzorg_6133726C8682D30123BC19F26A28A0FA28A951CB9CD391B6A59973CC169C6D7A.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `H7_SETTINGS_SERVICE`."
+                "package_path": "AndroZoo/apks/61/com.ouderenzorg_6133726C8682D30123BC19F26A28A0FA28A951CB9CD391B6A59973CC169C6D7A.apk"
             },
             {
                 "package_id": "com.neosafe.neoprotect",
                 "version_code": 6,
                 "version_name": "1.1.3",
-                "package_path": "AndroZoo/apks/00/com.neosafe.neoprotect_004953591EEF6174847C4BA6E6442455804D2ED3557E47BC0AC77F1FCD314FE6.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `H7_SETTINGS_SERVICE`."
+                "package_path": "AndroZoo/apks/00/com.neosafe.neoprotect_004953591EEF6174847C4BA6E6442455804D2ED3557E47BC0AC77F1FCD314FE6.apk"
             }
         ]
     },
@@ -52921,7 +52888,7 @@
     },
     {
         "UUID": "64548e48-b917-4a30-9dd9-34f702a55431",
-        "company": "Alarm (inferred from package id)",
+        "company": "Alarm.com, Inc. (Building 36 camera provisioning platform)",
         "UUID_name": "PAKE_2_UUID",
         "UUID_purpose": "Returns the camera second-step SPAKE2+ authentication response to the app during establishment of a protected provisioning session.",
         "UUID_usage_array": [
@@ -52939,6 +52906,11 @@
             {
                 "description": "Source review identified this as a gatt characteristic in com.stanleyblackanddecker.stanleyalarm. In this app, the characteristic belongs to service 70271b5d-9a24-431c-9d57-b4d8178be632.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://answers.alarm.com/Partner/Installation_and_Troubleshooting/Video_Devices/General_Video_Information/Bluetooth_Mode_Installation_guide",
+                "description": "Alarm.com documents Bluetooth enrollment and Wi-Fi configuration for video devices.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -52955,6 +52927,19 @@
                 "version_name": "5.10.6",
                 "package_path": "AndroZoo/apks/e3/com.stanleyblackanddecker.stanleyalarm_E344B2BEB3CB4906AEC291051EA52D8A9AE94AC69B121A26F2065DEE958CE07B.apk",
                 "description": "Source review identified a gatt characteristic in this app."
+            },
+            {
+                "package_id": "com.alarm.alarmmobile.android.building36",
+                "version_code": 2402,
+                "version_name": "5.11.2",
+                "package_path": "AndroZoo/apks/15/com.alarm.alarmmobile.android.building36_15B3F81B6826BA9C707017FA83E5E36872F9BA2F86172ABC81AB3240199971D5.apk"
+            },
+            {
+                "package_id": "com.sectoralarm.sectoradc",
+                "version_code": 2102,
+                "version_name": "5.10.2",
+                "package_path": "AndroZoo/apks/15/com.sectoralarm.sectoradc_15F04BDE1EA1DCB7128AAEE0FE34568C9E5284CB1506EA1F6157BF8E9D1AE393.apk",
+                "description": "The Alarm.com camera setup profile uses this characteristic under service 70271b5d-9a24-431c-9d57-b4d8178be632."
             }
         ],
         "parent_UUID": "70271b5d-9a24-431c-9d57-b4d8178be632"
@@ -65500,30 +65485,6 @@
         ]
     },
     {
-        "UUID": "67923da0-b6f2-4bd4-943e-228ae8e4ae7b",
-        "company": "Buildinglink (inferred from package id)",
-        "UUID_name": "PACKAGE_CONCIERGE_GROUP",
-        "UUID_purpose": "Possible GATT Service; the role remains an extractor inference.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "The extractor suggests a gatt service in com.buildinglink.echelon; the role is unverified.",
-                "submitter": "OpenAI Codex (GPT-6)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.buildinglink.echelon",
-                "version_code": 715,
-                "version_name": "3.9.8",
-                "package_path": "AndroZoo/apks/7d/com.buildinglink.echelon_7D3B2F2C691E38098C1932729E4330020204B865855563D4F5010B781E5D3341.apk",
-                "description": "The extractor suggests a gatt service in com.buildinglink.echelon; the role is unverified."
-            }
-        ]
-    },
-    {
         "UUID": "679347d2-83d5-42ec-b843-0e4f51705939",
         "company": "Third-party SDK code (declared in Java package `bmwgroup.techonly.sdk.l` — distinct from host com.sixt.app.bmw; Phase-4 identification needed)",
         "UUID_name": "Unknown",
@@ -73290,6 +73251,13 @@
                 "version_name": "6.7.7",
                 "package_path": "AndroZoo/apks/12/com.technogym.mywellness.myjims_1285CEBB28BB85C410DE69016F27368280324BB58945B097DC30B9F3BE9D42CA.apk",
                 "description": "The app selects this service for heart-rate device communication."
+            },
+            {
+                "package_id": "com.technogym.mywellness.activfitness",
+                "version_name": "6.7.3",
+                "version_code": 10,
+                "package_path": "AndroZoo/apks/13/com.technogym.mywellness.activfitness_13A8A73A7A71C51E7E41B154A29F2FB214BC261174AA0C9206A5605C3EEC22DF.apk",
+                "description": "Heart-rate sensor service accepted by the workout BLE client; exact app GATT discovery scans this service and its measurement characteristic."
             }
         ]
     },
@@ -75174,6 +75142,13 @@
                 "version_name": "6.7.7",
                 "package_path": "AndroZoo/apks/12/com.technogym.mywellness.myjims_1285CEBB28BB85C410DE69016F27368280324BB58945B097DC30B9F3BE9D42CA.apk",
                 "description": "The app uses this UUID to receive heart-rate measurements."
+            },
+            {
+                "package_id": "com.technogym.mywellness.activfitness",
+                "version_name": "6.7.3",
+                "version_code": 10,
+                "package_path": "AndroZoo/apks/13/com.technogym.mywellness.activfitness_13A8A73A7A71C51E7E41B154A29F2FB214BC261174AA0C9206A5605C3EEC22DF.apk",
+                "description": "Heart-rate measurement characteristic subscribed by the workout sensor client. The client also accepts standard 2A37, so this custom characteristic is not bound exclusively to 2500."
             }
         ]
     },
@@ -80360,6 +80335,13 @@
                 "version_name": "6.7.7",
                 "package_path": "AndroZoo/apks/12/com.technogym.mywellness.myjims_1285CEBB28BB85C410DE69016F27368280324BB58945B097DC30B9F3BE9D42CA.apk",
                 "description": "The app filters advertisements for compatible heart-rate devices using this UUID."
+            },
+            {
+                "package_id": "com.technogym.mywellness.activfitness",
+                "version_name": "6.7.3",
+                "version_code": 10,
+                "package_path": "AndroZoo/apks/13/com.technogym.mywellness.activfitness_13A8A73A7A71C51E7E41B154A29F2FB214BC261174AA0C9206A5605C3EEC22DF.apk",
+                "description": "The scan record service-UUID list is tested as an additional heart-rate sensor discovery marker. The app GATT client does not later select 3e10 as a service; it uses standard 180D or custom 2500."
             }
         ]
     },
@@ -83042,9 +83024,9 @@
     },
     {
         "UUID": "6a7c1901-9d85-4c27-b811-4f4ef0ba1b56",
-        "company": "Headgate Studios",
-        "UUID_name": "CUSTOM_NOTIFY_ME",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.headgatestudios.bivy, declared as Java field `CUSTOM_NOTIFY_ME_UUID`. Classification determined by file-level-default.",
+        "company": "ACR Electronics (Bivy Stick); Headgate Studios (app)",
+        "UUID_name": "Bivy Stick V2 notifications",
+        "UUID_purpose": "Bivy Stick V2 custom notify-me characteristic that delivers modem/device update events to the Bivy app.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -83052,6 +83034,11 @@
             {
                 "description": "Found in decompiled DEX of com.headgatestudios.bivy v4.4.66 (versionCode 645), in Java field `CUSTOM_NOTIFY_ME_UUID`. Classification source: file-level-default.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://www.acrartex.com/products/bivy-stick/",
+                "description": "ACR describes the Bivy Stick and its Bluetooth app connection.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -83061,15 +83048,21 @@
                 "version_name": "4.4.66",
                 "package_path": "BLUUID_APKS/0600/87cbab2697d25b36d53f5a749c69bbb9914fa7ae84d860082b8a34587d3b0c52/87cbab2697d25b36d53f5a749c69bbb9914fa7ae84d860082b8a34587d3b0c52.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CUSTOM_NOTIFY_ME_UUID`."
+            },
+            {
+                "package_id": "com.headgatestudios.bivy",
+                "version_name": "4.6.35",
+                "version_code": 727,
+                "package_path": "AndroZoo/apks/13/com.headgatestudios.bivy_135955B6014C9EED99B2A51A43B2D4DE0DDD1C3468CD486702F8465BF67AF5BE.apk",
+                "description": "Bivy Stick V2 custom notify-me characteristic that delivers modem/device update events to the Bivy app."
             }
-        ],
-        "parent_UUID": "8d53dc1d-1db7-4cd3-868b-8a527460aa84"
+        ]
     },
     {
         "UUID": "6a7c1902-9d85-4c27-b811-4f4ef0ba1b56",
-        "company": "Headgate Studios",
-        "UUID_name": "CUSTOM_WRITE",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.headgatestudios.bivy, declared as Java field `CUSTOM_WRITE_UUID`. Classification determined by naming-convention.",
+        "company": "ACR Electronics (Bivy Stick); Headgate Studios (app)",
+        "UUID_name": "Bivy Stick V2 commands",
+        "UUID_purpose": "Bivy Stick V2 custom command/write characteristic used by the app to send device commands.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -83077,6 +83070,11 @@
             {
                 "description": "Found in decompiled DEX of com.headgatestudios.bivy v4.4.66 (versionCode 645), in Java field `CUSTOM_WRITE_UUID`. Classification source: naming-convention.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://www.acrartex.com/products/bivy-stick/",
+                "description": "ACR describes the Bivy Stick and its Bluetooth app connection.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -83086,9 +83084,15 @@
                 "version_name": "4.4.66",
                 "package_path": "BLUUID_APKS/0600/87cbab2697d25b36d53f5a749c69bbb9914fa7ae84d860082b8a34587d3b0c52/87cbab2697d25b36d53f5a749c69bbb9914fa7ae84d860082b8a34587d3b0c52.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CUSTOM_WRITE_UUID`."
+            },
+            {
+                "package_id": "com.headgatestudios.bivy",
+                "version_name": "4.6.35",
+                "version_code": 727,
+                "package_path": "AndroZoo/apks/13/com.headgatestudios.bivy_135955B6014C9EED99B2A51A43B2D4DE0DDD1C3468CD486702F8465BF67AF5BE.apk",
+                "description": "Bivy Stick V2 custom command/write characteristic used by the app to send device commands."
             }
-        ],
-        "parent_UUID": "8d53dc1d-1db7-4cd3-868b-8a527460aa84"
+        ]
     },
     {
         "UUID": "6a800001-b5a3-f393-e0a9-e50e24dcca9e",
@@ -105985,6 +105989,13 @@
                 "version_code": 353254900,
                 "version_name": "3.25.49.0",
                 "package_path": "AndroZoo/apks/11/de.alphateam_11DCBEECBFDC4D94F052132BEB2C587245D173ED66175BB0BAA6C80882B9095C.apk"
+            },
+            {
+                "package_id": "nl.proathletics",
+                "version_name": "2.23.28.1",
+                "version_code": 312232801,
+                "package_path": "AndroZoo/apks/13/nl.proathletics_131C2D00E5472EB896A9ACD2EEA28CFC595110696C429EEB10E668C11A29658A.apk",
+                "description": "Movesense protocol request/write characteristic for the FDF3 sensor service. In this profile the parent service is 0000fdf3-0000-1000-8000-00805f9b34fb."
             }
         ]
     },
@@ -106293,6 +106304,13 @@
                 "version_code": 353254900,
                 "version_name": "3.25.49.0",
                 "package_path": "AndroZoo/apks/11/de.alphateam_11DCBEECBFDC4D94F052132BEB2C587245D173ED66175BB0BAA6C80882B9095C.apk"
+            },
+            {
+                "package_id": "nl.proathletics",
+                "version_name": "2.23.28.1",
+                "version_code": 312232801,
+                "package_path": "AndroZoo/apks/13/nl.proathletics_131C2D00E5472EB896A9ACD2EEA28CFC595110696C429EEB10E668C11A29658A.apk",
+                "description": "Movesense protocol response/notification characteristic for the FDF3 sensor service. In this profile the parent service is 0000fdf3-0000-1000-8000-00805f9b34fb."
             }
         ]
     },
@@ -106444,9 +106462,9 @@
     },
     {
         "UUID": "6b489e0e-97de-4d4d-9c06-2505e7bc66bf",
-        "company": "Third-party SDK code (declared in Java package `com.legic.mobile.sdk.i1` — distinct from host com.intelitycorp.icedroidplus.bearsprings; Phase-4 identification needed)",
-        "UUID_name": "fVar / bVar",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.intelitycorp.icedroidplus.bearsprings but declared in third-party SDK package `com.legic.mobile.sdk.i1` as Java field `uuidFromString`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: cross-file usage:getCharacteristic(h).",
+        "company": "LEGIC Identsystems AG (Mobile SDK)",
+        "UUID_name": "LEGIC Mobile SDK peer-write characteristic",
+        "UUID_purpose": "Accepts writes from a connected peer for the LEGIC BLE credential exchange; the SDK routes the payload into its device-state manager.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -106699,6 +106717,11 @@
             {
                 "description": "Found in decompiled DEX of com.lane.pallas v5.437.0 (versionCode 142), in Java field `str`, declared in Java package `com.legic.mobile.sdk.h1` (third-party SDK). Classification source: usage:getCharacteristic.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "URL": "https://www.legic.com/insights/news/detail/info/legic-security-platform-receives-major-bluetoothr-connectivity-upgrades",
+                "description": "LEGIC describes Bluetooth support in its Mobile SDK.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -107128,9 +107151,36 @@
                 "version_name": "5.437.0",
                 "package_path": "AndroZoo/apks/00/com.lane.pallas_0084CA13D0AF9DAE01EB0CE53C0193FB3A57A16A4DC3E93154752B395D7CC06F.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `str`."
+            },
+            {
+                "package_id": "com.droid.mobile.midlandcountryclub",
+                "version_code": 34329612,
+                "version_name": "23.1.2",
+                "package_path": "AndroZoo/apks/15/com.droid.mobile.midlandcountryclub_15368B6D0E2C4C1095EDFEB2D1F484B3DF7967A68C11C2455EB8DD9B33160140.apk",
+                "description": "This app includes the LEGIC Mobile SDK profile."
+            },
+            {
+                "package_id": "com.nh.hotels",
+                "version_name": "4.56.16",
+                "version_code": 386,
+                "package_path": "AndroZoo/apks/15/com.nh.hotels_15A83932295321AE6BBD6E3D62C76C0E5B3EA8C2BBFDC31651E6D719D7ABA797.apk",
+                "description": "The OpenKey Kaba profile uses this LEGIC credential characteristic."
+            },
+            {
+                "package_id": "com.risesoftware.cwservices",
+                "version_code": 600975,
+                "version_name": "25.08.100",
+                "package_path": "AndroZoo/apks/14/com.risesoftware.cwservices_141C65B239928994B798B7AAF9617FBBB0FE605C9D24EDA1D60A0468B0EBDBC2.apk",
+                "description": "LEGIC mobile-access GATT-server characteristic accepting writes from the connected reader/peer into the SDK credential-exchange handler."
+            },
+            {
+                "package_id": "com.droid.mobile.naplesbayresortandmarina",
+                "version_code": 20250604,
+                "version_name": "24.10.2",
+                "package_path": "AndroZoo/apks/13/com.droid.mobile.naplesbayresortandmarina_13146683E9698A6BC083948800EF4C73F24BF676A9BFD3E40B9CF683244B7C0B.apk",
+                "description": "Accepts writes from a connected peer for the LEGIC BLE credential exchange; SDK routes payload into its device-state manager."
             }
-        ],
-        "parent_UUID": "00009800-0000-1000-8000-00177a000000"
+        ]
     },
     {
         "UUID": "6b48e033-988f-406a-a3c9-1ab0880e485d",
@@ -158002,35 +158052,6 @@
         "parent_UUID": "4e5a3705-abc0-46ef-ba23-7ba0539f77ee"
     },
     {
-        "UUID": "6e400000-b5a3-f393-e0a9-e50e24dcca9e",
-        "company": "Third-party SDK code (declared in Java package `com.linka.linkaapikit.module.Lock.FirmwareAPI.a` — distinct from host ch.intersharing.intersharing; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app ch.intersharing.intersharing but declared in third-party SDK package `com.linka.linkaapikit.module.Lock.FirmwareAPI.a` as Java field `a`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of ch.intersharing.intersharing v3.14.42.71 (versionCode 455), in Java field `a`, declared in Java package `com.linka.linkaapikit.module.Lock.FirmwareAPI.a` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=ch.intersharing.intersharing",
-                "description": "Verified current Google Play listing for ch.intersharing.intersharing. This listing does not establish that archived APK version 3.14.42.71 is available to download.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "ch.intersharing.intersharing",
-                "version_code": 455,
-                "version_name": "3.14.42.71",
-                "package_path": "AndroZoo/apks/44/ch.intersharing.intersharing_44061E0E2128CD3DB3D8FDBFE926EBA907D80E3AD66EAE3EFFD952EF5BD5F0F4.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `a`."
-            }
-        ]
-    },
-    {
         "UUID": "6e400001-b5a3-f393-10a9-e50e24dcca9e",
         "company": "Hearing Lab Technology, LLC",
         "UUID_name": "FIRMWARE_UPDATE_SERVICE",
@@ -158690,6 +158711,20 @@
                 "version_code": 19,
                 "version_name": "2.4.0",
                 "package_path": "AndroZoo/apks/11/com.sello.smartlock_11CBFD9F7787CDAADF612E469FC721D414B760902D7DD60CDEE615E0AB5D5E7D.apk"
+            },
+            {
+                "package_id": "com.sevenoc.smartlock",
+                "version_code": 40,
+                "version_name": "3.0.251107",
+                "package_path": "AndroZoo/apks/14/com.sevenoc.smartlock_149359CCBAFCDD6D434BF6DF1DE636BC2F0897A6CDAEBC89DDA571D76380D0F8.apk",
+                "description": "The TTLock SDK uses this service for BONG wristband communication."
+            },
+            {
+                "package_id": "com.bozo.smart",
+                "version_code": 8,
+                "version_name": "1.3.0",
+                "package_path": "AndroZoo/apks/14/com.bozo.smart_142D37A61B11C972A2188F6868479454737CED0C811A070BD7C50EE35C6625A3.apk",
+                "description": "TTLock BONG wristband communication service."
             }
         ]
     },
@@ -159202,10 +159237,11 @@
     {
         "UUID": "6e400001-b5a3-f393-efa9-e50e24dcca9e",
         "company": "Omron Healthcare",
-        "UUID_name": "OMRON_CUSTOM_PULSE_OXIMETER",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.alivecor.aliveecg but declared in third-party SDK package `m.a.a.a.a.a.j` as Java field `M`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default. Phase-4 SDK identification: Omron Healthcare BLE SDK.",
+        "UUID_name": "Omron pulse oximeter service",
+        "UUID_purpose": "Supports the Omron custom pulse oximeter communication profile.",
         "UUID_usage_array": [
-            "GATT Characteristic"
+            "GATT Service",
+            "Advertisement"
         ],
         "evidence_array": [
             {
@@ -159323,25 +159359,28 @@
                 "package_id": "com.obeikan.health",
                 "version_code": 27,
                 "version_name": "4.0.6",
-                "package_path": "AndroZoo/apks/8a/com.obeikan.health_8A36630D5BB1575544069CA928E5E36B1E6EC24A15126041023D2BA49A6BE78A.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `OMRON_CUSTOM_PULSE_OXIMETER`."
+                "package_path": "AndroZoo/apks/8a/com.obeikan.health_8A36630D5BB1575544069CA928E5E36B1E6EC24A15126041023D2BA49A6BE78A.apk"
             },
             {
                 "package_id": "nl.focuscura.beeldbelapp",
                 "version_code": 29752190,
                 "version_name": "5.74.1",
-                "package_path": "AndroZoo/apks/ea/nl.focuscura.beeldbelapp_EA37F042E85C04AC54D479F7A17DD57F98DDBDF270CBE7B48FDE7E560C3F6612.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f1534m`."
+                "package_path": "AndroZoo/apks/ea/nl.focuscura.beeldbelapp_EA37F042E85C04AC54D479F7A17DD57F98DDBDF270CBE7B48FDE7E560C3F6612.apk"
             },
             {
                 "package_id": "gs.telemon.mobile",
                 "version_code": 142,
                 "version_name": "1.7.0",
-                "package_path": "AndroZoo/apks/63/gs.telemon.mobile_63E0E088CEAB22C2043E101BD0DBA7E457997ED667462EB5E34B995CE22DF8C1.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `m`."
+                "package_path": "AndroZoo/apks/63/gs.telemon.mobile_63E0E088CEAB22C2043E101BD0DBA7E457997ED667462EB5E34B995CE22DF8C1.apk"
+            },
+            {
+                "package_id": "com.iapps.ihg",
+                "version_name": "1.99.0",
+                "version_code": 154,
+                "package_path": "AndroZoo/apks/15/com.iapps.ihg_155938C59DCE806B5924E59B80895A421D038470A52A56516DCDBEC76E8CCB8F.apk",
+                "description": "The Omron pairing flow checks this pulse oximeter service when selecting a connected device profile."
             }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+        ]
     },
     {
         "UUID": "6e400001-c352-11e5-953d-0002a5d5c51b",
@@ -160925,6 +160964,20 @@
                 "version_code": 19,
                 "version_name": "2.4.0",
                 "package_path": "AndroZoo/apks/11/com.sello.smartlock_11CBFD9F7787CDAADF612E469FC721D414B760902D7DD60CDEE615E0AB5D5E7D.apk"
+            },
+            {
+                "package_id": "com.sevenoc.smartlock",
+                "version_code": 40,
+                "version_name": "3.0.251107",
+                "package_path": "AndroZoo/apks/14/com.sevenoc.smartlock_149359CCBAFCDD6D434BF6DF1DE636BC2F0897A6CDAEBC89DDA571D76380D0F8.apk",
+                "description": "The TTLock SDK sends commands to a BONG wristband."
+            },
+            {
+                "package_id": "com.bozo.smart",
+                "version_code": 8,
+                "version_name": "1.3.0",
+                "package_path": "AndroZoo/apks/14/com.bozo.smart_142D37A61B11C972A2188F6868479454737CED0C811A070BD7C50EE35C6625A3.apk",
+                "description": "Carries commands to a compatible TTLock BONG wristband."
             }
         ],
         "parent_UUID": "6e400001-b5a3-f393-e0a9-e50e24dcca1e"
@@ -162977,6 +163030,20 @@
                 "version_code": 19,
                 "version_name": "2.4.0",
                 "package_path": "AndroZoo/apks/11/com.sello.smartlock_11CBFD9F7787CDAADF612E469FC721D414B760902D7DD60CDEE615E0AB5D5E7D.apk"
+            },
+            {
+                "package_id": "com.sevenoc.smartlock",
+                "version_code": 40,
+                "version_name": "3.0.251107",
+                "package_path": "AndroZoo/apks/14/com.sevenoc.smartlock_149359CCBAFCDD6D434BF6DF1DE636BC2F0897A6CDAEBC89DDA571D76380D0F8.apk",
+                "description": "The TTLock SDK receives BONG wristband notifications."
+            },
+            {
+                "package_id": "com.bozo.smart",
+                "version_code": 8,
+                "version_name": "1.3.0",
+                "package_path": "AndroZoo/apks/14/com.bozo.smart_142D37A61B11C972A2188F6868479454737CED0C811A070BD7C50EE35C6625A3.apk",
+                "description": "Receives notification responses from a compatible TTLock BONG wristband."
             }
         ],
         "parent_UUID": "6e400001-b5a3-f393-e0a9-e50e24dcca1e"
@@ -179259,6 +179326,34 @@
                 "version_name": "1.19.1",
                 "package_path": "BLUUID_APKS/0880/4e8d7c69475e983931c9765fbf67b19ce14046fa3ddf894c0eaafcda4e6b1211/4e8d7c69475e983931c9765fbf67b19ce14046fa3ddf894c0eaafcda4e6b1211.apk",
                 "description": "Source review identified this UUID in device discovery advertisements."
+            }
+        ]
+    },
+    {
+        "UUID": "60a60000-cbb8-44a1-83ef-c68a75b6e87d",
+        "company": "Bellman & Symfon Group AB",
+        "UUID_name": "Visit mobile phone alert service",
+        "UUID_purpose": "Supports forwarding phone calls, messages and app notifications to the Bellman Visit alerting system.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "The Visit Legacy app selects this service and writes alert commands for the BE1432 transmitter.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.bellman.mttx",
+                "description": "Bellman Visit Legacy connects phone notifications to the Visit alerting system.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bellman.mttx",
+                "version_code": 1087,
+                "version_name": "1.0.8.7",
+                "package_path": "AndroZoo/apks/13/com.bellman.mttx_1373EB3049CC3D217B192D82B67DA9E5563E0DAB290F0C23A699925DE51141BD.apk"
             }
         ]
     }

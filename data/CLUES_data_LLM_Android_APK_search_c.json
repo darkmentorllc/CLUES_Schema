@@ -1181,9 +1181,9 @@
     },
     {
         "UUID": "c051f05a-d56d-4bb8-a37e-4a6313538e09",
-        "company": "Third-party SDK code (declared in Java package `com.joyride.common.ui.ble` — distinct from host com.zyp.android; Phase-4 identification needed)",
-        "UUID_name": "SERVICE_UUIDS",
-        "UUID_purpose": "Possible GATT service identified in Android app source; the role is unverified.",
+        "company": "Majestic Mobility AB (Bicelo app context)",
+        "UUID_name": "Astra authentication service",
+        "UUID_purpose": "Supports authentication in the Astra shared-bike profile.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -1191,6 +1191,11 @@
             {
                 "description": "Found in Android app com.zyp.android, version 1.3. Its GATT service role is an unverified inference.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.risebybikeid.android",
+                "description": "The Bicelo app listing describes shared e-bike rental and access.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -1200,6 +1205,13 @@
                 "version_name": "1.3",
                 "package_path": "AndroZoo/apks/02/com.zyp.android_024437ADF052BD585B18A75195828DD17937BE9F3A99E55542963A86071D23BF.apk",
                 "description": "Possible GATT service; not independently verified."
+            },
+            {
+                "package_id": "com.risebybikeid.android",
+                "version_name": "5.3",
+                "version_code": 45,
+                "package_path": "AndroZoo/apks/15/com.risebybikeid.android_15C922C595C761387B4EB361472B132EE83FF913C7D2543EEBB91AD8BB11C90A.apk",
+                "description": "Bicelo uses this UUID in a shared-bike lock profile."
             }
         ]
     },
@@ -3958,8 +3970,8 @@
     {
         "UUID": "c1cb0001-cbaa-c9b5-b655-467b43f8f578",
         "company": "React Mobile",
-        "UUID_name": "SIDEKICK_UUID_SERVICE",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.reactmobile.hospitality, declared as Java field `SIDEKICK_UUID_SERVICE`. Classification determined by naming-convention.",
+        "UUID_name": "Sidekick safety-button service",
+        "UUID_purpose": "React Mobile Sidekick accessory service for safety-button connection and status/control exchange.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -3980,15 +3992,15 @@
                 "version_code": 25064,
                 "version_name": "2.5.06.4",
                 "package_path": "AndroZoo/apks/13/com.reactmobile.hospitality_133372F359E585802EC5E3206E8C835614B6419BB928003C2E88F3E45BBE652F.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SIDEKICK_UUID_SERVICE`."
+                "description": "React Mobile Sidekick accessory service for safety-button connection and status/control exchange."
             }
         ]
     },
     {
         "UUID": "c1cb0002-cbaa-c9b5-b655-467b43f8f578",
         "company": "React Mobile",
-        "UUID_name": "SIDEKICK_UUID_WRITE_CHAR",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.reactmobile.hospitality, declared as Java field `SIDEKICK_UUID_WRITE_CHAR`. Classification determined by usage:getCharacteristic.",
+        "UUID_name": "Sidekick command characteristic",
+        "UUID_purpose": "Sidekick command-write channel used for battery requests, acknowledgements, and LED feedback control.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -4009,16 +4021,16 @@
                 "version_code": 25064,
                 "version_name": "2.5.06.4",
                 "package_path": "AndroZoo/apks/13/com.reactmobile.hospitality_133372F359E585802EC5E3206E8C835614B6419BB928003C2E88F3E45BBE652F.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SIDEKICK_UUID_WRITE_CHAR`."
+                "description": "Sidekick command-write channel used for battery requests, acknowledgements, and LED feedback control."
             }
         ],
-        "parent_UUID": "127face1-cb21-11e5-93d0-0002a5d5c51b"
+        "parent_UUID": "c1cb0001-cbaa-c9b5-b655-467b43f8f578"
     },
     {
         "UUID": "c1cb0003-cbaa-c9b5-b655-467b43f8f578",
         "company": "React Mobile",
-        "UUID_name": "SIDEKICK_UUID_READ_CHAR",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.reactmobile.hospitality, declared as Java field `SIDEKICK_UUID_READ_CHAR`. Classification determined by usage:getCharacteristic.",
+        "UUID_name": "Sidekick button and status characteristic",
+        "UUID_purpose": "Sidekick read/notification channel for button and device-status events.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -4039,10 +4051,10 @@
                 "version_code": 25064,
                 "version_name": "2.5.06.4",
                 "package_path": "AndroZoo/apks/13/com.reactmobile.hospitality_133372F359E585802EC5E3206E8C835614B6419BB928003C2E88F3E45BBE652F.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SIDEKICK_UUID_READ_CHAR`."
+                "description": "Sidekick read/notification channel for button and device-status events."
             }
         ],
-        "parent_UUID": "127face1-cb21-11e5-93d0-0002a5d5c51b"
+        "parent_UUID": "c1cb0001-cbaa-c9b5-b655-467b43f8f578"
     },
     {
         "UUID": "c1e0d952-12f7-4c84-b67d-fc26f55243a0",
@@ -14452,9 +14464,9 @@
     },
     {
         "UUID": "c304",
-        "company": "Qgiv, Inc.",
-        "UUID_name": "CHR_ISSC_WRITE_LERD_VP6800 / CHARACTERISTIC_WRITE / MY_CHARACTERISTIC1_UUID / WRITE",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.qgiv.androidvt, declared as Java field `t`. Classification determined by naming-convention.",
+        "company": "ID TECH (Universal SDK context)",
+        "UUID_name": "ID TECH NEO2 command",
+        "UUID_purpose": "Carries commands from the app to a reader in the ID TECH NEO2 profile.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -14487,6 +14499,11 @@
             {
                 "description": "Found in decompiled DEX of com.app.greenpower v1.3.4 (versionCode 38), in Java field `MY_CHARACTERISTIC1_UUID / WRITE_UUID`, declared in Java package `com.immotor.energy.devicemoudle.ble` (third-party SDK). Classification source: naming-convention.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://idtechproducts.com/technical-post/getting-started-universal-sdk/",
+                "description": "ID TECH describes its Universal SDK for payment readers.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -14532,8 +14549,7 @@
                 "package_path": "BLUUID_APKS/0903/c69233199d67045c9defe3496502242e6b537f33aade469fa426bdba5deec8b6/c69233199d67045c9defe3496502242e6b537f33aade469fa426bdba5deec8b6.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MY_CHARACTERISTIC1_UUID / WRITE_UUID`."
             }
-        ],
-        "parent_UUID": "0783b03e-8535-b5a0-7140-a304d2495cb7"
+        ]
     },
     {
         "UUID": "c305",
@@ -14561,9 +14577,9 @@
     },
     {
         "UUID": "c306",
-        "company": "Qgiv, Inc.",
-        "UUID_name": "CHR_ISSC_READ_LERD_VP6800 / CHARACTERISTIC_READ / MY_CHARACTERISTIC2_UUID / INDICATE",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.qgiv.androidvt, declared as Java field `s`. Classification determined by naming-convention.",
+        "company": "ID TECH (Universal SDK context)",
+        "UUID_name": "ID TECH NEO2 response",
+        "UUID_purpose": "Receives reader responses through notifications in the ID TECH NEO2 profile.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -14600,6 +14616,11 @@
             {
                 "description": "Found in decompiled DEX of com.app.greenpower v1.3.4 (versionCode 38), in Java field `MY_CHARACTERISTIC2_UUID / INDICATE_UUID`, declared in Java package `com.immotor.energy.devicemoudle.ble` (third-party SDK). Classification source: naming-convention.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://idtechproducts.com/technical-post/getting-started-universal-sdk/",
+                "description": "ID TECH describes its Universal SDK for payment readers.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -14652,8 +14673,7 @@
                 "package_path": "BLUUID_APKS/0903/c69233199d67045c9defe3496502242e6b537f33aade469fa426bdba5deec8b6/c69233199d67045c9defe3496502242e6b537f33aade469fa426bdba5deec8b6.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MY_CHARACTERISTIC2_UUID / INDICATE_UUID`."
             }
-        ],
-        "parent_UUID": "0783b03e-8535-b5a0-7140-a304d2495cb7"
+        ]
     },
     {
         "UUID": "c30c0365-8adf-411e-a478-13bc1ed37fbc",
@@ -15058,13 +15078,6 @@
                 "version_name": "23.4.20.25931",
                 "package_path": "BLUUID_APKS/0675/f93e485fc8e63b04febd837fce96b625a9c3493d2c9ee9c9f3001342a3eaf33b/f93e485fc8e63b04febd837fce96b625a9c3493d2c9ee9c9f3001342a3eaf33b.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
-            },
-            {
-                "package_id": "com.reactmobile.hospitality",
-                "version_code": 25064,
-                "version_name": "2.5.06.4",
-                "package_path": "AndroZoo/apks/13/com.reactmobile.hospitality_133372F359E585802EC5E3206E8C835614B6419BB928003C2E88F3E45BBE652F.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `R`."
             },
             {
                 "package_id": "com.lstllc.apps.android.mcare",
@@ -20547,9 +20560,9 @@
     },
     {
         "UUID": "c4dea3bc-5a9d-11e9-8647-d663bd873d93",
-        "company": "Trividia Health, Inc.",
-        "UUID_name": "TIME_SYNC_CHARACTERISTIC_WRITE_V2 / BLE_CHAR_CUSTOM_TIME_NEW",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.sensynehealth.dbmhealth but declared in third-party SDK package `com.validic.mobile.ble` as Java field `TIME_SYNC_CHARACTERISTIC_WRITE_V2`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention. Phase-4 SDK identification: TrueMetrix glucometer BLE SDK.",
+        "company": "Trividia Health, Inc.; i-SENS (glucose-meter SDK context)",
+        "UUID_name": "Glucose meter time synchronization",
+        "UUID_purpose": "In an i-SENS glucose-meter profile, synchronizes the meter clock with the current date and time.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -21051,8 +21064,7 @@
                 "package_path": "AndroZoo/apks/01/com.welstory.welplus_0184355B885FB5C49FF23001CB2765D762C180A66274BF608E83401C78499093.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BLE_CHAR_CUSTOM_TIME_NEW`."
             }
-        ],
-        "parent_UUID": "00a215bd-9b02-4e5a-9a65-98f1095f4755"
+        ]
     },
     {
         "UUID": "c4edc000-9daf-11e3-8003-00025b000b00",
@@ -28854,9 +28866,9 @@
     },
     {
         "UUID": "c909a031-f513-4e21-8c2d-817c9fc2e46b",
-        "company": "Trividia Health, Inc.",
-        "UUID_name": "SETTINGS_TIME_FORMAT_UUID_STRING / CUSTOM_SETTINGS_TIME",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.sensynehealth.dbmhealth but declared in third-party SDK package `com.agamatrix.ambtsdk.lib` as Java field `R`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default. Phase-4 SDK identification: TrueMetrix glucometer BLE SDK.",
+        "company": "Trividia Health, Inc.; AgaMatrix (glucose-meter SDK context)",
+        "UUID_name": "Glucose meter time format",
+        "UUID_purpose": "In an AgaMatrix glucose-meter profile, reads the meter’s time-format setting (12-hour or 24-hour).",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -29348,8 +29360,7 @@
                 "package_path": "AndroZoo/apks/e3/datosapp.datos_healthad.com.sheba_E3D4A82FE73646739077270257EBA0CCD4A3F287D2D63A53CCF70E10DDD6618C.apk",
                 "description": "Source review identified a gatt characteristic in this app."
             }
-        ],
-        "parent_UUID": "00a215bd-9b02-4e5a-9a65-98f1095f4755"
+        ]
     },
     {
         "UUID": "c9142d6a-9648-4a20-bbe2-07609b091eef",
@@ -31947,9 +31958,9 @@
     },
     {
         "UUID": "ca312059-b749-466d-9fc2-3b23f03bd3c4",
-        "company": "Trividia Health, Inc.",
-        "UUID_name": "AUTH_FEATURES_UUID_STRING / AUTH_FEATURE_CHAR",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.sensynehealth.dbmhealth but declared in third-party SDK package `com.agamatrix.ambtsdk.lib` as Java field `Z`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default. Phase-4 SDK identification: TrueMetrix glucometer BLE SDK.",
+        "company": "Trividia Health, Inc.; AgaMatrix (glucose-meter SDK context)",
+        "UUID_name": "Glucose meter authorization features",
+        "UUID_purpose": "In an AgaMatrix glucose-meter profile, reads authorization-feature flags to decide whether the meter needs authorization reset and license-data update.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -32441,8 +32452,7 @@
                 "package_path": "AndroZoo/apks/e3/datosapp.datos_healthad.com.sheba_E3D4A82FE73646739077270257EBA0CCD4A3F287D2D63A53CCF70E10DDD6618C.apk",
                 "description": "Source review identified a gatt characteristic in this app."
             }
-        ],
-        "parent_UUID": "00a215bd-9b02-4e5a-9a65-98f1095f4755"
+        ]
     },
     {
         "UUID": "ca31a533-a858-4dc7-a650-fdeb6dad4c14",
@@ -44943,9 +44953,9 @@
     },
     {
         "UUID": "cb10",
-        "company": "Third-party SDK code (declared in Java package `com.e_qiu.btmazzy` — distinct from host com.kosmos.sidekick; Phase-4 identification needed)",
-        "UUID_name": "serviceUUID",
-        "UUID_purpose": "GATT Service observed in Android app com.kosmos.sidekick but declared in third-party SDK package `com.e_qiu.btmazzy` as Java field `serviceUUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:serviceUUID.",
+        "company": "Blue Rocket / Xtrem Bots (Charlie robot product)",
+        "UUID_name": "Charlie robot control service",
+        "UUID_purpose": "BLE control/data service used by the Charlie the Astronaut robot app. Other products also reuse this UUID.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -44984,14 +44994,21 @@
                 "version_name": "1.2",
                 "package_path": "AndroZoo/apks/01/com.e_qiu.squarerobotron_012B8F6A902ECCE86D8AAE6824ABF61467928966213401CC5A31406525A907CB.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `serviceUUID`."
+            },
+            {
+                "package_id": "com.bluerocket.astronaut",
+                "version_name": "1.8",
+                "version_code": 10,
+                "package_path": "AndroZoo/apks/14/com.bluerocket.astronaut_14756C525AF2E16B3B26F112B05AC9C861F1E6902F7CD524C30DD1F60F82732B.apk",
+                "description": "BLE control/data service used by the Charlie the Astronaut robot app."
             }
         ]
     },
     {
         "UUID": "cb11",
-        "company": "Third-party SDK code (declared in Java package `com.e_qiu.btmazzy` — distinct from host com.kosmos.sidekick; Phase-4 identification needed)",
-        "UUID_name": "characteristicNotify",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.kosmos.sidekick but declared in third-party SDK package `com.e_qiu.btmazzy` as Java field `characteristicNotifyUUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:characteristicNotifyUUID.",
+        "company": "Blue Rocket / Xtrem Bots (Charlie robot product)",
+        "UUID_name": "Charlie robot response",
+        "UUID_purpose": "Notification characteristic for robot acknowledgements, handshake replies, and connection/control status used by the app. Other products also reuse this UUID.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -45030,9 +45047,15 @@
                 "version_name": "1.2",
                 "package_path": "AndroZoo/apks/01/com.e_qiu.squarerobotron_012B8F6A902ECCE86D8AAE6824ABF61467928966213401CC5A31406525A907CB.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `characteristicNotifyUUID`."
+            },
+            {
+                "package_id": "com.bluerocket.astronaut",
+                "version_name": "1.8",
+                "version_code": 10,
+                "package_path": "AndroZoo/apks/14/com.bluerocket.astronaut_14756C525AF2E16B3B26F112B05AC9C861F1E6902F7CD524C30DD1F60F82732B.apk",
+                "description": "Notification characteristic for robot acknowledgements, handshake replies, and connection/control status used by the app. In this profile the parent is cb10."
             }
-        ],
-        "parent_UUID": "831c4071-7bc8-4a9c-a01c-15df25a4adbc"
+        ]
     },
     {
         "UUID": "cb11735a-345d-11e5-a151-feff819cdc9f",
@@ -45065,9 +45088,9 @@
     },
     {
         "UUID": "cb12",
-        "company": "Third-party SDK code (declared in Java package `com.e_qiu.btmazzy` — distinct from host com.kosmos.sidekick; Phase-4 identification needed)",
-        "UUID_name": "characteristicUUID",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.kosmos.sidekick but declared in third-party SDK package `com.e_qiu.btmazzy` as Java field `characteristicUUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:characteristicUUID.",
+        "company": "Blue Rocket / Xtrem Bots (Charlie robot product)",
+        "UUID_name": "Charlie robot command",
+        "UUID_purpose": "Write characteristic for Charlie robot commands, including movement, control/program mode, sound, light, and programmed actions. Other products also reuse this UUID.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -45106,9 +45129,15 @@
                 "version_name": "1.2",
                 "package_path": "AndroZoo/apks/01/com.e_qiu.squarerobotron_012B8F6A902ECCE86D8AAE6824ABF61467928966213401CC5A31406525A907CB.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `characteristicUUID`."
+            },
+            {
+                "package_id": "com.bluerocket.astronaut",
+                "version_name": "1.8",
+                "version_code": 10,
+                "package_path": "AndroZoo/apks/14/com.bluerocket.astronaut_14756C525AF2E16B3B26F112B05AC9C861F1E6902F7CD524C30DD1F60F82732B.apk",
+                "description": "Write characteristic for Charlie robot commands, including movement, control/program mode, sound, light, and programmed actions. In this profile the parent is cb10."
             }
-        ],
-        "parent_UUID": "831c4071-7bc8-4a9c-a01c-15df25a4adbc"
+        ]
     },
     {
         "UUID": "cb1de472-f720-4e4d-94bd-94b5586c6e55",
@@ -50956,9 +50985,9 @@
     },
     {
         "UUID": "cc032550-559e-4556-9799-67010c15f562",
-        "company": "Cypress / Infineon",
-        "UUID_name": "GATT_CREDENTIALS_CHARACTERISTIC",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.risesoftware.commaproperties but declared in third-party SDK package `com.kastle.kastlesdk.ble.util.constant` as Java field `GATT_CREDENTIALS_CHARACTERISTIC_UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: cross-file usage:getCharacteristic(GATT_CREDENTIALS_CHARACTERISTIC_UUID). Phase-4 SDK identification: Cypress/Infineon PSoC BLE SDK.",
+        "company": "Kastle Systems (mobile access SDK)",
+        "UUID_name": "Kastle credential write",
+        "UUID_purpose": "Carries encrypted mobile-credential or elevator-access data to a Kastle reader.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -52569,6 +52598,11 @@
             {
                 "description": "Found in decompiled DEX of com.lane.pallas v5.437.0 (versionCode 142), in Java field `GATT_CREDENTIALS_CHARACTERISTIC_UUID`, declared in Java package `com.kastle.kastlesdk.ble.util.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(GATT_CREDENTIALS_CHARACTERISTIC_UUID).",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "URL": "https://www.kastle.com/access-control/mobile",
+                "description": "Kastle describes mobile Bluetooth access.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -54132,31 +54166,34 @@
                 "version_name": "5.437.0",
                 "package_path": "AndroZoo/apks/00/com.lane.pallas_0084CA13D0AF9DAE01EB0CE53C0193FB3A57A16A4DC3E93154752B395D7CC06F.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `GATT_CREDENTIALS_CHARACTERISTIC_UUID`."
-            }
-        ],
-        "parent_UUID": "00002a85-0000-1000-8000-00805f9b0131"
-    },
-    {
-        "UUID": "cc06d58e-33b9-4bb2-9775-17447664952e",
-        "company": "Buildinglink (inferred from package id)",
-        "UUID_name": "DEV_PACKAGE_CONCIERGE_GROUP",
-        "UUID_purpose": "Possible GATT Service; the role remains an extractor inference.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
+            },
             {
-                "description": "The extractor suggests a gatt service in com.buildinglink.echelon; the role is unverified.",
-                "submitter": "OpenAI Codex (GPT-6)"
-            }
-        ],
-        "android_info_array": [
+                "package_id": "com.lane.kingsett",
+                "version_code": 214,
+                "version_name": "5.564.0",
+                "package_path": "AndroZoo/apks/15/com.lane.kingsett_1554D620F7F94D2772E2C5E2B4BD9A2000F95E4BF45DF450AB203F97255334E4.apk",
+                "description": "The Kastle legacy profile writes this characteristic under service ee1c7c8d-53fe-423d-a711-02cc30e089b1."
+            },
             {
-                "package_id": "com.buildinglink.echelon",
-                "version_code": 715,
-                "version_name": "3.9.8",
-                "package_path": "AndroZoo/apks/7d/com.buildinglink.echelon_7D3B2F2C691E38098C1932729E4330020204B865855563D4F5010B781E5D3341.apk",
-                "description": "The extractor suggests a gatt service in com.buildinglink.echelon; the role is unverified."
+                "package_id": "com.madrid.lasierra",
+                "version_code": 189,
+                "version_name": "1.80.0",
+                "package_path": "AndroZoo/apks/14/com.madrid.lasierra_148D380FBE15AD0D0FDE6952164F3AF38446234EEE77E25FC2021E2A6F6F751F.apk",
+                "description": "Carries encrypted mobile-credential data to a Kastle legacy reader; the legacy callback can include a destination-floor payload for eligible elevator readers. In this profile the parent is ee1c7c8d-53fe-423d-a711-02cc30e089b1."
+            },
+            {
+                "package_id": "com.risesoftware.cwservices",
+                "version_code": 600975,
+                "version_name": "25.08.100",
+                "package_path": "AndroZoo/apks/14/com.risesoftware.cwservices_141C65B239928994B798B7AAF9617FBBB0FE605C9D24EDA1D60A0468B0EBDBC2.apk",
+                "description": "Writes encrypted Kastle mobile credential or elevator-access payloads to a legacy Kastle reader. In this profile the parent is ee1c7c8d-53fe-423d-a711-02cc30e089b1."
+            },
+            {
+                "package_id": "com.risesoftware.stratfordplace",
+                "version_name": "25.08.100",
+                "version_code": 600975,
+                "package_path": "AndroZoo/apks/14/com.risesoftware.stratfordplace_14A0127C054AF42EB8DB287C6C0543E887AE4E104AE089091D41C53922B97D09.apk",
+                "description": "The Kastle SDK writes mobile credentials under service ee1c7c8d-53fe-423d-a711-02cc30e089b1."
             }
         ]
     },
@@ -56619,6 +56656,13 @@
                 "version_code": 2004194327,
                 "version_name": "3.38.3",
                 "package_path": "AndroZoo/apks/19/br.com.segware.mysecurity.patrimonial_19DF967EDA67642DE1D42C68FFBB5C653F11DCDA44247F0E4DD1A0187BB82220.apk"
+            },
+            {
+                "package_id": "br.com.segware.mysecurity.sisat",
+                "version_name": "3.35.1",
+                "version_code": 2004194320,
+                "package_path": "AndroZoo/apks/15/br.com.segware.mysecurity.sisat_15A1C56DE1AC4F42D48A37DA2E9406258EFE902BD143E6F8A343FEBB876298F9.apk",
+                "description": "Flic 1 smart-button scan, connection and button-event handling for the host app. In this profile the parent is f02adfc0-26e7-11e4-9edc-0002a5d5c51b."
             }
         ]
     },
@@ -65967,6 +66011,13 @@
                 "version_name": "6.7.7",
                 "package_path": "AndroZoo/apks/12/com.technogym.mywellness.myjims_1285CEBB28BB85C410DE69016F27368280324BB58945B097DC30B9F3BE9D42CA.apk",
                 "description": "Exchanges login data with fitness equipment."
+            },
+            {
+                "package_id": "com.technogym.mywellness.activfitness",
+                "version_name": "6.7.3",
+                "version_code": 10,
+                "package_path": "AndroZoo/apks/13/com.technogym.mywellness.activfitness_13A8A73A7A71C51E7E41B154A29F2FB214BC261174AA0C9206A5605C3EEC22DF.apk",
+                "description": "The Technogym equipment-login profile uses this characteristic for login credential/control traffic during connection setup."
             }
         ]
     },

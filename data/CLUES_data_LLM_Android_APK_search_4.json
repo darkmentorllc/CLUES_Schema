@@ -6098,11 +6098,12 @@
     },
     {
         "UUID": "41fb60a1-d4d0-4ae9-8cbb-b62b5ae81810",
-        "company": "Cypress / Infineon",
-        "UUID_name": "PKOC_GATT_ADVERTISEMENT / ServiceUUID",
-        "UUID_purpose": "GATT Service observed in Android app com.risesoftware.commaproperties but declared in third-party SDK package `com.kastle.kastlesdk.ble.util.constant` as Java field `PKOC_GATT_ADVERTISEMENT_UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention. Phase-4 SDK identification: Cypress/Infineon PSoC BLE SDK.",
+        "company": "Kastle Systems (PKOC SDK); PSIA (PKOC specification)",
+        "UUID_name": "PKOC access service",
+        "UUID_purpose": "Supports discovery and Bluetooth authentication for PKOC access readers.",
         "UUID_usage_array": [
-            "GATT Service"
+            "GATT Service",
+            "Advertisement"
         ],
         "evidence_array": [
             {
@@ -7723,6 +7724,11 @@
             {
                 "description": "Found in decompiled DEX of com.lane.pallas v5.437.0 (versionCode 142), in Java field `PKOC_GATT_ADVERTISEMENT_UUID / PKOC_GATT_SERVICE_UUID`, declared in Java package `com.kastle.kastlesdk.ble.util.constant` (third-party SDK). Classification source: naming-convention.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "URL": "https://github.com/psialliance-org/com-psia-pkoc/blob/main/ios/Sources/Constants.swift",
+                "description": "PSIA publishes the PKOC Bluetooth service and characteristic identifiers.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -9298,15 +9304,41 @@
                 "package_id": "com.risesoftware.universityave100",
                 "version_code": 600974,
                 "version_name": "25.07.100",
-                "package_path": "AndroZoo/apks/00/com.risesoftware.universityave100_00527B04B080686CB7404014459E0E740A5A2AFC5A32628D239BC796D5375314.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PKOC_GATT_ADVERTISEMENT_UUID / PKOC_GATT_SERVICE_UUID`."
+                "package_path": "AndroZoo/apks/00/com.risesoftware.universityave100_00527B04B080686CB7404014459E0E740A5A2AFC5A32628D239BC796D5375314.apk"
             },
             {
                 "package_id": "com.lane.pallas",
                 "version_code": 142,
                 "version_name": "5.437.0",
-                "package_path": "AndroZoo/apks/00/com.lane.pallas_0084CA13D0AF9DAE01EB0CE53C0193FB3A57A16A4DC3E93154752B395D7CC06F.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PKOC_GATT_ADVERTISEMENT_UUID / PKOC_GATT_SERVICE_UUID`."
+                "package_path": "AndroZoo/apks/00/com.lane.pallas_0084CA13D0AF9DAE01EB0CE53C0193FB3A57A16A4DC3E93154752B395D7CC06F.apk"
+            },
+            {
+                "package_id": "com.lane.kingsett",
+                "version_code": 214,
+                "version_name": "5.564.0",
+                "package_path": "AndroZoo/apks/15/com.lane.kingsett_1554D620F7F94D2772E2C5E2B4BD9A2000F95E4BF45DF450AB203F97255334E4.apk",
+                "description": "The Kastle SDK discovers and connects to PKOC access readers using this service."
+            },
+            {
+                "package_id": "com.madrid.lasierra",
+                "version_code": 189,
+                "version_name": "1.80.0",
+                "package_path": "AndroZoo/apks/14/com.madrid.lasierra_148D380FBE15AD0D0FDE6952164F3AF38446234EEE77E25FC2021E2A6F6F751F.apk",
+                "description": "Legacy PKOC service identifier used both in reader advertisements and after GATT service discovery before selecting the PKOC authentication callbacks."
+            },
+            {
+                "package_id": "com.risesoftware.cwservices",
+                "version_code": 600975,
+                "version_name": "25.08.100",
+                "package_path": "AndroZoo/apks/14/com.risesoftware.cwservices_141C65B239928994B798B7AAF9617FBBB0FE605C9D24EDA1D60A0468B0EBDBC2.apk",
+                "description": "Service UUID used by the Kastle PKOC reader profile for scan filtering and GATT service selection during Bluetooth access authentication."
+            },
+            {
+                "package_id": "com.risesoftware.stratfordplace",
+                "version_name": "25.08.100",
+                "version_code": 600975,
+                "package_path": "AndroZoo/apks/14/com.risesoftware.stratfordplace_14A0127C054AF42EB8DB287C6C0543E887AE4E104AE089091D41C53922B97D09.apk",
+                "description": "The Kastle SDK discovers and selects PKOC access readers using this service."
             }
         ]
     },
@@ -16073,66 +16105,6 @@
         "parent_UUID": "2960398a-c284-4a8a-a7b6-72af9e9d4274"
     },
     {
-        "UUID": "4424d2f5-9f9c-4e4a-a8a0-bf2d9bf545b8",
-        "company": "Third-party SDK code (declared in Java package `a` — distinct from host com.kite.mobility; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.kite.mobility but declared in third-party SDK package `a` as Java field `f29c`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.kite.mobility v1.0.18 (versionCode 21), in Java field `f29c`, declared in Java package `a` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of ch.intersharing.intersharing v3.14.42.71 (versionCode 455), in Java field `b`, declared in Java package `com.linka.linkaapikit.module.Lock.FirmwareAPI.Comms` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "description": "Found in decompiled DEX of ch.ecargovia.poolcar v4.15.01.000 (versionCode 4150100), in Java field `c`, declared in Java package `com.linka.linkaapikit.module.Lock.FirmwareAPI.Comms` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "description": "Deep Phase-5 UUID-name resolution: Deep Phase-5 RE recovered name from UUID-field dataflow, GATT alias usage, and nearby UI/log strings: LockController.java:1001 write path; LockController.java:1036 write path; LockController.java:1049 write path; LockController.java:1404 write path; LockController.java:273 write path; LockController.java:305 write path; LockController.java:408 write path; LockController.java:466 write path",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=ch.intersharing.intersharing",
-                "description": "Verified current Google Play listing for ch.intersharing.intersharing. This listing does not establish that archived APK version 3.14.42.71 is available to download.",
-                "submitter": "GPT-6 Luna"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=ch.ecargovia.poolcar",
-                "description": "Verified current Google Play listing for ch.ecargovia.poolcar. This listing does not establish that archived APK version 4.15.01.000 is available to download.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.kite.mobility",
-                "version_code": 21,
-                "version_name": "1.0.18",
-                "package_path": "BLUUID_APKS/0664/2578351bb5cf249a28a56f41ade0c4c4735683660d0f1fb670db10aabfa52f20/2578351bb5cf249a28a56f41ade0c4c4735683660d0f1fb670db10aabfa52f20.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f29c`."
-            },
-            {
-                "package_id": "ch.intersharing.intersharing",
-                "version_code": 455,
-                "version_name": "3.14.42.71",
-                "package_path": "AndroZoo/apks/44/ch.intersharing.intersharing_44061E0E2128CD3DB3D8FDBFE926EBA907D80E3AD66EAE3EFFD952EF5BD5F0F4.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `b`."
-            },
-            {
-                "package_id": "ch.ecargovia.poolcar",
-                "version_code": 4150100,
-                "version_name": "4.15.01.000",
-                "package_path": "AndroZoo/apks/08/ch.ecargovia.poolcar_08C9780F67966DD7B1CEB429EFC95D093107C4F1F656537BA89C8C641716F25A.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `c`."
-            }
-        ]
-    },
-    {
         "UUID": "4426ef0a-cecf-4e48-a7dd-23a4435bec45",
         "company": "Motive Technologies Inc.",
         "UUID_name": "Unknown",
@@ -18820,11 +18792,12 @@
     },
     {
         "UUID": "4542cd57-475d-48ab-8cdd-0485ab26a860",
-        "company": "3i Inc.",
-        "UUID_name": "serviceUUID",
-        "UUID_purpose": "Custom GATT Service observed in Android app io.youvr.android.pivo, declared as Java field `serviceUUID`. Classification determined by file-level-default.",
+        "company": "3i Inc. (Pivo Pod)",
+        "UUID_name": "Pivo Pod control service",
+        "UUID_purpose": "Supports Bluetooth control of a Pivo Pod camera mount from the Pivo Cast app.",
         "UUID_usage_array": [
-            "GATT Service"
+            "GATT Service",
+            "Advertisement"
         ],
         "evidence_array": [
             {
@@ -18834,6 +18807,11 @@
             {
                 "description": "Found in decompiled DEX of app.pivo.android.capture v1.12.4 (versionCode 10740), in Java field `serviceUUID`. Classification source: file-level-default.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://pivo.ai/pages/privacypolicymobile",
+                "description": "Pivo identifies 3i Inc. as the creator of Pivo Cast.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -18850,6 +18828,13 @@
                 "version_name": "1.12.4",
                 "package_path": "BLUUID_APKS/0882/65da96c7f844aaef5a985bc404d41f7580cb70da163b81c54679e4ab6af9e32a/65da96c7f844aaef5a985bc404d41f7580cb70da163b81c54679e4ab6af9e32a.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `serviceUUID`."
+            },
+            {
+                "package_id": "app.pivo.android.meet",
+                "version_code": 103,
+                "version_name": "3.0.8",
+                "package_path": "AndroZoo/apks/15/app.pivo.android.meet_15912D401C7AA24D55542651916F085E1A2864EA6B02DF64833961E0CE468B93.apk",
+                "description": "Pivo Cast discovers and connects to a Pivo Pod using this service."
             }
         ]
     },
@@ -31535,9 +31520,9 @@
     },
     {
         "UUID": "47afb3ac-9fcc-f1a8-4049-322739caf065",
-        "company": "UTC Fire & Security",
-        "UUID_name": "TRFRAMEWORK_J_UUID",
-        "UUID_purpose": "GATT Characteristic (TRFRAMEWORK_J_UUID) from com.utc.fs.trframework.n1.java / z3.java.",
+        "company": "UTC Fire & Security / Honeywell (TRFramework mobile-key SDK)",
+        "UUID_name": "TRFramework broker-session characteristic K",
+        "UUID_purpose": "Supports a mobile-key access exchange through the TRFramework broker-session service.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -32195,6 +32180,11 @@
             {
                 "description": "Found in decompiled DEX of com.monbuilding.app.h7 v4.1.6 (versionCode 3354), in Java field `J`, declared in Java package `com.utc.fs.trframework` (third-party SDK). Classification source: file-level-default.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "URL": "https://www.ihg.com/content/es/es/customer-care/privacy_statement/sdk",
+                "description": "IHG describes the TRFramework SDK as supporting mobile digital keys.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -33282,9 +33272,23 @@
                 "version_name": "4.1.6",
                 "package_path": "AndroZoo/apks/01/com.monbuilding.app.h7_01BDFBCA815B6CFAD651A8576B052BF6E68150398231B088DEB83A75A42C28C2.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `J`."
+            },
+            {
+                "package_id": "com.droid.mobile.midlandcountryclub",
+                "version_code": 34329612,
+                "version_name": "23.1.2",
+                "package_path": "AndroZoo/apks/15/com.droid.mobile.midlandcountryclub_15368B6D0E2C4C1095EDFEB2D1F484B3DF7967A68C11C2455EB8DD9B33160140.apk",
+                "description": "This app includes the TRFramework profile."
+            },
+            {
+                "package_id": "com.droid.mobile.naplesbayresortandmarina",
+                "version_code": 20250604,
+                "version_name": "24.10.2",
+                "package_path": "AndroZoo/apks/13/com.droid.mobile.naplesbayresortandmarina_13146683E9698A6BC083948800EF4C73F24BF676A9BFD3E40B9CF683244B7C0B.apk",
+                "description": "Optional broker-session operation byte in the TRFramework mobile-key profile. In this profile the parent is 1bc5d5a5-0200-9ca5-e311-770e2068dc76."
             }
         ],
-        "parent_UUID": "00000000-0000-0000-0000-00137e5a8eef"
+        "parent_UUID": "1bc5d5a5-0200-9ca5-e311-770e2068dc76"
     },
     {
         "UUID": "47b73dd6-dee3-4da1-9be0-f5c539a9a4be",
@@ -45970,6 +45974,20 @@
                 "version_name": "2.29.189.639",
                 "package_path": "AndroZoo/apks/10/com.acharyashri.paybingo_10076F79EC2626992186AC47DA3B46903556E9F81B02AB5887A1B741987BA07C.apk",
                 "description": "The Dspread reader SDK reads terminal readiness under service 49535343-fe7d-4ae5-8fa9-9fafd205e455."
+            },
+            {
+                "package_id": "com.zepay.payments",
+                "version_name": "1.0",
+                "version_code": 5,
+                "package_path": "AndroZoo/apks/14/com.zepay.payments_14F0D73FDA1047F1791B13F37F5958C07702461AA0A3893A0EB8596DC5878E29.apk",
+                "description": "Dspread terminal-readiness negotiation characteristic: when it is not a notification-capable property branch, the app reads it and uses the first response byte to gate notification setup on 1E4D. Payload semantics beyond readiness are not claimed. In this profile the parent service is 49535343-fe7d-4ae5-8fa9-9fafd205e455."
+            },
+            {
+                "package_id": "net.htmpay.partner.app",
+                "version_name": "4.9.7",
+                "version_code": 67,
+                "package_path": "AndroZoo/apks/14/net.htmpay.partner.app_140FF570A6AD3B9822822AB600F104FBDFC377F4B6166635D3CFFA8C34A6090E.apk",
+                "description": "Payment terminal readiness-negotiation read characteristic; the first response byte gates subscription to sibling characteristic 1E4D. Payload semantics beyond the readiness gate are unknown. In this profile the parent service is 49535343-fe7d-4ae5-8fa9-9fafd205e455."
             }
         ]
     },
@@ -47623,8 +47641,8 @@
     },
     {
         "UUID": "49ed65c8-0650-440c-9305-f1928add75cc",
-        "company": "Alarm (inferred from package id)",
-        "UUID_name": "SERVICE_UUID",
+        "company": "Alarm.com, Inc. (Building 36 camera provisioning platform)",
+        "UUID_name": "Camera Wi-Fi connection service",
         "UUID_purpose": "Groups Wi-Fi credentials, connection progress and connection-result exchange used to join the security camera to a network.",
         "UUID_usage_array": [
             "GATT Service"
@@ -47637,6 +47655,11 @@
             {
                 "description": "APK source review established this UUID’s function.",
                 "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "URL": "https://answers.alarm.com/Partner/Installation_and_Troubleshooting/Video_Devices/General_Video_Information/Bluetooth_Mode_Installation_guide",
+                "description": "Alarm.com documents Bluetooth enrollment and Wi-Fi configuration for video devices.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -47646,6 +47669,19 @@
                 "version_name": "5.10.2",
                 "package_path": "AndroZoo/apks/04/com.alarm.alarmmobile.android.g1group_04C93E133347B56AE7B1227AF2F3DECB33CB9B794F1D063201FC48B83529131F.apk",
                 "description": "Source review identified a gatt service in com.alarm.alarmmobile.android.g1group."
+            },
+            {
+                "package_id": "com.alarm.alarmmobile.android.building36",
+                "version_code": 2402,
+                "version_name": "5.11.2",
+                "package_path": "AndroZoo/apks/15/com.alarm.alarmmobile.android.building36_15B3F81B6826BA9C707017FA83E5E36872F9BA2F86172ABC81AB3240199971D5.apk"
+            },
+            {
+                "package_id": "com.sectoralarm.sectoradc",
+                "version_code": 2102,
+                "version_name": "5.10.2",
+                "package_path": "AndroZoo/apks/15/com.sectoralarm.sectoradc_15F04BDE1EA1DCB7128AAEE0FE34568C9E5284CB1506EA1F6157BF8E9D1AE393.apk",
+                "description": "The Alarm.com camera setup profile uses this service."
             }
         ]
     },
@@ -60875,30 +60911,6 @@
         ]
     },
     {
-        "UUID": "4d537fb5-81f6-48d6-a0ef-1a85ffaf603f",
-        "company": "Buildinglink (inferred from package id)",
-        "UUID_name": "DEV_INCOMING_DELIVERIES_GROUP",
-        "UUID_purpose": "Possible GATT Service; the role remains an extractor inference.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "The extractor suggests a gatt service in com.buildinglink.echelon; the role is unverified.",
-                "submitter": "OpenAI Codex (GPT-6)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.buildinglink.echelon",
-                "version_code": 715,
-                "version_name": "3.9.8",
-                "package_path": "AndroZoo/apks/7d/com.buildinglink.echelon_7D3B2F2C691E38098C1932729E4330020204B865855563D4F5010B781E5D3341.apk",
-                "description": "The extractor suggests a gatt service in com.buildinglink.echelon; the role is unverified."
-            }
-        ]
-    },
-    {
         "UUID": "4d5444a7-a0e2-4530-8d9a-3e064e12c021",
         "company": "FIOR \\u0026 GENTZ",
         "UUID_name": "devInfoSerialNumberUUID_ET3860",
@@ -61873,9 +61885,9 @@
     },
     {
         "UUID": "4e300001-a2bb-dc65-33c2-e43536bccb9e",
-        "company": "Third-party SDK code (declared in Java package `com.reactlibrary.bluetooth.service` — distinct from host fr.mfdc.mfc; Phase-4 identification needed)",
-        "UUID_name": "ANANDA_SERVICE",
-        "UUID_purpose": "GATT Service observed in Android app fr.mfdc.mfc but declared in third-party SDK package `com.reactlibrary.bluetooth.service` as Java field `SERVICE_UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: usage:getService.",
+        "company": "Intersport / Nakamura (NAKA E-POWER app context)",
+        "UUID_name": "Nakamura e-bike service",
+        "UUID_purpose": "Bike status, battery/odometer and lock protocol service.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -61908,14 +61920,21 @@
                 "version_name": "1.3.2#m-26-gd309c48.m-145-gb1437a24c.m-77-gf46819a",
                 "package_path": "BLUUID_APKS/0339/de613a0c4a46910f15e1d22830d427bfa30fef5881e09e90bfdab0f87604e9de/de613a0c4a46910f15e1d22830d427bfa30fef5881e09e90bfdab0f87604e9de.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `ANANDA_SERVICE_UUID`."
+            },
+            {
+                "package_id": "fr.mfdc.mfc",
+                "version_name": "2.4.0",
+                "version_code": 2040001,
+                "package_path": "AndroZoo/apks/14/fr.mfdc.mfc_14F4A881E8B3CF5EC4FC87224D6D8A542039AC59C4508B4B32FA8ACD04B09093.apk",
+                "description": "Bike status, battery/odometer and lock protocol service."
             }
         ]
     },
     {
         "UUID": "4e3000a1-a2bb-dc65-33c2-e43536bccb9e",
-        "company": "Third-party SDK code (declared in Java package `com.reactlibrary.bluetooth.service` — distinct from host fr.mfdc.mfc; Phase-4 identification needed)",
-        "UUID_name": "CHARACTERISTIC_WRITE / CHAR_WRITE",
-        "UUID_purpose": "GATT Characteristic observed in Android app fr.mfdc.mfc but declared in third-party SDK package `com.reactlibrary.bluetooth.service` as Java field `CHARACTERISTIC_WRITE_UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: usage:getCharacteristic.",
+        "company": "Intersport / Nakamura (NAKA E-POWER app context)",
+        "UUID_name": "Nakamura e-bike command",
+        "UUID_purpose": "Outbound request and control commands for bike status and lock functions.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -61948,15 +61967,22 @@
                 "version_name": "1.3.2#m-26-gd309c48.m-145-gb1437a24c.m-77-gf46819a",
                 "package_path": "BLUUID_APKS/0339/de613a0c4a46910f15e1d22830d427bfa30fef5881e09e90bfdab0f87604e9de/de613a0c4a46910f15e1d22830d427bfa30fef5881e09e90bfdab0f87604e9de.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CHAR_WRITE`."
+            },
+            {
+                "package_id": "fr.mfdc.mfc",
+                "version_name": "2.4.0",
+                "version_code": 2040001,
+                "package_path": "AndroZoo/apks/14/fr.mfdc.mfc_14F4A881E8B3CF5EC4FC87224D6D8A542039AC59C4508B4B32FA8ACD04B09093.apk",
+                "description": "Outbound request and control commands for bike status and lock functions. In this profile the parent is 4e300001-a2bb-dc65-33c2-e43536bccb9e."
             }
         ],
         "parent_UUID": "4e300001-a2bb-dc65-33c2-e43536bccb9e"
     },
     {
         "UUID": "4e3000a2-a2bb-dc65-33c2-e43536bccb9e",
-        "company": "Third-party SDK code (declared in Java package `com.reactlibrary.bluetooth.service` — distinct from host fr.mfdc.mfc; Phase-4 identification needed)",
-        "UUID_name": "CHARACTERISTIC_READ / CHAR_READ",
-        "UUID_purpose": "GATT Characteristic observed in Android app fr.mfdc.mfc but declared in third-party SDK package `com.reactlibrary.bluetooth.service` as Java field `CHARACTERISTIC_READ_UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "company": "Intersport / Nakamura (NAKA E-POWER app context)",
+        "UUID_name": "Nakamura e-bike response",
+        "UUID_purpose": "Response channel for status/lock requests; set up as a notification before requests.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -61989,15 +62015,22 @@
                 "version_name": "1.3.2#m-26-gd309c48.m-145-gb1437a24c.m-77-gf46819a",
                 "package_path": "BLUUID_APKS/0339/de613a0c4a46910f15e1d22830d427bfa30fef5881e09e90bfdab0f87604e9de/de613a0c4a46910f15e1d22830d427bfa30fef5881e09e90bfdab0f87604e9de.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CHAR_READ`."
+            },
+            {
+                "package_id": "fr.mfdc.mfc",
+                "version_name": "2.4.0",
+                "version_code": 2040001,
+                "package_path": "AndroZoo/apks/14/fr.mfdc.mfc_14F4A881E8B3CF5EC4FC87224D6D8A542039AC59C4508B4B32FA8ACD04B09093.apk",
+                "description": "Response channel for status/lock requests; set up as a notification before requests. In this profile the parent is 4e300001-a2bb-dc65-33c2-e43536bccb9e."
             }
         ],
         "parent_UUID": "4e300001-a2bb-dc65-33c2-e43536bccb9e"
     },
     {
         "UUID": "4e3000a3-a2bb-dc65-33c2-e43536bccb9e",
-        "company": "Third-party SDK code (declared in Java package `com.reactlibrary.bluetooth.service` — distinct from host fr.mfdc.mfc; Phase-4 identification needed)",
-        "UUID_name": "CHAR_SUBSCRIPTION_RESULT",
-        "UUID_purpose": "GATT Characteristic observed in Android app fr.mfdc.mfc but declared in third-party SDK package `com.reactlibrary.bluetooth.service` as Java field `CHARACTERISTIC_NOTIF_UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "company": "Intersport / Nakamura (NAKA E-POWER app context)",
+        "UUID_name": "Nakamura e-bike telemetry",
+        "UUID_purpose": "Streaming bike status/telemetry notifications.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -62030,6 +62063,13 @@
                 "version_name": "1.3.2#m-26-gd309c48.m-145-gb1437a24c.m-77-gf46819a",
                 "package_path": "BLUUID_APKS/0339/de613a0c4a46910f15e1d22830d427bfa30fef5881e09e90bfdab0f87604e9de/de613a0c4a46910f15e1d22830d427bfa30fef5881e09e90bfdab0f87604e9de.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CHAR_SUBSCRIPTION_RESULT`."
+            },
+            {
+                "package_id": "fr.mfdc.mfc",
+                "version_name": "2.4.0",
+                "version_code": 2040001,
+                "package_path": "AndroZoo/apks/14/fr.mfdc.mfc_14F4A881E8B3CF5EC4FC87224D6D8A542039AC59C4508B4B32FA8ACD04B09093.apk",
+                "description": "Streaming bike status/telemetry notifications. In this profile the parent is 4e300001-a2bb-dc65-33c2-e43536bccb9e."
             }
         ],
         "parent_UUID": "4e300001-a2bb-dc65-33c2-e43536bccb9e"
@@ -69192,9 +69232,9 @@
     },
     {
         "UUID": "4e6efab4-7028-49d4-8458-95e69a93607d",
-        "company": "Virtuagym B.V.",
-        "UUID_name": "PINCSR_WAKE_CHARACTERISTIC",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app branded.com.publicansmanhasset, declared as Java field `PINCSR_WAKE_CHARACTERISTIC`. Classification determined by usage:getCharacteristic.",
+        "company": "SumUp Ltd. (reader SDK context)",
+        "UUID_name": "SumUp PIN+ wake",
+        "UUID_purpose": "Wakes a SumUp PIN+ payment reader.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -69891,6 +69931,15 @@
             {
                 "description": "Found in decompiled DEX of com.quantazone.store v2.68159.1 (versionCode 68159001), in Java field `PINCSR_WAKE_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(PINCSR_WAKE_CHARACTERISTIC).",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "The SumUp SDK selects the parent service according to the reader model.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://developer.sumup.com/terminal-payments/sdks/android/setup/",
+                "description": "SumUp documents its Android SDK for Bluetooth payment readers.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -71063,8 +71112,7 @@
                 "package_path": "AndroZoo/apks/01/com.quantazone.store_01C40B2C170BA590971BCF33167524A3FEF43F0DAD723197B69CAE1A00E4E9CE.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PINCSR_WAKE_CHARACTERISTIC`."
             }
-        ],
-        "parent_UUID": "11a7a236-d841-42d1-a99c-061c6e909bf9"
+        ]
     },
     {
         "UUID": "4e71aa66-17ab-11ed-861d-0242ac120001",

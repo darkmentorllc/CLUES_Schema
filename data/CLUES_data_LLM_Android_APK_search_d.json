@@ -1467,9 +1467,9 @@
     },
     {
         "UUID": "d1f4c2d0-f8c2-4565-9349-e0312effd1ee",
-        "company": "Virtuagym B.V.",
-        "UUID_name": "PINCSR_DATA_CHARACTERISTIC",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app branded.com.publicansmanhasset, declared as Java field `PINCSR_DATA_CHARACTERISTIC`. Classification determined by usage:getCharacteristic.",
+        "company": "SumUp Ltd. (reader SDK context)",
+        "UUID_name": "SumUp PIN+ reader data",
+        "UUID_purpose": "Exchanges data between the app and a SumUp PIN+ payment reader.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -2169,6 +2169,15 @@
             },
             {
                 "description": "Source review identified this as a gatt characteristic in com.revolut.revolutx.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "The SumUp SDK selects the parent service according to the reader model.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://developer.sumup.com/terminal-payments/sdks/android/setup/",
+                "description": "SumUp documents its Android SDK for Bluetooth payment readers.",
                 "submitter": "GPT-6 Luna"
             }
         ],
@@ -3349,8 +3358,7 @@
                 "package_path": "AndroZoo/apks/dd/com.revolut.revolutx_DDB83CFF2317A4053BEAF87A391312DDB9CB6FE09C53C09B3F9776F65CFC7DB4.apk",
                 "description": "Source review identified a gatt characteristic in this app."
             }
-        ],
-        "parent_UUID": "11a7a236-d841-42d1-a99c-061c6e909bf9"
+        ]
     },
     {
         "UUID": "d200",
@@ -3965,13 +3973,6 @@
                 "version_name": "23.4.20.25931",
                 "package_path": "BLUUID_APKS/0675/f93e485fc8e63b04febd837fce96b625a9c3493d2c9ee9c9f3001342a3eaf33b/f93e485fc8e63b04febd837fce96b625a9c3493d2c9ee9c9f3001342a3eaf33b.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
-            },
-            {
-                "package_id": "com.reactmobile.hospitality",
-                "version_code": 25064,
-                "version_name": "2.5.06.4",
-                "package_path": "AndroZoo/apks/13/com.reactmobile.hospitality_133372F359E585802EC5E3206E8C835614B6419BB928003C2E88F3E45BBE652F.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `S`."
             },
             {
                 "package_id": "com.lstllc.apps.android.mcare",
@@ -4861,39 +4862,10 @@
         "parent_UUID": "0000ffff-0000-0000-0000-000000000000"
     },
     {
-        "UUID": "d31e0000-416b-499b-95aa-5db239a0bfbe",
-        "company": "Third-party SDK code (declared in Java package `com.linka.linkaapikit.module.Lock.FirmwareAPI.Comms` — distinct from host ch.intersharing.intersharing; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app ch.intersharing.intersharing but declared in third-party SDK package `com.linka.linkaapikit.module.Lock.FirmwareAPI.Comms` as Java field `d`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of ch.intersharing.intersharing v3.14.42.71 (versionCode 455), in Java field `d`, declared in Java package `com.linka.linkaapikit.module.Lock.FirmwareAPI.Comms` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=ch.intersharing.intersharing",
-                "description": "Verified current Google Play listing for ch.intersharing.intersharing. This listing does not establish that archived APK version 3.14.42.71 is available to download.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "ch.intersharing.intersharing",
-                "version_code": 455,
-                "version_name": "3.14.42.71",
-                "package_path": "AndroZoo/apks/44/ch.intersharing.intersharing_44061E0E2128CD3DB3D8FDBFE926EBA907D80E3AD66EAE3EFFD952EF5BD5F0F4.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `d`."
-            }
-        ]
-    },
-    {
         "UUID": "d31e0002-416b-499b-95aa-5db239a0bfbe",
-        "company": "Third-party SDK code (declared in Java package `a` — distinct from host com.kite.mobility; Phase-4 identification needed)",
-        "UUID_name": "ARUBA_CONSOLE_OUTPUT_NOTIFY_CHARACTERISTIC",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.kite.mobility but declared in third-party SDK package `a` as Java field `f`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
+        "company": "Linka (lock profile); Majestic Mobility AB (Bicelo app publisher)",
+        "UUID_name": "Linka lock command",
+        "UUID_purpose": "Carries lock and unlock commands to a Linka bicycle lock.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -4930,30 +4902,41 @@
                 "package_id": "com.kite.mobility",
                 "version_code": 21,
                 "version_name": "1.0.18",
-                "package_path": "BLUUID_APKS/0664/2578351bb5cf249a28a56f41ade0c4c4735683660d0f1fb670db10aabfa52f20/2578351bb5cf249a28a56f41ade0c4c4735683660d0f1fb670db10aabfa52f20.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f`."
+                "package_path": "BLUUID_APKS/0664/2578351bb5cf249a28a56f41ade0c4c4735683660d0f1fb670db10aabfa52f20/2578351bb5cf249a28a56f41ade0c4c4735683660d0f1fb670db10aabfa52f20.apk"
             },
             {
                 "package_id": "ch.intersharing.intersharing",
                 "version_code": 455,
                 "version_name": "3.14.42.71",
-                "package_path": "AndroZoo/apks/44/ch.intersharing.intersharing_44061E0E2128CD3DB3D8FDBFE926EBA907D80E3AD66EAE3EFFD952EF5BD5F0F4.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f`."
+                "package_path": "AndroZoo/apks/44/ch.intersharing.intersharing_44061E0E2128CD3DB3D8FDBFE926EBA907D80E3AD66EAE3EFFD952EF5BD5F0F4.apk"
             },
             {
                 "package_id": "ch.ecargovia.poolcar",
                 "version_code": 4150100,
                 "version_name": "4.15.01.000",
-                "package_path": "AndroZoo/apks/08/ch.ecargovia.poolcar_08C9780F67966DD7B1CEB429EFC95D093107C4F1F656537BA89C8C641716F25A.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f`."
+                "package_path": "AndroZoo/apks/08/ch.ecargovia.poolcar_08C9780F67966DD7B1CEB429EFC95D093107C4F1F656537BA89C8C641716F25A.apk"
+            },
+            {
+                "package_id": "com.risebybikeid.android",
+                "version_code": 45,
+                "version_name": "5.3",
+                "package_path": "AndroZoo/apks/15/com.risebybikeid.android_15C922C595C761387B4EB361472B132EE83FF913C7D2543EEBB91AD8BB11C90A.apk",
+                "description": "Carries lock and unlock commands to a Linka bicycle lock. Bicelo uses this characteristic under service d31e0470-416b-499b-95aa-5db239a0bfbe."
+            },
+            {
+                "package_id": "com.donkeyrepublic.bike.android",
+                "version_name": "18.1.1",
+                "version_code": 980,
+                "package_path": "AndroZoo/apks/13/com.donkeyrepublic.bike.android_130DF9B11F3126AE9A20F0622AC81241D40723C7D2542C9D8FFB88E4407C19DD.apk",
+                "description": "Carries Linka lock command and setting packets written by the LockKit to the discovered characteristic."
             }
         ]
     },
     {
         "UUID": "d31e0003-416b-499b-95aa-5db239a0bfbe",
-        "company": "Third-party SDK code (declared in Java package `a` — distinct from host com.kite.mobility; Phase-4 identification needed)",
-        "UUID_name": "ARUBA_CONSOLE_OUTPUT_NOTIFY_CHARACTERISTIC",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.kite.mobility but declared in third-party SDK package `a` as Java field `e`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
+        "company": "Linka (lock profile); Majestic Mobility AB (Bicelo app publisher)",
+        "UUID_name": "Linka lock status",
+        "UUID_purpose": "Reports the status of a Linka bicycle lock.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -4990,30 +4973,41 @@
                 "package_id": "com.kite.mobility",
                 "version_code": 21,
                 "version_name": "1.0.18",
-                "package_path": "BLUUID_APKS/0664/2578351bb5cf249a28a56f41ade0c4c4735683660d0f1fb670db10aabfa52f20/2578351bb5cf249a28a56f41ade0c4c4735683660d0f1fb670db10aabfa52f20.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `e`."
+                "package_path": "BLUUID_APKS/0664/2578351bb5cf249a28a56f41ade0c4c4735683660d0f1fb670db10aabfa52f20/2578351bb5cf249a28a56f41ade0c4c4735683660d0f1fb670db10aabfa52f20.apk"
             },
             {
                 "package_id": "ch.intersharing.intersharing",
                 "version_code": 455,
                 "version_name": "3.14.42.71",
-                "package_path": "AndroZoo/apks/44/ch.intersharing.intersharing_44061E0E2128CD3DB3D8FDBFE926EBA907D80E3AD66EAE3EFFD952EF5BD5F0F4.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `e`."
+                "package_path": "AndroZoo/apks/44/ch.intersharing.intersharing_44061E0E2128CD3DB3D8FDBFE926EBA907D80E3AD66EAE3EFFD952EF5BD5F0F4.apk"
             },
             {
                 "package_id": "ch.ecargovia.poolcar",
                 "version_code": 4150100,
                 "version_name": "4.15.01.000",
-                "package_path": "AndroZoo/apks/08/ch.ecargovia.poolcar_08C9780F67966DD7B1CEB429EFC95D093107C4F1F656537BA89C8C641716F25A.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `e`."
+                "package_path": "AndroZoo/apks/08/ch.ecargovia.poolcar_08C9780F67966DD7B1CEB429EFC95D093107C4F1F656537BA89C8C641716F25A.apk"
+            },
+            {
+                "package_id": "com.risebybikeid.android",
+                "version_code": 45,
+                "version_name": "5.3",
+                "package_path": "AndroZoo/apks/15/com.risebybikeid.android_15C922C595C761387B4EB361472B132EE83FF913C7D2543EEBB91AD8BB11C90A.apk",
+                "description": "Reports the status of a Linka bicycle lock. Bicelo uses this characteristic under service d31e0470-416b-499b-95aa-5db239a0bfbe."
+            },
+            {
+                "package_id": "com.donkeyrepublic.bike.android",
+                "version_name": "18.1.1",
+                "version_code": 980,
+                "package_path": "AndroZoo/apks/13/com.donkeyrepublic.bike.android_130DF9B11F3126AE9A20F0622AC81241D40723C7D2542C9D8FFB88E4407C19DD.apk",
+                "description": "Delivers Linka lock status and protocol packets by notification, including lock-state, setting, acknowledgement, and device-information messages."
             }
         ]
     },
     {
         "UUID": "d31e0014-416b-499b-95aa-5db239a0bfbe",
-        "company": "Third-party SDK code (declared in Java package `a` — distinct from host com.kite.mobility; Phase-4 identification needed)",
-        "UUID_name": "ARUBA_CONSOLE_OUTPUT_NOTIFY_CHARACTERISTIC",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.kite.mobility but declared in third-party SDK package `a` as Java field `g`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
+        "company": "Linka (lock SDK)",
+        "UUID_name": "Linka lock diagnostic messages",
+        "UUID_purpose": "Carries Linka lock diagnostic output to the app.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -5066,16 +5060,23 @@
                 "version_name": "4.15.01.000",
                 "package_path": "AndroZoo/apks/08/ch.ecargovia.poolcar_08C9780F67966DD7B1CEB429EFC95D093107C4F1F656537BA89C8C641716F25A.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `g`."
+            },
+            {
+                "package_id": "com.donkeyrepublic.bike.android",
+                "version_name": "18.1.1",
+                "version_code": 980,
+                "package_path": "AndroZoo/apks/13/com.donkeyrepublic.bike.android_130DF9B11F3126AE9A20F0622AC81241D40723C7D2542C9D8FFB88E4407C19DD.apk",
+                "description": "Delivers Linka LEO/debug UART log output to the app through notifications."
             }
         ]
     },
     {
         "UUID": "d31e0470-416b-499b-95aa-5db239a0bfbe",
-        "company": "Third-party SDK code (declared in Java package `a` — distinct from host com.kite.mobility; Phase-4 identification needed)",
-        "UUID_name": "ARUBA_CONSOLE_OUTPUT_NOTIFY_CHARACTERISTIC",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.kite.mobility but declared in third-party SDK package `a` as Java field `f30d`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
+        "company": "Linka (lock profile); Majestic Mobility AB (Bicelo app publisher)",
+        "UUID_name": "Linka lock service",
+        "UUID_purpose": "Supports communication with Linka bicycle locks.",
         "UUID_usage_array": [
-            "GATT Characteristic"
+            "GATT Service"
         ],
         "evidence_array": [
             {
@@ -5114,22 +5115,26 @@
                 "package_id": "com.kite.mobility",
                 "version_code": 21,
                 "version_name": "1.0.18",
-                "package_path": "BLUUID_APKS/0664/2578351bb5cf249a28a56f41ade0c4c4735683660d0f1fb670db10aabfa52f20/2578351bb5cf249a28a56f41ade0c4c4735683660d0f1fb670db10aabfa52f20.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f30d`."
+                "package_path": "BLUUID_APKS/0664/2578351bb5cf249a28a56f41ade0c4c4735683660d0f1fb670db10aabfa52f20/2578351bb5cf249a28a56f41ade0c4c4735683660d0f1fb670db10aabfa52f20.apk"
             },
             {
                 "package_id": "ch.intersharing.intersharing",
                 "version_code": 455,
                 "version_name": "3.14.42.71",
-                "package_path": "AndroZoo/apks/44/ch.intersharing.intersharing_44061E0E2128CD3DB3D8FDBFE926EBA907D80E3AD66EAE3EFFD952EF5BD5F0F4.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `c`."
+                "package_path": "AndroZoo/apks/44/ch.intersharing.intersharing_44061E0E2128CD3DB3D8FDBFE926EBA907D80E3AD66EAE3EFFD952EF5BD5F0F4.apk"
             },
             {
                 "package_id": "ch.ecargovia.poolcar",
                 "version_code": 4150100,
                 "version_name": "4.15.01.000",
-                "package_path": "AndroZoo/apks/08/ch.ecargovia.poolcar_08C9780F67966DD7B1CEB429EFC95D093107C4F1F656537BA89C8C641716F25A.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `d`."
+                "package_path": "AndroZoo/apks/08/ch.ecargovia.poolcar_08C9780F67966DD7B1CEB429EFC95D093107C4F1F656537BA89C8C641716F25A.apk"
+            },
+            {
+                "package_id": "com.risebybikeid.android",
+                "version_code": 45,
+                "version_name": "5.3",
+                "package_path": "AndroZoo/apks/15/com.risebybikeid.android_15C922C595C761387B4EB361472B132EE83FF913C7D2543EEBB91AD8BB11C90A.apk",
+                "description": "Supports communication with Linka bicycle locks."
             }
         ]
     },
@@ -5199,9 +5204,9 @@
     },
     {
         "UUID": "d329a8cb-b872-4c13-971b-72bca85ef0cd",
-        "company": "Virtuagym B.V.",
-        "UUID_name": "PINCSR_STATE_CHARACTERISTIC",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app branded.com.publicansmanhasset, declared as Java field `PINCSR_STATE_CHARACTERISTIC`. Classification determined by usage:getCharacteristic.",
+        "company": "SumUp Ltd. (reader SDK context)",
+        "UUID_name": "SumUp PIN+ reader state",
+        "UUID_purpose": "Reports the SumUp PIN+ reader’s state.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -5898,6 +5903,15 @@
             {
                 "description": "Found in decompiled DEX of com.quantazone.store v2.68159.1 (versionCode 68159001), in Java field `PINCSR_STATE_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(PINCSR_STATE_CHARACTERISTIC).",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "The SumUp SDK selects the parent service according to the reader model.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://developer.sumup.com/terminal-payments/sdks/android/setup/",
+                "description": "SumUp documents its Android SDK for Bluetooth payment readers.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -7070,8 +7084,7 @@
                 "package_path": "AndroZoo/apks/01/com.quantazone.store_01C40B2C170BA590971BCF33167524A3FEF43F0DAD723197B69CAE1A00E4E9CE.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PINCSR_STATE_CHARACTERISTIC`."
             }
-        ],
-        "parent_UUID": "11a7a236-d841-42d1-a99c-061c6e909bf9"
+        ]
     },
     {
         "UUID": "d3331f5c-b661-4790-8257-0583af660553",
@@ -9263,7 +9276,7 @@
         "UUID": "d44bc439-abfd-45a2-b575-925416129600",
         "company": "NXP Semiconductors",
         "UUID_name": "QPP RX / qppWriteCharacteristic / WRITE_UUID_V2 / uuid_write_cha / UUID_WRITE1_CHA",
-        "UUID_purpose": "NXP Quintic Private Profile (QPP) server RX characteristic: client-to-server Write Without Response. NXP AN11846 specifies this UUID. Observed in Android apps using QPP or third-party BLE libraries; an app or device using the UUID is not thereby made by NXP.",
+        "UUID_purpose": "Carries app-to-device data in compatible NXP Quintic Private Profile implementations.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -9646,6 +9659,11 @@
                 "URL": "https://www.nxp.com/docs/en/application-note/AN11846.pdf",
                 "description": "NXP AN11846 QPP Proprietary Profile Guide, Rev. 1.1 (2018), p. 6, specifies this QPP RX UUID and its GATT role; the guide says products may adjust these demo values.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?hl=en&id=com.richmat.revive3",
+                "description": "The Revive Control listing describes Bluetooth control of adjustable beds.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -10250,15 +10268,21 @@
                 "version_name": "1.2.20",
                 "package_path": "AndroZoo/apks/f7/com.azarton.cam_F7C85C6F6A3774554DA429A13446958BFF0BCBBAD911CF0C71320E8C1FCF097D.apk",
                 "description": "Source review identified a gatt characteristic in this app."
+            },
+            {
+                "package_id": "com.richmat.revive3",
+                "version_code": 27,
+                "version_name": "1.0.26",
+                "package_path": "AndroZoo/apks/15/com.richmat.revive3_15BF51FF93366B0FE74A5FD6F9507D714899DFC7BC9603012B36D18A3A9AC0FF.apk",
+                "description": "The Revive Control W1 profile writes data under service FEE9."
             }
-        ],
-        "parent_UUID": "f000ffc0-0451-4000-b000-000000000000"
+        ]
     },
     {
         "UUID": "d44bc439-abfd-45a2-b575-925416129601",
         "company": "NXP Semiconductors",
         "UUID_name": "QPP TX (1) / uuid_notify_cha / NOTIFY1_UUID_V2 / rxCharacteristicsIdentifier / ZYLIGHT_UUID_READ_CHAR",
-        "UUID_purpose": "NXP Quintic Private Profile (QPP) server TX (1) characteristic: server-to-client Notify, used for flow control in AN11846. Observed in Android apps using QPP or third-party BLE libraries; an app or device using the UUID is not thereby made by NXP.",
+        "UUID_purpose": "Carries device-to-app data and flow-control notifications in compatible NXP Quintic Private Profile implementations.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -10633,6 +10657,11 @@
                 "URL": "https://www.nxp.com/docs/en/application-note/AN11846.pdf",
                 "description": "NXP AN11846 QPP Proprietary Profile Guide, Rev. 1.1 (2018), p. 6, specifies this QPP TX (1) UUID and its GATT role; the guide says products may adjust these demo values.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?hl=en&id=com.richmat.revive3",
+                "description": "The Revive Control listing describes Bluetooth control of adjustable beds.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -11223,9 +11252,15 @@
                 "version_name": "1.2.20",
                 "package_path": "AndroZoo/apks/f7/com.azarton.cam_F7C85C6F6A3774554DA429A13446958BFF0BCBBAD911CF0C71320E8C1FCF097D.apk",
                 "description": "Source review identified a gatt characteristic in this app."
+            },
+            {
+                "package_id": "com.richmat.revive3",
+                "version_code": 27,
+                "version_name": "1.0.26",
+                "package_path": "AndroZoo/apks/15/com.richmat.revive3_15BF51FF93366B0FE74A5FD6F9507D714899DFC7BC9603012B36D18A3A9AC0FF.apk",
+                "description": "The Revive Control W1 profile receives data under service FEE9."
             }
-        ],
-        "parent_UUID": "6e400001-b5a3-f393-e0a9-e50e24dcca9e"
+        ]
     },
     {
         "UUID": "d44bc439-abfd-45a2-b575-925416129602",
@@ -11853,9 +11888,9 @@
     },
     {
         "UUID": "d44bc439-abfd-45a2-b575-925416129611",
-        "company": "Third-party SDK code (declared in Java package `com.haojiang.mh.ui.utils` — distinct from host com.richmat.tss_remote; Phase-4 identification needed)",
-        "UUID_name": "UUID_CHARACTERISTIC_DATA_READ_W2 / characteristicRead",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.richmat.tss_remote but declared in third-party SDK package `com.haojiang.mh.ui.utils` as Java field `UUID_CHARACTERISTIC_DATA_READ_W2 / characteristicRead`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:UUID_CHARACTERISTIC_READ_W2.",
+        "company": "Qingdao Richmat Intelligence Technology Inc. (Revive Control app context)",
+        "UUID_name": "Revive Control W2 notifications",
+        "UUID_purpose": "Carries notifications from a bed controller in the Revive Control W2 profile.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -11863,6 +11898,11 @@
             {
                 "description": "Found in decompiled DEX of com.richmat.tss_remote v1.0.4 (versionCode 5), in Java field `UUID_CHARACTERISTIC_DATA_READ_W2 / characteristicRead`, declared in Java package `com.haojiang.mh.ui.utils` (third-party SDK). Classification source: field-name:UUID_CHARACTERISTIC_READ_W2.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?hl=en&id=com.richmat.revive3",
+                "description": "The Revive Control listing describes Bluetooth control of adjustable beds.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -11872,14 +11912,21 @@
                 "version_name": "1.0.4",
                 "package_path": "AndroZoo/apks/00/com.richmat.tss_remote_0011770A1136E233CCE1E456F8917B0C6A401709925F1CDABC5D539FDEAC9A38.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_CHARACTERISTIC_DATA_READ_W2 / characteristicRead`."
+            },
+            {
+                "package_id": "com.richmat.revive3",
+                "version_code": 27,
+                "version_name": "1.0.26",
+                "package_path": "AndroZoo/apks/15/com.richmat.revive3_15BF51FF93366B0FE74A5FD6F9507D714899DFC7BC9603012B36D18A3A9AC0FF.apk",
+                "description": "The Revive Control W2 profile receives data under service 0000fee9-0000-1000-8000-00805f9b34bb."
             }
         ]
     },
     {
         "UUID": "d44bc439-abfd-45a2-b575-925416129622",
-        "company": "Third-party SDK code (declared in Java package `com.haojiang.mh.ui.utils` — distinct from host com.richmat.tss_remote; Phase-4 identification needed)",
-        "UUID_name": "UUID_CHARACTERISTIC_DATA_WRITE_W2 / characteristicWrite",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.richmat.tss_remote but declared in third-party SDK package `com.haojiang.mh.ui.utils` as Java field `UUID_CHARACTERISTIC_DATA_WRITE_W2 / characteristicWrite`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:UUID_CHARACTERISTIC_WRITE_W2.",
+        "company": "Qingdao Richmat Intelligence Technology Inc. (Revive Control app context)",
+        "UUID_name": "Revive Control W2 write",
+        "UUID_purpose": "Carries commands to a bed controller in the Revive Control W2 profile.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -11887,6 +11934,11 @@
             {
                 "description": "Found in decompiled DEX of com.richmat.tss_remote v1.0.4 (versionCode 5), in Java field `UUID_CHARACTERISTIC_DATA_WRITE_W2 / characteristicWrite`, declared in Java package `com.haojiang.mh.ui.utils` (third-party SDK). Classification source: field-name:UUID_CHARACTERISTIC_WRITE_W2.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?hl=en&id=com.richmat.revive3",
+                "description": "The Revive Control listing describes Bluetooth control of adjustable beds.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -11896,6 +11948,13 @@
                 "version_name": "1.0.4",
                 "package_path": "AndroZoo/apks/00/com.richmat.tss_remote_0011770A1136E233CCE1E456F8917B0C6A401709925F1CDABC5D539FDEAC9A38.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_CHARACTERISTIC_DATA_WRITE_W2 / characteristicWrite`."
+            },
+            {
+                "package_id": "com.richmat.revive3",
+                "version_code": 27,
+                "version_name": "1.0.26",
+                "package_path": "AndroZoo/apks/15/com.richmat.revive3_15BF51FF93366B0FE74A5FD6F9507D714899DFC7BC9603012B36D18A3A9AC0FF.apk",
+                "description": "The Revive Control W2 profile writes data under service 0000fee9-0000-1000-8000-00805f9b34bb."
             }
         ]
     },
@@ -14239,11 +14298,11 @@
     },
     {
         "UUID": "d618",
-        "company": "Third-party SDK code (declared in Java package `aicare.net.cn.iweightlibrary.utils` — distinct from host com.elink.homefashion; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.elink.homefashion but declared in third-party SDK package `aicare.net.cn.iweightlibrary.utils` as Java field `JD_UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
+        "company": "AiCare (iWeightLibrary SDK)",
+        "UUID_name": "AiCare device discovery",
+        "UUID_purpose": "Identifies compatible devices in advertisements used by the AiCare scale app.",
         "UUID_usage_array": [
-            "GATT Service"
+            "Advertisement"
         ],
         "evidence_array": [
             {
@@ -14309,6 +14368,11 @@
                 "URL": "https://play.google.com/store/apps/details?id=com.nurecausa.drtrustscaleconnect",
                 "description": "Verified current Google Play listing for com.nurecausa.drtrustscaleconnect. This listing does not establish that archived APK version 7.3.6 is available to download.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://aicare.net.cn/agreement/AiFit/AiFit_FAQ.html",
+                "description": "AiCare describes connecting its app to compatible scales.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -14316,78 +14380,74 @@
                 "package_id": "com.elink.homefashion",
                 "version_code": 12,
                 "version_name": "1.1.1",
-                "package_path": "BLUUID_APKS/0419/e5573672463ce52b99f3e14257297fd204e5c46fd575cfc3b8133974a9fe9d7d/e5573672463ce52b99f3e14257297fd204e5c46fd575cfc3b8133974a9fe9d7d.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `JD_UUID`."
+                "package_path": "BLUUID_APKS/0419/e5573672463ce52b99f3e14257297fd204e5c46fd575cfc3b8133974a9fe9d7d/e5573672463ce52b99f3e14257297fd204e5c46fd575cfc3b8133974a9fe9d7d.apk"
             },
             {
                 "package_id": "com.app.watch.xcfit",
                 "version_code": 38,
                 "version_name": "1.0.0.38",
-                "package_path": "BLUUID_APKS/0677/2af893aae4ebf1d99f3b496a47866e606f0bd2fd257490c57027bd91842effc0/2af893aae4ebf1d99f3b496a47866e606f0bd2fd257490c57027bd91842effc0.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `JD_UUID`."
+                "package_path": "BLUUID_APKS/0677/2af893aae4ebf1d99f3b496a47866e606f0bd2fd257490c57027bd91842effc0/2af893aae4ebf1d99f3b496a47866e606f0bd2fd257490c57027bd91842effc0.apk"
             },
             {
                 "package_id": "kr.co.cas.healthcare_bodyfat",
                 "version_code": 23,
                 "version_name": "1.1.8",
-                "package_path": "BLUUID_APKS/0738/86a675ffd544df723257916022621b57e4ca27bc27222f5fd7b86b3186678b72/86a675ffd544df723257916022621b57e4ca27bc27222f5fd7b86b3186678b72.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `JD_UUID`."
+                "package_path": "BLUUID_APKS/0738/86a675ffd544df723257916022621b57e4ca27bc27222f5fd7b86b3186678b72/86a675ffd544df723257916022621b57e4ca27bc27222f5fd7b86b3186678b72.apk"
             },
             {
                 "package_id": "com.icare.aislim",
                 "version_code": 88,
                 "version_name": "1.3.2",
-                "package_path": "BLUUID_APKS/0828/31554677136fff4a87fac32a5e7c7f3f1b8345f63abda04c290ad23db4fa047e/31554677136fff4a87fac32a5e7c7f3f1b8345f63abda04c290ad23db4fa047e.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `JD_UUID`."
+                "package_path": "BLUUID_APKS/0828/31554677136fff4a87fac32a5e7c7f3f1b8345f63abda04c290ad23db4fa047e/31554677136fff4a87fac32a5e7c7f3f1b8345f63abda04c290ad23db4fa047e.apk"
             },
             {
                 "package_id": "com.elink.AmazingFit",
                 "version_code": 21,
                 "version_name": "1.1.0",
-                "package_path": "BLUUID_APKS/0865/319bc264b94b14fc87921075bdbbf0e176cebed694a18f73ad1d9349fa0379f2/319bc264b94b14fc87921075bdbbf0e176cebed694a18f73ad1d9349fa0379f2.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `JD_UUID`."
+                "package_path": "BLUUID_APKS/0865/319bc264b94b14fc87921075bdbbf0e176cebed694a18f73ad1d9349fa0379f2/319bc264b94b14fc87921075bdbbf0e176cebed694a18f73ad1d9349fa0379f2.apk"
             },
             {
                 "package_id": "com.icare.iweight",
                 "version_code": 314,
                 "version_name": "3.44.3",
-                "package_path": "BLUUID_APKS/0877/023d315dc1ff148ab1bfa40dc81a82287198870da5d107253e31942d030cb28d/023d315dc1ff148ab1bfa40dc81a82287198870da5d107253e31942d030cb28d.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `JD_UUID`."
+                "package_path": "BLUUID_APKS/0877/023d315dc1ff148ab1bfa40dc81a82287198870da5d107253e31942d030cb28d/023d315dc1ff148ab1bfa40dc81a82287198870da5d107253e31942d030cb28d.apk"
             },
             {
                 "package_id": "com.chi.chi_patient_app",
                 "version_code": 2022,
                 "version_name": "2.0.22",
-                "package_path": "AndroZoo/apks/54/com.chi.chi_patient_app_54327BEE8E4AC2C3EF65B9D8C9C226ABF395E395541A4E85A005694FA4DBF32E.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `JD_UUID`."
+                "package_path": "AndroZoo/apks/54/com.chi.chi_patient_app_54327BEE8E4AC2C3EF65B9D8C9C226ABF395E395541A4E85A005694FA4DBF32E.apk"
             },
             {
                 "package_id": "com.chi.patientapp.clinic",
                 "version_code": 1023,
                 "version_name": "1.2.3",
-                "package_path": "AndroZoo/apks/a4/com.chi.patientapp.clinic_A45FC5A8B02EF0AD8EAD951A4897B2DC2E71CADA42BEB7CA41EA726B25B85D62.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `JD_UUID`."
+                "package_path": "AndroZoo/apks/a4/com.chi.patientapp.clinic_A45FC5A8B02EF0AD8EAD951A4897B2DC2E71CADA42BEB7CA41EA726B25B85D62.apk"
             },
             {
                 "package_id": "com.chi.patientapp.dev",
                 "version_code": 197138,
                 "version_name": "3.2.18-000",
-                "package_path": "AndroZoo/apks/a2/com.chi.patientapp.dev_A231A035887825CDE4DD2C5259891BE15811646AF5CF7DD8B3C63E001EF0208E.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `JD_UUID`."
+                "package_path": "AndroZoo/apks/a2/com.chi.patientapp.dev_A231A035887825CDE4DD2C5259891BE15811646AF5CF7DD8B3C63E001EF0208E.apk"
             },
             {
                 "package_id": "com.remetrichealth.rpm",
                 "version_code": 160,
                 "version_name": "1.6.0",
-                "package_path": "AndroZoo/apks/d3/com.remetrichealth.rpm_D3520173038F8123BEFBB54F4A96B10BD928CDB7F5672174716DEFDD906CDB31.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+                "package_path": "AndroZoo/apks/d3/com.remetrichealth.rpm_D3520173038F8123BEFBB54F4A96B10BD928CDB7F5672174716DEFDD906CDB31.apk"
             },
             {
                 "package_id": "com.nurecausa.drtrustscaleconnect",
                 "version_code": 177,
                 "version_name": "7.3.6",
-                "package_path": "AndroZoo/apks/e0/com.nurecausa.drtrustscaleconnect_E0480397984ACCE3A25F2503F21175810D339E550750867BA9B311CF75553ED7.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `JD_UUID`."
+                "package_path": "AndroZoo/apks/e0/com.nurecausa.drtrustscaleconnect_E0480397984ACCE3A25F2503F21175810D339E550750867BA9B311CF75553ED7.apk"
+            },
+            {
+                "package_id": "aicare.net.cn.yilai",
+                "version_name": "1.3.13",
+                "version_code": 49,
+                "package_path": "AndroZoo/apks/13/aicare.net.cn.yilai_134594585DC2031D158FAEA17D2E64B6EAD7BB3EEFEA04D2E98AFB0D45A28E8F.apk",
+                "description": "The AiCare SDK uses this advertised service UUID to identify compatible devices."
             }
         ]
     },
@@ -14667,11 +14727,12 @@
     },
     {
         "UUID": "d65eb390-9cef-4d47-983e-ae0acb98d73c",
-        "company": "Scope Technologies LLC",
+        "company": "Scope Logistical Solutions (MHub device context); Scope Technologies LLC (app context)",
         "UUID_name": "MHub OBC service",
         "UUID_purpose": "Provides the OBC service used by the app to activate MHub firmware update mode",
         "UUID_usage_array": [
-            "GATT Service"
+            "GATT Service",
+            "Advertisement"
         ],
         "evidence_array": [
             {
@@ -14685,6 +14746,13 @@
                 "version_code": 101,
                 "version_name": "1.6.22",
                 "package_path": "AndroZoo/apks/0b/com.scope.lifeDriveBLE_0BC383D823ECCF82DCC0EFAFABE180788E128F6E0904F023409027325920A12A.apk"
+            },
+            {
+                "package_id": "com.scope.scopeMexicoAllInOne",
+                "version_name": "1.1.2",
+                "version_code": 43,
+                "package_path": "AndroZoo/apks/14/com.scope.scopeMexicoAllInOne_14F9C763CDF652936D2EEB1274ED771412D176014ED1CC62BCEE697163FFD83F.apk",
+                "description": "The app uses this UUID in the MHub profile."
             }
         ]
     },
@@ -15383,11 +15451,11 @@
     },
     {
         "UUID": "d6e98572-608a-4d01-883a-dd39be1071af",
-        "company": "3i Inc.",
-        "UUID_name": "notification",
-        "UUID_purpose": "Custom GATT Service observed in Android app io.youvr.android.pivo, declared as Java field `notificationUUID`. Classification determined by file-level-default.",
+        "company": "3i Inc. (Pivo Pod)",
+        "UUID_name": "Pivo Pod notifications",
+        "UUID_purpose": "Carries notifications from a Pivo Pod to the Pivo Cast app.",
         "UUID_usage_array": [
-            "GATT Service"
+            "GATT Characteristic"
         ],
         "evidence_array": [
             {
@@ -15397,6 +15465,11 @@
             {
                 "description": "Found in decompiled DEX of app.pivo.android.capture v1.12.4 (versionCode 10740), in Java field `notificationUUID`. Classification source: file-level-default.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://pivo.ai/pages/privacypolicymobile",
+                "description": "Pivo identifies 3i Inc. as the creator of Pivo Cast.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -15404,15 +15477,20 @@
                 "package_id": "io.youvr.android.pivo",
                 "version_code": 10239,
                 "version_name": "2.5.3",
-                "package_path": "BLUUID_APKS/0852/5ca1214717cfe802333f3ca18b34e814d0fc6b8660b6f8a742d4d5186eb33f4f/5ca1214717cfe802333f3ca18b34e814d0fc6b8660b6f8a742d4d5186eb33f4f.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `notificationUUID`."
+                "package_path": "BLUUID_APKS/0852/5ca1214717cfe802333f3ca18b34e814d0fc6b8660b6f8a742d4d5186eb33f4f/5ca1214717cfe802333f3ca18b34e814d0fc6b8660b6f8a742d4d5186eb33f4f.apk"
             },
             {
                 "package_id": "app.pivo.android.capture",
                 "version_code": 10740,
                 "version_name": "1.12.4",
-                "package_path": "BLUUID_APKS/0882/65da96c7f844aaef5a985bc404d41f7580cb70da163b81c54679e4ab6af9e32a/65da96c7f844aaef5a985bc404d41f7580cb70da163b81c54679e4ab6af9e32a.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `notificationUUID`."
+                "package_path": "BLUUID_APKS/0882/65da96c7f844aaef5a985bc404d41f7580cb70da163b81c54679e4ab6af9e32a/65da96c7f844aaef5a985bc404d41f7580cb70da163b81c54679e4ab6af9e32a.apk"
+            },
+            {
+                "package_id": "app.pivo.android.meet",
+                "version_code": 103,
+                "version_name": "3.0.8",
+                "package_path": "AndroZoo/apks/15/app.pivo.android.meet_15912D401C7AA24D55542651916F085E1A2864EA6B02DF64833961E0CE468B93.apk",
+                "description": "Pivo Cast receives Pivo Pod notifications."
             }
         ]
     },
@@ -17112,9 +17190,9 @@
     },
     {
         "UUID": "d839fc3c-84dd-4c36-9126-187b07255125",
-        "company": "Virtuagym B.V.",
-        "UUID_name": "BP_55_PIN_SERVICE / UUID_SERVICES / BP_55_PIN_SERVICE_UUID / UUID_SERVICES",
-        "UUID_purpose": "Custom GATT Service observed in Android app branded.com.publicansmanhasset, declared as Java field `uuidFromString`. Classification determined by naming-convention.",
+        "company": "SumUp Ltd. (reader SDK context)",
+        "UUID_name": "BP_55_PIN_SERVICE_UUID",
+        "UUID_purpose": "Supports communication with a SumUp Air payment reader.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -17811,6 +17889,11 @@
             {
                 "description": "Found in decompiled DEX of com.quantazone.store v2.68159.1 (versionCode 68159001), in Java field `BP_55_PIN_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: naming-convention.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "URL": "https://developer.sumup.com/terminal-payments/sdks/android/setup/",
+                "description": "SumUp documents its Android SDK for Bluetooth payment readers.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -18987,9 +19070,9 @@
     },
     {
         "UUID": "d839fc3c-84dd-4c36-9126-187b07255126",
-        "company": "Virtuagym B.V.",
-        "UUID_name": "UUID_SERVICE_DATECS / AIR_LITE_SERVICE / UUID_SERVICES / AIR_LITE_SERVICE_UUID / UUID_SERVICES",
-        "UUID_purpose": "Custom GATT Service observed in Android app branded.com.publicansmanhasset, declared as Java field `uuidFromString2`. Classification determined by naming-convention.",
+        "company": "SumUp Ltd. (reader SDK context)",
+        "UUID_name": "AIR_LITE_SERVICE_UUID",
+        "UUID_purpose": "Supports communication with a SumUp Air payment reader.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -19698,6 +19781,11 @@
             {
                 "description": "Found in decompiled DEX of com.quantazone.store v2.68159.1 (versionCode 68159001), in Java field `AIR_LITE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: naming-convention.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "URL": "https://developer.sumup.com/terminal-payments/sdks/android/setup/",
+                "description": "SumUp documents its Android SDK for Bluetooth payment readers.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -20895,9 +20983,9 @@
     },
     {
         "UUID": "d839fc3c-84dd-4c36-9126-187b07255127",
-        "company": "Virtuagym B.V.",
-        "UUID_name": "AIR_PIN_SERVICE / UUID_SERVICES / AIR_PIN_SERVICE_UUID / UUID_SERVICES",
-        "UUID_purpose": "Custom GATT Service observed in Android app branded.com.publicansmanhasset, declared as Java field `uuidFromString4`. Classification determined by naming-convention.",
+        "company": "SumUp Ltd. (reader SDK context)",
+        "UUID_name": "AIR_PIN_SERVICE_UUID",
+        "UUID_purpose": "Supports communication with a SumUp Air payment reader.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -21598,6 +21686,11 @@
             {
                 "description": "Found in decompiled DEX of com.quantazone.store v2.68159.1 (versionCode 68159001), in Java field `AIR_PIN_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: naming-convention.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "URL": "https://developer.sumup.com/terminal-payments/sdks/android/setup/",
+                "description": "SumUp documents its Android SDK for Bluetooth payment readers.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -22781,9 +22874,9 @@
     },
     {
         "UUID": "d839fc3c-84dd-4c36-9126-187b07255128",
-        "company": "Virtuagym B.V.",
-        "UUID_name": "AIR_LITE_V2_SERVICE",
-        "UUID_purpose": "Custom GATT Service observed in Android app branded.com.publicansmanhasset, declared as Java field `uuidFromString3`. Classification determined by naming-convention.",
+        "company": "SumUp Ltd. (reader SDK context)",
+        "UUID_name": "AIR_LITE_V2_SERVICE_UUID",
+        "UUID_purpose": "Supports communication with a SumUp Air payment reader.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -23472,6 +23565,11 @@
             {
                 "description": "Found in decompiled DEX of com.quantazone.store v2.68159.1 (versionCode 68159001), in Java field `AIR_LITE_V2_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: naming-convention.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "URL": "https://developer.sumup.com/terminal-payments/sdks/android/setup/",
+                "description": "SumUp documents its Android SDK for Bluetooth payment readers.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -24634,9 +24732,9 @@
     },
     {
         "UUID": "d839fc3c-84dd-4c36-9126-187b07255129",
-        "company": "Virtuagym B.V.",
-        "UUID_name": "AIR_V3_SERVICE",
-        "UUID_purpose": "Custom GATT Service observed in Android app branded.com.publicansmanhasset, declared as Java field `uuidFromString5`. Classification determined by naming-convention.",
+        "company": "SumUp Ltd. (reader SDK context)",
+        "UUID_name": "AIR_V3_SERVICE_UUID",
+        "UUID_purpose": "Supports communication with a SumUp Air payment reader.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -25325,6 +25423,11 @@
             {
                 "description": "Found in decompiled DEX of com.quantazone.store v2.68159.1 (versionCode 68159001), in Java field `AIR_V3_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: naming-convention.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "URL": "https://developer.sumup.com/terminal-payments/sdks/android/setup/",
+                "description": "SumUp documents its Android SDK for Bluetooth payment readers.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -26487,9 +26590,9 @@
     },
     {
         "UUID": "d839fc3c-84dd-4c36-9126-187b07255130",
-        "company": "Virtuagym B.V.",
-        "UUID_name": "AIR_V4_SERVICE",
-        "UUID_purpose": "Custom GATT Service observed in Android app branded.com.publicansmanhasset, declared as Java field `uuidFromString6`. Classification determined by naming-convention.",
+        "company": "SumUp (reader SDK context)",
+        "UUID_name": "SumUp Air V4 service",
+        "UUID_purpose": "Supports Bluetooth communication with a SumUp Air V4 reader.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -27100,6 +27203,11 @@
             {
                 "description": "Found in decompiled DEX of branded.net.iawellbeing v2.80091.7 (versionCode 80091007), in Java field `AIR_V4_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: naming-convention.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "URL": "https://developer.sumup.com/terminal-payments/sdks/android/readers/",
+                "description": "SumUp documents its Android SDK and payment readers.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -28138,6 +28246,48 @@
                 "version_name": "2.80091.7",
                 "package_path": "AndroZoo/apks/01/branded.net.iawellbeing_017E8C3AE5E8ACBD7A57F24F628357BEA4D42691F5975CFCC9F5D2537B4CF08F.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_V4_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.com.breatheyogacommunity",
+                "version_name": "2.73793.0",
+                "version_code": 73793000,
+                "package_path": "AndroZoo/apks/15/branded.com.breatheyogacommunity_15F97380E921D84D7B5D2BB8F2CEEAD278B5AFD7E5BD62CC012F14C35BF83892.apk",
+                "description": "Wix POS SumUp checkout can scan for an Air V4 reader during eligible Bluetooth reader setup."
+            },
+            {
+                "package_id": "branded.m4acff7b2c4d14db3a517b6631c264b99.boomperformance",
+                "version_name": "2.74618.0",
+                "version_code": 74618000,
+                "package_path": "AndroZoo/apks/15/branded.m4acff7b2c4d14db3a517b6631c264b99.boomperformance_1549D93824A290A16A2A8F0227AC7BC60241FA978B51D9ACF005A09ECABA29DC.apk",
+                "description": "Wix POS SumUp checkout can scan for an Air V4 reader during eligible Bluetooth reader setup."
+            },
+            {
+                "package_id": "branded.org.forecastinghealthyfuturessummit",
+                "version_name": "2.74443.0",
+                "version_code": 74443000,
+                "package_path": "AndroZoo/apks/15/branded.org.forecastinghealthyfuturessummit_1515E1AAE16099C5994E221CBF47EAFF6DA14BBB2A66811AFA655CBD2B036F98.apk",
+                "description": "Wix POS SumUp checkout can scan for an Air V4 reader during eligible Bluetooth reader setup."
+            },
+            {
+                "package_id": "com.leemariecreations",
+                "version_name": "2.78881.0",
+                "version_code": 78881000,
+                "package_path": "AndroZoo/apks/15/com.leemariecreations_15EE1B8380F42A2B7B5F581AF7F555CA9274DD1F453469AE43BBE02A02E1C34E.apk",
+                "description": "Wix POS SumUp checkout can scan for an Air V4 reader during eligible Bluetooth reader setup."
+            },
+            {
+                "package_id": "branded.com.prioritywellnessonline",
+                "version_name": "2.82029.10",
+                "version_code": 82029010,
+                "package_path": "AndroZoo/apks/15/branded.com.prioritywellnessonline_1565E8B0FE040BF5623D3CA94FE69DB74BC97DCC22994B4F7737502DB8C53C26.apk",
+                "description": "SumUp Air V4 reader service used by the SumUp Android reader SDK."
+            },
+            {
+                "package_id": "branded.m94a4a1a2d0df4bfbb2d9365f2a6b02dd.mysite",
+                "version_name": "2.82029.8",
+                "version_code": 82029008,
+                "package_path": "AndroZoo/apks/15/branded.m94a4a1a2d0df4bfbb2d9365f2a6b02dd.mysite_1539F0EAA7B2D12B6E2612361C76B7818878652E66798CEDFCC7DB7892A73CA9.apk",
+                "description": "SumUp Air V4 reader service used by the SumUp Android reader SDK."
             }
         ]
     },
@@ -40907,8 +41057,8 @@
     {
         "UUID": "da2e7828-fbce-4e01-ae9e-261174997c48",
         "company": "Apache Mynewt",
-        "UUID_name": "SMP_CHARACTERISTIC / SMP_CHAR",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.pax.app but declared in third-party SDK package `io.runtime.mcumgr.ble` as Java field `SMP_CHAR_UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: usage:getCharacteristic.",
+        "UUID_name": "MCUmgr SMP transport",
+        "UUID_purpose": "Transfers firmware update requests and responses over the MCUmgr SMP Bluetooth transport.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -41209,9 +41359,15 @@
                 "version_name": "1.3.0",
                 "package_path": "AndroZoo/apks/01/au.com.setec.bmpro.mobile_01F5599344C98E5BA5F3C5825F74ED458812DDBEBB6BC6F4B7BF09D4C33E3365.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SMP_CHAR_UUID`."
+            },
+            {
+                "package_id": "com.headgatestudios.bivy",
+                "version_name": "4.6.35",
+                "version_code": 727,
+                "package_path": "AndroZoo/apks/13/com.headgatestudios.bivy_135955B6014C9EED99B2A51A43B2D4DE0DDD1C3468CD486702F8465BF67AF5BE.apk",
+                "description": "Transfers Bivy Stick firmware update requests and responses under service 8d53dc1d-1db7-4cd3-868b-8a527460aa84."
             }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+        ]
     },
     {
         "UUID": "da397570-59de-49ae-88ec-878f7aa1a2b5",
@@ -43652,8 +43808,8 @@
     {
         "UUID": "db01",
         "company": "ISDT",
-        "UUID_name": "UUID_BLE_Notify_DB01 / characteristicDB01",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app co.isdt.polylink, declared as Java field `UUID_BLE_Notify_DB01`. Classification determined by cross-file usage:getCharacteristic(UUID_BLE_Notify_DB01).",
+        "UUID_name": "ISDT charger notification",
+        "UUID_purpose": "Carries charger notifications in the ISDT Bluetooth profile.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -43693,8 +43849,7 @@
                 "package_path": "BLUUID_APKS/0956/4d7ab986544fea66ac3baff3ac2cfd39d784ef85e64db9b3532cbecd42b4b7d1/4d7ab986544fea66ac3baff3ac2cfd39d784ef85e64db9b3532cbecd42b4b7d1.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_BLE_Notify_DB01 / characteristicDB01`."
             }
-        ],
-        "parent_UUID": "af00"
+        ]
     },
     {
         "UUID": "db0b99dd-2ee7-4ff8-8491-63be3ac43f6c",
@@ -52730,9 +52885,9 @@
     },
     {
         "UUID": "dc13a2d0-94e7-4f03-985e-74ff2f786aba",
-        "company": "Third-party SDK code (declared in Java package `com.sumup.reader.core.pinplus.transport` — distinct from host com.fnicomply; Phase-4 identification needed)",
-        "UUID_name": "READ_FROM_PERIPHERAL_CHARACTERISTIC",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.fnicomply but declared in third-party SDK package `com.sumup.reader.core.pinplus.transport` as Java field `READ_FROM_PERIPHERAL_CHARACTERISTIC`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:READ_FROM_PERIPHERAL_CHARACTERISTIC.",
+        "company": "SumUp (reader SDK context)",
+        "UUID_name": "SumUp Solo payload receive",
+        "UUID_purpose": "Carries incoming protocol data from a SumUp Solo reader.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -52780,6 +52935,11 @@
             {
                 "description": "Found in decompiled DEX of com.quantazone.store v2.68159.1 (versionCode 68159001), in Java field `READ_FROM_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:READ_FROM_PERIPHERAL_CHARACTERISTIC.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "URL": "https://developer.sumup.com/terminal-payments/sdks/android/readers/",
+                "description": "SumUp documents its Android SDK and payment readers.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -52859,9 +53019,22 @@
                 "version_name": "2.68159.1",
                 "package_path": "AndroZoo/apks/01/com.quantazone.store_01C40B2C170BA590971BCF33167524A3FEF43F0DAD723197B69CAE1A00E4E9CE.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `READ_FROM_PERIPHERAL_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "com.pehrministries",
+                "version_name": "2.61089.0",
+                "version_code": 61089000,
+                "package_path": "AndroZoo/apks/15/com.pehrministries_15F78EBB64083BA04A72B6C6E7B448497F6AB52B6DC6634D5AA0389F64F419C1.apk",
+                "description": "Carries incoming payment protocol data from a SumUp Solo reader to the host during checkout. In this profile the parent is 134441a1-384e-4100-9c1d-d0cff27c5a60."
+            },
+            {
+                "package_id": "com.livfitish",
+                "version_name": "2.59778.1",
+                "version_code": 59778001,
+                "package_path": "AndroZoo/apks/13/com.livfitish_13330B1EBFDC2736C90CC24CBEDD6BD70B803C3535786327A76C3313E26E86EC.apk",
+                "description": "Carries protocol data received from the SumUp Solo reader to the SDK. In the SumUp Solo profile, the parent service is 134441a1-384e-4100-9c1d-d0cff27c5a60."
             }
-        ],
-        "parent_UUID": "11a7a236-d841-42d1-a99c-061c6e909bf9"
+        ]
     },
     {
         "UUID": "dc14cd20-5dc9-4b87-3ff6-dc2008be14f8",
@@ -53211,8 +53384,8 @@
     },
     {
         "UUID": "dc67d5fd-e3b6-4f35-8969-01057317d789",
-        "company": "Gallagher Security",
-        "UUID_name": "Gallagher door serial data characteristic",
+        "company": "Gallagher Security (Mobile Connect SDK)",
+        "UUID_name": "Gallagher door serial data",
         "UUID_purpose": "Carries serial data between a mobile credential and Gallagher door access readers.",
         "UUID_usage_array": [
             "GATT Characteristic"
@@ -53473,6 +53646,11 @@
             {
                 "description": "The Lane Mount app uses this characteristic with the Gallagher door service 2a2f2018-80a9-487f-b6cd-43afa5aca8a5.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://products.security.gallagher.com/security/au/en_AU/products/software/interfaces/mobile-connect-sdk/p/AAA105",
+                "description": "Gallagher describes Bluetooth access using its Mobile Connect SDK.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -53480,386 +53658,331 @@
                 "package_id": "com.om.edificio",
                 "version_code": 192,
                 "version_name": "1.82.0",
-                "package_path": "BLUUID_APKS/0066/1cc4ea89855bae43f344578fd24ffbd3cb9b8824c73a5246d2d610ba4972e1d2/1cc4ea89855bae43f344578fd24ffbd3cb9b8824c73a5246d2d610ba4972e1d2.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0066/1cc4ea89855bae43f344578fd24ffbd3cb9b8824c73a5246d2d610ba4972e1d2/1cc4ea89855bae43f344578fd24ffbd3cb9b8824c73a5246d2d610ba4972e1d2.apk"
             },
             {
                 "package_id": "com.lane.pembroke",
                 "version_code": 125,
                 "version_name": "5.169.0",
-                "package_path": "BLUUID_APKS/0070/dd055b29fd443f7fe1b5b184904583f08b32a49130bdb807c5248e2531c5663c/dd055b29fd443f7fe1b5b184904583f08b32a49130bdb807c5248e2531c5663c.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0070/dd055b29fd443f7fe1b5b184904583f08b32a49130bdb807c5248e2531c5663c/dd055b29fd443f7fe1b5b184904583f08b32a49130bdb807c5248e2531c5663c.apk"
             },
             {
                 "package_id": "com.ask.firststreet",
                 "version_code": 192,
                 "version_name": "1.82.0",
-                "package_path": "BLUUID_APKS/0076/6096d7dc50dad2eb1510dfaa60cbdb2ddf92f072b91974c5f3bec30271fd66d4/6096d7dc50dad2eb1510dfaa60cbdb2ddf92f072b91974c5f3bec30271fd66d4.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0076/6096d7dc50dad2eb1510dfaa60cbdb2ddf92f072b91974c5f3bec30271fd66d4/6096d7dc50dad2eb1510dfaa60cbdb2ddf92f072b91974c5f3bec30271fd66d4.apk"
             },
             {
                 "package_id": "com.lane.alfasi",
                 "version_code": 162,
                 "version_name": "5.169.1",
-                "package_path": "BLUUID_APKS/0087/294df9f26a1519c342636bbc8294acccc7343a08914bffebf12293b99fc6717f/294df9f26a1519c342636bbc8294acccc7343a08914bffebf12293b99fc6717f.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0087/294df9f26a1519c342636bbc8294acccc7343a08914bffebf12293b99fc6717f/294df9f26a1519c342636bbc8294acccc7343a08914bffebf12293b99fc6717f.apk"
             },
             {
                 "package_id": "com.lane.lane",
                 "version_code": 50045286,
                 "version_name": "5.168.0",
-                "package_path": "BLUUID_APKS/0092/12360cf00e1ff2c3127299d61cf87d7fbc218c7025161eb4d5fe56a5a02606f2/12360cf00e1ff2c3127299d61cf87d7fbc218c7025161eb4d5fe56a5a02606f2.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0092/12360cf00e1ff2c3127299d61cf87d7fbc218c7025161eb4d5fe56a5a02606f2/12360cf00e1ff2c3127299d61cf87d7fbc218c7025161eb4d5fe56a5a02606f2.apk"
             },
             {
                 "package_id": "com.cbre.hosty",
                 "version_code": 180,
                 "version_name": "1.74.0",
-                "package_path": "BLUUID_APKS/0107/c9c5fb91fae71df8323866b6454e226970a62e0e07b41634a560a8655a7473d8/c9c5fb91fae71df8323866b6454e226970a62e0e07b41634a560a8655a7473d8.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0107/c9c5fb91fae71df8323866b6454e226970a62e0e07b41634a560a8655a7473d8/c9c5fb91fae71df8323866b6454e226970a62e0e07b41634a560a8655a7473d8.apk"
             },
             {
                 "package_id": "com.madrid.lasierra",
                 "version_code": 192,
                 "version_name": "1.82.0",
-                "package_path": "BLUUID_APKS/0118/c5bd6fe904908bc0020647b92a22185f7d3c2457609d4220dddf4b69e149f425/c5bd6fe904908bc0020647b92a22185f7d3c2457609d4220dddf4b69e149f425.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0118/c5bd6fe904908bc0020647b92a22185f7d3c2457609d4220dddf4b69e149f425/c5bd6fe904908bc0020647b92a22185f7d3c2457609d4220dddf4b69e149f425.apk"
             },
             {
                 "package_id": "com.lane.mimec",
                 "version_code": 50045254,
                 "version_name": "5.169.0",
-                "package_path": "BLUUID_APKS/0163/2df5b72ff61b11b319efd1cfc0635a417d51a398f2d7df483dd2e0c50277564d/2df5b72ff61b11b319efd1cfc0635a417d51a398f2d7df483dd2e0c50277564d.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0163/2df5b72ff61b11b319efd1cfc0635a417d51a398f2d7df483dd2e0c50277564d/2df5b72ff61b11b319efd1cfc0635a417d51a398f2d7df483dd2e0c50277564d.apk"
             },
             {
                 "package_id": "app.smartspaces.noma",
                 "version_code": 194,
                 "version_name": "1.3.25",
-                "package_path": "BLUUID_APKS/0223/cfbbd87d50246d2d8501bd4ce9cd2d6a9829d0c14d3100a6dda9eb30e0baf8d8/cfbbd87d50246d2d8501bd4ce9cd2d6a9829d0c14d3100a6dda9eb30e0baf8d8.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0223/cfbbd87d50246d2d8501bd4ce9cd2d6a9829d0c14d3100a6dda9eb30e0baf8d8/cfbbd87d50246d2d8501bd4ce9cd2d6a9829d0c14d3100a6dda9eb30e0baf8d8.apk"
             },
             {
                 "package_id": "com.vts.activate.cbreim",
                 "version_code": 17,
                 "version_name": "5.169.1",
-                "package_path": "BLUUID_APKS/0244/6c5e05af0e396c52bacf2632e3d3c84219a8126bc27d32324bdb158fb23036f3/6c5e05af0e396c52bacf2632e3d3c84219a8126bc27d32324bdb158fb23036f3.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0244/6c5e05af0e396c52bacf2632e3d3c84219a8126bc27d32324bdb158fb23036f3/6c5e05af0e396c52bacf2632e3d3c84219a8126bc27d32324bdb158fb23036f3.apk"
             },
             {
                 "package_id": "com.aberdeenstandard.bcnfira",
                 "version_code": 192,
                 "version_name": "1.82.0",
-                "package_path": "BLUUID_APKS/0282/2bd79b9d9f554378fe2e7742ede0d0d4e4272b8a79230d8ae6c709166420370d/2bd79b9d9f554378fe2e7742ede0d0d4e4272b8a79230d8ae6c709166420370d.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0282/2bd79b9d9f554378fe2e7742ede0d0d4e4272b8a79230d8ae6c709166420370d/2bd79b9d9f554378fe2e7742ede0d0d4e4272b8a79230d8ae6c709166420370d.apk"
             },
             {
                 "package_id": "com.lane.longfellow",
                 "version_code": 167,
                 "version_name": "5.168.0",
-                "package_path": "BLUUID_APKS/0292/a2b2e6cea6cd2f25ba4581f0620a48e784bae48923ddb2648080d4cad5f04884/a2b2e6cea6cd2f25ba4581f0620a48e784bae48923ddb2648080d4cad5f04884.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0292/a2b2e6cea6cd2f25ba4581f0620a48e784bae48923ddb2648080d4cad5f04884/a2b2e6cea6cd2f25ba4581f0620a48e784bae48923ddb2648080d4cad5f04884.apk"
             },
             {
                 "package_id": "com.lane.neighborhoods",
                 "version_code": 50045250,
                 "version_name": "5.169.0",
-                "package_path": "BLUUID_APKS/0317/91c3efa274ba070100b1363285ba407c505374a9d8b2cd6ef74b1b62f641d5fb/91c3efa274ba070100b1363285ba407c505374a9d8b2cd6ef74b1b62f641d5fb.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0317/91c3efa274ba070100b1363285ba407c505374a9d8b2cd6ef74b1b62f641d5fb/91c3efa274ba070100b1363285ba407c505374a9d8b2cd6ef74b1b62f641d5fb.apk"
             },
             {
                 "package_id": "com.cbreim.anblogistics",
                 "version_code": 192,
                 "version_name": "1.82.0",
-                "package_path": "BLUUID_APKS/0328/1ba647546581ac158032989c5be9462da4bd97e3106154e5da95fa5a1d63e7de/1ba647546581ac158032989c5be9462da4bd97e3106154e5da95fa5a1d63e7de.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0328/1ba647546581ac158032989c5be9462da4bd97e3106154e5da95fa5a1d63e7de/1ba647546581ac158032989c5be9462da4bd97e3106154e5da95fa5a1d63e7de.apk"
             },
             {
                 "package_id": "com.gallagher.security.commandcentrecardholderapp",
                 "version_code": 1603038,
                 "version_name": "16.03.038",
-                "package_path": "BLUUID_APKS/0345/ad06433916771bff9522661f0e2c708d3f0b2b4cebffbbd099f33a513e52593a/ad06433916771bff9522661f0e2c708d3f0b2b4cebffbbd099f33a513e52593a.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0345/ad06433916771bff9522661f0e2c708d3f0b2b4cebffbbd099f33a513e52593a/ad06433916771bff9522661f0e2c708d3f0b2b4cebffbbd099f33a513e52593a.apk"
             },
             {
                 "package_id": "com.cbre.host.us",
                 "version_code": 196,
                 "version_name": "1.82.0",
-                "package_path": "BLUUID_APKS/0356/1e474ef880202f74f31abb3010ea9b7559fa7f9bc60075b7bb99aa871a45a480/1e474ef880202f74f31abb3010ea9b7559fa7f9bc60075b7bb99aa871a45a480.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0356/1e474ef880202f74f31abb3010ea9b7559fa7f9bc60075b7bb99aa871a45a480/1e474ef880202f74f31abb3010ea9b7559fa7f9bc60075b7bb99aa871a45a480.apk"
             },
             {
                 "package_id": "com.lane.pallas",
                 "version_code": 75,
                 "version_name": "5.168.0",
-                "package_path": "BLUUID_APKS/0374/4139e3df8538baf764098c16d18d30b72a644de97762a4765947a29f7ccf98ae/4139e3df8538baf764098c16d18d30b72a644de97762a4765947a29f7ccf98ae.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0374/4139e3df8538baf764098c16d18d30b72a644de97762a4765947a29f7ccf98ae/4139e3df8538baf764098c16d18d30b72a644de97762a4765947a29f7ccf98ae.apk"
             },
             {
                 "package_id": "com.lane.innovationplace",
                 "version_code": 123,
                 "version_name": "5.168.0",
-                "package_path": "BLUUID_APKS/0391/b92be02ef7f1f4c1027e58dd42a1dd2de2991261654b74ac67098fdc9aaacfef/b92be02ef7f1f4c1027e58dd42a1dd2de2991261654b74ac67098fdc9aaacfef.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0391/b92be02ef7f1f4c1027e58dd42a1dd2de2991261654b74ac67098fdc9aaacfef/b92be02ef7f1f4c1027e58dd42a1dd2de2991261654b74ac67098fdc9aaacfef.apk"
             },
             {
                 "package_id": "com.lionstone.tenantx",
                 "version_code": 192,
                 "version_name": "1.82.0",
-                "package_path": "BLUUID_APKS/0392/6a36761897e4eb0befc5431594ef69139944aa0b9e49af5c54f81d9d34b4f3a0/6a36761897e4eb0befc5431594ef69139944aa0b9e49af5c54f81d9d34b4f3a0.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0392/6a36761897e4eb0befc5431594ef69139944aa0b9e49af5c54f81d9d34b4f3a0/6a36761897e4eb0befc5431594ef69139944aa0b9e49af5c54f81d9d34b4f3a0.apk"
             },
             {
                 "package_id": "com.cbre.hostconnect",
                 "version_code": 194,
                 "version_name": "1.82.0",
-                "package_path": "BLUUID_APKS/0392/985d0e36a470b6b9b8db70761f653efec86badd9d6fe97dfc847831362d92196/985d0e36a470b6b9b8db70761f653efec86badd9d6fe97dfc847831362d92196.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0392/985d0e36a470b6b9b8db70761f653efec86badd9d6fe97dfc847831362d92196/985d0e36a470b6b9b8db70761f653efec86badd9d6fe97dfc847831362d92196.apk"
             },
             {
                 "package_id": "com.lane.lsh",
                 "version_code": 121,
                 "version_name": "5.168.0",
-                "package_path": "BLUUID_APKS/0412/2eb1b9ae6982105c0c3e68e08365c9adb6837fda54d87835b1409d412af46af1/2eb1b9ae6982105c0c3e68e08365c9adb6837fda54d87835b1409d412af46af1.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0412/2eb1b9ae6982105c0c3e68e08365c9adb6837fda54d87835b1409d412af46af1/2eb1b9ae6982105c0c3e68e08365c9adb6837fda54d87835b1409d412af46af1.apk"
             },
             {
                 "package_id": "app.smartspaces.capitalgroup",
                 "version_code": 180,
                 "version_name": "1.3.21",
-                "package_path": "BLUUID_APKS/0414/512b513a09729d14432f4d0f440597bd3909710219cb61022906769af55f58f0/512b513a09729d14432f4d0f440597bd3909710219cb61022906769af55f58f0.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0414/512b513a09729d14432f4d0f440597bd3909710219cb61022906769af55f58f0/512b513a09729d14432f4d0f440597bd3909710219cb61022906769af55f58f0.apk"
             },
             {
                 "package_id": "com.maritime.one",
                 "version_code": 192,
                 "version_name": "1.82.0",
-                "package_path": "BLUUID_APKS/0446/4a92ec6782a35b29a4070ecd39586c98f8831d26985414e0c72ede17e9cc5130/4a92ec6782a35b29a4070ecd39586c98f8831d26985414e0c72ede17e9cc5130.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0446/4a92ec6782a35b29a4070ecd39586c98f8831d26985414e0c72ede17e9cc5130/4a92ec6782a35b29a4070ecd39586c98f8831d26985414e0c72ede17e9cc5130.apk"
             },
             {
                 "package_id": "com.lane.hines",
                 "version_code": 133,
                 "version_name": "5.169.1",
-                "package_path": "BLUUID_APKS/0478/a9b4651deb878e2249be0f2328fa75ba88d1ef1725c36c864d9209ad7aed67c0/a9b4651deb878e2249be0f2328fa75ba88d1ef1725c36c864d9209ad7aed67c0.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0478/a9b4651deb878e2249be0f2328fa75ba88d1ef1725c36c864d9209ad7aed67c0/a9b4651deb878e2249be0f2328fa75ba88d1ef1725c36c864d9209ad7aed67c0.apk"
             },
             {
                 "package_id": "com.lane.exchange365",
                 "version_code": 50045249,
                 "version_name": "5.168.0",
-                "package_path": "BLUUID_APKS/0496/1b7757a0726052108c7402c31ad6bbed521d9944301c43ef2fb57d7f19e937ec/1b7757a0726052108c7402c31ad6bbed521d9944301c43ef2fb57d7f19e937ec.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0496/1b7757a0726052108c7402c31ad6bbed521d9944301c43ef2fb57d7f19e937ec/1b7757a0726052108c7402c31ad6bbed521d9944301c43ef2fb57d7f19e937ec.apk"
             },
             {
                 "package_id": "com.lendlease.mindvillage",
                 "version_code": 192,
                 "version_name": "1.82.0",
-                "package_path": "BLUUID_APKS/0497/b7ad41db2de7d3db4207e75b90c53622ebb0c6930dd6f46e9976ae0c7a9e6ff3/b7ad41db2de7d3db4207e75b90c53622ebb0c6930dd6f46e9976ae0c7a9e6ff3.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0497/b7ad41db2de7d3db4207e75b90c53622ebb0c6930dd6f46e9976ae0c7a9e6ff3/b7ad41db2de7d3db4207e75b90c53622ebb0c6930dd6f46e9976ae0c7a9e6ff3.apk"
             },
             {
                 "package_id": "com.lane.madison",
                 "version_code": 159,
                 "version_name": "5.168.0",
-                "package_path": "BLUUID_APKS/0532/eb77850e3d98974a67943aa6ff7c84508e1f3fef0dac4c1fc7ab575a68debed0/eb77850e3d98974a67943aa6ff7c84508e1f3fef0dac4c1fc7ab575a68debed0.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0532/eb77850e3d98974a67943aa6ff7c84508e1f3fef0dac4c1fc7ab575a68debed0/eb77850e3d98974a67943aa6ff7c84508e1f3fef0dac4c1fc7ab575a68debed0.apk"
             },
             {
                 "package_id": "com.bodio.center",
                 "version_code": 192,
                 "version_name": "1.82.0",
-                "package_path": "BLUUID_APKS/0548/feca655df6aeccd06fc93f59c2550a9d338de5713b02dd23c1192696253192c7/feca655df6aeccd06fc93f59c2550a9d338de5713b02dd23c1192696253192c7.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0548/feca655df6aeccd06fc93f59c2550a9d338de5713b02dd23c1192696253192c7/feca655df6aeccd06fc93f59c2550a9d338de5713b02dd23c1192696253192c7.apk"
             },
             {
                 "package_id": "com.lane.canderelplus",
                 "version_code": 50045249,
                 "version_name": "5.168.0",
-                "package_path": "BLUUID_APKS/0551/35087bdecdc5aa9c1facdeee384725d9dbed8d699581779c347d0cea6bc54de0/35087bdecdc5aa9c1facdeee384725d9dbed8d699581779c347d0cea6bc54de0.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0551/35087bdecdc5aa9c1facdeee384725d9dbed8d699581779c347d0cea6bc54de0/35087bdecdc5aa9c1facdeee384725d9dbed8d699581779c347d0cea6bc54de0.apk"
             },
             {
                 "package_id": "com.cbre.host.connell.park",
                 "version_code": 197,
                 "version_name": "1.82.0",
-                "package_path": "BLUUID_APKS/0561/c6a3459d534f05f39f21a61e91fd3db6f1c820f746a950876c23e3f14ffe8e56/c6a3459d534f05f39f21a61e91fd3db6f1c820f746a950876c23e3f14ffe8e56.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0561/c6a3459d534f05f39f21a61e91fd3db6f1c820f746a950876c23e3f14ffe8e56/c6a3459d534f05f39f21a61e91fd3db6f1c820f746a950876c23e3f14ffe8e56.apk"
             },
             {
                 "package_id": "it.monte.rosa",
                 "version_code": 192,
                 "version_name": "1.82.0",
-                "package_path": "BLUUID_APKS/0583/c5466807bfa28bdedb02a974666663dbbf289ef73ed3df8945564583bb023d45/c5466807bfa28bdedb02a974666663dbbf289ef73ed3df8945564583bb023d45.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0583/c5466807bfa28bdedb02a974666663dbbf289ef73ed3df8945564583bb023d45/c5466807bfa28bdedb02a974666663dbbf289ef73ed3df8945564583bb023d45.apk"
             },
             {
                 "package_id": "com.lane.nuveen",
                 "version_code": 120,
                 "version_name": "5.169.1",
-                "package_path": "BLUUID_APKS/0654/8098edad9480e936ab19001954e527bdbc361d0ef326acbc397f86000a2398cc/8098edad9480e936ab19001954e527bdbc361d0ef326acbc397f86000a2398cc.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0654/8098edad9480e936ab19001954e527bdbc361d0ef326acbc397f86000a2398cc/8098edad9480e936ab19001954e527bdbc361d0ef326acbc397f86000a2398cc.apk"
             },
             {
                 "package_id": "com.cbre.hostcore",
                 "version_code": 192,
                 "version_name": "1.82.0",
-                "package_path": "BLUUID_APKS/0660/5598b5294422f81b98f7ded54a4fb230708244cad15bc8d54b23ef0681fca490/5598b5294422f81b98f7ded54a4fb230708244cad15bc8d54b23ef0681fca490.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0660/5598b5294422f81b98f7ded54a4fb230708244cad15bc8d54b23ef0681fca490/5598b5294422f81b98f7ded54a4fb230708244cad15bc8d54b23ef0681fca490.apk"
             },
             {
                 "package_id": "app.smartspaces.paddington50",
                 "version_code": 164,
                 "version_name": "1.3.18",
-                "package_path": "BLUUID_APKS/0661/a4349cc51e9380b2c0e5c2dbe85ed998ad4dac720f67fba3d93f69abae327954/a4349cc51e9380b2c0e5c2dbe85ed998ad4dac720f67fba3d93f69abae327954.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0661/a4349cc51e9380b2c0e5c2dbe85ed998ad4dac720f67fba3d93f69abae327954/a4349cc51e9380b2c0e5c2dbe85ed998ad4dac720f67fba3d93f69abae327954.apk"
             },
             {
                 "package_id": "com.castellana200.castellana200",
                 "version_code": 196,
                 "version_name": "1.82.0",
-                "package_path": "BLUUID_APKS/0677/710eb2c9e818e3e27db97702d7c5058e73ce03c059f206bf31ac5fd177c20cf9/710eb2c9e818e3e27db97702d7c5058e73ce03c059f206bf31ac5fd177c20cf9.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0677/710eb2c9e818e3e27db97702d7c5058e73ce03c059f206bf31ac5fd177c20cf9/710eb2c9e818e3e27db97702d7c5058e73ce03c059f206bf31ac5fd177c20cf9.apk"
             },
             {
                 "package_id": "uk.co.obh",
                 "version_code": 10919,
                 "version_name": "10.2.0",
-                "package_path": "BLUUID_APKS/0703/1c97e2506a477a541b137859c200dc7972d0eb1eff77ba074842e1e114b71666/1c97e2506a477a541b137859c200dc7972d0eb1eff77ba074842e1e114b71666.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0703/1c97e2506a477a541b137859c200dc7972d0eb1eff77ba074842e1e114b71666/1c97e2506a477a541b137859c200dc7972d0eb1eff77ba074842e1e114b71666.apk"
             },
             {
                 "package_id": "com.lane.grupo",
                 "version_code": 130,
                 "version_name": "5.168.0",
-                "package_path": "BLUUID_APKS/0707/b08316a18b60236e85e8268c49db2a8bd8042b082c6f490f37c729512598c51e/b08316a18b60236e85e8268c49db2a8bd8042b082c6f490f37c729512598c51e.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0707/b08316a18b60236e85e8268c49db2a8bd8042b082c6f490f37c729512598c51e/b08316a18b60236e85e8268c49db2a8bd8042b082c6f490f37c729512598c51e.apk"
             },
             {
                 "package_id": "com.street.california",
                 "version_code": 192,
                 "version_name": "1.82.0",
-                "package_path": "BLUUID_APKS/0736/a39ef6316218d88d8694bace72b9dd3e0a8936f685c0f53ea465491213171022/a39ef6316218d88d8694bace72b9dd3e0a8936f685c0f53ea465491213171022.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0736/a39ef6316218d88d8694bace72b9dd3e0a8936f685c0f53ea465491213171022/a39ef6316218d88d8694bace72b9dd3e0a8936f685c0f53ea465491213171022.apk"
             },
             {
                 "package_id": "com.lane.hullmark",
                 "version_code": 50045244,
                 "version_name": "5.168.0",
-                "package_path": "BLUUID_APKS/0750/add7d7cd9b6048f6c9feafb643a1c39dddd1bde7a38e3d6c55c0d416d89864c7/add7d7cd9b6048f6c9feafb643a1c39dddd1bde7a38e3d6c55c0d416d89864c7.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0750/add7d7cd9b6048f6c9feafb643a1c39dddd1bde7a38e3d6c55c0d416d89864c7/add7d7cd9b6048f6c9feafb643a1c39dddd1bde7a38e3d6c55c0d416d89864c7.apk"
             },
             {
                 "package_id": "com.lane.dream",
                 "version_code": 50045251,
                 "version_name": "5.169.0",
-                "package_path": "BLUUID_APKS/0751/e2d995c6d40b4ccb8cdf6fa760180fe443021113cd9c921871e753532f7e056a/e2d995c6d40b4ccb8cdf6fa760180fe443021113cd9c921871e753532f7e056a.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0751/e2d995c6d40b4ccb8cdf6fa760180fe443021113cd9c921871e753532f7e056a/e2d995c6d40b4ccb8cdf6fa760180fe443021113cd9c921871e753532f7e056a.apk"
             },
             {
                 "package_id": "com.lane.factory",
                 "version_code": 50045261,
                 "version_name": "5.169.0",
-                "package_path": "BLUUID_APKS/0755/49a01d9b3c6302c0375e766459345edf1662f0254ac84b7c1652e0b9458024bc/49a01d9b3c6302c0375e766459345edf1662f0254ac84b7c1652e0b9458024bc.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0755/49a01d9b3c6302c0375e766459345edf1662f0254ac84b7c1652e0b9458024bc/49a01d9b3c6302c0375e766459345edf1662f0254ac84b7c1652e0b9458024bc.apk"
             },
             {
                 "package_id": "com.lane.triovest",
                 "version_code": 199,
                 "version_name": "5.169.1",
-                "package_path": "BLUUID_APKS/0769/0bf5875e053bbde801f4bdd4a426b8f0a3b654a8167e2af7241be4d8a119d3b5/0bf5875e053bbde801f4bdd4a426b8f0a3b654a8167e2af7241be4d8a119d3b5.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0769/0bf5875e053bbde801f4bdd4a426b8f0a3b654a8167e2af7241be4d8a119d3b5/0bf5875e053bbde801f4bdd4a426b8f0a3b654a8167e2af7241be4d8a119d3b5.apk"
             },
             {
                 "package_id": "com.fozvintage.wtclisboa",
                 "version_code": 192,
                 "version_name": "1.82.0",
-                "package_path": "BLUUID_APKS/0808/42d6ee18aea2323309d31ea7d860f217c317584d27b6defc5624cc9164ac1cb1/42d6ee18aea2323309d31ea7d860f217c317584d27b6defc5624cc9164ac1cb1.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0808/42d6ee18aea2323309d31ea7d860f217c317584d27b6defc5624cc9164ac1cb1/42d6ee18aea2323309d31ea7d860f217c317584d27b6defc5624cc9164ac1cb1.apk"
             },
             {
                 "package_id": "com.gallagher.sb",
                 "version_code": 14006,
                 "version_name": "0.14.006",
-                "package_path": "BLUUID_APKS/0816/74fbee3e460816b6c8e3984439cbea2495dd4939fa025ed15e254dbd14de25e5/74fbee3e460816b6c8e3984439cbea2495dd4939fa025ed15e254dbd14de25e5.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0816/74fbee3e460816b6c8e3984439cbea2495dd4939fa025ed15e254dbd14de25e5/74fbee3e460816b6c8e3984439cbea2495dd4939fa025ed15e254dbd14de25e5.apk"
             },
             {
                 "package_id": "com.lane.shopify",
                 "version_code": 183,
                 "version_name": "5.168.0",
-                "package_path": "BLUUID_APKS/0835/273f7323ba87fc2ded9f2c11a83553aec13639c682301a572e163369072714e6/273f7323ba87fc2ded9f2c11a83553aec13639c682301a572e163369072714e6.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0835/273f7323ba87fc2ded9f2c11a83553aec13639c682301a572e163369072714e6/273f7323ba87fc2ded9f2c11a83553aec13639c682301a572e163369072714e6.apk"
             },
             {
                 "package_id": "com.lane.mybrookfield",
                 "version_code": 50045272,
                 "version_name": "5.168.0",
-                "package_path": "BLUUID_APKS/0840/08846256f04143eff2d9649a42468f2c2842df4b1483249dab4dff168f5caee7/08846256f04143eff2d9649a42468f2c2842df4b1483249dab4dff168f5caee7.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0840/08846256f04143eff2d9649a42468f2c2842df4b1483249dab4dff168f5caee7/08846256f04143eff2d9649a42468f2c2842df4b1483249dab4dff168f5caee7.apk"
             },
             {
                 "package_id": "com.schroders.sconnect",
                 "version_code": 192,
                 "version_name": "1.82.0",
-                "package_path": "BLUUID_APKS/0857/284aa11befb1014f72b80ac7b66743499b271344385cc9f9c2a29f407472b005/284aa11befb1014f72b80ac7b66743499b271344385cc9f9c2a29f407472b005.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0857/284aa11befb1014f72b80ac7b66743499b271344385cc9f9c2a29f407472b005/284aa11befb1014f72b80ac7b66743499b271344385cc9f9c2a29f407472b005.apk"
             },
             {
                 "package_id": "com.matter.uncommons",
                 "version_code": 192,
                 "version_name": "1.82.0",
-                "package_path": "BLUUID_APKS/0859/a549c6f712852a18ff382cf572f748b637d0d4d42d2b5f8385762be589c18917/a549c6f712852a18ff382cf572f748b637d0d4d42d2b5f8385762be589c18917.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0859/a549c6f712852a18ff382cf572f748b637d0d4d42d2b5f8385762be589c18917/a549c6f712852a18ff382cf572f748b637d0d4d42d2b5f8385762be589c18917.apk"
             },
             {
                 "package_id": "com.lane.kingsett",
                 "version_code": 143,
                 "version_name": "5.168.0",
-                "package_path": "BLUUID_APKS/0894/6d5271e4d30a9dc5631dd59c4b4a5507bc543dfcdef3959742ce0f4365a68212/6d5271e4d30a9dc5631dd59c4b4a5507bc543dfcdef3959742ce0f4365a68212.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0894/6d5271e4d30a9dc5631dd59c4b4a5507bc543dfcdef3959742ce0f4365a68212/6d5271e4d30a9dc5631dd59c4b4a5507bc543dfcdef3959742ce0f4365a68212.apk"
             },
             {
                 "package_id": "com.lane.vicland",
                 "version_code": 73,
                 "version_name": "5.168.0",
-                "package_path": "BLUUID_APKS/0934/48823c2147b9c7c4e52b899e50cedcb6e5098b17e53fd482721850d5797fe0e5/48823c2147b9c7c4e52b899e50cedcb6e5098b17e53fd482721850d5797fe0e5.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0934/48823c2147b9c7c4e52b899e50cedcb6e5098b17e53fd482721850d5797fe0e5/48823c2147b9c7c4e52b899e50cedcb6e5098b17e53fd482721850d5797fe0e5.apk"
             },
             {
                 "package_id": "uk.co.thegilbert",
                 "version_code": 192,
                 "version_name": "1.82.0",
-                "package_path": "BLUUID_APKS/0953/624b6b6c07d10a8aa471dfd70142822731688a0565e5259bb9acf39be45fdec3/624b6b6c07d10a8aa471dfd70142822731688a0565e5259bb9acf39be45fdec3.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0953/624b6b6c07d10a8aa471dfd70142822731688a0565e5259bb9acf39be45fdec3/624b6b6c07d10a8aa471dfd70142822731688a0565e5259bb9acf39be45fdec3.apk"
             },
             {
                 "package_id": "com.lane.breakthroughproperties",
                 "version_code": 132,
                 "version_name": "5.169.1",
-                "package_path": "BLUUID_APKS/0965/f042daa4eb1c0a4c93ca78717c0cd7d094eaaaed759d8ac04d91db022675158d/f042daa4eb1c0a4c93ca78717c0cd7d094eaaaed759d8ac04d91db022675158d.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0965/f042daa4eb1c0a4c93ca78717c0cd7d094eaaaed759d8ac04d91db022675158d/f042daa4eb1c0a4c93ca78717c0cd7d094eaaaed759d8ac04d91db022675158d.apk"
             },
             {
                 "package_id": "com.lane.mount",
                 "version_code": 76,
                 "version_name": "5.169.0",
-                "package_path": "BLUUID_APKS/0987/d1c8023a6da038cda344079051356f2cd112a4999a760cdf31a50c7e166d668f/d1c8023a6da038cda344079051356f2cd112a4999a760cdf31a50c7e166d668f.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0987/d1c8023a6da038cda344079051356f2cd112a4999a760cdf31a50c7e166d668f/d1c8023a6da038cda344079051356f2cd112a4999a760cdf31a50c7e166d668f.apk"
             },
             {
                 "package_id": "app.smartspaces.eightyfen",
                 "version_code": 108,
                 "version_name": "1.1.39",
-                "package_path": "BLUUID_APKS/0988/70bcf5ff514b62cfbf04d8395e94cb94c531d9df30077c75084f336895ee151d/70bcf5ff514b62cfbf04d8395e94cb94c531d9df30077c75084f336895ee151d.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "BLUUID_APKS/0988/70bcf5ff514b62cfbf04d8395e94cb94c531d9df30077c75084f336895ee151d/70bcf5ff514b62cfbf04d8395e94cb94c531d9df30077c75084f336895ee151d.apk"
             },
             {
                 "package_id": "com.lane.pallas",
                 "version_code": 142,
                 "version_name": "5.437.0",
-                "package_path": "AndroZoo/apks/00/com.lane.pallas_0084CA13D0AF9DAE01EB0CE53C0193FB3A57A16A4DC3E93154752B395D7CC06F.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+                "package_path": "AndroZoo/apks/00/com.lane.pallas_0084CA13D0AF9DAE01EB0CE53C0193FB3A57A16A4DC3E93154752B395D7CC06F.apk"
             },
             {
                 "package_id": "com.kadans.android",
@@ -53887,8 +54010,23 @@
                 "version_code": 140,
                 "version_name": "5.226.0",
                 "package_path": "AndroZoo/apks/18/com.lane.mount_18E0B2CB6FF071950053FACB67FD967E94AAD664D0EB28B96E35A22BCA7C1B0A.apk"
+            },
+            {
+                "package_id": "com.lane.kingsett",
+                "version_code": 214,
+                "version_name": "5.564.0",
+                "package_path": "AndroZoo/apks/15/com.lane.kingsett_1554D620F7F94D2772E2C5E2B4BD9A2000F95E4BF45DF450AB203F97255334E4.apk",
+                "description": "The Gallagher SDK uses this characteristic under service 2a2f2018-80a9-487f-b6cd-43afa5aca8a5."
+            },
+            {
+                "package_id": "com.madrid.lasierra",
+                "version_code": 189,
+                "version_name": "1.80.0",
+                "package_path": "AndroZoo/apks/14/com.madrid.lasierra_148D380FBE15AD0D0FDE6952164F3AF38446234EEE77E25FC2021E2A6F6F751F.apk",
+                "description": "Carries fragmented serial-protocol data written between the mobile credential and a Gallagher access reader. In this profile the parent is 2a2f2018-80a9-487f-b6cd-43afa5aca8a5."
             }
-        ]
+        ],
+        "parent_UUID": "2a2f2018-80a9-487f-b6cd-43afa5aca8a5"
     },
     {
         "UUID": "dc6b2b9a-4563-42bc-a7c1-e0b4f600bd2a",
@@ -57842,11 +57980,12 @@
     },
     {
         "UUID": "dd24663a-15a8-4457-b112-2bbdddbe25e2",
-        "company": "3i Inc.",
-        "UUID_name": "serviceUUID",
-        "UUID_purpose": "Custom GATT Service observed in Android app io.youvr.android.pivo, declared as Java field `serviceUUID`. Classification determined by file-level-default.",
+        "company": "3i Inc. (Pivo Pod)",
+        "UUID_name": "Pivo Pod control service",
+        "UUID_purpose": "Supports Bluetooth control of a Pivo Pod camera mount from the Pivo Cast app.",
         "UUID_usage_array": [
-            "GATT Service"
+            "GATT Service",
+            "Advertisement"
         ],
         "evidence_array": [
             {
@@ -57856,6 +57995,11 @@
             {
                 "description": "Found in decompiled DEX of app.pivo.android.capture v1.12.4 (versionCode 10740), in Java field `serviceUUID`. Classification source: file-level-default.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://pivo.ai/pages/privacypolicymobile",
+                "description": "Pivo identifies 3i Inc. as the creator of Pivo Cast.",
+                "submitter": "GPT-6 Luna"
             }
         ],
         "android_info_array": [
@@ -57872,6 +58016,13 @@
                 "version_name": "1.12.4",
                 "package_path": "BLUUID_APKS/0882/65da96c7f844aaef5a985bc404d41f7580cb70da163b81c54679e4ab6af9e32a/65da96c7f844aaef5a985bc404d41f7580cb70da163b81c54679e4ab6af9e32a.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `serviceUUID`."
+            },
+            {
+                "package_id": "app.pivo.android.meet",
+                "version_code": 103,
+                "version_name": "3.0.8",
+                "package_path": "AndroZoo/apks/15/app.pivo.android.meet_15912D401C7AA24D55542651916F085E1A2864EA6B02DF64833961E0CE468B93.apk",
+                "description": "Pivo Cast discovers and connects to a Pivo Pod using this service."
             }
         ]
     },
@@ -59010,9 +59161,9 @@
     },
     {
         "UUID": "de1a0000-3689-42f9-bdf2-d2ecb7b54469",
-        "company": "Third-party SDK code (declared in Java package `com.gantner.sdk` — distinct from host net.senkron.lapis.resetsports; Phase-4 identification needed)",
-        "UUID_name": "SENKRON_CONSOLE_SERVICE",
-        "UUID_purpose": "GATT Service observed in Android app net.senkron.lapis.resetsports but declared in third-party SDK package `com.gantner.sdk` as Java field `a`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: cross-file usage:getService(a).",
+        "company": "Gantner (ecoBLE locker SDK)",
+        "UUID_name": "Gantner locker service",
+        "UUID_purpose": "Groups the Gantner battery-powered locker lock command and response characteristics used by the host to scan for, connect to, and operate locker locks.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -60385,14 +60536,21 @@
                 "version_name": "170.1.111",
                 "package_path": "BLUUID_APKS/0993/548b83985ab9517619ae37f9815e8232b80fa28d53cde3231117b4f3eb494d97/548b83985ab9517619ae37f9815e8232b80fa28d53cde3231117b4f3eb494d97.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `a`."
+            },
+            {
+                "package_id": "com.ilab.spaceti.warner",
+                "version_name": "5.6.1.520df8c8f",
+                "version_code": 2063705758,
+                "package_path": "AndroZoo/apks/15/com.ilab.spaceti.warner_15EC7A2AAAF5FD848766549DDA72ED0F363E0401E0D91E2FFC7717EB78A043AB.apk",
+                "description": "Groups the Gantner battery-powered locker lock command and response characteristics used by the host to scan for, connect to, and operate locker locks."
             }
         ]
     },
     {
         "UUID": "de1a0001-3689-42f9-bdf2-d2ecb7b54469",
-        "company": "Third-party SDK code (declared in Java package `com.gantner.sdk` — distinct from host net.senkron.lapis.resetsports; Phase-4 identification needed)",
-        "UUID_name": "WRITE_CHARACTERISTIC",
-        "UUID_purpose": "GATT Characteristic observed in Android app net.senkron.lapis.resetsports but declared in third-party SDK package `com.gantner.sdk` as Java field `b`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: cross-file usage:getCharacteristic(b).",
+        "company": "Gantner (ecoBLE locker SDK)",
+        "UUID_name": "Gantner locker command",
+        "UUID_purpose": "Carries Gantner locker protocol frames written by the app during lock operations and other connected locker exchanges.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -61772,15 +61930,22 @@
                 "version_name": "170.1.111",
                 "package_path": "BLUUID_APKS/0993/548b83985ab9517619ae37f9815e8232b80fa28d53cde3231117b4f3eb494d97/548b83985ab9517619ae37f9815e8232b80fa28d53cde3231117b4f3eb494d97.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `b`."
+            },
+            {
+                "package_id": "com.ilab.spaceti.warner",
+                "version_name": "5.6.1.520df8c8f",
+                "version_code": 2063705758,
+                "package_path": "AndroZoo/apks/15/com.ilab.spaceti.warner_15EC7A2AAAF5FD848766549DDA72ED0F363E0401E0D91E2FFC7717EB78A043AB.apk",
+                "description": "Carries Gantner locker protocol frames written by the app during lock operations and other connected locker exchanges. In this profile the parent is de1a0000-3689-42f9-bdf2-d2ecb7b54469."
             }
         ],
         "parent_UUID": "de1a0000-3689-42f9-bdf2-d2ecb7b54469"
     },
     {
         "UUID": "de1a0002-3689-42f9-bdf2-d2ecb7b54469",
-        "company": "Third-party SDK code (declared in Java package `com.gantner.sdk` — distinct from host net.senkron.lapis.resetsports; Phase-4 identification needed)",
-        "UUID_name": "NOTIF_CHARACTERISTIC",
-        "UUID_purpose": "GATT Characteristic observed in Android app net.senkron.lapis.resetsports but declared in third-party SDK package `com.gantner.sdk` as Java field `c`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: cross-file usage:getCharacteristic(c).",
+        "company": "Gantner (ecoBLE locker SDK)",
+        "UUID_name": "Gantner locker response",
+        "UUID_purpose": "Carries Gantner locker protocol responses received by the app; the SDK also writes its initial exchange data through this characteristic during connection setup.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -63160,6 +63325,13 @@
                 "version_name": "170.1.111",
                 "package_path": "BLUUID_APKS/0993/548b83985ab9517619ae37f9815e8232b80fa28d53cde3231117b4f3eb494d97/548b83985ab9517619ae37f9815e8232b80fa28d53cde3231117b4f3eb494d97.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `c`."
+            },
+            {
+                "package_id": "com.ilab.spaceti.warner",
+                "version_name": "5.6.1.520df8c8f",
+                "version_code": 2063705758,
+                "package_path": "AndroZoo/apks/15/com.ilab.spaceti.warner_15EC7A2AAAF5FD848766549DDA72ED0F363E0401E0D91E2FFC7717EB78A043AB.apk",
+                "description": "Carries Gantner locker protocol responses received by the app; the SDK also writes its initial exchange data through this characteristic during connection setup. In this profile the parent is de1a0000-3689-42f9-bdf2-d2ecb7b54469."
             }
         ],
         "parent_UUID": "de1a0000-3689-42f9-bdf2-d2ecb7b54469"
@@ -68512,6 +68684,37 @@
                 "version_name": "3.4.24",
                 "package_path": "BLUUID_APKS/0868/8615eaec303319e64b26e502b9de8261991afbc52553965220c079fe06ae6a41/8615eaec303319e64b26e502b9de8261991afbc52553965220c079fe06ae6a41.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f30683d`."
+            }
+        ]
+    },
+    {
+        "UUID": "de94491d-f56a-4210-9f10-af5a03185398",
+        "company": "Sappa",
+        "UUID_name": "Sappa nearby-peer profile service",
+        "UUID_purpose": "Sappa nearby-peer profile service, advertised for discovery and used for the peer GATT fallback profile.",
+        "UUID_usage_array": [
+            "GATT Service",
+            "Advertisement"
+        ],
+        "evidence_array": [
+            {
+                "URL": "https://sappa.me/",
+                "description": "Official Sappa product site describes its nearby-user discovery/connect experience.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=me.sappa.app",
+                "description": "Exact package listing identifies the Sappa app.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "me.sappa.app",
+                "version_code": 17,
+                "version_name": "1.0.7",
+                "package_path": "AndroZoo/apks/15/me.sappa.app_1519F8C79BE8B85594C7C4CFDCE2D2C0602793544D47A1BEDD819036C7253093.apk",
+                "description": "Sappa nearby-peer profile service, advertised for discovery and used for the peer GATT fallback profile."
             }
         ]
     }
