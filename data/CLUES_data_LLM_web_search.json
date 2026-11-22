@@ -2199,18 +2199,31 @@
     },
     {
         "UUID": "b4520100-a308-4e56-8a52-536c2ad07147",
-        "company": "Digital Ally / Detego Ally",
-        "UUID_name": "DEI Body-Worn Camera (BWC)",
-        "UUID_purpose": "Custom GATT service exposed by DEI/Detego Ally Body-Worn Cameras (police/security body cameras). Devices advertise this service plus a Wi-Fi SSID matching the pattern `DEI-[0-9]+`. Used by the ShadowCheck surveillance-detection toolkit as a high-confidence DEI BWC fingerprint.",
+        "company": "Directed",
+        "UUID_name": "Vehicle Security / Remote Start BLE Service",
+        "UUID_purpose": "Custom GATT service in the Directed/DEI vehicle-security and remote-start BLE UUID family. The exact service function and specific product model are not established; this UUID alone does not identify a DS4, SmartStart module, or body-worn camera.",
         "UUID_usage_array": [
             "GATT Service",
             "Advertisement"
         ],
         "evidence_array": [
             {
-                "URL": "https://github.com/cyclonite69/shadowcheck-web/blob/master/server/src/repositories/surveillanceDetectionRepository.ts",
-                "description": "cyclonite69/shadowcheck-web's surveillanceDetectionRepository SQL fingerprints DEI Body-Worn Cameras using both the SSID pattern `^DEI-[0-9]+$` and the proprietary service UUID b4520100-a308-4e56-8a52-536c2ad07147, with confidence 92/100 when both match. Cross-confirmed in gedrocht/cookie BLE scan dump (MAC DD:C5:E2:A0:6B:05 advertising this UUID).",
-                "submitter": "Claude (Opus 4.7)"
+                "description": "In-the-wild CLUES capture entry b4520xxx-a308-4e56-8a52-536c2ad07147 covers ten UUID family members on five distinct bt2 device profiles with GATT reads. Manufacturer Name reads Directed, and device names use the DEI prefix. This supports the vendor and automotive product family, not a specific module model.",
+                "submitter": "GPT-6"
+            },
+            {
+                "description": "Sibling UUIDs b4520101, 0102, 0104, 0105, 0107, and 0108 with the same UUID base occur in decompiled com.directed.android.directlink and com.voxxautomotive.directloader APKs (CLUES_data_LLM_Android_APK_search_b.json). They are declared in com.voxxautomotive.voxxware.ble.utility in the DirectLink APK.",
+                "submitter": "GPT-6"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.directed.android.directlink",
+                "description": "VOXX DEI's DirectLink app listing says it wirelessly flashes DS4/DS4+ modules and works only with those units. This establishes the app's automotive context, but does not prove that this exact UUID is exclusive to DS4/DS4+.",
+                "submitter": "GPT-6"
+            },
+            {
+                "URL": "https://github.com/cyclonite69/shadowcheck-web/blob/master/server/src/repositories/surveillanceDetectionRepositorySql.ts",
+                "description": "Original source of the erroneous body-camera label. Its SQL pairs the DEI-[digits] name pattern with this UUID but explicitly states that the DEI vendor attribution was unconfirmed and offers only a body-camera hypothesis. The prior CLUES evidence URL pointed to the repository's wrapper file, not the SQL containing the UUID.",
+                "submitter": "GPT-6"
             }
         ]
     },
@@ -4182,7 +4195,7 @@
         "UUID": "16e005bb-3862-43c7-8f5c-6f654a4ffdd2",
         "company": "Logitech",
         "UUID_name": "UE Alarm",
-        "UUID_purpose": "Logitech Ultimate Ears (UE) BOOM / MEGABOOM speaker alarm-clock characteristic. Used by the UE Companion app to configure the wake-up alarm scheduled tone on the speaker. Confirmed on UE BOOM 2. Sibling characteristic 16e009bb-3862-43c7-8f5c-6f654a4ffdd2 (same vendor-base differing only in the 4th byte) is a related custom data channel.",
+        "UUID_purpose": "Configures a legacy Ultimate Ears speaker alarm, including its time, repeat setting, and volume.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -4196,6 +4209,10 @@
                 "URL": "None",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (Ultimate Ears)"
+            },
+            {
+                "description": "Source-reviewed com.logitech.ueboom v7.22.0.355: BLECommand.ALARM is used to write alarm time, repeat, and volume in LegacyBLEDevice.",
+                "submitter": "GPT-6"
             }
         ]
     },
@@ -4371,8 +4388,8 @@
     {
         "UUID": "69c0f621-1354-4cf8-98a6-328b8faa1897",
         "company": "Logitech",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Unidentified custom Read/Write GATT characteristic enumerated on Logitech Ultimate Ears (UE) BOOM 2 speaker under its primary service. Purpose not yet documented by public reverse-engineering writeups.",
+        "UUID_name": "BROADCASTER_ADDRESS",
+        "UUID_purpose": "Writes a broadcaster speaker address, join or leave command, and audio-channel option so a legacy Ultimate Ears speaker can join or leave a broadcast audio group.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -4386,6 +4403,10 @@
                 "URL": "None",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (Ultimate Ears)"
+            },
+            {
+                "description": "Source-reviewed com.logitech.ueboom v7.14.0.317 and v7.22.0.355: BLECommand.BROADCASTER_ADDRESS is written by LegacyBLEDevice.joinToBroadcast and leaveFromBroadcast with a broadcaster MAC, command code, and audio option; BLEConnection reaches RxBleConnection.writeCharacteristic.",
+                "submitter": "GPT-6"
             }
         ]
     },

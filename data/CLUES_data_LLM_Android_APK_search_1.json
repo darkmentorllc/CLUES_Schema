@@ -5079,6 +5079,31 @@
         ]
     },
     {
+        "UUID": "11110001-877a-45e8-b807-29775c6a0bb3",
+        "company": "Tesla, Inc.",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Powerwall 3 local setup service used by the Tesla app to identify the energy peripheral and read Wi-Fi access-point credentials.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "URL": "https://www.tesla.com/support/energy/powerwall/own/registering-your-powerwall",
+                "description": "APK source review: sources/mf0/k.java:103,172-243; sources/mf0/g.java:202-213. Typed scan/service/characteristic use is part of the native EnergyBleModule Powerwall setup flow. Tesla support identifies Powerwall 3 Bluetooth registration.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.teslamotors.tesla",
+                "version_code": 4573,
+                "version_name": "4.60.5-4573",
+                "package_path": "AndroZoo/apks/c9/com.teslamotors.tesla_C97CD01BD7FE22AB5541B913257E7C29E0A719EBD2823029F8E436159D90D7A7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            }
+        ]
+    },
+    {
         "UUID": "11110002-1111-1111-1111-111111111111",
         "company": "Broadlink",
         "UUID_name": "IUS_RC",
@@ -5109,6 +5134,32 @@
         "parent_UUID": "04831523-6c9d-6ca9-5d41-03ad4fff4abb"
     },
     {
+        "UUID": "11110002-877a-45e8-b807-29775c6a0bb3",
+        "company": "Tesla, Inc.",
+        "UUID_name": "Wi-Fi SSID",
+        "UUID_purpose": "Powerwall 3 local setup characteristic read by the Tesla app to obtain the device access-point SSID.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "URL": "https://www.tesla.com/support/energy/powerwall/own/registering-your-powerwall",
+                "description": "APK source review: sources/mf0/g.java:90-116,202-213; sources/com/tesla/TeslaV4/reactnative/module/EnergyBleModule.java:247-258. Typed scan/service/characteristic use is part of the native EnergyBleModule Powerwall setup flow. Tesla support identifies Powerwall 3 Bluetooth registration.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.teslamotors.tesla",
+                "version_code": 4573,
+                "version_name": "4.60.5-4573",
+                "package_path": "AndroZoo/apks/c9/com.teslamotors.tesla_C97CD01BD7FE22AB5541B913257E7C29E0A719EBD2823029F8E436159D90D7A7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ],
+        "parent_UUID": "11110001-877a-45e8-b807-29775c6a0bb3"
+    },
+    {
         "UUID": "11110003-1111-1111-1111-111111111111",
         "company": "Broadlink",
         "UUID_name": "IUS_CC",
@@ -5137,6 +5188,32 @@
             }
         ],
         "parent_UUID": "04831523-6c9d-6ca9-5d41-03ad4fff4abb"
+    },
+    {
+        "UUID": "11110003-877a-45e8-b807-29775c6a0bb3",
+        "company": "Tesla, Inc.",
+        "UUID_name": "Wi-Fi password",
+        "UUID_purpose": "Powerwall 3 local setup characteristic read by the Tesla app to obtain the device access-point password.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "URL": "https://www.tesla.com/support/energy/powerwall/own/registering-your-powerwall",
+                "description": "APK source review: sources/mf0/g.java:90-116,250-265; sources/com/tesla/TeslaV4/reactnative/module/EnergyBleModule.java:247-258. Typed scan/service/characteristic use is part of the native EnergyBleModule Powerwall setup flow. Tesla support identifies Powerwall 3 Bluetooth registration.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.teslamotors.tesla",
+                "version_code": 4573,
+                "version_name": "4.60.5-4573",
+                "package_path": "AndroZoo/apks/c9/com.teslamotors.tesla_C97CD01BD7FE22AB5541B913257E7C29E0A719EBD2823029F8E436159D90D7A7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ],
+        "parent_UUID": "11110001-877a-45e8-b807-29775c6a0bb3"
     },
     {
         "UUID": "11110010-b5a3-f393-e0a9-e50e24dcca9e",
@@ -38287,7 +38364,7 @@
         "UUID": "16e005bb-3862-43c7-8f5c-6f654a4ffdd2",
         "company": "Logitech",
         "UUID_name": "ALARM",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.logitech.ueboom, declared as Java field `ALARM`. Classification determined by naming-convention.",
+        "UUID_purpose": "Configures a legacy Ultimate Ears speaker alarm, including its time, repeat setting, and volume.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -38295,6 +38372,10 @@
             {
                 "description": "Found in decompiled DEX of com.logitech.ueboom v7.14.0.317 (versionCode 317), in Java field `ALARM`. Classification source: naming-convention.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Source-reviewed com.logitech.ueboom v7.22.0.355: BLECommand.ALARM is used to write alarm time, repeat, and volume in LegacyBLEDevice.",
+                "submitter": "GPT-6"
             }
         ],
         "android_info_array": [
@@ -38304,9 +38385,15 @@
                 "version_name": "7.14.0.317",
                 "package_path": "BLUUID_APKS/0579/58f678efc5d0ed25eb02401470331d2301d874d50728824b7f580f024b3d0fcc/58f678efc5d0ed25eb02401470331d2301d874d50728824b7f580f024b3d0fcc.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `ALARM`."
+            },
+            {
+                "package_id": "com.logitech.ueboom",
+                "version_code": 355,
+                "version_name": "7.22.0.355",
+                "package_path": "AndroZoo/apks/01/018E9D6159311034327780480EE3798A7CDF31C5E7D174B6C496BF2254410E76.apk",
+                "description": "BLECommand.ALARM is used to write alarm time, repeat, and volume in LegacyBLEDevice."
             }
-        ],
-        "parent_UUID": "1b7e8251-2877-41c3-b46e-cf057c562023"
+        ]
     },
     {
         "UUID": "16fe0d80-c111-11e3-b8c8-0002a5d5c50b",
@@ -90214,6 +90301,81 @@
                 "version_name": "4.25.1.363",
                 "package_path": "AndroZoo/apks/11/com.tractr.hyperjar_11F67CB5D0075213B682BAC42A0F144324CA9669E80F4ABA7FE3971A0E39FBF1.apk",
                 "description": "Provides a HyperJar profile ID, username and image URL to a nearby peer."
+            }
+        ]
+    },
+    {
+        "UUID": "148464f2-9e5c-413a-a2ce-affb57aa81d2",
+        "company": "Freedom Innovations",
+        "UUID_name": "Presets Current ID",
+        "UUID_purpose": "Identifies the currently selected configuration preset.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "URL": "https://mobile.va.gov/app/gaitlab",
+                "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattCharacteristicId.cs:49; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
+                "submitter": "OpenAI Codex"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.freedom_innovations.gaitlab",
+                "version_code": 74,
+                "version_name": "3.6.0",
+                "package_path": "AndroZoo/apks/01/com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk",
+                "description": "Managed GATT source: source_002/FreedomInnovations/GattCharacteristicId.cs:49; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
+            }
+        ]
+    },
+    {
+        "UUID": "192ce1d9-fa48-4269-a8ae-558a42220dd2",
+        "company": "Freedom Innovations",
+        "UUID_name": "Presets Hash",
+        "UUID_purpose": "Carries a hash for saved configuration presets.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "URL": "https://mobile.va.gov/app/gaitlab",
+                "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattCharacteristicId.cs:47; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
+                "submitter": "OpenAI Codex"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.freedom_innovations.gaitlab",
+                "version_code": 74,
+                "version_name": "3.6.0",
+                "package_path": "AndroZoo/apks/01/com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk",
+                "description": "Managed GATT source: source_002/FreedomInnovations/GattCharacteristicId.cs:47; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
+            }
+        ]
+    },
+    {
+        "UUID": "1b5e4746-aedc-4661-8e74-3347afd8091a",
+        "company": "Freedom Innovations",
+        "UUID_name": "Custom Device Name",
+        "UUID_purpose": "Carries the configured name of the prosthetic component.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "URL": "https://mobile.va.gov/app/gaitlab",
+                "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattCharacteristicId.cs:29; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
+                "submitter": "OpenAI Codex"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.freedom_innovations.gaitlab",
+                "version_code": 74,
+                "version_name": "3.6.0",
+                "package_path": "AndroZoo/apks/01/com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk",
+                "description": "Managed GATT source: source_002/FreedomInnovations/GattCharacteristicId.cs:29; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
             }
         ]
     }
