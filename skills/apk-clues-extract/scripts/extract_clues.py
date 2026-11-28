@@ -6656,6 +6656,48 @@ def _sonos_protocol_uuid_pairs(file_texts: dict[str, str]) -> set[tuple[str, str
     return pairs
 
 
+def _static_uuid_getter_value(text: str, getter: str) -> tuple[str, str] | None:
+    """Resolve a trivial static UUID getter, including JADX initializer temporaries."""
+    text = _mask_java_source(text, preserve_literals=True)
+    uuid_type = r"java\.util\.UUID"
+    if re.search(r"(?m)^\s*import\s+java\.util\.UUID\s*;", text):
+        uuid_type = r"(?:java\.util\.)?UUID"
+    getters = list(re.finditer(
+        rf"\bstatic\s+(?:final\s+)?{uuid_type}\s+{re.escape(getter)}\s*"
+        r"\(\s*\)\s*\{\s*return\s+([A-Za-z_$][\w$]*)\s*;\s*\}",
+        text,
+    ))
+    if len(getters) != 1:
+        return None
+    field = getters[0].group(1)
+    field_declaration = re.search(
+        rf"\bstatic\s+final\s+{uuid_type}\s+{re.escape(field)}\s*(?==|;)", text
+    )
+    if not field_declaration:
+        return None
+    literal = (
+        rf'{uuid_type}\s*\.\s*fromString\s*\(\s*'
+        r'"([0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12})"\s*\)'
+    )
+    direct = re.match(rf"=\s*{literal}\s*;", text[field_declaration.end():])
+    if direct:
+        return field, normalize_uuid(direct.group(1))
+    for block in re.finditer(r"\bstatic\s*\{([^{}]*)\}", text):
+        body = block.group(1)
+        assignment = re.search(
+            rf"(?<![\w$.]){re.escape(field)}\s*=\s*([A-Za-z_$][\w$]*)\s*;", body
+        )
+        if not assignment:
+            continue
+        temp = re.escape(assignment.group(1))
+        before = body[:assignment.start()]
+        value = re.search(rf"\b{uuid_type}\s+{temp}\s*=\s*{literal}\s*;", before)
+        writes = re.findall(rf"(?<![\w$.]){temp}\s*=(?!=)", before)
+        if value and len(writes) == 1:
+            return field, normalize_uuid(value.group(1))
+    return None
+
+
 def scan_jadx_output(jadx_out_dir: str) -> dict[str, dict]:
     """Aggregate UUIDs from all .java files in jadx_out_dir, then run a
     cross-file usage trace to fix classifications when a UUID is *declared*
@@ -7507,6 +7549,91 @@ def scan_jadx_output(jadx_out_dir: str) -> dict[str, dict]:
                 candidates = characteristic.setdefault("parent_candidates", [])
                 if parent_uuid not in candidates:
                     candidates.append(parent_uuid)
+
+    # Kotlin may compare a characteristic's UUID with a getter in a small
+    # constants file. This role does not depend on the number of literals in
+    # that file, and the comparison alone does not bind a service parent.
+    kotlin_comparison_paths = [
+        (path, text) for path, text in usage_paths
+        if "Intrinsics.areEqual" in text and "BluetoothGattCharacteristic" in text
+        and "kotlin.jvm.internal.Intrinsics" in phase1_imports_by_path[path]
+    ]
+    if kotlin_comparison_paths:
+        paths_by_class: dict[str, list[str]] = {}
+        for path, package in phase1_package_by_path.items():
+            name = Path(path).stem
+            qualified = f"{package}.{name}" if package else name
+            paths_by_class.setdefault(qualified, []).append(path)
+
+        identifier = r"[A-Za-z_$][\w$]*"
+        gatt_uuid_re = re.compile(
+            rf"\b(?:java\.util\.)?UUID\s+({identifier})\s*=\s*"
+            rf"({identifier})\s*\.\s*getUuid\s*\(\s*\)\s*;"
+        )
+        comparison_re = re.compile(
+            rf"\bIntrinsics\.areEqual\s*\(\s*({identifier})\s*,\s*"
+            rf"((?:{identifier}\.)*{identifier})\.({identifier})\(\s*\)\s*\)"
+        )
+        assignment_re = re.compile(rf"(?<![\w$.])({identifier})\s*=(?!=)")
+        getter_cache: dict[tuple[str, str], tuple[str, str] | None] = {}
+        source = "cross-file usage:characteristic-uuid-comparison"
+        for path, text in kotlin_comparison_paths:
+            bodies = phase1_method_body_cache.get(path)
+            if bodies is None:
+                bodies = phase1_method_bodies(text)
+            imports = phase1_imports_by_path[path]
+            package = phase1_package_by_path[path]
+            for body in bodies:
+                if "Intrinsics.areEqual" not in body or "getUuid" not in body:
+                    continue
+                code = _mask_java_source(body, preserve_literals=False)
+                writes: dict[str, int] = {}
+                for name in assignment_re.findall(code):
+                    writes[name] = writes.get(name, 0) + 1
+                characteristic_uuids = {
+                    item.group(1): item.end() for item in gatt_uuid_re.finditer(code)
+                    if writes.get(item.group(1)) == 1
+                    and phase1_gatt_vars_by_path[path].get(item.group(2)) == {"BluetoothGattCharacteristic"}
+                    and re.search(
+                        rf"\bBluetoothGattCharacteristic\s+{re.escape(item.group(2))}\b",
+                        code[:item.start()],
+                    )
+                }
+                for check in comparison_re.finditer(code):
+                    variable, owner, getter = check.groups()
+                    if characteristic_uuids.get(variable, len(code)) > check.start():
+                        continue
+                    if "." not in owner:
+                        explicit = [name for name in imports if name.rsplit(".", 1)[-1] == owner]
+                        if len(explicit) > 1:
+                            continue
+                        if explicit:
+                            owner = explicit[0]
+                        elif package:
+                            owner = f"{package}.{owner}"
+                    declarations = paths_by_class.get(owner, [])
+                    if len(declarations) != 1:
+                        continue
+                    owner_path = declarations[0]
+                    key = (owner_path, getter)
+                    if key not in getter_cache:
+                        getter_cache[key] = _static_uuid_getter_value(file_texts[owner_path], getter)
+                    match = getter_cache[key]
+                    if not match:
+                        continue
+                    field, uuid = match
+                    entry = all_uuids.get(uuid)
+                    if entry:
+                        merge_role_evidence(entry, "GATT Characteristic", source)
+                    else:
+                        all_uuids[uuid] = {
+                            "classification": "GATT Characteristic",
+                            "classification_source": source,
+                            "field_name": field,
+                            "snippets": [],
+                            "parent_candidates": [],
+                            "declaring_packages": {phase1_package_by_path[owner_path]},
+                        }
 
     # Sonos's ProtocolSpec has service, input, output and descriptor UUID
     # slots. Its overloaded Kotlin mask constructor defeats the pair-only
@@ -8823,7 +8950,8 @@ def process_one_apk(
             )
         managed_meta = dict(meta, inferred_company=inferred)
         managed_status, managed_records = managed_clues.scan_managed_apk(
-            scan_target, managed_meta, submitter, curated_uuids or set(), tmp_root
+            apk_path if is_xapk else scan_target, managed_meta, submitter,
+            curated_uuids or set(), tmp_root
         )
         for rec in managed_records:
             value = rec["UUID"].lower()

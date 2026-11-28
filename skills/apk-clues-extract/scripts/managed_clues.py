@@ -9,6 +9,9 @@ from __future__ import annotations
 
 import ctypes
 import ctypes.util
+from collections import Counter
+import hashlib
+import io
 import os
 import pathlib
 import re
@@ -27,6 +30,20 @@ UUID_TEXT_RE = re.compile(r"(?i)\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4
 GUID_DECL_RE = re.compile(
     r"\b(?P<field>[A-Za-z_][A-Za-z_0-9]*)\s*=\s*"
     r"(?:new\s+Guid|Guid\.Parse|Guid\.ParseExact)\s*\(\s*\"(?P<uuid>[0-9a-fA-F-]{36})\""
+)
+INLINE_GATT_RE = re.compile(
+    r"\b(?P<api>GetServiceAsync|GetCharacteristicAsync)\s*\(\s*"
+    r"(?:new\s+Guid|Guid\.Parse|Guid\.ParseExact)\s*\(\s*"
+    r'"(?P<uuid>[0-9a-fA-F-]{36})"', re.IGNORECASE,
+)
+NAMED_GATT_RE = re.compile(
+    r"\.(?P<api>GetServiceAsync|GetCharacteristicAsync)\s*\(\s*"
+    r"(?:this\.)?(?P<field>[A-Za-z_]\w*)\s*[,)]"
+)
+INLINE_TYPED_ID_RE = re.compile(
+    r"\b(?P<receiver>[A-Za-z_][A-Za-z_0-9]*)\.Id\s*(?:,|==)\s*"
+    r"(?:new\s+Guid|Guid\.Parse|Guid\.ParseExact)\s*\(\s*"
+    r'"(?P<uuid>[0-9a-fA-F-]{36})"', re.IGNORECASE,
 )
 BYTE_SERVICE_RE = re.compile(
     r"\b(?:byte\[\]|byte\s*\[\s*\])\s+"
@@ -49,6 +66,8 @@ UTF16_UUID_RE = re.compile(
 MAX_DLL_BYTES = 256 * 1024 * 1024
 MAX_TOTAL_ASSEMBLY_BYTES = 512 * 1024 * 1024
 MAX_DECOMPILED_ASSEMBLIES = 48
+MAX_EMBEDDED_APK_BYTES = 512 * 1024 * 1024
+ELF_ASSEMBLY_BLOB = re.compile(r"lib/([^/]+)/libassemblies\.\1\.blob\.so")
 FRAMEWORK_ASSEMBLY_PREFIXES = (
     "system.", "microsoft.", "xamarin.", "mono.", "netstandard", "java.",
     "androidx.", "google.", "firebase", "newtonsoft.", "syncfusion.",
@@ -61,17 +80,43 @@ class ManagedScanError(Exception):
 
 
 def managed_kind(apk_path: str) -> str:
-    """Return absent, direct, store, or invalid without extracting files."""
+    """Inventory managed payloads in an APK or every APK delivered by an XAPK."""
     try:
         with zipfile.ZipFile(apk_path) as apk:
-            names = set(apk.namelist())
-    except (OSError, zipfile.BadZipFile):
+            if apk_path.lower().endswith(".xapk"):
+                kinds = [_zip_managed_kind(inner) for inner in _xapk_splits(apk)]
+                return next((kind for kind in ("elf_store", "store", "direct")
+                             if kind in kinds), "absent")
+            return _zip_managed_kind(apk)
+    except (OSError, zipfile.BadZipFile, ManagedScanError):
         return "invalid"
+
+
+def is_elf_store_member(name: str) -> bool:
+    """Identify Android .NET assembly stores in APK members."""
+    return name.endswith("/libassembly-store.so") or ELF_ASSEMBLY_BLOB.fullmatch(name) is not None
+
+
+def _zip_managed_kind(apk: zipfile.ZipFile) -> str:
+    names = set(apk.namelist())
+    if any(is_elf_store_member(n) for n in names):
+        return "elf_store"
     if "assemblies/assemblies.blob" in names:
         return "store"
     if any(n.startswith("assemblies/") and n.lower().endswith(".dll") for n in names):
         return "direct"
     return "absent"
+
+
+def _xapk_splits(xapk: zipfile.ZipFile):
+    members = [n for n in xapk.namelist() if n.lower().endswith(".apk")]
+    if not members:
+        raise ManagedScanError("XAPK has no APK splits")
+    for name in members:
+        if xapk.getinfo(name).file_size > MAX_EMBEDDED_APK_BYTES:
+            raise ManagedScanError(f"oversized XAPK split {name}")
+        with zipfile.ZipFile(io.BytesIO(xapk.read(name))) as split:
+            yield split
 
 
 def _lz4_decompress(data: bytes, expected: int) -> bytes:
@@ -148,24 +193,125 @@ def _store_assemblies(apk: zipfile.ZipFile) -> list[tuple[str, bytes]]:
     return result
 
 
-def _assemblies(apk_path: str) -> list[tuple[str, bytes]]:
-    staged = predecompiled_nonjava.load_assemblies(apk_path)
-    if staged is not None:
-        return staged
-    with zipfile.ZipFile(apk_path) as apk:
-        names = apk.namelist()
-        if "assemblies/assemblies.blob" in names:
-            return _store_assemblies(apk)
+def _elf_store_payload(raw: bytes) -> tuple[int, int, int]:
+    """Locate and validate an XABA v2 or v3 payload embedded in an ELF store."""
+    hash_size = {1: 4, 2: 8}.get(raw[4]) if len(raw) > 4 else None
+    if hash_size is None:
+        raise ManagedScanError("unsupported ELF class for .NET assembly store")
+    start = 0
+    candidates = []
+    while (base := raw.find(b"XABA", start)) >= 0:
+        start = base + 4
+        if base + 20 > len(raw):
+            continue
+        _magic, version, count, index_count, index_size = struct.unpack_from("<5I", raw, base)
+        layout = version & 0xffff
+        if layout not in (2, 3):
+            continue
+        # v2 stores the hash and a 32-bit descriptor index. v3 adds one byte.
+        index_entry_size = hash_size + 4 + (layout == 3)
+        if (not 0 < count <= 10000
+                or index_count > 20000 or index_size != index_count * index_entry_size
+                or base + 20 + index_size + count * 28 > len(raw)):
+            continue
+        candidates.append((base, count, index_size))
+    if len(candidates) != 1:
+        raise ManagedScanError(f"expected one supported XABA ELF payload, found {len(candidates)}")
+    return candidates[0]
+
+
+def _elf_store_assemblies(apk: zipfile.ZipFile) -> list[tuple[str, bytes]]:
+    result = []
+    total = 0
+    for member in sorted(n for n in apk.namelist() if is_elf_store_member(n)):
+        if apk.getinfo(member).file_size > MAX_TOTAL_ASSEMBLY_BYTES:
+            raise ManagedScanError(f"oversized .NET assembly store {member}")
+        raw = apk.read(member)
+        if not raw.startswith(b"\x7fELF"):
+            raise ManagedScanError(f"assembly store is not ELF: {member}")
+        base, count, index_size = _elf_store_payload(raw)
+        descriptor_start = base + 20 + index_size
+        names_start = descriptor_start + count * 28
+        names = []
+        for _ in range(count):
+            if names_start + 4 > len(raw):
+                raise ManagedScanError("truncated XABA assembly name length")
+            length = struct.unpack_from("<I", raw, names_start)[0]
+            names_start += 4
+            if not 0 < length <= 4096 or names_start + length > len(raw):
+                raise ManagedScanError("invalid XABA assembly name bounds")
+            name = raw[names_start:names_start + length].decode("utf-8", "replace")
+            names_start += length
+            parts = pathlib.PurePosixPath(name).parts
+            if (not parts or name.startswith("/") or ".." in parts
+                    or not name.lower().endswith(".dll")):
+                raise ManagedScanError(f"invalid XABA assembly name {name[:80]}")
+            names.append(name)
+        for index, name in enumerate(names):
+            _mapping, offset, size, _debug_off, _debug_size, _config_off, _config_size = struct.unpack_from(
+                "<7I", raw, descriptor_start + index * 28
+            )
+            if not 0 < size <= MAX_DLL_BYTES or base + offset + size > len(raw):
+                raise ManagedScanError(f"invalid XABA assembly bounds for {name}")
+            dll = raw[base + offset:base + offset + size]
+            if dll[:4] == b"XALZ":
+                if len(dll) < 12:
+                    raise ManagedScanError(f"short compressed assembly {name}")
+                dll = _lz4_decompress(dll[12:], struct.unpack_from("<I", dll, 8)[0])
+            if dll[:2] != b"MZ":
+                raise ManagedScanError(f"assembly {name} is not a PE DLL")
+            total += len(dll)
+            if total > MAX_TOTAL_ASSEMBLY_BYTES:
+                raise ManagedScanError("decoded managed assemblies exceed memory cap")
+            result.append((name, dll))
+    if not result:
+        raise ManagedScanError("no DLLs decoded from .NET assembly store")
+    return result
+
+
+def _assemblies_in_zip(apk: zipfile.ZipFile) -> list[tuple[str, bytes]]:
+    kind = _zip_managed_kind(apk)
+    if kind == "elf_store":
+        return _elf_store_assemblies(apk)
+    if kind == "store":
+        return _store_assemblies(apk)
+    if kind == "direct":
         result = []
-        for n in names:
+        total = 0
+        for n in apk.namelist():
             if not (n.startswith("assemblies/") and n.lower().endswith(".dll")):
                 continue
             if apk.getinfo(n).file_size > MAX_DLL_BYTES:
                 raise ManagedScanError(f"oversized managed assembly {n}")
-            result.append((n.removeprefix("assemblies/"), apk.read(n)))
-            if sum(len(data) for _name, data in result) > MAX_TOTAL_ASSEMBLY_BYTES:
+            data = apk.read(n)
+            total += len(data)
+            if total > MAX_TOTAL_ASSEMBLY_BYTES:
                 raise ManagedScanError("managed assemblies exceed memory cap")
+            result.append((n.removeprefix("assemblies/"), data))
         return result
+    return []
+
+
+def _assemblies(apk_path: str) -> list[tuple[str, bytes]]:
+    staged = predecompiled_nonjava.load_assemblies(apk_path)
+    if staged:
+        return staged
+    with zipfile.ZipFile(apk_path) as apk:
+        if apk_path.lower().endswith(".xapk"):
+            result = []
+            seen = set()
+            total = 0
+            for split in _xapk_splits(apk):
+                for name, data in _assemblies_in_zip(split):
+                    key = (name, hashlib.sha256(data).digest())
+                    if key not in seen:
+                        seen.add(key)
+                        total += len(data)
+                        if total > MAX_TOTAL_ASSEMBLY_BYTES:
+                            raise ManagedScanError("decoded XAPK assemblies exceed memory cap")
+                        result.append((name, data))
+            return result
+        return _assemblies_in_zip(apk)
 
 
 def _ilspy_path() -> str | None:
@@ -220,7 +366,14 @@ def _binary_has_ble_api(data: bytes) -> bool:
 def _select_assemblies(assemblies: list[tuple[str, bytes]], package_id: str) -> list[tuple[str, bytes]]:
     tokens = _app_tokens(package_id)
     selected = []
+    seen = set()
     for name, data in assemblies:
+        # APKs can contain both 32-bit and 64-bit stores with byte-identical
+        # managed DLLs. Count and decompile each distinct DLL only once.
+        key = (name, hashlib.sha256(data).digest())
+        if key in seen:
+            continue
+        seen.add(key)
         stem = pathlib.PurePosixPath(name).stem.lower()
         framework = stem.startswith(FRAMEWORK_ASSEMBLY_PREFIXES)
         # The generic package suffix "droid" also matches Android in many
@@ -250,14 +403,14 @@ def _record(value: str, field: str, role: str, assembly: str, source: str,
     return {
         "UUID": value.lower(),
         "company": meta.get("inferred_company", "Unknown"),
-        "UUID_name": clean_name or "Unknown",
+        "UUID_name": "Unknown" if field.startswith("direct ") else (clean_name or "Unknown"),
         "UUID_purpose": "The purpose is unknown.",
         "UUID_usage_array": [role],
         "evidence_array": [{
             "description": (
                 f"Found in decompiled .NET assembly `{assembly}` of {pkg} "
                 f"v{meta['version_name']} (versionCode {meta['version_code']}), "
-                f"source `{source}`, field `{field}`. {classification_source}."
+                f"source `{source}`, binding `{field}`. {classification_source}."
             ),
             "submitter": submitter,
         }],
@@ -266,7 +419,7 @@ def _record(value: str, field: str, role: str, assembly: str, source: str,
             "version_code": meta["version_code"],
             "version_name": meta["version_name"],
             "package_path": compact_package_path(apk_path),
-            "description": f"Detected by apk-clues-extract managed-code scan; usage '{role}'; C# field `{field}`.",
+            "description": f"Detected by apk-clues-extract managed-code scan; usage '{role}'; C# binding `{field}`.",
         }],
     }
 
@@ -295,24 +448,69 @@ def _scan_sources(source_root: pathlib.Path, assembly: str, meta: dict,
         if not BLE_CONTEXT_RE.search(text):
             continue
         relative = str(source.relative_to(source_root))
-        for match in GUID_DECL_RE.finditer(text):
+        typed_ble_source = re.search(r"Plugin\.BLE|\bICharacteristic\b|\bBluetoothGatt\b", text)
+        named_uses: dict[str, set[str]] = {}
+        if typed_ble_source:
+            for call in NAMED_GATT_RE.finditer(text):
+                named_uses.setdefault(call.group("field"), set()).add(call.group("api"))
+        inline_matches = INLINE_GATT_RE.finditer(text) if typed_ble_source else ()
+        for match in inline_matches:
+            value = match.group("uuid").lower()
+            if not UUID_TEXT_RE.fullmatch(value) or value in curated:
+                continue
+            api = match.group("api")
+            role = "GATT Service" if api.lower() == "getserviceasync" else "GATT Characteristic"
+            # Plugin.BLE's typed APIs connect this literal to the actual GATT
+            # lookup; no field-name guess or whole-file role default is needed.
+            result.setdefault(value, _record(value, f"direct call {api}", role,
+                                              assembly, relative, meta, apk_path,
+                                              submitter, "Typed C# GATT lookup with inline Guid"))
+        if typed_ble_source:
+            for match in INLINE_TYPED_ID_RE.finditer(text):
+                value = match.group("uuid").lower()
+                if not UUID_TEXT_RE.fullmatch(value) or value in curated:
+                    continue
+                receiver = match.group("receiver")
+                if re.search(r"\bIService\??\s+" + re.escape(receiver) + r"\b", text):
+                    role = "GATT Service"
+                elif re.search(r"\bICharacteristic\??\s+" + re.escape(receiver) + r"\b", text):
+                    role = "GATT Characteristic"
+                else:
+                    continue
+                result.setdefault(value, _record(value, f"direct comparison {receiver}.Id",
+                                                  role, assembly, relative, meta, apk_path,
+                                                  submitter, "Typed C# BLE object Id comparison with inline Guid"))
+        declarations = list(GUID_DECL_RE.finditer(text))
+        name_counts = Counter(match.group("field") for match in declarations)
+        for match in declarations:
             value = match.group("uuid").lower()
             if not UUID_TEXT_RE.fullmatch(value) or value in curated:
                 continue
             field = match.group("field")
-            if re.search(r"SERVICE|\bSVC\b", field, re.I) and _ble_field_use(
+            # CCCD and other GATT descriptors can be accessed from a
+            # characteristic, but they are not characteristic UUIDs.
+            if (re.search(r"DESCRIPTOR|CCCD", field, re.I)
+                    or re.fullmatch(r"000029[0-9a-f]{2}-0000-1000-8000-00805f9b34fb", value)):
+                continue
+            exact_uses = named_uses.get(field, set())
+            if len(exact_uses) == 1 and name_counts[field] == 1:
+                role = ("GATT Service" if "GetServiceAsync" in exact_uses else "GATT Characteristic")
+                evidence = "Typed C# GATT lookup with a named Guid"
+            elif re.search(r"SERVICE|\bSVC\b", field, re.I) and _ble_field_use(
                 text, field, "GATT Service", match.end()
             ):
                 role = "GATT Service"
+                evidence = "C# Guid field and BLE usage"
             elif re.search(
                 r"CHAR|COMMAND|RESPONSE|CONTROL|PACKET|NOTIFY|WRITE|READ|TX|RX", field, re.I
             ) and _ble_field_use(text, field, "GATT Characteristic", match.end()):
                 role = "GATT Characteristic"
+                evidence = "C# Guid field and BLE usage"
             else:
                 continue
             result.setdefault(value, _record(value, field, role, assembly, relative,
                                               meta, apk_path, submitter,
-                                              "C# Guid field and BLE usage"))
+                                              evidence))
         for match in BYTE_SERVICE_RE.finditer(text):
             field = match.group("field")
             if not (re.search(r"\b" + re.escape(field) + r"\b", text[match.end():])

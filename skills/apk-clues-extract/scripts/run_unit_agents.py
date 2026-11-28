@@ -440,11 +440,19 @@ by regex and naming heuristics, and are often wrong. Re-derive each from the sou
    argument is a service, not the outer getCharacteristic argument. Require independent
    evidence for each role before claiming a UUID is both service and characteristic;
    if overload or binding is ambiguous, do not confirm that role.
+   When a generic registry maps UUIDs from arbitrary Bluetooth objects to enum labels,
+   trace the exact result to a UUID-specific device-profile action before confirming a role.
+   A substring, prefix, suffix or regex match on a GATT object's UUID only tests a
+   constraint. Resolve the complete value (including the parent's) from an exact
+   declaration, construction, capture or documented profile tied to that branch.
+   If only a fragment is available, mark that candidate Unconfirmed and put the
+   selector in notes. Only report exact UUIDs in missed.
 3. `parent_UUID` (characteristics only): the service UUID that the source binds this
-   characteristic to (for example getService(S).getCharacteristic(C), or S and C passed together
-   to one profile/config object). Use null when no binding is shown; do not infer a parent from
-   UUID numbering or from co-location in one constants file. If the same UUID is bound to
-   different parent services in this APK, use null and describe the separate bindings in evidence.
+   characteristic to (for example getService(S).getCharacteristic(C)). Trace values passed to
+   profile and configuration objects into the typed operation. For indexed profiles, cite the
+   selector, establish the reachable indices and bind values from the same branch. Treat unused
+   indices as SDK declarations. Use null when the parent is unproven or varies in this APK, and
+   describe supported bindings in evidence. UUID numbering and co-location do not prove a binding.
 4. `UUID_name`: the most meaningful source identifier (field, enum or constant name, or a string
    label), with no `_UUID` suffix; null when the only names are obfuscated (`f12345a`, `a`, `b`).
 5. `sdk_or_company`: bare name of the SDK vendor or company whose code declares or uses it, based
@@ -455,7 +463,8 @@ by regex and naming heuristics, and are often wrong. Re-derive each from the sou
 
 Also list in `missed` any vendor-specific GATT service/characteristic UUIDs that you notice used
 with GATT APIs in this APK but missing from the candidate list (at most 15; do not hunt
-exhaustively, and skip Bluetooth SIG standard 0x18xx/0x2Axx UUIDs).
+exhaustively, and skip Bluetooth SIG standard 0x18xx/0x2Axx UUIDs). Apply the same fields and
+evidence requirements to these additional discoveries, including `role_basis`.
 
 ## Output
 Your final message must be ONLY this JSON object, with one entry per candidate, in input order:
@@ -465,14 +474,21 @@ Your final message must be ONLY this JSON object, with one entry per candidate, 
     {{"UUID": "<as given>", "verdict": "...", "role_basis": "...", "parent_UUID": null,
       "UUID_name": null, "sdk_or_company": null, "confidence": "...", "evidence": "..."}}
   ],
-  "missed": [{{"UUID": "...", "verdict": "...", "parent_UUID": null, "UUID_name": null, "evidence": "..."}}],
+  "missed": [
+    {{"UUID": "<additional UUID>", "verdict": "...", "role_basis": "...", "parent_UUID": null,
+      "UUID_name": null, "sdk_or_company": null, "confidence": "...", "evidence": "..."}}
+  ],
   "notes": "<anything a curator must check>"
 }}
 """
 
-REVIEW_VERDICTS = {"GATT Service", "GATT Characteristic", "GATT Service and Characteristic",
-                   "Other Bluetooth", "Not Bluetooth", "Unconfirmed"}
-REVIEW_BASES = {"direct_use", "sdk_wrapper_flow", "naming_only", "none"}
+REVIEW_VERDICTS = ("GATT Service", "GATT Characteristic", "GATT Service and Characteristic",
+                   "Other Bluetooth", "Not Bluetooth", "Unconfirmed")
+REVIEW_BASES = ("direct_use", "sdk_wrapper_flow", "naming_only", "none")
+REVIEW_PARENT_UUID = re.compile(
+    r"[0-9a-f]{4}|[0-9a-f]{8}|[0-9a-f]{32}|[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}",
+    re.IGNORECASE,
+)
 
 
 def build_review_prompt(unit: dict) -> str:
@@ -512,8 +528,7 @@ def review_payload(out: str) -> tuple[dict | None, dict | None]:
 
 
 def validate_review(res: dict | None, unit: dict) -> list[str]:
-    """What is wrong with a review answer; empty when it can be applied. Every
-    candidate must come back exactly once with a known verdict and role_basis."""
+    """Return review errors, including missing decisions and malformed parent UUIDs."""
     if not isinstance(res, dict) or not isinstance(res.get("results"), list):
         return ["the final message was not the required JSON object with a `results` list"]
     want = [c["UUID"].lower() for c in unit["candidates"]]
@@ -530,6 +545,31 @@ def validate_review(res: dict | None, unit: dict) -> list[str]:
            and (r.get("verdict") not in REVIEW_VERDICTS or r.get("role_basis") not in REVIEW_BASES)]
     if bad:
         probs.append(f"verdict or role_basis not one of the allowed values for: {', '.join(bad[:20])}")
+    missed = res.get("missed", [])
+    if not isinstance(missed, list):
+        probs.append("`missed` must be a list of additional UUID decisions")
+    else:
+        bad_missed = []
+        for row in missed:
+            if not isinstance(row, dict):
+                bad_missed.append("<invalid entry>")
+            elif row.get("verdict") not in REVIEW_VERDICTS or row.get("role_basis") not in REVIEW_BASES:
+                bad_missed.append(str(row.get("UUID", "<missing UUID>")))
+        if bad_missed:
+            probs.append(f"`missed` entries need a valid verdict and role_basis: {', '.join(bad_missed[:20])}")
+    decisions = res["results"] + (missed if isinstance(missed, list) else [])
+    bad_parents = []
+    for row in decisions:
+        if not isinstance(row, dict) or row.get("parent_UUID") is None:
+            continue
+        parent = row["parent_UUID"]
+        if not isinstance(parent, str) or not REVIEW_PARENT_UUID.fullmatch(parent):
+            bad_parents.append(str(row.get("UUID", "<missing UUID>")))
+    if bad_parents:
+        probs.append(
+            "parent_UUID must be a complete hexadecimal Bluetooth UUID, or null when "
+            f"unconfirmed, for: {', '.join(bad_parents[:20])}"
+        )
     return probs
 
 

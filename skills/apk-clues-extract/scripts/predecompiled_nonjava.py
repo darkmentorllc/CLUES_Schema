@@ -14,6 +14,7 @@ import hashlib
 import json
 import lzma
 import os
+import re
 import shutil
 import sys
 import tarfile
@@ -29,6 +30,27 @@ META = "nonjava.json"
 BUNDLE = "assets/index.android.bundle"
 MAX_BUNDLE_BYTES = 256 * 1024 * 1024
 MAX_ASSEMBLIES = 512 * 1024 * 1024
+NATIVESCRIPT_RUNTIME = re.compile(r"lib/[^/]+/libNativeScript(?:Debug)?\.so", re.I)
+NATIVESCRIPT_ASSET_MARKERS = {
+    "assets/app/tns_modules/@nativescript/core/package.json",
+    "assets/app/tns_modules/inspector_modules.js",
+    "assets/app/tns_modules/tns-core-modules/package.json",
+    "assets/internal/livesync.js",
+    "assets/internal/ts_helpers.js",
+}
+
+
+def nativescript_javascript_members(infos: list[zipfile.ZipInfo]) -> list[zipfile.ZipInfo]:
+    """Identify delivered app JavaScript when the APK contains NativeScript markers."""
+    names = {info.filename for info in infos if not info.is_dir()}
+    if not (names & NATIVESCRIPT_ASSET_MARKERS
+            or any(NATIVESCRIPT_RUNTIME.fullmatch(name) for name in names)):
+        return []
+    return [
+        info for info in infos
+        if not info.is_dir() and info.filename.startswith("assets/app/")
+        and info.filename.lower().endswith((".js", ".cjs", ".mjs"))
+    ]
 
 
 def sidecar_path(apk_path: str, base: str) -> Path:
@@ -120,25 +142,26 @@ def load_assemblies(apk_path: str) -> list[tuple[str, bytes]] | None:
 def stage_apk(apk_path: str, base: str, work_dir: str = "/tmp") -> dict:
     """Write one atomic sidecar only when managed code or a JS bundle exists."""
     dest = sidecar_path(apk_path, base)
-    fingerprint = pc.apk_fingerprint(apk_path)
-    if _matches(_first_meta(dest), apk_path, fingerprint) and load_assemblies(apk_path) is not None:
-        meta = _first_meta(dest)
-        return {"apk": apk_path, "status": "cached", "kind": meta.get("managed_kind"),
-                "assemblies": len(meta.get("assemblies", [])), "bundle": bool(meta.get("bundle"))}
-
     import managed_clues  # lazy import avoids a cycle in the CLUES reader
 
     try:
         with zipfile.ZipFile(apk_path) as apk:
             names = set(apk.namelist())
-            kind = ("store" if "assemblies/assemblies.blob" in names else
-                    "direct" if any(n.startswith("assemblies/") and n.lower().endswith(".dll")
-                                    for n in names) else "absent")
+            kind = managed_clues.managed_kind(apk_path)
             bundle = apk.read(BUNDLE) if BUNDLE in names and apk.getinfo(BUNDLE).file_size <= MAX_BUNDLE_BYTES else None
             if BUNDLE in names and bundle is None:
                 return {"apk": apk_path, "status": "error:oversized_bundle"}
         if kind == "absent" and bundle is None:
             return {"apk": apk_path, "status": "absent"}
+        fingerprint = pc.apk_fingerprint(apk_path)
+        previous = _first_meta(dest)
+        if (_matches(previous, apk_path, fingerprint)
+                and previous.get("managed_kind") == kind
+                and (kind == "absent" or previous.get("assemblies"))
+                and load_assemblies(apk_path) is not None):
+            return {"apk": apk_path, "status": "cached", "kind": kind,
+                    "assemblies": len(previous.get("assemblies", [])),
+                    "bundle": bool(previous.get("bundle")), "sidecar": str(dest)}
         assemblies = managed_clues._assemblies(apk_path) if kind != "absent" else []
         if sum(len(data) for _, data in assemblies) > MAX_ASSEMBLIES:
             return {"apk": apk_path, "status": "error:oversized_assemblies"}
@@ -185,7 +208,8 @@ def stage_apk(apk_path: str, base: str, work_dir: str = "/tmp") -> dict:
                 if pending_path is not None:
                     pending_path.unlink(missing_ok=True)
         return {"apk": apk_path, "status": "staged", "kind": kind,
-                "assemblies": len(assemblies), "bundle": bundle is not None}
+                "assemblies": len(assemblies), "bundle": bundle is not None,
+                "sidecar": str(dest)}
     except zipfile.BadZipFile as exc:
         # A truncated corpus APK cannot contain usable DLLs or a JS bundle.
         # Record it for the audit without retrying the whole shard forever.

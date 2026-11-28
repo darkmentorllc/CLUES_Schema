@@ -87,6 +87,57 @@ class Manager {{
             "ambiguous-usage",
         )
 
+    def test_kotlin_getter_matches_a_typed_characteristic_uuid(self):
+        constants = f'''package sdk;
+import java.util.UUID;
+class ConfigKt {{
+    private static final UUID measurementData;
+    private static final UUID unrelated = UUID.fromString("{UNUSED}");
+    static {{
+        UUID uuidFromString = UUID.fromString("{CHARACTERISTIC}");
+        measurementData = uuidFromString;
+    }}
+    public static final UUID getData() {{ return measurementData; }}
+    public static final UUID getUnrelated() {{ return unrelated; }}
+}}
+'''
+        callback = '''package sdk;
+import android.bluetooth.BluetoothGattCharacteristic;
+import java.util.UUID;
+import kotlin.jvm.internal.Intrinsics;
+class Callback {
+    public void discover(List<BluetoothGattCharacteristic> characteristics) {
+        for (BluetoothGattCharacteristic characteristic : characteristics) {
+            UUID actual = characteristic.getUuid();
+            if (Intrinsics.areEqual(actual, ConfigKt.getData())) {
+                save(characteristic);
+            }
+            UUID detached = characteristic.getUuid();
+            detached = UUID.randomUUID();
+            if (Intrinsics.areEqual(detached, ConfigKt.getUnrelated())) {
+                log(detached);
+            }
+        }
+    }
+    public void logRecord(Record record) {
+        UUID event = record.getUuid();
+        if (Intrinsics.areEqual(event, ConfigKt.getUnrelated())) {
+            log(event);
+        }
+    }
+}
+'''
+        with tempfile.TemporaryDirectory(prefix="kotlin-gatt-uuid-getter-") as tmp:
+            root = Path(tmp) / "sources/sdk"
+            root.mkdir(parents=True)
+            (root / "ConfigKt.java").write_text(constants, encoding="utf-8")
+            (root / "Callback.java").write_text(callback, encoding="utf-8")
+            found = extractor.scan_jadx_output(tmp)
+        self.assertEqual(set(found), {CHARACTERISTIC})
+        self.assertEqual(found[CHARACTERISTIC]["classification"], "GATT Characteristic")
+        self.assertEqual(found[CHARACTERISTIC]["field_name"], "measurementData")
+        self.assertEqual(found[CHARACTERISTIC]["parent_candidates"], [])
+
 
 if __name__ == "__main__":
     unittest.main()
