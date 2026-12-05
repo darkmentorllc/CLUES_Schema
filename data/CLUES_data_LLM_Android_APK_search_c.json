@@ -28738,14 +28738,18 @@
     {
         "UUID": "ceecc232-d725-4b5e-877d-c09afe8fb3ce",
         "company": "Third-party SDK code (declared in Java package `l4` — distinct from host com.danfoss.lotto; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.danfoss.lotto but declared in third-party SDK package `l4`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "TX characteristic (write)",
+        "UUID_purpose": "Write/command pipe app->device on the DEVIreg thermostat (w0() writes to it). Logged 'Found TXCharacteristic'.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.danfoss.lotto v1.2.0 (versionCode 450), declared in Java package `l4` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Characteristic (unit correct). UART-style pair with RX char 1ad185c5. parent_UUID 0x3E is Apple HomeKit Accessory Information service, not Danfoss.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -29005,6 +29009,34 @@
             }
         ],
         "parent_UUID": "11a7a236-d841-42d1-a99c-061c6e909bf9"
+    },
+    {
+        "UUID": "c298e090-71a7-421e-a2c5-0f99c5489c99",
+        "company": "Dinsafer",
+        "UUID_name": "Dinsafer panel notify characteristic",
+        "UUID_purpose": "Notify characteristic under service 35cdcf23…; the app subscribes to it to receive the panel's responses/status for provisioning commands.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bluguard.smartprotect v1.2.8 (versionCode 4), declared in Java package `com.dinsafer.module.settting.ui` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Extractor mislabeled this as 'GATT Service' — it is a Characteristic. Confirmed by BleManager.notify(device, f101c[0]=35cdcf23, e=c298e090, callback) in the BleController (openNotify). Cross-check: also present in com.dinsafer.heliopro → Dinsafer-platform UUID.",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bluguard.smartprotect",
+                "version_code": 4,
+                "version_name": "1.2.8",
+                "package_path": "BLUUID_APKS/0908/ac1a3278f697e36b505296e0b7f981baa8624e256874d2050218e9af560face2/ac1a3278f697e36b505296e0b7f981baa8624e256874d2050218e9af560face2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            }
+        ]
     },
     {
         "UUID": "cbd532e8-6a28-457e-8a94-18973db2b2a1",
@@ -43478,14 +43510,18 @@
     {
         "UUID": "c8a1180a-bc3f-493c-af8d-ae9824f583c6",
         "company": "Medtronic Diabetes.",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.companionmedical.inpen, declared as Java field `f2003e`. Classification determined by file-level-default.",
+        "UUID_name": "Device Information Service",
+        "UUID_purpose": "InPen proprietary-based Device Information service. The app treats it as equivalent to the SIG Device Information Service (0x180A) — it matches either UUID and reads the standard Model Number (0x2A24), Serial Number (0x2A25) and Firmware Revision (0x2A26) characteristics.",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.companionmedical.inpen v5.7.1.4 (versionCode 119), in Java field `f2003e`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: The 16-bit slot 180A is deliberately the SIG DIS number embedded in the vendor base. c.java:630 matches this OR 0000180a and logs 'device info service discovered'. GATT Service label is correct.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -53101,14 +53137,18 @@
     {
         "UUID": "c1972e92-0d07-4464-b312-e60ba5f284fc",
         "company": "Third-party SDK code (declared in Java package `com.cp.ui.activity.homecharger.install` — distinct from host com.coulombtech; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.coulombtech but declared in third-party SDK package `com.cp.ui.activity.homecharger.install`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "Installer ID",
+        "UUID_purpose": "Read: installer identifier string; value[0]!=0 signals installer-mode/power-source-config flow. Emits AnalyticsEvents.EVENT_READ_INSTALLER_ID.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.coulombtech v6.2.0-1523-15085 (versionCode 1523), declared in Java package `com.cp.ui.activity.homecharger.install` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: onCharacteristicRead case 4 (BluetoothHelper.java:464-473); characteristic of service 274bc3a3.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -53126,14 +53166,18 @@
     {
         "UUID": "c31d51e5-bd61-4d09-95e2-c0e34ed1224c",
         "company": "Third-party SDK code (declared in Java package `com.cp.ui.activity.homecharger.install` — distinct from host com.coulombtech; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.coulombtech but declared in third-party SDK package `com.cp.ui.activity.homecharger.install`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "NOS Registration Apply / Status",
+        "UUID_purpose": "Apply/commit NOS registration; read returns a status/result code (BT_STATE_REGISTERING_WITH_NOS).",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.coulombtech v6.2.0-1523-15085 (versionCode 1523), declared in Java package `com.cp.ui.activity.homecharger.install` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Read status at :558-565; write helper I0() writes {-1} to trigger status read; characteristic of service 274bc3a3.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -53244,30 +53288,6 @@
                 "version_name": "3.40.0",
                 "package_path": "BLUUID_APKS/0480/1b6cfa5c14c82f69248cba93e44d950ad6dd280e686b609630527616c4d1157a/1b6cfa5c14c82f69248cba93e44d950ad6dd280e686b609630527616c4d1157a.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
-            }
-        ]
-    },
-    {
-        "UUID": "c298e090-71a7-421e-a2c5-0f99c5489c99",
-        "company": "Third-party SDK code (declared in Java package `com.dinsafer.module.settting.ui` — distinct from host com.bluguard.smartprotect; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.bluguard.smartprotect but declared in third-party SDK package `com.dinsafer.module.settting.ui`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.bluguard.smartprotect v1.2.8 (versionCode 4), declared in Java package `com.dinsafer.module.settting.ui` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.bluguard.smartprotect",
-                "version_code": 4,
-                "version_name": "1.2.8",
-                "package_path": "BLUUID_APKS/0908/ac1a3278f697e36b505296e0b7f981baa8624e256874d2050218e9af560face2/ac1a3278f697e36b505296e0b7f981baa8624e256874d2050218e9af560face2.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
             }
         ]
     },
@@ -56704,14 +56724,18 @@
     {
         "UUID": "ca453541-2e78-4145-a2cf-634dafdaa36e",
         "company": "Third-party SDK code (declared in Java package `d1` — distinct from host com.elac.z3control; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.elac.z3control but declared in third-party SDK package `d1`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "ELAC Z3 RUTP write characteristic",
+        "UUID_purpose": "Write characteristic (app -> speaker) within the 691cca40 service. Carries outbound RUTP command packets: volume/bass/treble control, Wi-Fi credential provisioning, and firmware-update data. Uses writeCharacteristic for <=20B and a long-write builder for larger payloads (d1/n.java:239-247).",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.elac.z3control v1.0.2 (versionCode 12), declared in Java package `d1` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: This is a CHARACTERISTIC, not a GATT Service — the input's 'GATT Service' label is wrong. Verified via s4/h0.java where b(UUID,byte[])=writeCharacteristic and e()=createNewLongWriteBuilder.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -58073,6 +58097,15 @@
             {
                 "description": "Found in decompiled DEX of com.briaccs.voip v6.14.3 (versionCode 1362), in Java field `AOSP_NOISE_SUPPRESSOR`, declared in Java package `com.counterpath.sdk.android` (third-party SDK). Classification source: file-level-default.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of ac.cloud.com v1.1.35 (versionCode 1135), in Java field `AOSP_NOISE_SUPPRESSOR`, declared in Java package `io.agora.base.internal.voiceengine` (third-party SDK). Classification source: file-level-default. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=ac.cloud.com",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -58193,6 +58226,13 @@
                 "version_code": 1362,
                 "version_name": "6.14.3",
                 "package_path": "BLUUID_APKS/0884/18a0807fe31d25e839c156143bc4f454737d217168c6d1f378c996feb1ca99a3/18a0807fe31d25e839c156143bc4f454737d217168c6d1f378c996feb1ca99a3.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AOSP_NOISE_SUPPRESSOR`."
+            },
+            {
+                "package_id": "ac.cloud.com",
+                "version_code": 1135,
+                "version_name": "1.1.35",
+                "package_path": "AndroZoo/apks/c4/ac.cloud.com_C4F2F917E5C8DE4666F9DF01F3FFFAFA598A699A43CEBC5733E7BE2C7CCFA767.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AOSP_NOISE_SUPPRESSOR`."
             }
         ]
@@ -58763,14 +58803,18 @@
     {
         "UUID": "c22d1630-0a77-41a8-9f03-db627fff1ada",
         "company": "Third-party SDK code (declared in Java package `s2` — distinct from host com.djoglobal.corebelt; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.djoglobal.corebelt but declared in third-party SDK package `s2`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "NFU service",
+        "UUID_purpose": "Separate firmware-update (DFU-style) GATT service advertised by the CoreBelt device (the 'nfuFilter' scan filter). Its own characteristics are c22d1631=controlPoint, c22d1632=packet, c22d1634=revision — the Nordic legacy-DFU layout re-based into Compex's UUID space.",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.djoglobal.corebelt v4.6.2-3179 (versionCode 3179), declared in Java package `s2` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Named literally 'NFU service' in w2/g.java (implements s2.z; Constant(5680,\"c22d1630-...\")). This service does NOT own the dfc5153X characteristics; the unit's parent_UUID linkage of dfc51531-535 to c22d1630 is wrong. Confidence high (literal code name).",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -61845,6 +61889,31 @@
         ]
     },
     {
+        "UUID": "c52d3161-d1a1-11e3-9c1a-0800200c9a66",
+        "company": "Unknown",
+        "UUID_name": "writeToConsole",
+        "UUID_purpose": "GATT Characteristic identified in Android app code.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Source review identified a gatt characteristic in com.lifefitness.connect.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.lifefitness.connect",
+                "version_code": 1224,
+                "version_name": "1.16.0",
+                "package_path": "AndroZoo/apks/42/com.lifefitness.connect_4280EB8EBAFA1EC66F9F0C4018741348F024209871A0228442F64B195F2008C4.apk",
+                "description": "Source review identified a gatt characteristic in com.lifefitness.connect."
+            }
+        ],
+        "parent_UUID": "fb694b90-f49e-4597-8306-171bba78f846"
+    },
+    {
         "UUID": "ccb9a1d9-2b43-4c43-845c-752777ef3f30",
         "company": "Univet (inferred from package id)",
         "UUID_name": "SENDBIRD_APP_ID",
@@ -62243,31 +62312,6 @@
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
             }
         ]
-    },
-    {
-        "UUID": "c52d3161-d1a1-11e3-9c1a-0800200c9a66",
-        "company": "Unknown",
-        "UUID_name": "writeToConsole",
-        "UUID_purpose": "GATT Characteristic identified in Android app code.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Source review identified a gatt characteristic in com.lifefitness.connect.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.lifefitness.connect",
-                "version_code": 1224,
-                "version_name": "1.16.0",
-                "package_path": "AndroZoo/apks/42/com.lifefitness.connect_4280EB8EBAFA1EC66F9F0C4018741348F024209871A0228442F64B195F2008C4.apk",
-                "description": "Source review identified a gatt characteristic in com.lifefitness.connect."
-            }
-        ],
-        "parent_UUID": "fb694b90-f49e-4597-8306-171bba78f846"
     },
     {
         "UUID": "c000",

@@ -7989,6 +7989,34 @@
         ]
     },
     {
+        "UUID": "35cdcf23-535e-4722-90a6-4a7a927e663a",
+        "company": "Dinsafer",
+        "UUID_name": "Dinsafer panel provisioning service",
+        "UUID_purpose": "Primary GATT service advertised by Dinsafer alarm panels; used as the BLE scan filter (FastBle BleScanRuleConfig.setServiceUuids) and as the service that hosts the write/notify characteristics during the device-add / network-provisioning flow.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bluguard.smartprotect v1.2.8 (versionCode 4), declared in Java package `com.dinsafer.module.settting.ui` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Confirmed GATT Service. In com.dinsafer.panel.add.PanelBinder.initScanRule(long, String[] serviceUuids, String writeChar, String notifyChar) this value is the serviceUuids[0] passed to setServiceUuids(); it is also the service arg of BleManager.write()/notify(). Custom/unregistered (not on public web). Appears specific to this panel model — NOT found in com.dinsafer.heliopro, which reuses the two characteristic UUIDs below.",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bluguard.smartprotect",
+                "version_code": 4,
+                "version_name": "1.2.8",
+                "package_path": "BLUUID_APKS/0908/ac1a3278f697e36b505296e0b7f981baa8624e256874d2050218e9af560face2/ac1a3278f697e36b505296e0b7f981baa8624e256874d2050218e9af560face2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            }
+        ]
+    },
+    {
         "UUID": "3a41420c-2de6-4826-829b-effba6c7dbc2",
         "company": "EDC Corporation",
         "UUID_name": "GUID_HANOVER",
@@ -16036,6 +16064,15 @@
                 "URL": "None",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (US; clinical-trial platform) — AstraZeneca AZD4326 study app; BLE for trial device pairing"
+            },
+            {
+                "description": "Found in decompiled DEX of admin.mmenu.io v1.36.1386 (versionCode 5246), declared in Java package `com.godex` (third-party SDK). Classification source: naming-convention. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=admin.mmenu.io",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -16045,6 +16082,13 @@
                 "version_name": "5.0.500.01-prod",
                 "package_path": "BLUUID_APKS/0216/643720f5a59b14ebda5ee5960ef531df78f213e9a7433d92ef5128c64adc1adb/643720f5a59b14ebda5ee5960ef531df78f213e9a7433d92ef5128c64adc1adb.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `WEIGHT_SERVICE`."
+            },
+            {
+                "package_id": "admin.mmenu.io",
+                "version_code": 5246,
+                "version_name": "1.36.1386",
+                "package_path": "AndroZoo/apks/be/admin.mmenu.io_BE8A0ED9EAB8A26327B8D1948051E6882310874F125B67D852CB61B835B0503C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
             }
         ]
     },
@@ -21278,6 +21322,10 @@
                 "URL": "https://developer.sumup.com/terminal-payments/sdks/android/readers/",
                 "description": "SumUp documents its Android SDK and payment readers.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of academy.noteone v2.65048.0 (versionCode 65048000), in Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:WRITE_TO_PERIPHERAL_CHARACTERISTIC. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -21371,6 +21419,13 @@
                 "version_code": 59778001,
                 "package_path": "AndroZoo/apks/13/com.livfitish_13330B1EBFDC2736C90CC24CBEDD6BD70B803C3535786327A76C3313E26E86EC.apk",
                 "description": "Carries encoded protocol payloads from the SumUp SDK to a Solo reader. In the SumUp Solo profile, the parent service is 134441a1-384e-4100-9c1d-d0cff27c5a60."
+            },
+            {
+                "package_id": "academy.noteone",
+                "version_code": 65048000,
+                "version_name": "2.65048.0",
+                "package_path": "AndroZoo/apks/c2/academy.noteone_C24F67B8A6A3B1428078A702D8ABB2F3601B57AF084C0CF822A6CC93972F330D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`."
             }
         ]
     },
@@ -26673,14 +26728,18 @@
     {
         "UUID": "3be83845-93e4-461e-8a49-7370f790ebc4",
         "company": "Third-party SDK code (declared in Java package `com.cp.ui.activity.homecharger.install` — distinct from host com.coulombtech; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.coulombtech but declared in third-party SDK package `com.cp.ui.activity.homecharger.install`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "Network Apply-Config / Status",
+        "UUID_purpose": "Apply/commit the WiFi network configuration; read returns a status/result code for the network join.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.coulombtech v6.2.0-1523-15085 (versionCode 1523), declared in Java package `com.cp.ui.activity.homecharger.install` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Read status at :547-554; write helper M0() writes {-1} (writeType 2); characteristic of service dfaf46e7.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -26740,30 +26799,6 @@
                 "version_name": "3.40.0",
                 "package_path": "BLUUID_APKS/0480/1b6cfa5c14c82f69248cba93e44d950ad6dd280e686b609630527616c4d1157a/1b6cfa5c14c82f69248cba93e44d950ad6dd280e686b609630527616c4d1157a.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `OAUTH_CLIENT_ID_CN_PROD`."
-            }
-        ]
-    },
-    {
-        "UUID": "35cdcf23-535e-4722-90a6-4a7a927e663a",
-        "company": "Third-party SDK code (declared in Java package `com.dinsafer.module.settting.ui` — distinct from host com.bluguard.smartprotect; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.bluguard.smartprotect but declared in third-party SDK package `com.dinsafer.module.settting.ui`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.bluguard.smartprotect v1.2.8 (versionCode 4), declared in Java package `com.dinsafer.module.settting.ui` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.bluguard.smartprotect",
-                "version_code": 4,
-                "version_name": "1.2.8",
-                "package_path": "BLUUID_APKS/0908/ac1a3278f697e36b505296e0b7f981baa8624e256874d2050218e9af560face2/ac1a3278f697e36b505296e0b7f981baa8624e256874d2050218e9af560face2.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
             }
         ]
     },
@@ -31350,14 +31385,18 @@
     {
         "UUID": "306a87af-bf9b-4e5c-8aee-7fd12552fa94",
         "company": "Third-party SDK code (declared in Java package `z0` — distinct from host com.danfoss.sonoapp; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.danfoss.sonoapp but declared in third-party SDK package `z0` as Java field `f10502a`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: cross-file usage:getCharacteristic(f10502a).",
+        "UUID_name": "Serial-port timeout (config, write)",
+        "UUID_purpose": "Write characteristic used to configure the dongle's serial-port timeout (h0() writes {0xF4,0x01}). Child of service 89A46800.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.danfoss.sonoapp v1.22.1 (versionCode 3099), in Java field `f10502a`, declared in Java package `z0` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f10502a).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: z0.b.f10501a; assigned as characteristic of 89A46800 in y0/t.java:331. On failure logs '- Failed to set serial port timeout' (y0/t.java:202,231). Functional name derived from that log string, not a vendor datasheet.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -31375,14 +31414,18 @@
     {
         "UUID": "351fa942-13f9-427e-95b5-b3a70666fd56",
         "company": "Third-party SDK code (declared in Java package `y3` — distinct from host com.danfoss.lotto; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.danfoss.lotto but declared in third-party SDK package `y3`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "Set Secret Key characteristic",
+        "UUID_purpose": "Write the pairing/secret key to the thermostat (v0() sets value with WRITE_NO_RESPONSE). Compared to y3.a.h(); logs 'Found setSecretCharacteristic'.",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.danfoss.lotto v1.2.0 (versionCode 450), declared in Java package `y3` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Characteristic, NOT a service (unit mislabeled 'GATT Service'). Part of the app's secret-key auth handshake (paired with getSecret char 70bd404f).",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],

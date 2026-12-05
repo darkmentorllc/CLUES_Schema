@@ -28101,9 +28101,9 @@
     },
     {
         "UUID": "01a50001-ba65-489a-b49c-4ff986e262ef",
-        "company": "Third-party SDK code (declared in Java package `f.a.a` — distinct from host com.bangkoklife.smartfundagent; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.bangkoklife.smartfundagent but declared in third-party SDK package `f.a.a` as Java field `b0`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
+        "company": "Advanced Card Systems",
+        "UUID_name": "ACS smart card reader BLE service",
+        "UUID_purpose": "Primary GATT service of an ACS Bluetooth smart-card reader. The bundled ACS Bluetooth SDK scans for this service and exchanges card APDUs over its two characteristics: 01A50002 (host->reader command/write pipe) and 01A50003 (reader->host response and card-status notification). In this app it drives the reader used to read Thai national ID (citizen) smart cards.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -28115,6 +28115,10 @@
             {
                 "description": "Found in decompiled DEX of com.inosscan v1.2.1 (versionCode 3030), in Java field `e0`, declared in Java package `com.acs.smartcardio` (third-party SDK). Classification source: file-level-default.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Decompiled classes.dex: f/a/a/j0.java defines 01A50001 as a SERVICE (matched via BluetoothGattService.getUuid().equals(...)), with 01A50002/01A50003 as its getCharacteristic() write/notify chars; 01A50001 is never used as a characteristic. Sibling class f/a/a/b0.java uses 3C4AFFF0/1/2, which the ACR1255U-J1 manual documents as ACS 'Smart Card Service'/Commands Request/Response; APK strings include 'ACS','ACR1255','smartcard'. Same obfuscated ACS SDK package (f.a.a), identical service+write-char+notify-char pattern. The 01A5 family is the other ACS Bluetooth reader, PROBABLY the ACR3901U-S1 contact card reader, but the exact model is not publicly confirmed (no public doc found for the 01A5 base). CURATOR: the task's UUID_usage_array ['GATT Characteristic'] and parent_UUID 3c4afff0 are BOTH wrong for this UUID -- it is a GATT Service, and it is unrelated to the 3c4afff0 (ACR1255U-J1) driver class.",
+                "submitter": "Claude (Opus 4.7)"
             }
         ],
         "android_info_array": [
@@ -57081,9 +57085,9 @@
     },
     {
         "UUID": "0d9ad298-29ad-493b-b2cd-09a96c3ef209",
-        "company": "Block Inc.",
+        "company": "Square",
         "UUID_name": "UUID_CHARACTERISTIC_READ_ACK_VECTOR",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.squareup.restaurants.beta, declared as Java field `UUID_CHARACTERISTIC_READ_ACK_VECTOR`. Classification determined by naming-convention.",
+        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.squareup.restaurants.beta, declared as Java field `UUID_CHARACTERISTIC_READ_ACK_VECTOR`. Classification determined by naming-convention. Phase-4 SDK identification: Square Reader BLE GATT profile, declared in com.squareup.cardreader.ble.R12Gatt (R12 contactless+chip reader). Appears in unrelated apps because they bundle the Square Reader SDK..",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -57176,6 +57180,15 @@
             {
                 "description": "Exact target APK SHA-256 6bc9b62fe06cb18e83fadda6264f7dd324155b5efcfe6f069e567e6e01398824; decompiled source com.squareup.cardreader.ble.R12Gatt.java declares UUID_CHARACTERISTIC_READ_ACK_VECTOR and assigns 0d9ad298-29ad-493b-b2cd-09a96c3ef209. R12Gatt.LCR_CHARACTERISTICS includes this value.",
                 "submitter": "GPT-6.1 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of Spllc.SalesPadMobile v1.6.0 (versionCode 90085), in Java field `UUID_CHARACTERISTIC_READ_ACK_VECTOR`, declared in Java package `com.squareup.cardreader.ble` (third-party SDK). Classification source: naming-convention. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=Spllc.SalesPadMobile",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -57324,15 +57337,22 @@
                 "version_code": 1788445294,
                 "version_name": "97.0.0",
                 "package_path": "AndroZoo/apks/6b/com.acuityscheduling.app.android_6BC9B62FE06CB18E83FADDA6264F7DD324155B5EFCFE6F069E567E6E01398824.apk"
+            },
+            {
+                "package_id": "Spllc.SalesPadMobile",
+                "version_code": 90085,
+                "version_name": "1.6.0",
+                "package_path": "AndroZoo/apks/8a/Spllc.SalesPadMobile_8AB50629D90F4DA0BA45E69FB36C2B6FC937E4D8EB7071F730AF002DFDB6ADF4.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_CHARACTERISTIC_READ_ACK_VECTOR`."
             }
         ],
         "parent_UUID": "4362f634-04e8-4f03-b07f-434f0d7551e0"
     },
     {
         "UUID": "0f38f03d-d91c-49c1-a8b0-1b2ba0f01e3a",
-        "company": "Block Inc.",
+        "company": "Square",
         "UUID_name": "UUID_CHARACTERISTIC_READ_MTU",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.squareup.restaurants.beta, declared as Java field `UUID_CHARACTERISTIC_READ_MTU`. Classification determined by naming-convention.",
+        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.squareup.restaurants.beta, declared as Java field `UUID_CHARACTERISTIC_READ_MTU`. Classification determined by naming-convention. Phase-4 SDK identification: Square Reader BLE GATT profile, declared in com.squareup.cardreader.ble.R12Gatt (R12 contactless+chip reader). Appears in unrelated apps because they bundle the Square Reader SDK..",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -57425,6 +57445,15 @@
             {
                 "description": "Exact target APK SHA-256 6bc9b62fe06cb18e83fadda6264f7dd324155b5efcfe6f069e567e6e01398824; decompiled source com.squareup.cardreader.ble.R12Gatt.java declares UUID_CHARACTERISTIC_READ_MTU and assigns 0f38f03d-d91c-49c1-a8b0-1b2ba0f01e3a. R12Gatt.LCR_CHARACTERISTICS includes this value.",
                 "submitter": "GPT-6.1 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of Spllc.SalesPadMobile v1.6.0 (versionCode 90085), in Java field `UUID_CHARACTERISTIC_READ_MTU`, declared in Java package `com.squareup.cardreader.ble` (third-party SDK). Classification source: naming-convention. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=Spllc.SalesPadMobile",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -57573,6 +57602,13 @@
                 "version_code": 1788445294,
                 "version_name": "97.0.0",
                 "package_path": "AndroZoo/apks/6b/com.acuityscheduling.app.android_6BC9B62FE06CB18E83FADDA6264F7DD324155B5EFCFE6F069E567E6E01398824.apk"
+            },
+            {
+                "package_id": "Spllc.SalesPadMobile",
+                "version_code": 90085,
+                "version_name": "1.6.0",
+                "package_path": "AndroZoo/apks/8a/Spllc.SalesPadMobile_8AB50629D90F4DA0BA45E69FB36C2B6FC937E4D8EB7071F730AF002DFDB6ADF4.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_CHARACTERISTIC_READ_MTU`."
             }
         ],
         "parent_UUID": "4362f634-04e8-4f03-b07f-434f0d7551e0"
@@ -58303,6 +58339,10 @@
                 "URL": "https://developer.sumup.com/terminal-payments/sdks/android/setup/",
                 "description": "SumUp documents its Android SDK for Bluetooth payment readers.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of academy.noteone v2.65048.0 (versionCode 65048000), in Java field `DATA_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: usage:getCharacteristic. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -59508,6 +59548,13 @@
                 "package_path": "AndroZoo/apks/19/app.cetli.admin.wrapper_192A7B2D404993133C27A27FDB35F37FA1346F80759ED7F9B8781BD081FBBBEC.apk",
                 "version_code": 18,
                 "version_name": "1.0.18"
+            },
+            {
+                "package_id": "academy.noteone",
+                "version_code": 65048000,
+                "version_name": "2.65048.0",
+                "package_path": "AndroZoo/apks/c2/academy.noteone_C24F67B8A6A3B1428078A702D8ABB2F3601B57AF084C0CF822A6CC93972F330D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `DATA_CHARACTERISTIC`."
             }
         ]
     },
@@ -66960,14 +67007,18 @@
     {
         "UUID": "0200ac00-4202-c1ad-ea11-a1ed7af33059",
         "company": "Cooper-Atkins Corporation",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.cooper_atkins.lumitylogger. No Java field-name hint available (likely an obfuscated identifier).",
+        "UUID_name": "PX100 Scan Service",
+        "UUID_purpose": "Advertised BLE service UUID for the Cooper-Atkins PX100 (Lumity/TempTrak) temperature data-logger. The app uses it only as a scan-filter identifier: DeviceScanActivity.onScanResult reads scanRecord.getServiceUuids() and checks .contains(PX100_SCAN_SERVICE_UUID) to recognize PX100 devices. Actual GATT data exchange is done over the Nordic UART Service (6e400001-b5a3-f393-e0a9-e50e24dcca9e), not this UUID.",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.cooper_atkins.lumitylogger v3.4 (versionCode 12). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Hardcoded uppercase in classes.dex as constant PX100_SCAN_SERVICE_UUID = new ParcelUuid(UUID.fromString(\"0200AC00-4202-C1AD-EA11-A1ED7AF33059\")) inside com.cooper_atkins.lumitylogger.TempTrakConstants; consumed at DeviceScanActivity.java:97. This is a genuine vendor-assigned BLE service UUID (the extracted 'GATT Service' label is correct; strictly it is the advertised/scan service). Provenance caveat: the string is a byte-reversed version-1 UUID -- reversing all 16 bytes yields 5930f37a-eda1-11ea-adc1-024200ac0002 (valid v1, time_hi 11ea ~= 2020, node 024200ac0002 = locally-administered Docker-style 0242 prefix). So the vendor minted a v1 UUID with uuidgen in a container/CI box and hardcoded the byte-swapped form; the node is NOT an OUI and must not be vendor-mapped. The stored form 0200ac00-4202-c1ad-ea11-a1ed7af33059 is the correct on-the-wire value. Not decompiled in pre-fetch (0 java files) because it is stored uppercase; located firsthand by scanning classes.dex.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -150528,6 +150579,34 @@
         ]
     },
     {
+        "UUID": "08a4a09f-f1f8-4696-a608-e06241f0a103",
+        "company": "Dinsafer",
+        "UUID_name": "Dinsafer panel command write characteristic",
+        "UUID_purpose": "Write characteristic under service 35cdcf23…; the app writes hex-encoded JSON commands (GetWifiList, SetDHCP, Get4G/Set4G, RunZT) to configure the panel's Wi-Fi/4G/LAN network during onboarding.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bluguard.smartprotect v1.2.8 (versionCode 4), declared in Java package `com.dinsafer.module.settting.ui` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Extractor mislabeled this as 'GATT Service' — it is a Characteristic. Confirmed by BleManager.write(device, f101c[0]=35cdcf23, f102d=08a4a09f, data, …) in the FastBle-based BleController. Cross-check: also present in Dinsafer's own-brand com.dinsafer.heliopro APK → Dinsafer-platform UUID, not Bluguard-specific.",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bluguard.smartprotect",
+                "version_code": 4,
+                "version_name": "1.2.8",
+                "package_path": "BLUUID_APKS/0908/ac1a3278f697e36b505296e0b7f981baa8624e256874d2050218e9af560face2/ac1a3278f697e36b505296e0b7f981baa8624e256874d2050218e9af560face2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            }
+        ]
+    },
+    {
         "UUID": "00010004-0000-0000-0000-00137e5a8eef",
         "company": "Distech Controls",
         "UUID_name": "DISTECH_CONFIG_ACTIONS_CHAR",
@@ -170338,196 +170417,6 @@
         "parent_UUID": "00001100-d102-11e1-9b23-00025b00a5a5"
     },
     {
-        "UUID": "00000000-62d1-11e7-8270-0005cd4610c1",
-        "company": "Harman International",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.dnm.heos.phone, declared as Java field `uuidFromString`. Classification determined by naming-convention.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.dnm.heos.phone v3.1.350 (versionCode 1704884476), in Java field `uuidFromString`. Classification source: naming-convention.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/x/com.dnm.heos.phone/download/3.1.350",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "None",
-                "submitter": "Claude (Opus 4.7)",
-                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (HEOS multi-room audio; Denon/Marantz brands)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.dnm.heos.phone",
-                "version_code": 1704884476,
-                "version_name": "3.1.350",
-                "package_path": "BLUUID_APKS/0026/44ea1b6102cd821a70a02377b6a1b07e7254a912d884bf3d03ef1a284392cb2b/44ea1b6102cd821a70a02377b6a1b07e7254a912d884bf3d03ef1a284392cb2b.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `uuidFromString`."
-            }
-        ]
-    },
-    {
-        "UUID": "00000001-62d1-11e7-8270-0005cd4610c1",
-        "company": "Harman International (HEOS multi-room audio; Denon/Marantz brands)",
-        "UUID_name": "HEOS_BLE_SETUP_CHAR_01",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.dnm.heos.phone. No Java field-name hint available (likely an obfuscated identifier).",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.dnm.heos.phone v3.1.350 (versionCode 1704884476). Classification source: naming-convention.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/x/com.dnm.heos.phone/download/3.1.350",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Phase-5 UUID-name resolution: HEOS BLE Setup wizard characteristic — used in com.dnm.heos.control.ui.settings.wizard.ble.a (if/else chain on uuid2; field names obfuscated).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "None",
-                "submitter": "Claude (Opus 4.7)",
-                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (HEOS multi-room audio; Denon/Marantz brands)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.dnm.heos.phone",
-                "version_code": 1704884476,
-                "version_name": "3.1.350",
-                "package_path": "BLUUID_APKS/0026/44ea1b6102cd821a70a02377b6a1b07e7254a912d884bf3d03ef1a284392cb2b/44ea1b6102cd821a70a02377b6a1b07e7254a912d884bf3d03ef1a284392cb2b.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
-            }
-        ],
-        "parent_UUID": "00000000-62d1-11e7-8270-0005cd4610c1"
-    },
-    {
-        "UUID": "00000005-62d1-11e7-8270-0005cd4610c1",
-        "company": "Harman International (HEOS multi-room audio; Denon/Marantz brands)",
-        "UUID_name": "HEOS_BLE_SETUP_CHAR_05",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.dnm.heos.phone. No Java field-name hint available (likely an obfuscated identifier).",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.dnm.heos.phone v3.1.350 (versionCode 1704884476). Classification source: naming-convention.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/x/com.dnm.heos.phone/download/3.1.350",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Phase-5 UUID-name resolution: HEOS BLE Setup wizard characteristic — used in com.dnm.heos.control.ui.settings.wizard.ble.a (if/else chain on uuid2; field names obfuscated).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "None",
-                "submitter": "Claude (Opus 4.7)",
-                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (HEOS multi-room audio; Denon/Marantz brands)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.dnm.heos.phone",
-                "version_code": 1704884476,
-                "version_name": "3.1.350",
-                "package_path": "BLUUID_APKS/0026/44ea1b6102cd821a70a02377b6a1b07e7254a912d884bf3d03ef1a284392cb2b/44ea1b6102cd821a70a02377b6a1b07e7254a912d884bf3d03ef1a284392cb2b.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
-            }
-        ],
-        "parent_UUID": "00000000-62d1-11e7-8270-0005cd4610c1"
-    },
-    {
-        "UUID": "00000006-62d1-11e7-8270-0005cd4610c1",
-        "company": "Harman International (HEOS multi-room audio; Denon/Marantz brands)",
-        "UUID_name": "HEOS_BLE_SETUP_CHAR_06",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.dnm.heos.phone. No Java field-name hint available (likely an obfuscated identifier).",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.dnm.heos.phone v3.1.350 (versionCode 1704884476). Classification source: naming-convention.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/x/com.dnm.heos.phone/download/3.1.350",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Phase-5 UUID-name resolution: HEOS BLE Setup wizard characteristic — used in com.dnm.heos.control.ui.settings.wizard.ble.a (if/else chain on uuid2; field names obfuscated).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "None",
-                "submitter": "Claude (Opus 4.7)",
-                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (HEOS multi-room audio; Denon/Marantz brands)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.dnm.heos.phone",
-                "version_code": 1704884476,
-                "version_name": "3.1.350",
-                "package_path": "BLUUID_APKS/0026/44ea1b6102cd821a70a02377b6a1b07e7254a912d884bf3d03ef1a284392cb2b/44ea1b6102cd821a70a02377b6a1b07e7254a912d884bf3d03ef1a284392cb2b.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
-            }
-        ],
-        "parent_UUID": "00000000-62d1-11e7-8270-0005cd4610c1"
-    },
-    {
-        "UUID": "00000007-62d1-11e7-8270-0005cd4610c1",
-        "company": "Harman International (HEOS multi-room audio; Denon/Marantz brands)",
-        "UUID_name": "HEOS_BLE_SETUP_CHAR_07",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.dnm.heos.phone. No Java field-name hint available (likely an obfuscated identifier).",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.dnm.heos.phone v3.1.350 (versionCode 1704884476). Classification source: naming-convention.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/x/com.dnm.heos.phone/download/3.1.350",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Phase-5 UUID-name resolution: HEOS BLE Setup wizard characteristic — used in com.dnm.heos.control.ui.settings.wizard.ble.a (if/else chain on uuid2; field names obfuscated).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "None",
-                "submitter": "Claude (Opus 4.7)",
-                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (HEOS multi-room audio; Denon/Marantz brands)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.dnm.heos.phone",
-                "version_code": 1704884476,
-                "version_name": "3.1.350",
-                "package_path": "BLUUID_APKS/0026/44ea1b6102cd821a70a02377b6a1b07e7254a912d884bf3d03ef1a284392cb2b/44ea1b6102cd821a70a02377b6a1b07e7254a912d884bf3d03ef1a284392cb2b.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
-            }
-        ],
-        "parent_UUID": "00000000-62d1-11e7-8270-0005cd4610c1"
-    },
-    {
         "UUID": "01000100-0000-1000-8000-009078563412",
         "company": "Harman International",
         "UUID_name": "BES_WIFI_SERVICE",
@@ -170653,6 +170542,216 @@
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `h`."
             }
         ]
+    },
+    {
+        "UUID": "00000000-62d1-11e7-8270-0005cd4610c1",
+        "company": "Harman International",
+        "UUID_name": "HEOS BLE Wi-Fi Setup Service",
+        "UUID_purpose": "Primary GATT service used to provision a HEOS wireless speaker's Wi-Fi over BLE during out-of-box setup. Used verbatim as the BLE scan-filter service UUID (ScanFilter.setServiceUuid) and matched in onServicesDiscovered before the setup characteristics are written. Also the base UUID for the whole family: time_low is a short-ID slot (00000001..00000007 are its characteristics).",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.dnm.heos.phone v3.1.350 (versionCode 1704884476), in Java field `uuidFromString`. Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/x/com.dnm.heos.phone/download/3.1.350",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "None",
+                "submitter": "Claude (Opus 4.7)",
+                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (HEOS multi-room audio; Denon/Marantz brands)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Tasked UUID. Confirmed GATT service (not a catalog/analytics id): O() builds a ScanFilter with this UUID and onServicesDiscovered iterates getServices() comparing against it. v1 UUID; node 0005cd has the U/L bit clear so it is a real OUI = D&M Holdings. Device firmware may also advertise the byte-reversed alias c11046cd-0500-7082-e711-d16200000000, which the app treats as the same service.",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.dnm.heos.phone",
+                "version_code": 1704884476,
+                "version_name": "3.1.350",
+                "package_path": "BLUUID_APKS/0026/44ea1b6102cd821a70a02377b6a1b07e7254a912d884bf3d03ef1a284392cb2b/44ea1b6102cd821a70a02377b6a1b07e7254a912d884bf3d03ef1a284392cb2b.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `uuidFromString`."
+            }
+        ]
+    },
+    {
+        "UUID": "00000001-62d1-11e7-8270-0005cd4610c1",
+        "company": "Harman International (HEOS multi-room audio; Denon/Marantz brands)",
+        "UUID_name": "HEOS_BLE_SETUP_CHAR_01",
+        "UUID_purpose": "Notify+read status characteristic. requestStatusUpdate() reads it and it is subscribed via CCCD (0x2902); value[0] is decoded to enum ACT_TLV_STAT_SWP_* (e.g. SWP_CONNECTING, SWP_CONNECTED, SWP_BAD_PASSPHRASE, SWP_AP_NOT_FOUND, SWP_IP_TIMEOUT) reporting Wi-Fi provisioning progress/result.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.dnm.heos.phone v3.1.350 (versionCode 1704884476). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/x/com.dnm.heos.phone/download/3.1.350",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: HEOS BLE Setup wizard characteristic — used in com.dnm.heos.control.ui.settings.wizard.ble.a (if/else chain on uuid2; field names obfuscated).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "None",
+                "submitter": "Claude (Opus 4.7)",
+                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (HEOS multi-room audio; Denon/Marantz brands)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Discovered sibling (not tasked). Field i; only char with NOTIFY (props & 0x10).",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.dnm.heos.phone",
+                "version_code": 1704884476,
+                "version_name": "3.1.350",
+                "package_path": "BLUUID_APKS/0026/44ea1b6102cd821a70a02377b6a1b07e7254a912d884bf3d03ef1a284392cb2b/44ea1b6102cd821a70a02377b6a1b07e7254a912d884bf3d03ef1a284392cb2b.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ],
+        "parent_UUID": "00000000-62d1-11e7-8270-0005cd4610c1"
+    },
+    {
+        "UUID": "00000005-62d1-11e7-8270-0005cd4610c1",
+        "company": "Harman International (HEOS multi-room audio; Denon/Marantz brands)",
+        "UUID_name": "HEOS_BLE_SETUP_CHAR_05",
+        "UUID_purpose": "Write characteristic for the Wi-Fi security type; I() writes a single byte (0x0D default).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.dnm.heos.phone v3.1.350 (versionCode 1704884476). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/x/com.dnm.heos.phone/download/3.1.350",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: HEOS BLE Setup wizard characteristic — used in com.dnm.heos.control.ui.settings.wizard.ble.a (if/else chain on uuid2; field names obfuscated).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "None",
+                "submitter": "Claude (Opus 4.7)",
+                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (HEOS multi-room audio; Denon/Marantz brands)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Discovered sibling. Field l; I()->M((byte)13) logged writeSecurity(default).",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.dnm.heos.phone",
+                "version_code": 1704884476,
+                "version_name": "3.1.350",
+                "package_path": "BLUUID_APKS/0026/44ea1b6102cd821a70a02377b6a1b07e7254a912d884bf3d03ef1a284392cb2b/44ea1b6102cd821a70a02377b6a1b07e7254a912d884bf3d03ef1a284392cb2b.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ],
+        "parent_UUID": "00000000-62d1-11e7-8270-0005cd4610c1"
+    },
+    {
+        "UUID": "00000006-62d1-11e7-8270-0005cd4610c1",
+        "company": "Harman International (HEOS multi-room audio; Denon/Marantz brands)",
+        "UUID_name": "HEOS_BLE_SETUP_CHAR_06",
+        "UUID_purpose": "Write characteristic for the Wi-Fi passphrase/password.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.dnm.heos.phone v3.1.350 (versionCode 1704884476). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/x/com.dnm.heos.phone/download/3.1.350",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: HEOS BLE Setup wizard characteristic — used in com.dnm.heos.control.ui.settings.wizard.ble.a (if/else chain on uuid2; field names obfuscated).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "None",
+                "submitter": "Claude (Opus 4.7)",
+                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (HEOS multi-room audio; Denon/Marantz brands)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Discovered sibling. Field m; L() logged writePassword(********).",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.dnm.heos.phone",
+                "version_code": 1704884476,
+                "version_name": "3.1.350",
+                "package_path": "BLUUID_APKS/0026/44ea1b6102cd821a70a02377b6a1b07e7254a912d884bf3d03ef1a284392cb2b/44ea1b6102cd821a70a02377b6a1b07e7254a912d884bf3d03ef1a284392cb2b.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ],
+        "parent_UUID": "00000000-62d1-11e7-8270-0005cd4610c1"
+    },
+    {
+        "UUID": "00000007-62d1-11e7-8270-0005cd4610c1",
+        "company": "Harman International (HEOS multi-room audio; Denon/Marantz brands)",
+        "UUID_name": "HEOS_BLE_SETUP_CHAR_07",
+        "UUID_purpose": "Write characteristic for a setup session identifier sent before commit.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.dnm.heos.phone v3.1.350 (versionCode 1704884476). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/x/com.dnm.heos.phone/download/3.1.350",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: HEOS BLE Setup wizard characteristic — used in com.dnm.heos.control.ui.settings.wizard.ble.a (if/else chain on uuid2; field names obfuscated).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "None",
+                "submitter": "Claude (Opus 4.7)",
+                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (HEOS multi-room audio; Denon/Marantz brands)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Discovered sibling. Field n; N() logged writeSessionId(%s).",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.dnm.heos.phone",
+                "version_code": 1704884476,
+                "version_name": "3.1.350",
+                "package_path": "BLUUID_APKS/0026/44ea1b6102cd821a70a02377b6a1b07e7254a912d884bf3d03ef1a284392cb2b/44ea1b6102cd821a70a02377b6a1b07e7254a912d884bf3d03ef1a284392cb2b.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ],
+        "parent_UUID": "00000000-62d1-11e7-8270-0005cd4610c1"
     },
     {
         "UUID": "02230000-5efd-47eb-9c1a-de53f7a2b232",
@@ -224250,54 +224349,6 @@
         "parent_UUID": "9a5ed1c5-74cc-4c50-b5b6-66a48e7ccff1"
     },
     {
-        "UUID": "00000011-eaa2-11e9-81b4-2a2ae2dbcce4",
-        "company": "Robert Bosch GmbH",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.bosch.ebike.onebikeapp, declared as Java field `receiveCharacteristicUUID`. Classification determined by file-level-default.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.bosch.ebike.onebikeapp v1.17.2 (versionCode 1037), in Java field `receiveCharacteristicUUID`. Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.bosch.ebike.onebikeapp",
-                "version_code": 1037,
-                "version_name": "1.17.2",
-                "package_path": "BLUUID_APKS/0319/f67d42df5db1efae392d1c4e2bd8f4b54f567663aab6093267471c587074be27/f67d42df5db1efae392d1c4e2bd8f4b54f567663aab6093267471c587074be27.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `receiveCharacteristicUUID`."
-            }
-        ]
-    },
-    {
-        "UUID": "00000012-eaa2-11e9-81b4-2a2ae2dbcce4",
-        "company": "Robert Bosch GmbH",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.bosch.ebike.onebikeapp, declared as Java field `sendCharacteristicUUID`. Classification determined by file-level-default.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.bosch.ebike.onebikeapp v1.17.2 (versionCode 1037), in Java field `sendCharacteristicUUID`. Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.bosch.ebike.onebikeapp",
-                "version_code": 1037,
-                "version_name": "1.17.2",
-                "package_path": "BLUUID_APKS/0319/f67d42df5db1efae392d1c4e2bd8f4b54f567663aab6093267471c587074be27/f67d42df5db1efae392d1c4e2bd8f4b54f567663aab6093267471c587074be27.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `sendCharacteristicUUID`."
-            }
-        ]
-    },
-    {
         "UUID": "00000010-eaa2-11e9-81b4-2a2ae2dbcce4",
         "company": "Robert Bosch GmbH",
         "UUID_name": "serviceUUID",
@@ -224391,6 +224442,62 @@
                 "version_name": "3.6.6",
                 "package_path": "BLUUID_APKS/0882/6daefd22c94a124d9fb3a7c4b46f2bdae2899b9ef1911f53337d0ff62cd861ef/6daefd22c94a124d9fb3a7c4b46f2bdae2899b9ef1911f53337d0ff62cd861ef.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f19736o`."
+            }
+        ]
+    },
+    {
+        "UUID": "00000011-eaa2-11e9-81b4-2a2ae2dbcce4",
+        "company": "Robert Bosch GmbH",
+        "UUID_name": "MCSP Receive Characteristic",
+        "UUID_purpose": "GATT Characteristic (NOT a service) on which the app receives data from the eBike (notifications, eBike->app), within Bosch's proprietary MCSP framed/segmented, handshake-authenticated command transport over BLE. Belongs to service 00000010-eaa2-11e9-81b4-2a2ae2dbcce4.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bosch.ebike.onebikeapp v1.17.2 (versionCode 1037), in Java field `receiveCharacteristicUUID`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Decompiled McspGattConfig.kt assigns UUID.fromString(\"00000011-EAA2-11E9-81B4-2A2AE2DBCCE4\") to the field `receiveCharacteristicUUID`. 'Receive' is from the app's perspective.",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bosch.ebike.onebikeapp",
+                "version_code": 1037,
+                "version_name": "1.17.2",
+                "package_path": "BLUUID_APKS/0319/f67d42df5db1efae392d1c4e2bd8f4b54f567663aab6093267471c587074be27/f67d42df5db1efae392d1c4e2bd8f4b54f567663aab6093267471c587074be27.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `receiveCharacteristicUUID`."
+            }
+        ]
+    },
+    {
+        "UUID": "00000012-eaa2-11e9-81b4-2a2ae2dbcce4",
+        "company": "Robert Bosch GmbH",
+        "UUID_name": "MCSP Send Characteristic",
+        "UUID_purpose": "GATT Characteristic (NOT a service) the app writes to in order to send data/commands to the eBike (app->eBike), within Bosch's proprietary MCSP framed/segmented, handshake-authenticated command transport over BLE. Belongs to service 00000010-eaa2-11e9-81b4-2a2ae2dbcce4.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bosch.ebike.onebikeapp v1.17.2 (versionCode 1037), in Java field `sendCharacteristicUUID`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Decompiled McspGattConfig.kt assigns UUID.fromString(\"00000012-EAA2-11E9-81B4-2A2AE2DBCCE4\") to the field `sendCharacteristicUUID`. 'Send' is from the app's perspective.",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bosch.ebike.onebikeapp",
+                "version_code": 1037,
+                "version_name": "1.17.2",
+                "package_path": "BLUUID_APKS/0319/f67d42df5db1efae392d1c4e2bd8f4b54f567663aab6093267471c587074be27/f67d42df5db1efae392d1c4e2bd8f4b54f567663aab6093267471c587074be27.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `sendCharacteristicUUID`."
             }
         ]
     },
@@ -250285,6 +250392,15 @@
             {
                 "description": "Deep Phase-5 UUID-name resolution: Deep Phase-5 RE recovered name from UUID-field dataflow, GATT alias usage, and nearby UI/log strings: BluetoothConnectionActivity.java:238 write path; BluetoothConnectionActivity.java:240 write path; BluetoothLeService.java:178 notification subscription; BluetoothStatusConnectionActivity.java:312 write path; KeylessBleConnectionActivity.java:394 write path",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of acumen.track.gps v9.16.7 (versionCode 1074), declared in Java package `app.vehicle.manage.activity` (third-party SDK). Classification source: naming-convention. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=acumen.track.gps",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -250293,6 +250409,13 @@
                 "version_code": 702,
                 "version_name": "7.02",
                 "package_path": "BLUUID_APKS/0348/24c001558ecb462053f10d7546d43342a3f4d1edb080f7df14e80ec9a4eb5856/24c001558ecb462053f10d7546d43342a3f4d1edb080f7df14e80ec9a4eb5856.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "acumen.track.gps",
+                "version_code": 1074,
+                "version_name": "9.16.7",
+                "package_path": "AndroZoo/apks/c8/acumen.track.gps_C87ED19D871348A7162F37DEEB4D0DF5372C4BE16CB9711BE1B0549440CF4FF4.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
             }
         ]
@@ -253349,6 +253472,64 @@
         ]
     },
     {
+        "UUID": "00000000-0000-0000-0000-00000000001d",
+        "company": "Third-party SDK code (declared in Java package `com.csd.genie_again.services` — distinct from host admin.com.genie_dating_app; Phase-4 identification needed)",
+        "UUID_name": "TEST_SERVICE",
+        "UUID_purpose": "GATT Service observed in Android app admin.com.genie_dating_app but declared in third-party SDK package `com.csd.genie_again.services` as Java field `TEST_SERVICE`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of admin.com.genie_dating_app v10.7 (versionCode 207), in Java field `TEST_SERVICE`, declared in Java package `com.csd.genie_again.services` (third-party SDK). Classification source: naming-convention. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=admin.com.genie_dating_app",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "admin.com.genie_dating_app",
+                "version_code": 207,
+                "version_name": "10.7",
+                "package_path": "AndroZoo/apks/a6/admin.com.genie_dating_app_A63131DABAE6570D83987E5A0FE684017F9D89A49CB3430C1CCE14032CECE28C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `TEST_SERVICE`."
+            }
+        ]
+    },
+    {
+        "UUID": "067545f5-1531-4445-8860-bd4eb7bd857f",
+        "company": "Third-party SDK code (declared in Java package `com.csd.genie_again.services` — distinct from host admin.com.genie_dating_app; Phase-4 identification needed)",
+        "UUID_name": "MAIN_SERVICE",
+        "UUID_purpose": "GATT Service observed in Android app admin.com.genie_dating_app but declared in third-party SDK package `com.csd.genie_again.services` as Java field `MAIN_SERVICE`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of admin.com.genie_dating_app v10.7 (versionCode 207), in Java field `MAIN_SERVICE`, declared in Java package `com.csd.genie_again.services` (third-party SDK). Classification source: naming-convention. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=admin.com.genie_dating_app",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "admin.com.genie_dating_app",
+                "version_code": 207,
+                "version_name": "10.7",
+                "package_path": "AndroZoo/apks/a6/admin.com.genie_dating_app_A63131DABAE6570D83987E5A0FE684017F9D89A49CB3430C1CCE14032CECE28C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `MAIN_SERVICE`."
+            }
+        ]
+    },
+    {
         "UUID": "00006301-0000-0041-4c50-574953450000",
         "company": "Third-party SDK code (declared in Java package `com.cwb.bleframework` — distinct from host com.etl.cdnbt482; Phase-4 identification needed)",
         "UUID_name": "ETL_SERVICE",
@@ -253801,30 +253982,6 @@
             }
         ],
         "parent_UUID": "0003cde0-0000-1000-8000-00805f9b0131"
-    },
-    {
-        "UUID": "08a4a09f-f1f8-4696-a608-e06241f0a103",
-        "company": "Third-party SDK code (declared in Java package `com.dinsafer.module.settting.ui` — distinct from host com.bluguard.smartprotect; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.bluguard.smartprotect but declared in third-party SDK package `com.dinsafer.module.settting.ui`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.bluguard.smartprotect v1.2.8 (versionCode 4), declared in Java package `com.dinsafer.module.settting.ui` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.bluguard.smartprotect",
-                "version_code": 4,
-                "version_name": "1.2.8",
-                "package_path": "BLUUID_APKS/0908/ac1a3278f697e36b505296e0b7f981baa8624e256874d2050218e9af560face2/ac1a3278f697e36b505296e0b7f981baa8624e256874d2050218e9af560face2.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
-            }
-        ]
     },
     {
         "UUID": "0099d028-9ac5-45bc-b702-b98763fca87f",
@@ -266043,16 +266200,20 @@
         "parent_UUID": "0baba001-0000-1000-8000-00805f9b34fb"
     },
     {
-        "UUID": "0f0f0001-89bb-431c-836f-3db522fcaa7c",
+        "UUID": "0f0f0003-89bb-431c-836f-3db522fcaa7c",
         "company": "Third-party SDK code (declared in Java package `d.a.c.d.a` — distinct from host com.ellumehealth.homecovid.android; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.ellumehealth.homecovid.android but declared in third-party SDK package `d.a.c.d.a`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "Ellume analyzer notify characteristic",
+        "UUID_purpose": "Notify characteristic (analyzer -> app) under service 0F0F0001. The app enables notifications (writes ENABLE_NOTIFICATION_VALUE to its CCCD) and receives the analyzer's test data/status stream via onCharacteristicChanged.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.ellumehealth.homecovid.android v2.00.40 (versionCode 20040), declared in Java package `d.a.c.d.a` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: getCharacteristic(0F0F0003) on service 0F0F0001, then setCharacteristicNotification(true) + descriptor write at d/a/c/d/a/b.java:229-249. Correctly labeled 'GATT Characteristic' in the unit.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -266067,16 +266228,20 @@
         ]
     },
     {
-        "UUID": "0f0f0003-89bb-431c-836f-3db522fcaa7c",
+        "UUID": "0f0f0001-89bb-431c-836f-3db522fcaa7c",
         "company": "Third-party SDK code (declared in Java package `d.a.c.d.a` — distinct from host com.ellumehealth.homecovid.android; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.ellumehealth.homecovid.android but declared in third-party SDK package `d.a.c.d.a`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "Ellume analyzer primary GATT service",
+        "UUID_purpose": "Primary GATT service of the Ellume COVID-19 Home Test Bluetooth analyzer. The app matches this as the peripheral's advertised service UUID to recognize an analyzer, then reads/writes the child characteristics under it.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.ellumehealth.homecovid.android v2.00.40 (versionCode 20040), declared in Java package `d.a.c.d.a` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: This is a SERVICE, not a Characteristic. Proven by call sites: BluetoothGatt.getService(0F0F0001) at d/a/c/d/a/b.java:229 and :783, and advertised-service-UUID comparison in BleScanResult at d/a/c/f/e/b/a/b.java:47 (flags scan result as ANALYZER; analyzer device name contains 'COVID Test'). The unit's UUID_usage_array 'GATT Characteristic' is incorrect — curator should change to GATT Service.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -267818,14 +267983,18 @@
     {
         "UUID": "02000000-a1d0-4989-b640-cfb64e5c34e0",
         "company": "Third-party SDK code (declared in Java package `fm0` — distinct from host com.colgate.hum; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.colgate.hum but declared in third-party SDK package `fm0`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "OTA_UPDATE",
+        "UUID_purpose": "Firmware over-the-air update / DFU bootloader GATT service on Kolibree connected toothbrushes; also used as the advertised service UUID that identifies a Kolibree Ara brush (in update mode) to the app",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.colgate.hum v2.13.0 (versionCode 6715), declared in Java package `fm0` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Built by Kolibree toothbrush-sdk enum GattService (gl0/b.java): UUID.fromString(IDENTIFIER + \"000000-a1d0-4989-b640-cfb64e5c34e0\") with OTA_UPDATE(\"02\"). Referenced as a full literal in fm0/b0.java, where it maps to i60.i.ARA and fm0.o.UNKNOWN. Genuine GATT Service (the enum type is literally GattService).",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -269072,14 +269241,18 @@
     {
         "UUID": "04000000-a1d0-4989-b640-cfb64e5c34e0",
         "company": "Third-party SDK code (declared in Java package `hl0` — distinct from host com.colgate.hum; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.colgate.hum but declared in third-party SDK package `hl0`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "DEVICE",
+        "UUID_purpose": "Main \"device\" GATT service on Kolibree connected toothbrushes (exposes device parameters / device versions characteristics); its presence vs. absence is used to distinguish normal operation from DFU/bootloader mode",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.colgate.hum v2.13.0 (versionCode 6715), declared in Java package `hl0` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Same GattService enum, DEVICE(\"04\"). Confirmed as a service by hl0/x.java: bluetoothGatt.getService(UUID.fromString(\"04000000-a1d0-4989-b640-cfb64e5c34e0\")). fm0/b0.java maps it to fm0.o.MAIN.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -271509,14 +271682,18 @@
     {
         "UUID": "07eb19be-1e89-4ee5-99a4-1aa7d52dea6b",
         "company": "Third-party SDK code (declared in Java package `o8` — distinct from host ca.awesome.travis.crossrope.crossrope; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app ca.awesome.travis.crossrope.crossrope but declared in third-party SDK package `o8` as Java field `f21735a`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: cross-file usage:getService(f21735a).",
+        "UUID_name": "Crossrope AMP Service",
+        "UUID_purpose": "Primary vendor-specific GATT service on the Crossrope AMP Bluetooth jump-rope handle. Contains the command characteristic 8aab96c2-... and the notification characteristic 7f5dd3d5-....",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of ca.awesome.travis.crossrope.crossrope v6.5.1 (versionCode 651000), in Java field `f21735a`, declared in Java package `o8` (third-party SDK). Classification source: cross-file usage:getService(f21735a).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Declared as o8.i.f18588a and passed to bluetoothGatt.getService() at out/sources/f9/w.java:332 (jadx Kotlin metadata names the class com.crossrope.app.services.ConnectionManager). Its characteristics are then enumerated via service.getCharacteristics().",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -275986,14 +276163,18 @@
     {
         "UUID": "0a330240-cf02-4e85-a764-6ae0de37b901",
         "company": "Third-party SDK code (declared in Java package `y3` — distinct from host com.danfoss.lotto; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.danfoss.lotto but declared in third-party SDK package `y3`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "PIN Lock Settings characteristic",
+        "UUID_purpose": "Read/write the thermostat's PIN child-lock settings. In l4/b.java the app compares char.getUuid() to y3.a.e() and logs 'Found:PIN_LOCK_SETTINGS_CHARACTERISTIC'.",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.danfoss.lotto v1.2.0 (versionCode 450), declared in Java package `y3` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Characteristic, NOT a service (unit mislabeled it 'GATT Service'). Matched only against BluetoothGattCharacteristic.getUuid() via z3.d.a = equalsIgnoreCase. Owner is the host app itself (obfuscated pkg y3 = Danfoss's own code).",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -278932,6 +279113,10 @@
                 "URL": "https://developer.tuya.com/en/docs/iot-device-dev/Porting-Guide-BLE?id=Kam0xjtz4n6e0",
                 "description": "Tuya documents this characteristic under service FD50 for communication with its Bluetooth SDK.",
                 "submitter": "GPT-6 Luna and GPT-6.1 Codex"
+            },
+            {
+                "description": "Found in decompiled DEX of abis.smart.electronics v1.0.1 (versionCode 2), in Java field `dqdbbqp`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -280592,6 +280777,13 @@
                 "version_code": 3,
                 "package_path": "AndroZoo/apks/15/com.vestel.oem.veezyhome_15FEE9FBE54BF899C439C2EA8C733269AD54EB2F6B5E0E878336E02A78065048.apk",
                 "description": "The Tuya SDK uses this characteristic under service FD50."
+            },
+            {
+                "package_id": "abis.smart.electronics",
+                "version_code": 2,
+                "version_name": "1.0.1",
+                "package_path": "AndroZoo/apks/b3/abis.smart.electronics_B39C2A2A2DE52185C023EEFDBC6EF4D067A7501F8AF68F4229DFADADDC82BC53.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `dqdbbqp`."
             }
         ],
         "parent_UUID": "fd50"
@@ -281573,6 +281765,10 @@
                 "URL": "https://developer.tuya.com/en/docs/iot-device-dev/Porting-Guide-BLE?id=Kam0xjtz4n6e0",
                 "description": "Tuya documents this characteristic under service FD50 for communication with its Bluetooth SDK.",
                 "submitter": "GPT-6 Luna and GPT-6.1 Codex"
+            },
+            {
+                "description": "Found in decompiled DEX of abis.smart.electronics v1.0.1 (versionCode 2), in Java field `dpdqppp`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -283239,6 +283435,13 @@
                 "version_code": 3,
                 "package_path": "AndroZoo/apks/15/com.vestel.oem.veezyhome_15FEE9FBE54BF899C439C2EA8C733269AD54EB2F6B5E0E878336E02A78065048.apk",
                 "description": "The Tuya SDK uses this characteristic under service FD50."
+            },
+            {
+                "package_id": "abis.smart.electronics",
+                "version_code": 2,
+                "version_name": "1.0.1",
+                "package_path": "AndroZoo/apks/b3/abis.smart.electronics_B39C2A2A2DE52185C023EEFDBC6EF4D067A7501F8AF68F4229DFADADDC82BC53.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `dpdqppp`."
             }
         ],
         "parent_UUID": "fd50"
@@ -284239,6 +284442,10 @@
                 "URL": "None",
                 "submitter": "GPT-6.1 Terra",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name; source: shard 01 source review): (Hangzhou) — BLE configuration SDK (com.thingclips.sdk.bluetooth Android SDK; rebranded from Thingclips)"
+            },
+            {
+                "description": "Found in decompiled DEX of abis.smart.electronics v1.0.1 (versionCode 2), in Java field `SERVER_UUID`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -285942,6 +286149,13 @@
                 "version_code": 3,
                 "package_path": "AndroZoo/apks/15/com.vestel.oem.veezyhome_15FEE9FBE54BF899C439C2EA8C733269AD54EB2F6B5E0E878336E02A78065048.apk",
                 "description": "The Tuya SDK uses this service for device setup or communication."
+            },
+            {
+                "package_id": "abis.smart.electronics",
+                "version_code": 2,
+                "version_name": "1.0.1",
+                "package_path": "AndroZoo/apks/b3/abis.smart.electronics_B39C2A2A2DE52185C023EEFDBC6EF4D067A7501F8AF68F4229DFADADDC82BC53.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVER_UUID`."
             }
         ]
     },
@@ -286973,6 +287187,10 @@
             {
                 "description": "Source-reviewed shard 01 correction: Direct SDK dataflow puts this UUID in the characteristic position paired with the distinct 1000 service. The former Service label was a file-level-default error. AndroZoo/apks_jadx/01/com.greatstar.newimagic_013AFC6CA69D4E64A2C069C3E918E579756ECF379D7CFEDE16F3CE2656700F14.apk.jadx.tar.xz!sources/com/thingclips/sdk/bluetooth/bqqbpqp.java:31-33,922-932. AndroZoo/apks_jadx/01/com.greatstar.newimagic_013AFC6CA69D4E64A2C069C3E918E579756ECF379D7CFEDE16F3CE2656700F14.apk.jadx.tar.xz!sources/com/thingclips/smart/android/ble/connect/ConnectOptions.java:15-24. AndroZoo/apks_jadx/01/com.qj.hilife2_013D85CA894A16567A65CAEB5F1FF150C887155FCE48235B7145CF4FE76E1A17.apk.jadx.tar.xz!sources/com/tuya/sdk/bluetooth/bpbbpdd.java:32-34,157-167.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of abis.smart.electronics v1.0.1 (versionCode 2), in Java field `WRITE_UUID`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -288436,6 +288654,13 @@
                 "version_code": 3,
                 "package_path": "AndroZoo/apks/15/com.vestel.oem.veezyhome_15FEE9FBE54BF899C439C2EA8C733269AD54EB2F6B5E0E878336E02A78065048.apk",
                 "description": "The Tuya provisioning profile uses this characteristic under service 00001000-7475-7961-626c-636f6e666967."
+            },
+            {
+                "package_id": "abis.smart.electronics",
+                "version_code": 2,
+                "version_name": "1.0.1",
+                "package_path": "AndroZoo/apks/b3/abis.smart.electronics_B39C2A2A2DE52185C023EEFDBC6EF4D067A7501F8AF68F4229DFADADDC82BC53.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `WRITE_UUID`."
             }
         ],
         "parent_UUID": "00001000-7475-7961-626c-636f6e666967"
@@ -289456,6 +289681,10 @@
             {
                 "description": "Source-reviewed shard 01 correction: Direct SDK dataflow puts this UUID in the characteristic position paired with the distinct 1000 service. The former Service label was a file-level-default error. AndroZoo/apks_jadx/01/com.greatstar.newimagic_013AFC6CA69D4E64A2C069C3E918E579756ECF379D7CFEDE16F3CE2656700F14.apk.jadx.tar.xz!sources/com/thingclips/sdk/bluetooth/bqqbpqp.java:31-33,922-932. AndroZoo/apks_jadx/01/com.greatstar.newimagic_013AFC6CA69D4E64A2C069C3E918E579756ECF379D7CFEDE16F3CE2656700F14.apk.jadx.tar.xz!sources/com/thingclips/smart/android/ble/connect/ConnectOptions.java:15-24. AndroZoo/apks_jadx/01/com.qj.hilife2_013D85CA894A16567A65CAEB5F1FF150C887155FCE48235B7145CF4FE76E1A17.apk.jadx.tar.xz!sources/com/tuya/sdk/bluetooth/bpbbpdd.java:32-34,157-167.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of abis.smart.electronics v1.0.1 (versionCode 2), in Java field `NOTIFY_UUID`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -290919,6 +291148,13 @@
                 "version_code": 3,
                 "package_path": "AndroZoo/apks/15/com.vestel.oem.veezyhome_15FEE9FBE54BF899C439C2EA8C733269AD54EB2F6B5E0E878336E02A78065048.apk",
                 "description": "The Tuya provisioning profile uses this characteristic under service 00001000-7475-7961-626c-636f6e666967."
+            },
+            {
+                "package_id": "abis.smart.electronics",
+                "version_code": 2,
+                "version_name": "1.0.1",
+                "package_path": "AndroZoo/apks/b3/abis.smart.electronics_B39C2A2A2DE52185C023EEFDBC6EF4D067A7501F8AF68F4229DFADADDC82BC53.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `NOTIFY_UUID`."
             }
         ],
         "parent_UUID": "00001000-7475-7961-626c-636f6e666967"

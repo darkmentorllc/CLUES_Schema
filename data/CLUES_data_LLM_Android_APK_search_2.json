@@ -7877,14 +7877,18 @@
     {
         "UUID": "29cfdf92-dda0-4ab6-95e8-8d82b323783b",
         "company": "Balboa Water Group",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.controlmyspa.ownerappnew, declared as Java field `STATUS_CHARACTERISTIC`. Classification determined by naming-convention.",
+        "UUID_name": "STATUS_CHARACTERISTIC",
+        "UUID_purpose": "Proprietary GATT Characteristic under ULTRA_SERVICE (6d6c23e9-...). Read and subscribed for notifications; its byte-array value carries gateway status: byte[0]=WiFi signal strength, byte[4]=cloud-connected flag, plus additional status bytes. Drives the app's signal-strength / cloud-connection setup screens. NOTE: this UUID is the Characteristic and a CHILD of 6d6c23e9 (the input mislabels it as the Service).",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.controlmyspa.ownerappnew v3.2.1 (versionCode 74), in Java field `STATUS_CHARACTERISTIC`. Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Defined in AppConstantsKt as STATUS_CHARACTERISTIC; used as service.getCharacteristic(STATUS_CHARACTERISTIC) on ULTRA_SERVICE in BleScannerActivity.java, with gatt.readCharacteristic + setCharacteristicNotification.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -10355,8 +10359,8 @@
     {
         "UUID": "27ddd266-7539-42de-b6ac-e0264f0cfadc",
         "company": "Bryte",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.bryte.mobile.consumer, declared as Java field `t`. Classification determined by file-level-default.",
+        "UUID_name": "Bryte Smart Bed Broadcast Channel Characteristic",
+        "UUID_purpose": "Notify characteristic (bed->app) carrying broadcast data; bytes are routed to DefaultBroadcastHandler.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -10369,6 +10373,10 @@
                 "URL": "None",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (US; AI smart mattress for sleep tracking; BLE for sensor pairing with iOS/Android)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: This is a CHARACTERISTIC under service 0x681E, NOT a service (input mislabels it). It is t() in BedV2TransmissionService; enabled via setupNotification in openChannels(), log string 'Listening on the broadcast channel'.",
+                "submitter": "Claude (Opus 4.7)"
             }
         ],
         "android_info_array": [
@@ -69205,6 +69213,10 @@
                 "URL": "https://developer.sumup.com/terminal-payments/sdks/android/setup/",
                 "description": "SumUp documents its Android SDK for Bluetooth payment readers.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of academy.noteone v2.65048.0 (versionCode 65048000), in Java field `POWER_STATE_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:POWER_STATE_CHARACTERISTIC. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -70396,6 +70408,13 @@
                 "version_code": 68159001,
                 "version_name": "2.68159.1",
                 "package_path": "AndroZoo/apks/01/com.quantazone.store_01C40B2C170BA590971BCF33167524A3FEF43F0DAD723197B69CAE1A00E4E9CE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `POWER_STATE_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "academy.noteone",
+                "version_code": 65048000,
+                "version_name": "2.65048.0",
+                "package_path": "AndroZoo/apks/c2/academy.noteone_C24F67B8A6A3B1428078A702D8ABB2F3601B57AF084C0CF822A6CC93972F330D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `POWER_STATE_CHARACTERISTIC`."
             }
         ]
@@ -76457,14 +76476,18 @@
     {
         "UUID": "25a03f00-1af2-44f0-80f2-d6f771458bb9",
         "company": "Third-party SDK code (declared in Java package `com.cp.ui.activity.homecharger.install` — distinct from host com.coulombtech; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.coulombtech but declared in third-party SDK package `com.cp.ui.activity.homecharger.install`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "WiFi Password",
+        "UUID_purpose": "Write WiFi network password (UTF-8 string, WRITE without response). Sent after MTU is raised for larger payloads.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.coulombtech v6.2.0-1523-15085 (versionCode 1523), declared in Java package `com.cp.ui.activity.homecharger.install` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Write helper N0() writes this.w (password) as UTF-8; onCharacteristicWrite :608-616 advances to JOINING_NETWORK_APPLY_CONFIG; characteristic of service dfaf46e7.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -76482,14 +76505,18 @@
     {
         "UUID": "274bc3a3-1a52-4d30-99c0-4de08fff2358",
         "company": "Third-party SDK code (declared in Java package `com.cp.ui.activity.homecharger.install` — distinct from host com.coulombtech; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.coulombtech but declared in third-party SDK package `com.cp.ui.activity.homecharger.install`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "Home Flex Installer / Power-Source & NOS Registration Service",
+        "UUID_purpose": "Primary GATT service for ChargePoint Home Flex charger onboarding: installer ID readout, power-source (hard-wired/plug) and amperage configuration, and registration with ChargePoint's NOS cloud (user ID + GPS location). NOT a characteristic.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.coulombtech v6.2.0-1523-15085 (versionCode 1523), declared in Java package `com.cp.ui.activity.homecharger.install` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Input mislabels this as a GATT Characteristic under dfaf46e7. Code fetches it via getService(UUID.fromString(\"274BC3A3...\")) at BluetoothHelper.java:1378/1384 — it is a SERVICE. Its 8 characteristics are c1972e92, 8d4d6af5, f24f7c35, 5597dd46, e79c86d4, 85f296fc, 9253a155, c31d51e5 (all fetched via .getCharacteristic on this service in r0()).",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -85072,7 +85099,7 @@
     {
         "UUID": "20219604-bcad-4dd6-ab4f-5d127bcf94c6",
         "company": "Tobit.Software AG",
-        "UUID_name": "Unknown",
+        "UUID_name": "RN4678_CHIP_IDENTIFIER",
         "UUID_purpose": "Custom GATT Service observed in Android app com.Tobit.android.Slitte7550628072. No Java field-name hint available (likely an obfuscated identifier).",
         "UUID_usage_array": [
             "GATT Service"
@@ -85185,6 +85212,15 @@
                 "URL": "None",
                 "submitter": "GPT-6.1 Terra",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name; source: shard 01 source review): (Epson IO BLE SDK - com.epson.epsonio.ble; Kagaribi chip series)"
+            },
+            {
+                "description": "Found in decompiled DEX of acin.app.mobile.igest v1.17.1 (versionCode 138), in Java field `RN4678_CHIP_IDENTIFIER`, declared in Java package `com.epson.epsonio.ble` (third-party SDK). Classification source: file-level-default. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=acin.app.mobile.igest",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -85270,6 +85306,13 @@
                 "version_code": 69,
                 "version_name": "1.1.69",
                 "package_path": "AndroZoo/apks/01/com.caisse.enregistreuse2_0117493D5FD82F3D453888815BE9EC53E00E7B1EB6FE0DF8A7DB0BBA412305BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `RN4678_CHIP_IDENTIFIER`."
+            },
+            {
+                "package_id": "acin.app.mobile.igest",
+                "version_code": 138,
+                "version_name": "1.17.1",
+                "package_path": "AndroZoo/apks/c6/acin.app.mobile.igest_C646BDD5B87746FA342CBAC65D3D9E270CC63360FDFAB3D5C9E5D27EFB2E29AE.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `RN4678_CHIP_IDENTIFIER`."
             }
         ]

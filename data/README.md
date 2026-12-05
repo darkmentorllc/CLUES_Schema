@@ -35,6 +35,43 @@ records = load_clues("data/CLUES_data_LLM_Android_APK_search.json")  # path uses
 
 Output of the [`web-clues-search`](../skills/web-clues-search/) skill, which researches unidentified BLE/BTC UUID128 values from Blue2thprinting scan data using web search, GitHub Code Search, and ASCII/OUI/vendor-base-pattern analysis. Every record carries at least one URL in its `evidence_array` so a curator can verify the attribution.
 
+## Data Sources
+
+APK-derived records in these files come from third-party corpora. **If you use this data
+in research, please cite the originating dataset.** Each record's provenance is recorded
+in the `package_path` field of its `android_info_array` entries; the prefix identifies
+which corpus the APK came from. Individual evidence entries name the dataset only in
+short form (e.g. "APK obtained from the AndroZoo dataset") — the full citations live
+here rather than being repeated on every record.
+
+### AndroZoo — `package_path` prefix `AndroZoo/`
+
+APKs collected by the [AndroZoo](https://androzoo.uni.lu/) project at the University of
+Luxembourg. The filename carries the APK's SHA256, which is the key AndroZoo's download
+API takes, so every record remains re-retrievable from the dataset.
+
+AndroZoo asks that both papers below be referenced. The first covers the APK collection
+itself. The second covers the Google Play metadata, which this project also uses — app
+selection relies on the permission and version fields in that metadata, so the second
+citation is owed in addition to the first.
+
+- Kevin Allix, Tegawendé F. Bissyandé, Jacques Klein, and Yves Le Traon.
+  *AndroZoo: Collecting Millions of Android Apps for the Research Community.*
+  MSR 2016. DOI: [10.1145/2901739.2903508](https://doi.org/10.1145/2901739.2903508)
+- Marco Alecci, Pedro Jesús Ruiz Jiménez, Kevin Allix, Tegawendé F. Bissyandé, and
+  Jacques Klein. *AndroZoo: A Retrospective with a Glimpse into the Future.*
+  MSR 2024. DOI: [10.1145/3643991.3644863](https://doi.org/10.1145/3643991.3644863)
+
+### BLUUID — `package_path` prefix `BLUUID_APKS/`
+
+APKs from the BLUUID corpus of Bluetooth-capable Android applications.
+
+- Matthew Remacle (Remy). *BLUUID / Firewalla*, GreyNoise Labs Grimoire.
+  <https://web.archive.org/web/20240828230320/https://www.labs.greynoise.io/grimoire/2024-08-20-bluuid-firewalla/>
+
+Records in `CLUES_data_LLM_web_search.json` are not APK-derived; each carries its own
+source URL in `evidence_array`.
+
 ## Transient files (not consumed, not committed)
 
 - `*.bak_*` — timestamped backups made during in-place edits by the LLM skills. Safe to delete after verifying the run.

@@ -8592,6 +8592,10 @@
                 "URL": "https://developer.sumup.com/terminal-payments/sdks/android/setup/",
                 "description": "SumUp documents its Android SDK for Bluetooth payment readers.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of academy.noteone v2.65048.0 (versionCode 65048000), in Java field `GMX_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: naming-convention. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -9633,6 +9637,13 @@
                 "version_name": "2.68159.1",
                 "package_path": "AndroZoo/apks/01/com.quantazone.store_01C40B2C170BA590971BCF33167524A3FEF43F0DAD723197B69CAE1A00E4E9CE.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_SERVICE_UUID`."
+            },
+            {
+                "package_id": "academy.noteone",
+                "version_code": 65048000,
+                "version_name": "2.65048.0",
+                "package_path": "AndroZoo/apks/c2/academy.noteone_C24F67B8A6A3B1428078A702D8ABB2F3601B57AF084C0CF822A6CC93972F330D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `GMX_SERVICE_UUID`."
             }
         ]
     },
@@ -113494,14 +113505,18 @@
     {
         "UUID": "b657a1ee-a719-4034-9afa-00647362530e",
         "company": "Danfoss A/S",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.danfoss.cro. No Java field-name hint available (likely an obfuscated identifier).",
+        "UUID_name": "InternalPnu",
+        "UUID_purpose": "Proprietary GATT service for reading/writing controller settings via internal Parameter Number (PNU). Parent of InternalPnuRead (b657a1ef) and InternalPnuWrite (b657a1f0).",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.danfoss.cro v1.1 (versionCode 274). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Decompiled Kotlin enum ServiceUuid in com.danfoss.cro.communication.ble; constant name 'InternalPnu'. Imports android.bluetooth.BluetoothGattService and is matched against service.getUuid().",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -113518,14 +113533,18 @@
     {
         "UUID": "b657a1ef-a719-4034-9afa-00647362530e",
         "company": "Danfoss A/S",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.danfoss.cro. No Java field-name hint available (likely an obfuscated identifier).",
+        "UUID_name": "InternalPnuRead",
+        "UUID_purpose": "Reads a controller parameter by internal Parameter Number (PNU). Child of the InternalPnu service (b657a1ee).",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.danfoss.cro v1.1 (versionCode 274). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: CharacteristicUuid enum constant 'InternalPnuRead'; grouped to b657a1ee by shared 96-bit base -a719-4034-9afa-00647362530e.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -113543,14 +113562,18 @@
     {
         "UUID": "b657a1f0-a719-4034-9afa-00647362530e",
         "company": "Danfoss A/S",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.danfoss.cro. No Java field-name hint available (likely an obfuscated identifier).",
+        "UUID_name": "InternalPnuWrite",
+        "UUID_purpose": "Writes a controller parameter by internal Parameter Number (PNU). Child of the InternalPnu service (b657a1ee).",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.danfoss.cro v1.1 (versionCode 274). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: CharacteristicUuid enum constant 'InternalPnuWrite'; grouped to b657a1ee by shared base. Log strings confirm PNU read/write semantics ('read of PNU=', 'write of PNU=').",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -113568,14 +113591,18 @@
     {
         "UUID": "b866d373-0cc6-424e-82a7-74bc4df3922c",
         "company": "Danfoss A/S",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.danfoss.cro. No Java field-name hint available (likely an obfuscated identifier).",
+        "UUID_name": "ConfigurationBondState",
+        "UUID_purpose": "Bonding/pairing state of the device. Child of the Configuration service (b866d372).",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.danfoss.cro v1.1 (versionCode 274). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: CharacteristicUuid enum constant 'ConfigurationBondState'; grouped to b866d372 by shared base -0cc6-424e-82a7-74bc4df3922c. NOTE: unit's parent_UUID wrongly points at b657a1ee.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -113593,14 +113620,18 @@
     {
         "UUID": "b866d376-0cc6-424e-82a7-74bc4df3922c",
         "company": "Danfoss A/S",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.danfoss.cro. No Java field-name hint available (likely an obfuscated identifier).",
+        "UUID_name": "ConfigurationDeviceName",
+        "UUID_purpose": "Device name of the controller/adapter. Child of the Configuration service (b866d372).",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.danfoss.cro v1.1 (versionCode 274). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: CharacteristicUuid enum constant 'ConfigurationDeviceName'; grouped to b866d372 by shared base. NOTE: unit's parent_UUID wrongly points at b657a1ee.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -113618,14 +113649,18 @@
     {
         "UUID": "b866d377-0cc6-424e-82a7-74bc4df3922c",
         "company": "Danfoss A/S",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.danfoss.cro. No Java field-name hint available (likely an obfuscated identifier).",
+        "UUID_name": "ConfigurationDisplayName",
+        "UUID_purpose": "User-facing display name of the device. Child of the Configuration service (b866d372).",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.danfoss.cro v1.1 (versionCode 274). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: CharacteristicUuid enum constant 'ConfigurationDisplayName'; grouped to b866d372 by shared base. NOTE: unit's parent_UUID wrongly points at b657a1ee.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -113643,14 +113678,18 @@
     {
         "UUID": "b866d372-0cc6-424e-82a7-74bc4df3922c",
         "company": "Danfoss A/S",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.danfoss.cro. No Java field-name hint available (likely an obfuscated identifier).",
+        "UUID_name": "Configuration",
+        "UUID_purpose": "Proprietary GATT service exposing adapter/device configuration. Parent of ConfigurationBondState (b866d373), ConfigurationDeviceName (b866d376), ConfigurationDisplayName (b866d377).",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.danfoss.cro v1.1 (versionCode 274). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: ServiceUuid enum constant 'Configuration'.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -197538,14 +197577,18 @@
     {
         "UUID": "bfd0",
         "company": "Medtronic Diabetes.",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.companionmedical.inpen, declared as Java field `j`. Classification determined by file-level-default.",
+        "UUID_name": "InPen Service",
+        "UUID_purpose": "Primary/advertised BLE service of the InPen smart insulin pen; used as the BLE scan-filter service UUID (ScanFilter.setServiceUuid) to discover pens. The full proprietary form is C8A1BFD0-BC3F-493C-AF8D-AE9824F583C6, whose characteristics are C8A1BFD1..C8A1BFE3.",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.companionmedical.inpen v5.7.1.4 (versionCode 119), in Java field `j`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: 16-bit 0xBFD0 (0000bfd0-0000-1000-8000-00805f9b34fb) is not a SIG-assigned number — it is a vendor short UUID. Set as the scan-filter service in g.java:322; matched as service C8A1BFD0 in c.java (dev log 'Inpen service chars'). GATT Service label is correct.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -210660,6 +210703,15 @@
             {
                 "description": "The OfficeRnD JAGA app invokes the embedded Salto JustIN digital-key flow. The app uses this Salto JustIN service to send digital keys to locks.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of ac.jp.tuj.student v1.1.6 (versionCode 26), in Java field `SALTO_GATT_SERVICE`, declared in Java package `com.saltosystems.justinmobile.obscured` (third-party SDK). Classification source: cross-file usage:getService(SALTO_GATT_SERVICE). APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=ac.jp.tuj.student",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -218284,6 +218336,13 @@
                 "version_name": "2.20.1",
                 "package_path": "AndroZoo/apks/11/com.officernd.jaga_1183F1458D663501025244A852C970D61017312AEAAEF3B7E429E871327D2DC7.apk",
                 "description": "The app uses this Salto JustIN service to send digital keys to locks."
+            },
+            {
+                "package_id": "ac.jp.tuj.student",
+                "version_code": 26,
+                "version_name": "1.1.6",
+                "package_path": "AndroZoo/apks/8b/ac.jp.tuj.student_8BB21793EAE06C7F9698F6B94B562EDB647941C6A3673AED4D2E93740D64DDCA.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SALTO_GATT_SERVICE`."
             }
         ]
     },
@@ -223524,6 +223583,15 @@
             {
                 "description": "The OfficeRnD JAGA app invokes the embedded Salto JustIN digital-key flow. The app reads protocol information and receives lock indications through this Salto characteristic.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of ac.jp.tuj.student v1.1.6 (versionCode 26), in Java field `SALTO_CHARACTERISTIC_READ_ONLY`, declared in Java package `com.saltosystems.justinmobile.obscured` (third-party SDK). Classification source: cross-file usage:getCharacteristic(SALTO_CHARACTERISTIC_READ_ONLY). APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=ac.jp.tuj.student",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -231155,6 +231223,13 @@
                 "version_name": "3.9.26",
                 "package_path": "AndroZoo/apks/13/com.buildinglink.pur_1397DF6FA55A2C4C966B49BA2667E3C628FA7AFD2510FD753756E7AFA1C20361.apk",
                 "description": "Returns SALTO JustIN protocol/version information and receives version-dependent notifications or indications during mobile-key access. In this app the parent is b6e60001-e2e3-bc82-4c72-929d0d29ca17."
+            },
+            {
+                "package_id": "ac.jp.tuj.student",
+                "version_code": 26,
+                "version_name": "1.1.6",
+                "package_path": "AndroZoo/apks/8b/ac.jp.tuj.student_8BB21793EAE06C7F9698F6B94B562EDB647941C6A3673AED4D2E93740D64DDCA.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SALTO_CHARACTERISTIC_READ_ONLY`."
             }
         ],
         "parent_UUID": "b6e60001-e2e3-bc82-4c72-929d0d29ca17"
@@ -236400,6 +236475,15 @@
             {
                 "description": "The OfficeRnD JAGA app invokes the embedded Salto JustIN digital-key flow. The app writes digital-key and authentication data through this Salto characteristic.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of ac.jp.tuj.student v1.1.6 (versionCode 26), in Java field `SALTO_CHARACTERISTIC_WRITE_ONLY`, declared in Java package `com.saltosystems.justinmobile.obscured` (third-party SDK). Classification source: cross-file usage:getCharacteristic(SALTO_CHARACTERISTIC_WRITE_ONLY). APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=ac.jp.tuj.student",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -244031,6 +244115,13 @@
                 "version_name": "3.9.26",
                 "package_path": "AndroZoo/apks/13/com.buildinglink.pur_1397DF6FA55A2C4C966B49BA2667E3C628FA7AFD2510FD753756E7AFA1C20361.apk",
                 "description": "Carries SALTO JustIN digital-key protocol and authentication messages from the phone to the lock. In this app the parent is b6e60001-e2e3-bc82-4c72-929d0d29ca17."
+            },
+            {
+                "package_id": "ac.jp.tuj.student",
+                "version_code": 26,
+                "version_name": "1.1.6",
+                "package_path": "AndroZoo/apks/8b/ac.jp.tuj.student_8BB21793EAE06C7F9698F6B94B562EDB647941C6A3673AED4D2E93740D64DDCA.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SALTO_CHARACTERISTIC_WRITE_ONLY`."
             }
         ],
         "parent_UUID": "b6e60001-e2e3-bc82-4c72-929d0d29ca17"
@@ -247859,6 +247950,10 @@
                 "URL": "https://developer.sumup.com/terminal-payments/sdks/android/setup/",
                 "description": "SumUp documents its Android SDK for Bluetooth payment readers.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of academy.noteone v2.65048.0 (versionCode 65048000), in Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:WRITE_TO_PERIPHERAL_CHARACTERISTIC. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -249065,6 +249160,13 @@
                 "version_name": "2.68159.1",
                 "package_path": "AndroZoo/apks/01/com.quantazone.store_01C40B2C170BA590971BCF33167524A3FEF43F0DAD723197B69CAE1A00E4E9CE.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "academy.noteone",
+                "version_code": 65048000,
+                "version_name": "2.65048.0",
+                "package_path": "AndroZoo/apks/c2/academy.noteone_C24F67B8A6A3B1428078A702D8ABB2F3601B57AF084C0CF822A6CC93972F330D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`."
             }
         ]
     },
@@ -249778,6 +249880,10 @@
                 "URL": "https://developer.sumup.com/terminal-payments/sdks/android/setup/",
                 "description": "SumUp documents its Android SDK for Bluetooth payment readers.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of academy.noteone v2.65048.0 (versionCode 65048000), in Java field `GMX_WUBLE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: naming-convention. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -250948,6 +251054,13 @@
                 "version_code": 68159001,
                 "version_name": "2.68159.1",
                 "package_path": "AndroZoo/apks/01/com.quantazone.store_01C40B2C170BA590971BCF33167524A3FEF43F0DAD723197B69CAE1A00E4E9CE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_WUBLE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "academy.noteone",
+                "version_code": 65048000,
+                "version_name": "2.65048.0",
+                "package_path": "AndroZoo/apks/c2/academy.noteone_C24F67B8A6A3B1428078A702D8ABB2F3601B57AF084C0CF822A6CC93972F330D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_WUBLE_SERVICE_UUID`."
             }
         ]
@@ -257544,6 +257657,15 @@
             {
                 "description": "Found in decompiled DEX of com.briaccs.voip v6.14.3 (versionCode 1362), in Java field `AOSP_ACOUSTIC_ECHO_CANCELER`, declared in Java package `com.counterpath.sdk.android` (third-party SDK). Classification source: file-level-default.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of ac.cloud.com v1.1.35 (versionCode 1135), in Java field `AOSP_ACOUSTIC_ECHO_CANCELER`, declared in Java package `io.agora.base.internal.voiceengine` (third-party SDK). Classification source: file-level-default. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=ac.cloud.com",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -257664,6 +257786,13 @@
                 "version_code": 1362,
                 "version_name": "6.14.3",
                 "package_path": "BLUUID_APKS/0884/18a0807fe31d25e839c156143bc4f454737d217168c6d1f378c996feb1ca99a3/18a0807fe31d25e839c156143bc4f454737d217168c6d1f378c996feb1ca99a3.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AOSP_ACOUSTIC_ECHO_CANCELER`."
+            },
+            {
+                "package_id": "ac.cloud.com",
+                "version_code": 1135,
+                "version_name": "1.1.35",
+                "package_path": "AndroZoo/apks/c4/ac.cloud.com_C4F2F917E5C8DE4666F9DF01F3FFFAFA598A699A43CEBC5733E7BE2C7CCFA767.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AOSP_ACOUSTIC_ECHO_CANCELER`."
             }
         ]

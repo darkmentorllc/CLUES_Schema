@@ -1041,16 +1041,20 @@
         "parent_UUID": "12345678-90ab-cdef-fedc-ba0987654321"
     },
     {
-        "UUID": "1133df1c-583a-4d50-b2a1-fec3a2abfe93",
+        "UUID": "1133df1e-583a-4d50-b2a1-fec3a2abfe93",
         "company": "AQUAEL Sp. z o.o.",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.aquael.wifi.lifebooster. No Java field-name hint available (likely an obfuscated identifier).",
+        "UUID_name": "AQUAEL response / notify characteristic",
+        "UUID_purpose": "GATT characteristic inside service 1133DF1C used for NOTIFICATIONS device->app. Has standard CCCD 0x2902; app enables notifications and receives 'SetResponse' JSON status (WiFi connect result, protocol ack, EndParing/Action OK) via onCharacteristicChanged. The TX (device->app) channel.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.aquael.wifi.lifebooster v2.92 (versionCode 207). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BluetoothPairSingle.onServicesDiscovered (~line 210 readDescriptor of 0x2902 on this char), doOnDescriptorRead (~lines 64-68, ENABLE_NOTIFICATION_VALUE), onCharacteristicChanged (~line 82). Functional name inferred from code usage.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -1067,14 +1071,18 @@
     {
         "UUID": "1133df1d-583a-4d50-b2a1-fec3a2abfe93",
         "company": "AQUAEL Sp. z o.o.",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.aquael.wifi.lifebooster. No Java field-name hint available (likely an obfuscated identifier).",
+        "UUID_name": "AQUAEL command / write characteristic",
+        "UUID_purpose": "GATT characteristic inside service 1133DF1C used to WRITE JSON commands app->device, e.g. {\"Set\":{\"WiFi\":{\"SSID\":..,\"Password\":..}}}, then Set Protocol Udp and Set Action EndParing. Written with WRITE_TYPE_NO_RESPONSE (type 4) on API 33+. The RX (app->device) channel.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.aquael.wifi.lifebooster v2.92 (versionCode 207). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BluetoothPairSingle.sendGattCommand (~lines 72-77, writeCharacteristic). Functional name inferred from code usage, not a vendor-assigned label.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -1089,16 +1097,20 @@
         ]
     },
     {
-        "UUID": "1133df1e-583a-4d50-b2a1-fec3a2abfe93",
+        "UUID": "1133df1c-583a-4d50-b2a1-fec3a2abfe93",
         "company": "AQUAEL Sp. z o.o.",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.aquael.wifi.lifebooster. No Java field-name hint available (likely an obfuscated identifier).",
+        "UUID_name": "AQUAEL proprietary communication service",
+        "UUID_purpose": "Proprietary GATT SERVICE (not a characteristic) for command/response comms and Wi-Fi provisioning on AQUAEL BLE devices. Fetched via getService(1133DF1C...) and logged as the 'comm gatt service'; it contains write char 1133DF1D and notify char 1133DF1E.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.aquael.wifi.lifebooster v2.92 (versionCode 207). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Decompiled classes2.dex -> com/aquael/wifi/lifebooster/connect/pairing/BluetoothPairSingle.java, onServicesDiscovered (~line 199) and sendGattCommand (~line 72). This is the parent GATT Service, so the unit's 'GATT Characteristic' usage label is WRONG for this UUID.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -6328,11 +6340,11 @@
     },
     {
         "UUID": "1581ee61-0815-4b7c-b117-bed8758fee7c",
-        "company": "Block Inc.",
-        "UUID_name": "UUID_LCR_SERVICE",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.squareup.restaurants.beta, declared as Java field `UUID_LCR_SERVICE`. Classification determined by cross-file usage:getCharacteristic(UUID_LCR_SERVICE).",
+        "company": "Square",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.squareup.restaurants.beta, declared as Java field `UUID_LCR_SERVICE`. Classification determined by cross-file usage:getCharacteristic(UUID_LCR_SERVICE). Phase-4 SDK identification: Square Reader BLE GATT profile, declared in com.squareup.cardreader.ble.R12Gatt (R12 contactless+chip reader). Appears in unrelated apps because they bundle the Square Reader SDK..",
         "UUID_usage_array": [
-            "GATT Service"
+            "GATT Characteristic"
         ],
         "evidence_array": [
             {
@@ -6427,6 +6439,15 @@
             {
                 "description": "Exact target APK SHA-256 6bc9b62fe06cb18e83fadda6264f7dd324155b5efcfe6f069e567e6e01398824; decompiled source com.squareup.cardreader.ble.R12Gatt.java declares UUID_LCR_SERVICE and assigns 1581ee61-0815-4b7c-b117-bed8758fee7c. BleScanFilter.createScanFiltersForSquarePos applies the service UUID in a GATT ScanFilter.",
                 "submitter": "GPT-6.1 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of Spllc.SalesPadMobile v1.6.0 (versionCode 90085), in Java field `UUID_LCR_SERVICE`, declared in Java package `com.squareup.cardreader.ble` (third-party SDK). Classification source: cross-file usage:getCharacteristic(UUID_LCR_SERVICE). APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=Spllc.SalesPadMobile",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -6575,6 +6596,13 @@
                 "version_code": 1788445294,
                 "version_name": "97.0.0",
                 "package_path": "AndroZoo/apks/6b/com.acuityscheduling.app.android_6BC9B62FE06CB18E83FADDA6264F7DD324155B5EFCFE6F069E567E6E01398824.apk"
+            },
+            {
+                "package_id": "Spllc.SalesPadMobile",
+                "version_code": 90085,
+                "version_name": "1.6.0",
+                "package_path": "AndroZoo/apks/8a/Spllc.SalesPadMobile_8AB50629D90F4DA0BA45E69FB36C2B6FC937E4D8EB7071F730AF002DFDB6ADF4.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_LCR_SERVICE`."
             }
         ]
     },
@@ -13670,14 +13698,18 @@
     {
         "UUID": "1ad185c5-cb11-4fa3-888c-0fee8a79358c",
         "company": "Third-party SDK code (declared in Java package `l4` — distinct from host com.danfoss.lotto; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.danfoss.lotto but declared in third-party SDK package `l4`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "RX characteristic (notify)",
+        "UUID_purpose": "Notify/data pipe device->app on the DEVIreg thermostat; app enables notifications on it (BLEManagerFromSegue.s0). Logged 'Found RXCharacteristic'.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.danfoss.lotto v1.2.0 (versionCode 450), declared in Java package `l4` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Characteristic (unit correct). Forms a custom UART-style pipe with the TX char ceecc232. parent_UUID 0000003e-...-0026bb765291 is Apple HomeKit's Accessory Information service (0x3E) — an Apple-standard type, do not attribute to Danfoss; DEVIreg is HomeKit-compatible.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -14428,6 +14460,10 @@
                 "URL": "https://developer.sumup.com/terminal-payments/sdks/android/setup/",
                 "description": "SumUp documents its Android SDK for Bluetooth payment readers.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of academy.noteone v2.65048.0 (versionCode 65048000), in Java field `GMX_PIN_LITE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: usage:getService. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -15598,6 +15634,13 @@
                 "version_code": 68159001,
                 "version_name": "2.68159.1",
                 "package_path": "AndroZoo/apks/01/com.quantazone.store_01C40B2C170BA590971BCF33167524A3FEF43F0DAD723197B69CAE1A00E4E9CE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PIN_LITE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "academy.noteone",
+                "version_code": 65048000,
+                "version_name": "2.65048.0",
+                "package_path": "AndroZoo/apks/c2/academy.noteone_C24F67B8A6A3B1428078A702D8ABB2F3601B57AF084C0CF822A6CC93972F330D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PIN_LITE_SERVICE_UUID`."
             }
         ]
@@ -34087,6 +34130,24 @@
             {
                 "description": "The door-sensor scan filters advertisements for this service in AndroZoo/apks/11/com.sello.smartlock_11CBFD9F7787CDAADF612E469FC721D414B760902D7DD60CDEE615E0AB5D5E7D.apk; ASC traced the scanner and permission callback.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of actualiza.skl v2.0.4 (versionCode 56), in Java field `UUID_SERVICE_Door_Sensor`, declared in Java package `com.ttlock.bl.sdk.constant` (third-party SDK). Classification source: field-name:UUID_SERVICE_Door_Sensor. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "description": "Found in decompiled DEX of ad.or.app v4.0.3 (versionCode 400030005), in Java field `UUID_SERVICE_Door_Sensor`, declared in Java package `com.ttlock.bl.sdk.constant` (third-party SDK). Classification source: field-name:UUID_SERVICE_Door_Sensor. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=actualiza.skl",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=ad.or.app",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -34235,6 +34296,20 @@
                 "version_name": "1.3.0",
                 "package_path": "AndroZoo/apks/14/com.bozo.smart_142D37A61B11C972A2188F6868479454737CED0C811A070BD7C50EE35C6625A3.apk",
                 "description": "TTLock wireless door-sensor BLE connection/service profile."
+            },
+            {
+                "package_id": "actualiza.skl",
+                "version_code": 56,
+                "version_name": "2.0.4",
+                "package_path": "AndroZoo/apks/09/actualiza.skl_09CBC02C41D89B406252D80A95F9C9E760CAC2B2C45FF3FEF201BE61A29CC568.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE_Door_Sensor`."
+            },
+            {
+                "package_id": "ad.or.app",
+                "version_code": 400030005,
+                "version_name": "4.0.3",
+                "package_path": "AndroZoo/apks/e1/ad.or.app_E18C8CDA5F1D3F51E2DC23AC78AFD6F5B396AD2A4BF6D4EB6623B0F4BF463A95.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE_Door_Sensor`."
             }
         ]
     },
@@ -34365,6 +34440,24 @@
             {
                 "description": "ASC review of AndroZoo/apks/11/com.sello.smartlock_11CBFD9F7787CDAADF612E469FC721D414B760902D7DD60CDEE615E0AB5D5E7D.apk traced this profile through com.ttlock.bl.sdk.wirelesskeyfob.api.GattCallbackHelper.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of actualiza.skl v2.0.4 (versionCode 56), in Java field `UUID_SERVICE`, declared in Java package `com.ttlock.bl.sdk.remote.api` (third-party SDK). Classification source: usage:getService. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "description": "Found in decompiled DEX of ad.or.app v4.0.3 (versionCode 400030005), in Java field `UUID_SERVICE`, declared in Java package `com.ttlock.bl.sdk.remote.api` (third-party SDK). Classification source: usage:getService. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=actualiza.skl",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=ad.or.app",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -34569,6 +34662,20 @@
                 "version_name": "1.3.0",
                 "package_path": "AndroZoo/apks/14/com.bozo.smart_142D37A61B11C972A2188F6868479454737CED0C811A070BD7C50EE35C6625A3.apk",
                 "description": "TTLock wireless key-fob BLE communication service."
+            },
+            {
+                "package_id": "actualiza.skl",
+                "version_code": 56,
+                "version_name": "2.0.4",
+                "package_path": "AndroZoo/apks/09/actualiza.skl_09CBC02C41D89B406252D80A95F9C9E760CAC2B2C45FF3FEF201BE61A29CC568.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE`."
+            },
+            {
+                "package_id": "ad.or.app",
+                "version_code": 400030005,
+                "version_name": "4.0.3",
+                "package_path": "AndroZoo/apks/e1/ad.or.app_E18C8CDA5F1D3F51E2DC23AC78AFD6F5B396AD2A4BF6D4EB6623B0F4BF463A95.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE`."
             }
         ]
     },
@@ -34596,6 +34703,24 @@
             {
                 "description": "Target APK source: simple_jadx/sources/com/ttlock/bl/sdk/constant/BleConstant.java:7 declares UUID_SERVICE_ELECTRIC_METER; com/ttlock/bl/sdk/electricmeter/api/c.java:292 starts scanning with this constant, and com/ttlock/bl/sdk/base/BaseScanManager.java:119 recognizes it.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of actualiza.skl v2.0.4 (versionCode 56), in Java field `UUID_SERVICE_ELECTRIC_METER`, declared in Java package `com.ttlock.bl.sdk.constant` (third-party SDK). Classification source: field-name:UUID_SERVICE_ELECTRIC_METER. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "description": "Found in decompiled DEX of ad.or.app v4.0.3 (versionCode 400030005), in Java field `UUID_SERVICE_ELECTRIC_METER`, declared in Java package `com.ttlock.bl.sdk.constant` (third-party SDK). Classification source: field-name:UUID_SERVICE_ELECTRIC_METER. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=actualiza.skl",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=ad.or.app",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -34631,6 +34756,20 @@
                 "version_name": "3.0.251107",
                 "package_path": "AndroZoo/apks/14/com.sevenoc.smartlock_149359CCBAFCDD6D434BF6DF1DE636BC2F0897A6CDAEBC89DDA571D76380D0F8.apk",
                 "description": "The TTLock SDK uses this advertised UUID to discover compatible meters."
+            },
+            {
+                "package_id": "actualiza.skl",
+                "version_code": 56,
+                "version_name": "2.0.4",
+                "package_path": "AndroZoo/apks/09/actualiza.skl_09CBC02C41D89B406252D80A95F9C9E760CAC2B2C45FF3FEF201BE61A29CC568.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE_ELECTRIC_METER`."
+            },
+            {
+                "package_id": "ad.or.app",
+                "version_code": 400030005,
+                "version_name": "4.0.3",
+                "package_path": "AndroZoo/apks/e1/ad.or.app_E18C8CDA5F1D3F51E2DC23AC78AFD6F5B396AD2A4BF6D4EB6623B0F4BF463A95.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE_ELECTRIC_METER`."
             }
         ]
     },
@@ -34654,6 +34793,24 @@
             {
                 "description": "Target APK source: simple_jadx/sources/com/ttlock/bl/sdk/constant/BleConstant.java:9 declares UUID_SERVICE_WATER_METER; com/ttlock/bl/sdk/watermeter/api/c.java:291 starts scanning with this constant, and com/ttlock/bl/sdk/base/BaseScanManager.java:115 recognizes it.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of actualiza.skl v2.0.4 (versionCode 56), in Java field `UUID_SERVICE_WATER_METER`, declared in Java package `com.ttlock.bl.sdk.constant` (third-party SDK). Classification source: field-name:UUID_SERVICE_WATER_METER. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "description": "Found in decompiled DEX of ad.or.app v4.0.3 (versionCode 400030005), in Java field `UUID_SERVICE_WATER_METER`, declared in Java package `com.ttlock.bl.sdk.constant` (third-party SDK). Classification source: field-name:UUID_SERVICE_WATER_METER. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=actualiza.skl",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=ad.or.app",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -34683,6 +34840,20 @@
                 "version_name": "3.0.251107",
                 "package_path": "AndroZoo/apks/14/com.sevenoc.smartlock_149359CCBAFCDD6D434BF6DF1DE636BC2F0897A6CDAEBC89DDA571D76380D0F8.apk",
                 "description": "The TTLock SDK uses this advertised UUID to discover compatible meters."
+            },
+            {
+                "package_id": "actualiza.skl",
+                "version_code": 56,
+                "version_name": "2.0.4",
+                "package_path": "AndroZoo/apks/09/actualiza.skl_09CBC02C41D89B406252D80A95F9C9E760CAC2B2C45FF3FEF201BE61A29CC568.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE_WATER_METER`."
+            },
+            {
+                "package_id": "ad.or.app",
+                "version_code": 400030005,
+                "version_name": "4.0.3",
+                "package_path": "AndroZoo/apks/e1/ad.or.app_E18C8CDA5F1D3F51E2DC23AC78AFD6F5B396AD2A4BF6D4EB6623B0F4BF463A95.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE_WATER_METER`."
             }
         ]
     },
@@ -34711,6 +34882,24 @@
             {
                 "description": "Target APK source: simple_jadx/sources/com/ttlock/bl/sdk/mulfunkeypad/api/GattCallbackHelper.java:198 declares UUID_SERVICE=00001510...; the sibling scanner class c.java:17 uses the same UUID.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of actualiza.skl v2.0.4 (versionCode 56), in Java field `UUID_SERVICE`, declared in Java package `com.ttlock.bl.sdk.mulfunkeypad.api` (third-party SDK). Classification source: usage:getService. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "description": "Found in decompiled DEX of ad.or.app v4.0.3 (versionCode 400030005), in Java field `UUID_SERVICE`, declared in Java package `com.ttlock.bl.sdk.mulfunkeypad.api` (third-party SDK). Classification source: usage:getService. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=actualiza.skl",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=ad.or.app",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -34748,6 +34937,20 @@
                 "version_name": "3.0.251107",
                 "package_path": "AndroZoo/apks/14/com.sevenoc.smartlock_149359CCBAFCDD6D434BF6DF1DE636BC2F0897A6CDAEBC89DDA571D76380D0F8.apk",
                 "description": "The TTLock SDK uses this service for keypad communication."
+            },
+            {
+                "package_id": "actualiza.skl",
+                "version_code": 56,
+                "version_name": "2.0.4",
+                "package_path": "AndroZoo/apks/09/actualiza.skl_09CBC02C41D89B406252D80A95F9C9E760CAC2B2C45FF3FEF201BE61A29CC568.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE`."
+            },
+            {
+                "package_id": "ad.or.app",
+                "version_code": 400030005,
+                "version_name": "4.0.3",
+                "package_path": "AndroZoo/apks/e1/ad.or.app_E18C8CDA5F1D3F51E2DC23AC78AFD6F5B396AD2A4BF6D4EB6623B0F4BF463A95.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE`."
             }
         ]
     },
@@ -34776,6 +34979,24 @@
             {
                 "description": "Target APK source: simple_jadx/sources/com/ttlock/bl/sdk/constant/BleConstant.java:8 explicitly declares UUID_SERVICE_STANDALONE_DOOR_SENSOR. This constant has no other source reference in this APK, so its presence is declaration-only.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of actualiza.skl v2.0.4 (versionCode 56), in Java field `UUID_SERVICE_STANDALONE_DOOR_SENSOR`, declared in Java package `com.ttlock.bl.sdk.constant` (third-party SDK). Classification source: field-name:UUID_SERVICE_STANDALONE_DOOR_SENSOR. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "description": "Found in decompiled DEX of ad.or.app v4.0.3 (versionCode 400030005), in Java field `UUID_SERVICE_STANDALONE_DOOR_SENSOR`, declared in Java package `com.ttlock.bl.sdk.constant` (third-party SDK). Classification source: field-name:UUID_SERVICE_STANDALONE_DOOR_SENSOR. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=actualiza.skl",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=ad.or.app",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -34813,6 +35034,20 @@
                 "version_name": "3.0.251107",
                 "package_path": "AndroZoo/apks/14/com.sevenoc.smartlock_149359CCBAFCDD6D434BF6DF1DE636BC2F0897A6CDAEBC89DDA571D76380D0F8.apk",
                 "description": "The TTLock SDK uses this service for wireless door-sensor communication."
+            },
+            {
+                "package_id": "actualiza.skl",
+                "version_code": 56,
+                "version_name": "2.0.4",
+                "package_path": "AndroZoo/apks/09/actualiza.skl_09CBC02C41D89B406252D80A95F9C9E760CAC2B2C45FF3FEF201BE61A29CC568.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE_STANDALONE_DOOR_SENSOR`."
+            },
+            {
+                "package_id": "ad.or.app",
+                "version_code": 400030005,
+                "version_name": "4.0.3",
+                "package_path": "AndroZoo/apks/e1/ad.or.app_E18C8CDA5F1D3F51E2DC23AC78AFD6F5B396AD2A4BF6D4EB6623B0F4BF463A95.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE_STANDALONE_DOOR_SENSOR`."
             }
         ]
     },
@@ -35028,6 +35263,24 @@
             {
                 "description": "The Vulog profile uses 1911 for vehicle notifications.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of actualiza.skl v2.0.4 (versionCode 56), in Java field `UUID_SERVICE`, declared in Java package `com.ttlock.bl.sdk.gateway.api` (third-party SDK). Classification source: usage:getService. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "description": "Found in decompiled DEX of ad.or.app v4.0.3 (versionCode 400030005), in Java field `UUID_SERVICE`, declared in Java package `com.ttlock.bl.sdk.gateway.api` (third-party SDK). Classification source: usage:getService. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=actualiza.skl",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=ad.or.app",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -35330,6 +35583,20 @@
                 "version_code": 20404,
                 "package_path": "AndroZoo/apks/13/com.touchmatik.smart_13BE64230AA3C572098716A1A5A6B6CBFB2182FEAFB262D98D367989AFBA315B.apk",
                 "description": "TTLock GatewayClient GATT service used by the active gateway onboarding flow (scan, connect, initialize). The exact APK uses it as a GATT service; this does not identify the gateway hardware OEM."
+            },
+            {
+                "package_id": "actualiza.skl",
+                "version_code": 56,
+                "version_name": "2.0.4",
+                "package_path": "AndroZoo/apks/09/actualiza.skl_09CBC02C41D89B406252D80A95F9C9E760CAC2B2C45FF3FEF201BE61A29CC568.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE`."
+            },
+            {
+                "package_id": "ad.or.app",
+                "version_code": 400030005,
+                "version_name": "4.0.3",
+                "package_path": "AndroZoo/apks/e1/ad.or.app_E18C8CDA5F1D3F51E2DC23AC78AFD6F5B396AD2A4BF6D4EB6623B0F4BF463A95.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE`."
             }
         ]
     },
@@ -41639,6 +41906,10 @@
             {
                 "description": "Found in decompiled DEX of com.quantazone.store v2.68159.1 (versionCode 68159001), in Java field `SOLO_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: naming-convention.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "Found in decompiled DEX of academy.noteone v2.65048.0 (versionCode 65048000), in Java field `SOLO_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: naming-convention. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -42817,6 +43088,13 @@
                 "version_code": 59778001,
                 "package_path": "AndroZoo/apks/13/com.livfitish_13330B1EBFDC2736C90CC24CBEDD6BD70B803C3535786327A76C3313E26E86EC.apk",
                 "description": "Identifies the Bluetooth GATT service used by the SumUp Solo reader transport."
+            },
+            {
+                "package_id": "academy.noteone",
+                "version_code": 65048000,
+                "version_name": "2.65048.0",
+                "package_path": "AndroZoo/apks/c2/academy.noteone_C24F67B8A6A3B1428078A702D8ABB2F3601B57AF084C0CF822A6CC93972F330D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SOLO_SERVICE_UUID`."
             }
         ]
     },
@@ -43550,6 +43828,10 @@
                 "URL": "https://developer.sumup.com/terminal-payments/sdks/android/setup/",
                 "description": "SumUp documents its Android SDK for Bluetooth payment readers.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of academy.noteone v2.65048.0 (versionCode 65048000), in Java field `READ_FROM_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:READ_FROM_PERIPHERAL_CHARACTERISTIC. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -44756,6 +45038,13 @@
                 "version_name": "2.68159.1",
                 "package_path": "AndroZoo/apks/01/com.quantazone.store_01C40B2C170BA590971BCF33167524A3FEF43F0DAD723197B69CAE1A00E4E9CE.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `READ_FROM_PERIPHERAL_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "academy.noteone",
+                "version_code": 65048000,
+                "version_name": "2.65048.0",
+                "package_path": "AndroZoo/apks/c2/academy.noteone_C24F67B8A6A3B1428078A702D8ABB2F3601B57AF084C0CF822A6CC93972F330D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `READ_FROM_PERIPHERAL_CHARACTERISTIC`."
             }
         ]
     },
@@ -45461,6 +45750,10 @@
                 "URL": "https://developer.sumup.com/terminal-payments/sdks/android/setup/",
                 "description": "SumUp documents its Android SDK for Bluetooth payment readers.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of academy.noteone v2.65048.0 (versionCode 65048000), in Java field `GMX_PIN_LITE_V2_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: usage:getService. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -46624,6 +46917,13 @@
                 "version_code": 68159001,
                 "version_name": "2.68159.1",
                 "package_path": "AndroZoo/apks/01/com.quantazone.store_01C40B2C170BA590971BCF33167524A3FEF43F0DAD723197B69CAE1A00E4E9CE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PIN_LITE_V2_SERVICE_UUID`."
+            },
+            {
+                "package_id": "academy.noteone",
+                "version_code": 65048000,
+                "version_name": "2.65048.0",
+                "package_path": "AndroZoo/apks/c2/academy.noteone_C24F67B8A6A3B1428078A702D8ABB2F3601B57AF084C0CF822A6CC93972F330D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PIN_LITE_V2_SERVICE_UUID`."
             }
         ]
@@ -55229,14 +55529,18 @@
     {
         "UUID": "157482f3-368f-4259-bceb-f26030ff9d93",
         "company": "Third-party SDK code (declared in Java package `d1` — distinct from host com.elac.z3control; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.elac.z3control but declared in third-party SDK package `d1`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "ELAC Z3 RUTP notify characteristic",
+        "UUID_purpose": "Notify characteristic (speaker -> app) within the 691cca40 service. Delivers RUTP response/data packets (acks, status, Wi-Fi scan results). Set up via RxBleConnection.setupNotification at d1/n.java:222.",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.elac.z3control v1.0.2 (versionCode 12), declared in Java package `d1` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: This is a CHARACTERISTIC, not a GATT Service — the input's 'GATT Service' label is wrong. Verified via the obfuscated RxBleConnection interface s4/h0.java where d(UUID)=setupNotification.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -62069,14 +62373,18 @@
     {
         "UUID": "11ffe2a0-718c-11e4-9520-0002a5d5c51b",
         "company": "Third-party SDK code (declared in Java package `z0` — distinct from host com.danfoss.sonoapp; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.danfoss.sonoapp but declared in third-party SDK package `z0` as Java field `f10506e`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: cross-file usage:getCharacteristic(f10506e).",
+        "UUID_name": "Wake-up signal (write/notify)",
+        "UUID_purpose": "Write/notify/read characteristic implementing the dongle wake-up handshake: app writes {1} to wake, and notifications report wake state (first byte==1 = awake, else 'Wake up signal has ended').",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.danfoss.sonoapp v1.22.1 (versionCode 3099), in Java field `f10506e`, declared in Java package `z0` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f10506e).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: z0.b.f10505e. IMPORTANT: this belongs to service E58B5900-74A8-11E4-BAB3-0002A5D5C51B (z0.c.f10507b), NOT 89A46800 — see getService(z0.c.f10507b).getCharacteristic(z0.b.f10505e) at y0/t.java:336-338. The input unit's parent_UUID (89A46800) is wrong.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -63301,6 +63609,10 @@
                 "URL": "None",
                 "submitter": "GPT-6.1 Terra",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name; source: shard 01 source review): (Hangzhou) — BLE configuration SDK (com.thingclips.sdk.bluetooth Android SDK)"
+            },
+            {
+                "description": "Found in decompiled DEX of abis.smart.electronics v1.0.1 (versionCode 2), in Java field `qpppdqb`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -65032,6 +65344,13 @@
                 "version_code": 5,
                 "package_path": "AndroZoo/apks/15/com.daki.smart_15DFFCFDD229A3E4D73891C0BCA962FC50BDC56E6FC5E1426AF9AF2C8805032A.apk",
                 "description": "The Tuya SDK uses this service for Bluetooth device data exchange."
+            },
+            {
+                "package_id": "abis.smart.electronics",
+                "version_code": 2,
+                "version_name": "1.0.1",
+                "package_path": "AndroZoo/apks/b3/abis.smart.electronics_B39C2A2A2DE52185C023EEFDBC6EF4D067A7501F8AF68F4229DFADADDC82BC53.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `qpppdqb`."
             }
         ]
     },
@@ -66039,6 +66358,10 @@
                 "URL": "None",
                 "submitter": "GPT-6.1 Terra",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name; source: shard 01 source review): (Hangzhou) — BLE configuration SDK (com.thingclips.sdk.bluetooth Android SDK)"
+            },
+            {
+                "description": "Found in decompiled DEX of abis.smart.electronics v1.0.1 (versionCode 2), in Java field `pppbppp`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -67763,6 +68086,13 @@
                 "version_code": 5,
                 "package_path": "AndroZoo/apks/15/com.daki.smart_15DFFCFDD229A3E4D73891C0BCA962FC50BDC56E6FC5E1426AF9AF2C8805032A.apk",
                 "description": "The Tuya SDK uses this service for Bluetooth firmware updates."
+            },
+            {
+                "package_id": "abis.smart.electronics",
+                "version_code": 2,
+                "version_name": "1.0.1",
+                "package_path": "AndroZoo/apks/b3/abis.smart.electronics_B39C2A2A2DE52185C023EEFDBC6EF4D067A7501F8AF68F4229DFADADDC82BC53.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `pppbppp`."
             }
         ]
     },
@@ -68979,6 +69309,28 @@
             {
                 "description": "ASC review of AndroZoo/apks/11/com.sello.smartlock_11CBFD9F7787CDAADF612E469FC721D414B760902D7DD60CDEE615E0AB5D5E7D.apk traced this profile through com.ttlock.bl.sdk.service.BluetoothLeService.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of actualiza.skl v2.0.4 (versionCode 56), in Java field `UUID_SERVICE`, declared in Java package `com.ttlock.bl.sdk.electricmeter.api` (third-party SDK). Classification source: usage:getService. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "description": "Found in decompiled DEX of ad.or.app v4.0.3 (versionCode 400030005), in Java field `UUID_SERVICE`, declared in Java package `com.ttlock.bl.sdk.electricmeter.api` (third-party SDK). Classification source: usage:getService. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "description": "Found in decompiled DEX of abis.smart.electronics v1.0.1 (versionCode 2), in Java field `bpbbqdb`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=actualiza.skl",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=ad.or.app",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -71058,6 +71410,27 @@
                 "version_code": 20404,
                 "package_path": "AndroZoo/apks/13/com.touchmatik.smart_13BE64230AA3C572098716A1A5A6B6CBFB2182FEAFB262D98D367989AFBA315B.apk",
                 "description": "TTLock standard lock service used by the active lock-onboarding flow. The SDK also uses 1910 as a scan filter; exact APK code resolves 1910 as the default-profile GATT service for FFF2 write and FFF4 notification."
+            },
+            {
+                "package_id": "actualiza.skl",
+                "version_code": 56,
+                "version_name": "2.0.4",
+                "package_path": "AndroZoo/apks/09/actualiza.skl_09CBC02C41D89B406252D80A95F9C9E760CAC2B2C45FF3FEF201BE61A29CC568.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE`."
+            },
+            {
+                "package_id": "ad.or.app",
+                "version_code": 400030005,
+                "version_name": "4.0.3",
+                "package_path": "AndroZoo/apks/e1/ad.or.app_E18C8CDA5F1D3F51E2DC23AC78AFD6F5B396AD2A4BF6D4EB6623B0F4BF463A95.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE`."
+            },
+            {
+                "package_id": "abis.smart.electronics",
+                "version_code": 2,
+                "version_name": "1.0.1",
+                "package_path": "AndroZoo/apks/b3/abis.smart.electronics_B39C2A2A2DE52185C023EEFDBC6EF4D067A7501F8AF68F4229DFADADDC82BC53.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `bpbbqdb`."
             }
         ]
     },

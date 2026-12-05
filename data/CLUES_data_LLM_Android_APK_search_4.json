@@ -12317,8 +12317,8 @@
     {
         "UUID": "4d7c694a-8068-4f46-9469-b623559a3e98",
         "company": "Bryte",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.bryte.mobile.consumer, declared as Java field `v`. Classification determined by file-level-default.",
+        "UUID_name": "Bryte Smart Bed Request (Write) Characteristic",
+        "UUID_purpose": "Write characteristic (app->bed) used to submit serialized transactional BLE requests/commands to the bed (long-write, 20-byte batches).",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -12331,6 +12331,10 @@
                 "URL": "None",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (US; AI smart mattress for sleep tracking; BLE for sensor pairing with iOS/Android)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: This is a CHARACTERISTIC under service 0x681E, NOT a service (input mislabels it). It is v(); TransactionalRequestDispatcher.submitRequest() does getCharacteristic(0x681E, this) then createNewLongWriteBuilder().setCharacteristic(...).setMaxBatchSize(20).setBytes(...).build().",
+                "submitter": "Claude (Opus 4.7)"
             }
         ],
         "android_info_array": [
@@ -25283,15 +25287,19 @@
     },
     {
         "UUID": "4583fc3c-9f4d-6a5f-2a43-a45b9532aa0b",
-        "company": "Third-party SDK code (declared in Java package `services.cabcard.connectors` — distinct from host com.autocab.driverapp; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.autocab.driverapp but declared in third-party SDK package `services.cabcard.connectors` as Java field `UUID_SERVICES`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "company": "SumUp",
+        "UUID_name": "Card reader BLE GATT service UUID",
+        "UUID_purpose": "Candidate primary GATT service UUID for one card-reader model. services.cabcard.connectors.BluetoothLeConnector iterates UUID_SERVICES[] calling BluetoothGatt.getService(uuid) to locate the reader, then exchanges payment/APDU data over that service's TX (write b378db85), RX (read/notify 1f6b14c9), connect (f953144b) and power-state (22ffc547) characteristics.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.autocab.driverapp v2.24.13C (versionCode 9713), in Java field `UUID_SERVICES`, declared in Java package `services.cabcard.connectors` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: This is a GATT SERVICE, not a characteristic: it appears only in BluetoothLeConnector.UUID_SERVICES[] (BluetoothLeConnector.java:50) and is passed to getService() (line 317-319). SumUp attribution is INFERRED (medium): the base 4583fc3c-9f4d-6a5f-2a43-a45b9532aa?? is not individually named in the bundled SumUp SDK, but it is used with the exact SumUp characteristic set and shares the '…fc3c…' base signature of the SumUp Air service family. Task's parent 11a7a236-…bf9 is actually SumUp's GMX_PIN_LITE_SERVICE_UUID (a sibling service), not a parent.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -25308,15 +25316,19 @@
     },
     {
         "UUID": "4583fc3c-9f4d-6a5f-2a43-a45b9532aab1",
-        "company": "Third-party SDK code (declared in Java package `services.cabcard.connectors` — distinct from host com.autocab.driverapp; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.autocab.driverapp but declared in third-party SDK package `services.cabcard.connectors` as Java field `UUID_SERVICES`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "company": "SumUp",
+        "UUID_name": "Card reader BLE GATT service UUID",
+        "UUID_purpose": "Candidate primary GATT service UUID for a card-reader model variant (sibling of …aa0b in the 4583fc3c-9f4d-6a5f-2a43-a45b9532aa?? base). Selected via getService() before reading/writing the reader over the inner TX/RX characteristics.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.autocab.driverapp v2.24.13C (versionCode 9713), in Java field `UUID_SERVICES`, declared in Java package `services.cabcard.connectors` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: GATT SERVICE, not a characteristic (BluetoothLeConnector.UUID_SERVICES[]). Same medium-confidence SumUp inference as 4583fc3c-…aa0b; the …aa0b/…aab1 pair are two model/hardware-revision variants sharing one base. Not individually named in the bundled SumUp SDK.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -55981,6 +55993,10 @@
                 "URL": "https://developer.sumup.com/terminal-payments/sdks/android/setup/",
                 "description": "SumUp documents its Android SDK for Bluetooth payment readers.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of academy.noteone v2.65048.0 (versionCode 65048000), in Java field `PINCSR_WAKE_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: usage:getCharacteristic. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -57151,6 +57167,13 @@
                 "version_code": 68159001,
                 "version_name": "2.68159.1",
                 "package_path": "AndroZoo/apks/01/com.quantazone.store_01C40B2C170BA590971BCF33167524A3FEF43F0DAD723197B69CAE1A00E4E9CE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PINCSR_WAKE_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "academy.noteone",
+                "version_code": 65048000,
+                "version_name": "2.65048.0",
+                "package_path": "AndroZoo/apks/c2/academy.noteone_C24F67B8A6A3B1428078A702D8ABB2F3601B57AF084C0CF822A6CC93972F330D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PINCSR_WAKE_CHARACTERISTIC`."
             }
         ]
@@ -58997,6 +59020,36 @@
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `XIRGO_UDR_ACK_UUID`."
             }
         ]
+    },
+    {
+        "UUID": "4e2b9582-b6d0-454a-866c-dee2c9650e59",
+        "company": "Third-party SDK code (declared in Java package `com.csd.genie_again.services` — distinct from host admin.com.genie_dating_app; Phase-4 identification needed)",
+        "UUID_name": "CHARAC_REQUEST",
+        "UUID_purpose": "GATT Characteristic observed in Android app admin.com.genie_dating_app but declared in third-party SDK package `com.csd.genie_again.services` as Java field `CHARAC_REQUEST`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:CHARAC_REQUEST.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of admin.com.genie_dating_app v10.7 (versionCode 207), in Java field `CHARAC_REQUEST`, declared in Java package `com.csd.genie_again.services` (third-party SDK). Classification source: field-name:CHARAC_REQUEST. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=admin.com.genie_dating_app",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "admin.com.genie_dating_app",
+                "version_code": 207,
+                "version_name": "10.7",
+                "package_path": "AndroZoo/apks/a6/admin.com.genie_dating_app_A63131DABAE6570D83987E5A0FE684017F9D89A49CB3430C1CCE14032CECE28C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CHARAC_REQUEST`."
+            }
+        ],
+        "parent_UUID": "00000000-0000-0000-0000-00000000001d"
     },
     {
         "UUID": "45a9557d-2928-409a-bc68-934e58c5b94a",
@@ -69032,6 +69085,31 @@
         ]
     },
     {
+        "UUID": "4a8ff3f1-c933-11e3-9c1a-0800200c9a66",
+        "company": "Unknown",
+        "UUID_name": "outputFromConsole",
+        "UUID_purpose": "GATT Characteristic identified in Android app code.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Source review identified a gatt characteristic in com.lifefitness.connect.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.lifefitness.connect",
+                "version_code": 1224,
+                "version_name": "1.16.0",
+                "package_path": "AndroZoo/apks/42/com.lifefitness.connect_4280EB8EBAFA1EC66F9F0C4018741348F024209871A0228442F64B195F2008C4.apk",
+                "description": "Source review identified a gatt characteristic in com.lifefitness.connect."
+            }
+        ],
+        "parent_UUID": "fb694b90-f49e-4597-8306-171bba78f846"
+    },
+    {
         "UUID": "4d4f4445-5343-4f2d-574f-524a45523044",
         "company": "Unknown",
         "UUID_name": "UNLOCK_PSLOCK",
@@ -69387,31 +69465,6 @@
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
             }
         ]
-    },
-    {
-        "UUID": "4a8ff3f1-c933-11e3-9c1a-0800200c9a66",
-        "company": "Unknown",
-        "UUID_name": "outputFromConsole",
-        "UUID_purpose": "GATT Characteristic identified in Android app code.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Source review identified a gatt characteristic in com.lifefitness.connect.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.lifefitness.connect",
-                "version_code": 1224,
-                "version_name": "1.16.0",
-                "package_path": "AndroZoo/apks/42/com.lifefitness.connect_4280EB8EBAFA1EC66F9F0C4018741348F024209871A0228442F64B195F2008C4.apk",
-                "description": "Source review identified a gatt characteristic in com.lifefitness.connect."
-            }
-        ],
-        "parent_UUID": "fb694b90-f49e-4597-8306-171bba78f846"
     },
     {
         "UUID": "42240002-7f35-44f4-8879-1971ae94cc6f",

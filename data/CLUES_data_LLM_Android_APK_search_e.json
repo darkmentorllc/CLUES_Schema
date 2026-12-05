@@ -97,14 +97,18 @@
     {
         "UUID": "e5cb1b5b-d7ef-4e36-8d74-74810075a5e2",
         "company": "ADT LLC ®",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.adt.adtplus.prod, declared as Java field `V5_BASE_PROFILE_CHAR`. Classification determined by naming-convention.",
+        "UUID_name": "V5_BASE_PROFILE_CHAR",
+        "UUID_purpose": "GATT Characteristic (NOT a Service) in the BLE setup/activation profile of the ADT Base alarm panel (model string BASE_V5_MODEL_NUMBER = \"S501R0-01\", internal codename \"Lotus\"), spoken by the ADT+ app during self-setup onboarding. It is declared in the same first-party enum as the two setup services and the other setup characteristics: V5_LOTUS_PREACTIVATION_SERVICE 440e628f-13f2-4f82-a97c-3ab0724dbe21, V5_LOTUS_ACTIVATION_SERVICE d6991a7c-0ffe-4a46-a324-1bb5f1c48711, V5_BASE_AUTHENTICATION_CHAR e5fcc151-…, V5_BASE_CREDENTIAL_CHAR a2e89f21-…, V5_WIFI_NETWORK_CHAR 3dea7ebf-…, V5_WIFI_CREDENTIAL_CHAR 70a3a89b-…, V5_PLATEFORM_CREDENTIAL c72bfdbb-…, V5_CELLULAR_CONFIGURATION eeefacbe-…, V5_ACTIVATION_STATUS_CHAR 501ef3e1-…. Its exact payload is NOT determinable from this APK: unlike its siblings it is never fetched via BluetoothGattService.getCharacteristic() and is never read or written — it is reached only by BluetoothIOHelperV5.getCharacteristicName(), which walks GATTCharacteristic.values() to turn an observed characteristic UUID into a log label. So the app recognises it but does not exercise it in this version; 'Base profile' data (device/profile info of the Base) is the name's implication, not a verified behaviour.",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.adt.adtplus.prod v2.2.1.1507 (versionCode 1507), in Java field `V5_BASE_PROFILE_CHAR`. Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Pre-fetched evidence was empty (0 java files), so I decompiled the APK locally with jadx. The literal string lives only in classes2.dex, in Kotlin enum com.adt.adtplus.bluetooth.GATTCharacteristic — ADT's own first-party package, no third-party SDK namespace involved, and its consumer com.adt.adtplus.bluetooth.helper.BluetoothIOHelperV5 extends android.bluetooth.BluetoothGattCallback (real GATT use, not a random-UUID catalog). Service/characteristic split is proven by usage: only the two *_SERVICE members are compared against BluetoothGattService.getUuid() in onServicesDiscovered(); every *_CHAR member, including this one, is treated as a characteristic. Zero public web hits for this UUID (searched verbatim), so attribution rests entirely on the in-APK code path.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -5893,9 +5897,9 @@
     },
     {
         "UUID": "e0c56d1c-be88-4ada-ae89-42feb563f4e9",
-        "company": "Block Inc.",
+        "company": "Square",
         "UUID_name": "UUID_CHARACTERISTIC_CONNECTION_CONTROL",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.squareup.restaurants.beta, declared as Java field `UUID_CHARACTERISTIC_CONNECTION_CONTROL`. Classification determined by naming-convention.",
+        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.squareup.restaurants.beta, declared as Java field `UUID_CHARACTERISTIC_CONNECTION_CONTROL`. Classification determined by naming-convention. Phase-4 SDK identification: Square Reader BLE GATT profile, declared in com.squareup.cardreader.ble.R12Gatt (R12 contactless+chip reader). Appears in unrelated apps because they bundle the Square Reader SDK..",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -5988,6 +5992,15 @@
             {
                 "description": "Exact target APK SHA-256 6bc9b62fe06cb18e83fadda6264f7dd324155b5efcfe6f069e567e6e01398824; decompiled source com.squareup.cardreader.ble.R12Gatt.java declares UUID_CHARACTERISTIC_CONNECTION_CONTROL and assigns e0c56d1c-be88-4ada-ae89-42feb563f4e9. R12Gatt.LCR_CHARACTERISTICS includes this value.",
                 "submitter": "GPT-6.1 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of Spllc.SalesPadMobile v1.6.0 (versionCode 90085), in Java field `UUID_CHARACTERISTIC_CONNECTION_CONTROL`, declared in Java package `com.squareup.cardreader.ble` (third-party SDK). Classification source: naming-convention. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=Spllc.SalesPadMobile",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -6136,6 +6149,13 @@
                 "version_code": 1788445294,
                 "version_name": "97.0.0",
                 "package_path": "AndroZoo/apks/6b/com.acuityscheduling.app.android_6BC9B62FE06CB18E83FADDA6264F7DD324155B5EFCFE6F069E567E6E01398824.apk"
+            },
+            {
+                "package_id": "Spllc.SalesPadMobile",
+                "version_code": 90085,
+                "version_name": "1.6.0",
+                "package_path": "AndroZoo/apks/8a/Spllc.SalesPadMobile_8AB50629D90F4DA0BA45E69FB36C2B6FC937E4D8EB7071F730AF002DFDB6ADF4.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_CHARACTERISTIC_CONNECTION_CONTROL`."
             }
         ],
         "parent_UUID": "4362f634-04e8-4f03-b07f-434f0d7551e0"
@@ -6249,9 +6269,9 @@
     },
     {
         "UUID": "eee76878-4864-47ab-b5d7-3d6791a5725b",
-        "company": "Block Inc.",
+        "company": "Square",
         "UUID_name": "UUID_CHARACTERISTIC_BOND_STATUS",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.squareup.restaurants.beta, declared as Java field `UUID_CHARACTERISTIC_BOND_STATUS`. Classification determined by naming-convention.",
+        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.squareup.restaurants.beta, declared as Java field `UUID_CHARACTERISTIC_BOND_STATUS`. Classification determined by naming-convention. Phase-4 SDK identification: Square Reader BLE GATT profile, declared in com.squareup.cardreader.ble.R12Gatt (R12 contactless+chip reader). Appears in unrelated apps because they bundle the Square Reader SDK..",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -6344,6 +6364,15 @@
             {
                 "description": "Exact target APK SHA-256 6bc9b62fe06cb18e83fadda6264f7dd324155b5efcfe6f069e567e6e01398824; decompiled source com.squareup.cardreader.ble.R12Gatt.java declares UUID_CHARACTERISTIC_BOND_STATUS and assigns eee76878-4864-47ab-b5d7-3d6791a5725b. R12Gatt.LCR_CHARACTERISTICS includes this value.",
                 "submitter": "GPT-6.1 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of Spllc.SalesPadMobile v1.6.0 (versionCode 90085), in Java field `UUID_CHARACTERISTIC_BOND_STATUS`, declared in Java package `com.squareup.cardreader.ble` (third-party SDK). Classification source: naming-convention. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=Spllc.SalesPadMobile",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -6492,6 +6521,13 @@
                 "version_code": 1788445294,
                 "version_name": "97.0.0",
                 "package_path": "AndroZoo/apks/6b/com.acuityscheduling.app.android_6BC9B62FE06CB18E83FADDA6264F7DD324155B5EFCFE6F069E567E6E01398824.apk"
+            },
+            {
+                "package_id": "Spllc.SalesPadMobile",
+                "version_code": 90085,
+                "version_name": "1.6.0",
+                "package_path": "AndroZoo/apks/8a/Spllc.SalesPadMobile_8AB50629D90F4DA0BA45E69FB36C2B6FC937E4D8EB7071F730AF002DFDB6ADF4.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_CHARACTERISTIC_BOND_STATUS`."
             }
         ],
         "parent_UUID": "4362f634-04e8-4f03-b07f-434f0d7551e0"
@@ -6601,6 +6637,15 @@
             {
                 "description": "The Square reader SDK reads this version from its LCR service: AndroZoo/apks_jadx/19/com.squareup.beta_19623B7BFE2F1F91D83FBE44390F9C099FA1263612C29988A9619413948DE742.apk.jadx.tar.xz!/sources/com/squareup/cardreader/ble/R12Gatt.java:26-60, RealBleConnectionStateMachineKt.java:14-17 and RealConnectionNegotiator$negotiateConnection$serviceVersion$1.java:49-52.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled DEX of Spllc.SalesPadMobile v1.6.0 (versionCode 90085), in Java field `UUID_CHARACTERISTIC_SERVICE_VERSION`, declared in Java package `com.squareup.cardreader.ble` (third-party SDK). Classification source: naming-convention. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=Spllc.SalesPadMobile",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -6763,6 +6808,13 @@
                 "version_name": "7.25",
                 "package_path": "AndroZoo/apks/19/com.squareup.beta_19623B7BFE2F1F91D83FBE44390F9C099FA1263612C29988A9619413948DE742.apk",
                 "description": "Uses the Square card-reader service version."
+            },
+            {
+                "package_id": "Spllc.SalesPadMobile",
+                "version_code": 90085,
+                "version_name": "1.6.0",
+                "package_path": "AndroZoo/apks/8a/Spllc.SalesPadMobile_8AB50629D90F4DA0BA45E69FB36C2B6FC937E4D8EB7071F730AF002DFDB6ADF4.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_CHARACTERISTIC_SERVICE_VERSION`."
             }
         ],
         "parent_UUID": "1581ee61-0815-4b7c-b117-bed8758fee7c"
@@ -13282,14 +13334,18 @@
     {
         "UUID": "e2d0b707-b0a1-4ecc-b298-fd168a326495",
         "company": "Danfoss A/S",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.danfoss.cro. No Java field-name hint available (likely an obfuscated identifier).",
+        "UUID_name": "FilesRead",
+        "UUID_purpose": "Reads file content from the controller. Child of the File service (e2d0b706).",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.danfoss.cro v1.1 (versionCode 274). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: CharacteristicUuid enum constant 'FilesRead'; grouped to e2d0b706 by shared base -b0a1-4ecc-b298-fd168a326495.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -13307,14 +13363,18 @@
     {
         "UUID": "e2d0b706-b0a1-4ecc-b298-fd168a326495",
         "company": "Danfoss A/S",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.danfoss.cro. No Java field-name hint available (likely an obfuscated identifier).",
+        "UUID_name": "File",
+        "UUID_purpose": "Proprietary GATT service for reading files (e.g. event/alarm logs) from the controller. Parent of FilesRead (e2d0b707).",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.danfoss.cro v1.1 (versionCode 274). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: ServiceUuid enum constant 'File'; consumed by com.danfoss.cro.communication.ble.services.FileService.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -13497,14 +13557,18 @@
     {
         "UUID": "e792361a-2c8a-4373-b365-e22c18dc1144",
         "company": "DiniTech",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.dinitech.nrgkickg2. No Java field-name hint available (likely an obfuscated identifier).",
+        "UUID_name": "NRGkick service",
+        "UUID_purpose": "Primary custom GATT service of the NRGkick mobile EV charger; app locates it and stores it as 'customService' before reading its characteristics.",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.dinitech.nrgkickg2 v1.7.4.1 (versionCode 2024021913). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: DeviceGattProfile enum constant `service` (compiled from BleCommService.kt). Confirmed as a Service: matched against BluetoothGattService.getUuid() then passed to setCustomService() in BleCommService.readCharacteristics(). Unit's 'GATT Service' label is correct for this one.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -13521,14 +13585,18 @@
     {
         "UUID": "ecbb79c5-6972-47ce-abbe-787a003c4f5d",
         "company": "DiniTech",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.dinitech.nrgkickg2. No Java field-name hint available (likely an obfuscated identifier).",
+        "UUID_name": "NRGkick write characteristic",
+        "UUID_purpose": "Write characteristic used to send commands from the app to the charger (phone→charger).",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.dinitech.nrgkickg2 v1.7.4.1 (versionCode 2024021913). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: DeviceGattProfile enum constant `write`. Matched against BluetoothGattCharacteristic.getUuid() then setCharaWrite(). This is a CHARACTERISTIC inside service e792361a, NOT a service — unit's 'GATT Service' label is WRONG.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -352904,6 +352972,10 @@
                 "URL": "https://developer.sumup.com/terminal-payments/sdks/android/setup/",
                 "description": "SumUp documents its Android SDK for Bluetooth payment readers.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of academy.noteone v2.65048.0 (versionCode 65048000), in Java field `GMX_PINCSR_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: usage:getService. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -354074,6 +354146,13 @@
                 "version_code": 68159001,
                 "version_name": "2.68159.1",
                 "package_path": "AndroZoo/apks/01/com.quantazone.store_01C40B2C170BA590971BCF33167524A3FEF43F0DAD723197B69CAE1A00E4E9CE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PINCSR_SERVICE_UUID`."
+            },
+            {
+                "package_id": "academy.noteone",
+                "version_code": 65048000,
+                "version_name": "2.65048.0",
+                "package_path": "AndroZoo/apks/c2/academy.noteone_C24F67B8A6A3B1428078A702D8ABB2F3601B57AF084C0CF822A6CC93972F330D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PINCSR_SERVICE_UUID`."
             }
         ]
@@ -354784,6 +354863,10 @@
                 "URL": "https://developer.sumup.com/terminal-payments/sdks/android/setup/",
                 "description": "SumUp documents its Android SDK for Bluetooth payment readers.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of academy.noteone v2.65048.0 (versionCode 65048000), in Java field `GMX_PINCSR_WAKE_FIX_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: usage:getService. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -355954,6 +356037,13 @@
                 "version_code": 68159001,
                 "version_name": "2.68159.1",
                 "package_path": "AndroZoo/apks/01/com.quantazone.store_01C40B2C170BA590971BCF33167524A3FEF43F0DAD723197B69CAE1A00E4E9CE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PINCSR_WAKE_FIX_SERVICE_UUID`."
+            },
+            {
+                "package_id": "academy.noteone",
+                "version_code": 65048000,
+                "version_name": "2.65048.0",
+                "package_path": "AndroZoo/apks/c2/academy.noteone_C24F67B8A6A3B1428078A702D8ABB2F3601B57AF084C0CF822A6CC93972F330D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PINCSR_WAKE_FIX_SERVICE_UUID`."
             }
         ]
@@ -358479,14 +358569,18 @@
     {
         "UUID": "e5debb4b-4dac-4609-a533-b628e5797e91",
         "company": "Third-party SDK code (declared in Java package `com.cp.ui.activity.homecharger.install` — distinct from host com.coulombtech; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.coulombtech but declared in third-party SDK package `com.cp.ui.activity.homecharger.install`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "WiFi Scan / AP List",
+        "UUID_purpose": "Trigger and stream WiFi scan results; each entry decoded as RSSI (byte), security type (byte), SSID (string). Terminator byte 0xFD ends the list.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.coulombtech v6.2.0-1523-15085 (versionCode 1523), declared in Java package `com.cp.ui.activity.homecharger.install` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Read at :508-543 (also chunked at case 6/7); write helper K0() writes {-1} to start scan; characteristic of service dfaf46e7.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -358504,14 +358598,18 @@
     {
         "UUID": "e79c86d4-8106-4908-b602-5b61266b2116",
         "company": "Third-party SDK code (declared in Java package `com.cp.ui.activity.homecharger.install` — distinct from host com.coulombtech; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.coulombtech but declared in third-party SDK package `com.cp.ui.activity.homecharger.install`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "User ID (NOS registration)",
+        "UUID_purpose": "Write 4-byte int user ID for registering the charger with ChargePoint NOS (Network Operating System) cloud. Emits EVENT_SET_USERID.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.coulombtech v6.2.0-1523-15085 (versionCode 1523), declared in Java package `com.cp.ui.activity.homecharger.install` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Write helper J0() putInt((int)this.y); onCharacteristicWrite :623-627 advances to REGISTERING_WITH_NOS_LAT; characteristic of service 274bc3a3.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -358529,14 +358627,18 @@
     {
         "UUID": "eb61f605-ded9-4975-9235-0a5ff4941f32",
         "company": "Third-party SDK code (declared in Java package `com.cp.ui.activity.homecharger.install` — distinct from host com.coulombtech; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.coulombtech but declared in third-party SDK package `com.cp.ui.activity.homecharger.install`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "WiFi SSID",
+        "UUID_purpose": "Write selected WiFi network SSID (UTF-8 string).",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.coulombtech v6.2.0-1523-15085 (versionCode 1523), declared in Java package `com.cp.ui.activity.homecharger.install` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Write helper O0() writes this.v (SSID) as UTF-8; onCharacteristicWrite :594-597 advances to JOINING_NETWORK_SECURITY_TYPE; characteristic of service dfaf46e7.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -361907,14 +362009,18 @@
     {
         "UUID": "ee9b6df6-7df6-11eb-9439-0242ac130002",
         "company": "Third-party SDK code (declared in Java package `g3` — distinct from host com.chamberlain.myq.pets; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.chamberlain.myq.pets but declared in third-party SDK package `g3`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "myQ Pet Portal Collar Service",
+        "UUID_purpose": "Primary GATT service of the myQ Pet Portal BLE pet-collar tag (device-type enum h2.h.COLLAR). The app filters BLE scans on this service UUID, and after connecting reads an 'isLearned' state characteristic and reads/writes a 'uniqueID' characteristic used to pair (learn) the collar to the pet door.",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.chamberlain.myq.pets v1.1.0.66495 (versionCode 66495), declared in Java package `g3` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Definitive GATT Service UUID, decompiled from classes.dex: passed to bluetoothGatt.getService(UUID.fromString(\"ee9b6df6-...\")) in the collar handler i2/c.java and used as a scan-filter ParcelUuid in g3/a.java under the COLLAR branch. NOT an analytics/RFC-4122 namespace id. It is a v1 UUID whose node 0242ac130002 is a Docker bridge MAC (locally-administered, Docker 02:42:ac prefix) — i.e. minted by a UUID generator in a container, so no vendor is derivable from the node OUI; the -11eb- timestamp (~early 2021) matches the Pet Portal's CES 2021 launch.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -362670,16 +362776,104 @@
         ]
     },
     {
+        "UUID": "e855",
+        "company": "Third-party SDK code (declared in Java package `sdk.cy.part_sdk.manager.core` — distinct from host com.app.cy.mtkwatch; Phase-4 identification needed)",
+        "UUID_name": "ShineFit File-Transfer Service",
+        "UUID_purpose": "Bulk file-transfer GATT service (e.g., watch-face/dial push, firmware) for the ShineFit profile; returned by getFileTransServiceUUID(). ShineFit variant of the app's default file-transfer service de5bf728-....",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.app.cy.mtkwatch v1.3.9 (versionCode 199), in Java field `o`, declared in Java package `sdk.cy.part_sdk.manager.core` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: field 'o'; role fixed by getFileTransServiceUUID(). Uses standard BT base → genuine 16-bit UUID.",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.app.cy.mtkwatch",
+                "version_code": 199,
+                "version_name": "1.3.9",
+                "package_path": "BLUUID_APKS/0486/9c4b41c2ded03304ba72bdea5da28db77a0fc8ba4353ade98cf3ebd1b2eefecc/9c4b41c2ded03304ba72bdea5da28db77a0fc8ba4353ade98cf3ebd1b2eefecc.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `o`."
+            }
+        ]
+    },
+    {
+        "UUID": "e854",
+        "company": "Third-party SDK code (declared in Java package `sdk.cy.part_sdk.manager.core` — distinct from host com.app.cy.mtkwatch; Phase-4 identification needed)",
+        "UUID_name": "ShineFit Main Notify Characteristic",
+        "UUID_purpose": "Notify/receive characteristic (device→phone) of the E852 main service in the ShineFit profile; returned by getNormalNotifyUUID().",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.app.cy.mtkwatch v1.3.9 (versionCode 199), in Java field `n`, declared in Java package `sdk.cy.part_sdk.manager.core` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: field 'n'; GATT Characteristic (notify), NOT a Service. Passed as the 'notify/receive' arg to ServiceChara.",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.app.cy.mtkwatch",
+                "version_code": 199,
+                "version_name": "1.3.9",
+                "package_path": "BLUUID_APKS/0486/9c4b41c2ded03304ba72bdea5da28db77a0fc8ba4353ade98cf3ebd1b2eefecc/9c4b41c2ded03304ba72bdea5da28db77a0fc8ba4353ade98cf3ebd1b2eefecc.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `n`."
+            }
+        ]
+    },
+    {
+        "UUID": "e857",
+        "company": "Third-party SDK code (declared in Java package `sdk.cy.part_sdk.manager.core` — distinct from host com.app.cy.mtkwatch; Phase-4 identification needed)",
+        "UUID_name": "ShineFit File-Transfer Notify Characteristic",
+        "UUID_purpose": "Notify/receive characteristic of the E855 file-transfer service in the ShineFit profile; returned by getFileTransNotifyUUID().",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.app.cy.mtkwatch v1.3.9 (versionCode 199), in Java field `q`, declared in Java package `sdk.cy.part_sdk.manager.core` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: field 'q'; GATT Characteristic (notify), NOT a Service.",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.app.cy.mtkwatch",
+                "version_code": 199,
+                "version_name": "1.3.9",
+                "package_path": "BLUUID_APKS/0486/9c4b41c2ded03304ba72bdea5da28db77a0fc8ba4353ade98cf3ebd1b2eefecc/9c4b41c2ded03304ba72bdea5da28db77a0fc8ba4353ade98cf3ebd1b2eefecc.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `q`."
+            }
+        ]
+    },
+    {
         "UUID": "e852",
         "company": "Third-party SDK code (declared in Java package `sdk.cy.part_sdk.manager.core` — distinct from host com.app.cy.mtkwatch; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.app.cy.mtkwatch but declared in third-party SDK package `sdk.cy.part_sdk.manager.core` as Java field `l`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
+        "UUID_name": "ShineFit Main/Command Service",
+        "UUID_purpose": "Primary data/command GATT service for Chuangyu 'ShineFit' profile wristbands; returned by WristbandUuid.getNormalServiceUUID() when the ShineFit UUID set is active. Functionally the ShineFit variant of the app's default Nordic-UART-style service (6E40FFF0-...).",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.app.cy.mtkwatch v1.3.9 (versionCode 199), in Java field `l`, declared in Java package `sdk.cy.part_sdk.manager.core` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: field 'l' in WristbandUuid.java; role fixed by getNormalServiceUUID(). Uses standard BT base 0000E852-0000-1000-8000-00805F9B34FB → genuine 16-bit UUID, not SIG-assigned.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -362696,14 +362890,18 @@
     {
         "UUID": "e853",
         "company": "Third-party SDK code (declared in Java package `sdk.cy.part_sdk.manager.core` — distinct from host com.app.cy.mtkwatch; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.app.cy.mtkwatch but declared in third-party SDK package `sdk.cy.part_sdk.manager.core` as Java field `m`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
+        "UUID_name": "ShineFit Main Write Characteristic",
+        "UUID_purpose": "Write characteristic (phone→device commands) of the E852 main service in the ShineFit profile; returned by getNormalWriteUUID().",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.app.cy.mtkwatch v1.3.9 (versionCode 199), in Java field `m`, declared in Java package `sdk.cy.part_sdk.manager.core` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: field 'm'; this is a GATT Characteristic, NOT a Service (extraction mislabels it). Passed as the 'write' arg to ServiceChara(service,write,notify).",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -362718,64 +362916,20 @@
         ]
     },
     {
-        "UUID": "e854",
-        "company": "Third-party SDK code (declared in Java package `sdk.cy.part_sdk.manager.core` — distinct from host com.app.cy.mtkwatch; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.app.cy.mtkwatch but declared in third-party SDK package `sdk.cy.part_sdk.manager.core` as Java field `n`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.app.cy.mtkwatch v1.3.9 (versionCode 199), in Java field `n`, declared in Java package `sdk.cy.part_sdk.manager.core` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.app.cy.mtkwatch",
-                "version_code": 199,
-                "version_name": "1.3.9",
-                "package_path": "BLUUID_APKS/0486/9c4b41c2ded03304ba72bdea5da28db77a0fc8ba4353ade98cf3ebd1b2eefecc/9c4b41c2ded03304ba72bdea5da28db77a0fc8ba4353ade98cf3ebd1b2eefecc.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `n`."
-            }
-        ]
-    },
-    {
-        "UUID": "e855",
-        "company": "Third-party SDK code (declared in Java package `sdk.cy.part_sdk.manager.core` — distinct from host com.app.cy.mtkwatch; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.app.cy.mtkwatch but declared in third-party SDK package `sdk.cy.part_sdk.manager.core` as Java field `o`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.app.cy.mtkwatch v1.3.9 (versionCode 199), in Java field `o`, declared in Java package `sdk.cy.part_sdk.manager.core` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.app.cy.mtkwatch",
-                "version_code": 199,
-                "version_name": "1.3.9",
-                "package_path": "BLUUID_APKS/0486/9c4b41c2ded03304ba72bdea5da28db77a0fc8ba4353ade98cf3ebd1b2eefecc/9c4b41c2ded03304ba72bdea5da28db77a0fc8ba4353ade98cf3ebd1b2eefecc.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `o`."
-            }
-        ]
-    },
-    {
         "UUID": "e856",
         "company": "Third-party SDK code (declared in Java package `sdk.cy.part_sdk.manager.core` — distinct from host com.app.cy.mtkwatch; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.app.cy.mtkwatch but declared in third-party SDK package `sdk.cy.part_sdk.manager.core` as Java field `p`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
+        "UUID_name": "ShineFit File-Transfer Write Characteristic",
+        "UUID_purpose": "Write characteristic of the E855 file-transfer service in the ShineFit profile; returned by getFileTransWriteUUID().",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.app.cy.mtkwatch v1.3.9 (versionCode 199), in Java field `p`, declared in Java package `sdk.cy.part_sdk.manager.core` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: field 'p'; GATT Characteristic (write), NOT a Service.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -362786,30 +362940,6 @@
                 "version_name": "1.3.9",
                 "package_path": "BLUUID_APKS/0486/9c4b41c2ded03304ba72bdea5da28db77a0fc8ba4353ade98cf3ebd1b2eefecc/9c4b41c2ded03304ba72bdea5da28db77a0fc8ba4353ade98cf3ebd1b2eefecc.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `p`."
-            }
-        ]
-    },
-    {
-        "UUID": "e857",
-        "company": "Third-party SDK code (declared in Java package `sdk.cy.part_sdk.manager.core` — distinct from host com.app.cy.mtkwatch; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.app.cy.mtkwatch but declared in third-party SDK package `sdk.cy.part_sdk.manager.core` as Java field `q`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.app.cy.mtkwatch v1.3.9 (versionCode 199), in Java field `q`, declared in Java package `sdk.cy.part_sdk.manager.core` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.app.cy.mtkwatch",
-                "version_code": 199,
-                "version_name": "1.3.9",
-                "package_path": "BLUUID_APKS/0486/9c4b41c2ded03304ba72bdea5da28db77a0fc8ba4353ade98cf3ebd1b2eefecc/9c4b41c2ded03304ba72bdea5da28db77a0fc8ba4353ade98cf3ebd1b2eefecc.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `q`."
             }
         ]
     },

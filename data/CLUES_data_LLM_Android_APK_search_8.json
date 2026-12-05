@@ -10987,9 +10987,9 @@
     },
     {
         "UUID": "83668364-6e2e-11e5-b8fe-24a074e98014",
-        "company": "Block Inc.",
+        "company": "Square",
         "UUID_name": "UUID_CHARACTERISTIC_COMMS_VERSION",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.squareup.restaurants.beta, declared as Java field `UUID_CHARACTERISTIC_COMMS_VERSION`. Classification determined by naming-convention.",
+        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.squareup.restaurants.beta, declared as Java field `UUID_CHARACTERISTIC_COMMS_VERSION`. Classification determined by naming-convention. Phase-4 SDK identification: Square Reader BLE GATT profile, declared in com.squareup.cardreader.ble.R12Gatt (R12 contactless+chip reader). Appears in unrelated apps because they bundle the Square Reader SDK..",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -11082,6 +11082,15 @@
             {
                 "description": "Exact target APK SHA-256 6bc9b62fe06cb18e83fadda6264f7dd324155b5efcfe6f069e567e6e01398824; decompiled source com.squareup.cardreader.ble.R12Gatt.java declares UUID_CHARACTERISTIC_COMMS_VERSION and assigns 83668364-6e2e-11e5-b8fe-24a074e98014. R12Gatt.LCR_CHARACTERISTICS includes this value.",
                 "submitter": "GPT-6.1 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of Spllc.SalesPadMobile v1.6.0 (versionCode 90085), in Java field `UUID_CHARACTERISTIC_COMMS_VERSION`, declared in Java package `com.squareup.cardreader.ble` (third-party SDK). Classification source: naming-convention. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=Spllc.SalesPadMobile",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -11230,6 +11239,13 @@
                 "version_code": 1788445294,
                 "version_name": "97.0.0",
                 "package_path": "AndroZoo/apks/6b/com.acuityscheduling.app.android_6BC9B62FE06CB18E83FADDA6264F7DD324155B5EFCFE6F069E567E6E01398824.apk"
+            },
+            {
+                "package_id": "Spllc.SalesPadMobile",
+                "version_code": 90085,
+                "version_name": "1.6.0",
+                "package_path": "AndroZoo/apks/8a/Spllc.SalesPadMobile_8AB50629D90F4DA0BA45E69FB36C2B6FC937E4D8EB7071F730AF002DFDB6ADF4.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_CHARACTERISTIC_COMMS_VERSION`."
             }
         ],
         "parent_UUID": "4362f634-04e8-4f03-b07f-434f0d7551e0"
@@ -89624,14 +89640,18 @@
     {
         "UUID": "85f296fc-3152-4ef0-84cb-fab8d05432e4",
         "company": "Third-party SDK code (declared in Java package `com.cp.ui.activity.homecharger.install` — distinct from host com.coulombtech; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.coulombtech but declared in third-party SDK package `com.cp.ui.activity.homecharger.install`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "Latitude",
+        "UUID_purpose": "Write charger location latitude as an 8-byte IEEE-754 double for NOS registration.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.coulombtech v6.2.0-1523-15085 (versionCode 1523), declared in Java package `com.cp.ui.activity.homecharger.install` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Write helper F0() putDouble(location.getLatitude()); onCharacteristicWrite :629-631 advances to REGISTERING_WITH_NOS_LON; characteristic of service 274bc3a3.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -89649,14 +89669,18 @@
     {
         "UUID": "8d4d6af5-e562-4dc7-85ad-842fbf321c87",
         "company": "Third-party SDK code (declared in Java package `com.cp.ui.activity.homecharger.install` — distinct from host com.coulombtech; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.coulombtech but declared in third-party SDK package `com.cp.ui.activity.homecharger.install`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "Power Source Type",
+        "UUID_purpose": "Read/write power-source type ordinal: 0 = HARD_WIRED, else PLUG (PowerSource.Type).",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.coulombtech v6.2.0-1523-15085 (versionCode 1523), declared in Java package `com.cp.ui.activity.homecharger.install` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Read at BluetoothHelper.java:475-484; write helper H0() writes this.s.type.ordinal(); characteristic of service 274bc3a3.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -92925,16 +92949,20 @@
         "parent_UUID": "00a6c6f7-204c-8b3e-2858-39545db01fe0"
     },
     {
-        "UUID": "8653000a-43e6-47b7-9cb0-5fc21d4ae340",
+        "UUID": "8653000b-43e6-47b7-9cb0-5fc21d4ae340",
         "company": "Third-party SDK code (declared in Java package `ka` — distinct from host cellmate.qiui.com; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app cellmate.qiui.com but declared in third-party SDK package `ka`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "QIUI Little Devil Shock Collar Notify Characteristic",
+        "UUID_purpose": "Notify characteristic inside service 8653000a; device-to-app channel carrying encrypted status/response frames (responses are matched against the marker 'a5a5a5a5' and decrypted via cellmate.qiui.com.util.EncryptUtil).",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of cellmate.qiui.com v6.0.18 (versionCode 40135), declared in Java package `ka` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: NOT a GATT Service — the input unit mislabels it. It is the 3rd (characteristic) argument of the notify call at ka/u1.java:298. Only used once in the whole APK, in that position.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -92949,16 +92977,20 @@
         ]
     },
     {
-        "UUID": "8653000b-43e6-47b7-9cb0-5fc21d4ae340",
+        "UUID": "8653000a-43e6-47b7-9cb0-5fc21d4ae340",
         "company": "Third-party SDK code (declared in Java package `ka` — distinct from host cellmate.qiui.com; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app cellmate.qiui.com but declared in third-party SDK package `ka`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "QIUI Little Devil Shock Collar Control Service",
+        "UUID_purpose": "Primary (and only) vendor GATT service of QIUI's 'Little Devil' app-controlled electric-shock collar. Carries the notify characteristic 8653000b and write characteristic 8653000c that implement the collar's crawling / grounding / free shock modes.",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of cellmate.qiui.com v6.0.18 (versionCode 40135), declared in Java package `ka` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Decompiled ka/u1.java:298 passes it as the service argument to notify(mac, service, char, cb) and ka/u1.java:861 as the service argument to write(mac, service, char, value, cb) — wrapper pb/a.java:34,57 logs the literal format strings \"write character for %s: service = %s, character = %s, value = %s\" and \"notify %s: service = %s, character = %s\", so the service/characteristic positions are unambiguous. Product identified as QIUI 'Little Devil': R.layout.fragment_product_devil is the fragment layout, mipmap/image_little_devil, ProductDevilBean{initDistance, safeDistance, sensitivity, threshold}, R.layout.pop_voltage + R.layout.pop_clickrate pickers, and Chinese log strings 爬行高度 (crawl height), 设置禁锢模式 (set confinement mode), 电击 (electric shock). Matches the vendor's three documented modes for the Little Devil Collar — crawling (warning-line height), grounding (movement range), free (frequency + voltage).",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -92975,14 +93007,18 @@
     {
         "UUID": "8653000c-43e6-47b7-9cb0-5fc21d4ae340",
         "company": "Third-party SDK code (declared in Java package `ka` — distinct from host cellmate.qiui.com; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app cellmate.qiui.com but declared in third-party SDK package `ka`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "QIUI Little Devil Shock Collar Write Characteristic",
+        "UUID_purpose": "Write characteristic inside service 8653000a; app-to-device command channel. Payloads are hex strings converted to bytes by gb/x0.java q(); observed opcodes use an 0xA4 prefix (\"A40101\", \"A40201\", \"A40202\", \"A40301\", \"A4010202020100000000\") and commands are encrypted before sending (log string 加密蓝牙命令 = \"encrypt bluetooth command\").",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of cellmate.qiui.com v6.0.18 (versionCode 40135), declared in Java package `ka` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: NOT a GATT Service — the input unit mislabels it. It is the 3rd (characteristic) argument of the write call at ka/u1.java:861. Only used once in the whole APK, in that position.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -93164,14 +93200,18 @@
     {
         "UUID": "8aab96c2-db98-4ae9-8f41-3896039c95a8",
         "company": "Third-party SDK code (declared in Java package `o8` — distinct from host ca.awesome.travis.crossrope.crossrope; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app ca.awesome.travis.crossrope.crossrope but declared in third-party SDK package `o8` as Java field `f21738d`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
+        "UUID_name": "Crossrope AMP Command Characteristic",
+        "UUID_purpose": "Write-without-response command channel to the AMP handle. Observed 3-byte commands (o8/f.java): start counting = {0x50,0x00,0xAF}, stop counting = {0x50,0x01,0xAE}; the trailing byte is the one's complement of 0x50+command.",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of ca.awesome.travis.crossrope.crossrope v6.5.1 (versionCode 651000), in Java field `f21738d`, declared in Java package `o8` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: o8.i.f18591d. Matched while iterating service.getCharacteristics() at out/sources/f9/w.java:339, stored in ConnectionManager.f12262l, and written with setWriteType(1) / writeCharacteristic() in out/sources/f9/b0.java:54-66 (jadx metadata: com.crossrope.app.services.ConnectionManager$setWriteCommand$1). Sent by ConnectionManager.h() \"Start Command\" and i() \"Stop Command\". This is a CHARACTERISTIC, not a service — the unit metadata's \"GATT Service\" usage label is wrong.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -93945,14 +93985,18 @@
     {
         "UUID": "89a46800-74a0-11e4-9f58-0002a5d5c51b",
         "company": "Third-party SDK code (declared in Java package `y0` — distinct from host com.danfoss.sonoapp; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.danfoss.sonoapp but declared in third-party SDK package `y0`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "IR2BLE serial data service",
+        "UUID_purpose": "Primary GATT service of the Danfoss IR2BLE Bluetooth dongle (part 014U1963), a serial-over-BLE bridge for reading SonoSelect/SonoSafe energy meters. This is the advertised/scanned service (name prefix 'IR2BLE'); it holds the send, receive, bytes-available and timeout characteristics.",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.danfoss.sonoapp v1.22.1 (versionCode 3099), declared in Java package `y0` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Confirmed GATT: bluetoothGatt.getService(z0.c.f10506a) in Nordic BleManager y0/t.java:329; scan filter in y0/w.java:117. v1 UUID (2014); node 0002a5d5c51b is a uuidgen artifact shared with the other v1 UUIDs — not an OUI, do not vendor-map it.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -93969,14 +94013,18 @@
     {
         "UUID": "8398a9bc-a852-4491-8e1a-bb208345b47f",
         "company": "Third-party SDK code (declared in Java package `z0` — distinct from host com.danfoss.sonoapp; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.danfoss.sonoapp but declared in third-party SDK package `z0` as Java field `f10504c`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: cross-file usage:getCharacteristic(f10504c).",
+        "UUID_name": "Receive buffer (read)",
+        "UUID_purpose": "Read characteristic holding data received from the meter (RX buffer); read in Q()/U() and delivered to the handler. Child of service 89A46800.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.danfoss.sonoapp v1.22.1 (versionCode 3099), in Java field `f10504c`, declared in Java package `z0` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f10504c).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: z0.b.f10503c; characteristic of 89A46800 in y0/t.java:333. Read at y0/t.java:94, callback logs 'Received Data'; failure logs 'Couldn't read receiveBuffer' (y0/t.java:159).",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],

@@ -10806,15 +10806,19 @@
     },
     {
         "UUID": "7443fc3c-4f45-a896-e92f-f7ec6deb4833",
-        "company": "Third-party SDK code (declared in Java package `services.cabcard.connectors` — distinct from host com.autocab.driverapp; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.autocab.driverapp but declared in third-party SDK package `services.cabcard.connectors` as Java field `UUID_SERVICES`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "company": "SumUp",
+        "UUID_name": "Card reader BLE GATT service UUID",
+        "UUID_purpose": "Candidate primary GATT service UUID for a card-reader model. Located via BluetoothLeConnector's getService() loop; reader I/O then flows over the same TX/RX/connect/power characteristics.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.autocab.driverapp v2.24.13C (versionCode 9713), in Java field `UUID_SERVICES`, declared in Java package `services.cabcard.connectors` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: GATT SERVICE, not a characteristic (only in BluetoothLeConnector.UUID_SERVICES[]). SumUp attribution INFERRED (medium): its own base 7443fc3c-4f45-a896-e92f-f7ec6deb48?? is not named in the bundled SumUp SDK, but it shares the '…fc3c…' signature and is used identically to the SumUp Air service family with the same SumUp characteristics.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -44986,6 +44990,24 @@
             {
                 "description": "ASC review of AndroZoo/apks/11/com.sello.smartlock_11CBFD9F7787CDAADF612E469FC721D414B760902D7DD60CDEE615E0AB5D5E7D.apk traced this profile through com.scaf.android.client.telink.ble.Device.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of actualiza.skl v2.0.4 (versionCode 56), in Java field `SERVICE_UUID`, declared in Java package `com.ttlock.bl.sdk.telink.ble` (third-party SDK). Classification source: field-name:SERVICE_UUID. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "description": "Found in decompiled DEX of ad.or.app v4.0.3 (versionCode 400030005), in Java field `SERVICE_UUID`, declared in Java package `com.ttlock.bl.sdk.telink.ble` (third-party SDK). Classification source: field-name:SERVICE_UUID. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=actualiza.skl",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=ad.or.app",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -45204,6 +45226,20 @@
                 "version_name": "1.3.0",
                 "package_path": "AndroZoo/apks/14/com.bozo.smart_142D37A61B11C972A2188F6868479454737CED0C811A070BD7C50EE35C6625A3.apk",
                 "description": "TTLock Telink firmware-update communication service."
+            },
+            {
+                "package_id": "actualiza.skl",
+                "version_code": 56,
+                "version_name": "2.0.4",
+                "package_path": "AndroZoo/apks/09/actualiza.skl_09CBC02C41D89B406252D80A95F9C9E760CAC2B2C45FF3FEF201BE61A29CC568.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
+            },
+            {
+                "package_id": "ad.or.app",
+                "version_code": 400030005,
+                "version_name": "4.0.3",
+                "package_path": "AndroZoo/apks/e1/ad.or.app_E18C8CDA5F1D3F51E2DC23AC78AFD6F5B396AD2A4BF6D4EB6623B0F4BF463A95.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
             }
         ]
     },
@@ -45345,6 +45381,24 @@
             {
                 "description": "ASC review of AndroZoo/apks/11/com.sello.smartlock_11CBFD9F7787CDAADF612E469FC721D414B760902D7DD60CDEE615E0AB5D5E7D.apk traced this profile through com.scaf.android.client.telink.ble.Device.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of actualiza.skl v2.0.4 (versionCode 56), in Java field `CHARACTERISTIC_UUID_WRITE`, declared in Java package `com.ttlock.bl.sdk.telink.ble` (third-party SDK). Classification source: field-name:CHARACTERISTIC_UUID_WRITE. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "description": "Found in decompiled DEX of ad.or.app v4.0.3 (versionCode 400030005), in Java field `CHARACTERISTIC_UUID_WRITE`, declared in Java package `com.ttlock.bl.sdk.telink.ble` (third-party SDK). Classification source: field-name:CHARACTERISTIC_UUID_WRITE. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=actualiza.skl",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=ad.or.app",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -45569,6 +45623,20 @@
                 "version_name": "1.3.0",
                 "package_path": "AndroZoo/apks/14/com.bozo.smart_142D37A61B11C972A2188F6868479454737CED0C811A070BD7C50EE35C6625A3.apk",
                 "description": "Carries Telink firmware-update commands and data packets for the TTLock update flow."
+            },
+            {
+                "package_id": "actualiza.skl",
+                "version_code": 56,
+                "version_name": "2.0.4",
+                "package_path": "AndroZoo/apks/09/actualiza.skl_09CBC02C41D89B406252D80A95F9C9E760CAC2B2C45FF3FEF201BE61A29CC568.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CHARACTERISTIC_UUID_WRITE`."
+            },
+            {
+                "package_id": "ad.or.app",
+                "version_code": 400030005,
+                "version_name": "4.0.3",
+                "package_path": "AndroZoo/apks/e1/ad.or.app_E18C8CDA5F1D3F51E2DC23AC78AFD6F5B396AD2A4BF6D4EB6623B0F4BF463A95.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CHARACTERISTIC_UUID_WRITE`."
             }
         ],
         "parent_UUID": "73631912-6965-6e65-7269-736669727374"
@@ -50327,6 +50395,10 @@
             {
                 "description": "Source review identified this as a gatt service in smart.jasa.com.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of abis.smart.electronics v1.0.1 (versionCode 2), in Java field `pbddddb`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -52163,6 +52235,13 @@
                 "version_name": "2.6.2.39",
                 "package_path": "AndroZoo/apks/15/rab.ble.lightcloudblue_15529C532AFB518055982F68DF56759B267F4C59810A0DC5881135EACC76BD5E.apk",
                 "description": "RAB Lightcloud Blue uses the Telink mesh flexible service during mesh connection setup."
+            },
+            {
+                "package_id": "abis.smart.electronics",
+                "version_code": 2,
+                "version_name": "1.0.1",
+                "package_path": "AndroZoo/apks/b3/abis.smart.electronics_B39C2A2A2DE52185C023EEFDBC6EF4D067A7501F8AF68F4229DFADADDC82BC53.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `pbddddb`."
             }
         ]
     },
@@ -53449,14 +53528,18 @@
     {
         "UUID": "733ed10a-cd1b-43ca-a0c2-6864c8dcf7c1",
         "company": "Third-party SDK code (declared in Java package `com.cp.ui.activity.homecharger.install` — distinct from host com.coulombtech; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.coulombtech but declared in third-party SDK package `com.cp.ui.activity.homecharger.install`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "WiFi Security Type",
+        "UUID_purpose": "Write WiFi security type ordinal (WifiNetwork.Security). If OPEN, password step is skipped.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.coulombtech v6.2.0-1523-15085 (versionCode 1523), declared in Java package `com.cp.ui.activity.homecharger.install` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Write helper P0() writes security.ordinal(); onCharacteristicWrite :599-606; characteristic of service dfaf46e7.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -63716,14 +63799,18 @@
     {
         "UUID": "7f5dd3d5-5fb1-4876-a725-56b75626f931",
         "company": "Third-party SDK code (declared in Java package `o8` — distinct from host ca.awesome.travis.crossrope.crossrope; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app ca.awesome.travis.crossrope.crossrope but declared in third-party SDK package `o8` as Java field `f21736b`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
+        "UUID_name": "Crossrope AMP Notification Characteristic",
+        "UUID_purpose": "Notify characteristic carrying handle telemetry. Payload is an opcode-prefixed frame parsed by ConnectionManager.f(byte[]): 0xAC = jump count as a 4-byte big-endian integer (halved when the two-handle flag is set); 0xAA = battery level enum (0x54=100%, 0x53=75%, 0x52=50%, 0x51=25%, 0x50=low); 0xAB = handle button press, toggling Play/Pause, with byte[1]==0x52 indicating a double-tap; 0xAD and 0x50 are ignored.",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of ca.awesome.travis.crossrope.crossrope v6.5.1 (versionCode 651000), in Java field `f21736b`, declared in Java package `o8` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: o8.i.f18589b. Matched while iterating service.getCharacteristics() at out/sources/f9/w.java:341, then its CCCD is written with ENABLE_NOTIFICATION_VALUE and setCharacteristicNotification(..., true) is called (w.java:343-364). This is a CHARACTERISTIC, not a service — the unit metadata's \"GATT Service\" usage label is wrong.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -64629,14 +64716,18 @@
     {
         "UUID": "70bd404f-4c30-4e98-b931-bdf8556a1635",
         "company": "Third-party SDK code (declared in Java package `y3` — distinct from host com.danfoss.lotto; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.danfoss.lotto but declared in third-party SDK package `y3`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "Get Secret Key characteristic",
+        "UUID_purpose": "Read the pairing/secret key from the thermostat during setup (W() reads it). Compared to y3.a.a(); logs 'Found getSecretCharacteristic'.",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.danfoss.lotto v1.2.0 (versionCode 450), declared in Java package `y3` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Characteristic, NOT a service (unit mislabeled 'GATT Service').",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],

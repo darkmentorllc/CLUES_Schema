@@ -10048,15 +10048,19 @@
     },
     {
         "UUID": "d839fc3c-84dd-4c36-9126-187b07255104",
-        "company": "Third-party SDK code (declared in Java package `services.cabcard.connectors` — distinct from host com.autocab.driverapp; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.autocab.driverapp but declared in third-party SDK package `services.cabcard.connectors` as Java field `UUID_SERVICES`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "company": "SumUp",
+        "UUID_name": "SumUp Air-family card reader BLE GATT service UUID",
+        "UUID_purpose": "Primary GATT service UUID exposed by a SumUp Air-family BLE card reader. BluetoothLeConnector matches it via getService(), then reads/writes the reader over TX (b378db85), RX (1f6b14c9), connect (f953144b) and power-state (22ffc547) characteristics; firmware version is read from SIG char 0x2A26 and a bootloader char d353144b is also present.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.autocab.driverapp v2.24.13C (versionCode 9713), in Java field `UUID_SERVICES`, declared in Java package `services.cabcard.connectors` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: GATT SERVICE, not a characteristic (UUID_SERVICES[] -> getService()). HIGH confidence SumUp: same base family d839fc3c-84dd-4c36-9126-187b0725xxxx that SumUp's own bundled SDK (com.sumup.reader.core.pinplus.transport.BtSmartAirTransport:32-49) names for Air models — …255125=BP_55_PIN, …255126=AIR_LITE, …255127=AIR_PIN, …255128=AIR_LITE_V2, …255129=AIR_V3, …255130=AIR_V4. …255104 is an unnamed (older/other) model in that family. Hardware OEM is Datecs (SumUp Air readers carry FCC ID YRW / '© Datecs'; SDK even names a BluePad-55 service), so a curator may record Datecs as OEM and SumUp as brand/profile owner.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -10073,15 +10077,19 @@
     },
     {
         "UUID": "d839fc3c-84dd-4c36-9126-187b07255115",
-        "company": "Third-party SDK code (declared in Java package `services.cabcard.connectors` — distinct from host com.autocab.driverapp; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.autocab.driverapp but declared in third-party SDK package `services.cabcard.connectors` as Java field `UUID_SERVICES`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "company": "SumUp",
+        "UUID_name": "SumUp Air-family card reader BLE GATT service UUID",
+        "UUID_purpose": "Primary GATT service UUID for a SumUp Air-family BLE card-reader model, selected via getService() before the connector exchanges payment data over the service's TX/RX/connect/power characteristics.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.autocab.driverapp v2.24.13C (versionCode 9713), in Java field `UUID_SERVICES`, declared in Java package `services.cabcard.connectors` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: GATT SERVICE, not a characteristic (appears in UUID_SERVICES[], listed twice in the array). HIGH confidence SumUp: unnamed member of the same d839fc3c-84dd-4c36-9126-187b0725xxxx base that SumUp's bundled SDK names for its Air reader models (see 255125-255130). OEM Datecs as above.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -42457,6 +42465,10 @@
                 "URL": "https://developer.sumup.com/terminal-payments/sdks/android/readers/",
                 "description": "SumUp documents its Android SDK and payment readers.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of academy.noteone v2.65048.0 (versionCode 65048000), in Java field `READ_FROM_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:READ_FROM_PERIPHERAL_CHARACTERISTIC. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -42550,6 +42562,13 @@
                 "version_code": 59778001,
                 "package_path": "AndroZoo/apks/13/com.livfitish_13330B1EBFDC2736C90CC24CBEDD6BD70B803C3535786327A76C3313E26E86EC.apk",
                 "description": "Carries protocol data received from the SumUp Solo reader to the SDK. In the SumUp Solo profile, the parent service is 134441a1-384e-4100-9c1d-d0cff27c5a60."
+            },
+            {
+                "package_id": "academy.noteone",
+                "version_code": 65048000,
+                "version_name": "2.65048.0",
+                "package_path": "AndroZoo/apks/c2/academy.noteone_C24F67B8A6A3B1428078A702D8ABB2F3601B57AF084C0CF822A6CC93972F330D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `READ_FROM_PERIPHERAL_CHARACTERISTIC`."
             }
         ]
     },
@@ -44970,6 +44989,10 @@
                 "URL": "https://developer.sumup.com/terminal-payments/sdks/android/setup/",
                 "description": "SumUp documents its Android SDK for Bluetooth payment readers.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of academy.noteone v2.65048.0 (versionCode 65048000), in Java field `PINCSR_DATA_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: usage:getCharacteristic. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -46148,6 +46171,13 @@
                 "version_name": "1.60.1",
                 "package_path": "AndroZoo/apks/dd/com.revolut.revolutx_DDB83CFF2317A4053BEAF87A391312DDB9CB6FE09C53C09B3F9776F65CFC7DB4.apk",
                 "description": "Source review identified a gatt characteristic in this app."
+            },
+            {
+                "package_id": "academy.noteone",
+                "version_code": 65048000,
+                "version_name": "2.65048.0",
+                "package_path": "AndroZoo/apks/c2/academy.noteone_C24F67B8A6A3B1428078A702D8ABB2F3601B57AF084C0CF822A6CC93972F330D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PINCSR_DATA_CHARACTERISTIC`."
             }
         ]
     },
@@ -46861,6 +46891,10 @@
                 "URL": "https://developer.sumup.com/terminal-payments/sdks/android/setup/",
                 "description": "SumUp documents its Android SDK for Bluetooth payment readers.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of academy.noteone v2.65048.0 (versionCode 65048000), in Java field `PINCSR_STATE_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: usage:getCharacteristic. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -48032,6 +48066,13 @@
                 "version_name": "2.68159.1",
                 "package_path": "AndroZoo/apks/01/com.quantazone.store_01C40B2C170BA590971BCF33167524A3FEF43F0DAD723197B69CAE1A00E4E9CE.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PINCSR_STATE_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "academy.noteone",
+                "version_code": 65048000,
+                "version_name": "2.65048.0",
+                "package_path": "AndroZoo/apks/c2/academy.noteone_C24F67B8A6A3B1428078A702D8ABB2F3601B57AF084C0CF822A6CC93972F330D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PINCSR_STATE_CHARACTERISTIC`."
             }
         ]
     },
@@ -48741,6 +48782,10 @@
                 "URL": "https://developer.sumup.com/terminal-payments/sdks/android/setup/",
                 "description": "SumUp documents its Android SDK for Bluetooth payment readers.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of academy.noteone v2.65048.0 (versionCode 65048000), in Java field `BP_55_PIN_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: naming-convention. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -49912,6 +49957,13 @@
                 "version_name": "2.68159.1",
                 "package_path": "AndroZoo/apks/01/com.quantazone.store_01C40B2C170BA590971BCF33167524A3FEF43F0DAD723197B69CAE1A00E4E9CE.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BP_55_PIN_SERVICE_UUID`."
+            },
+            {
+                "package_id": "academy.noteone",
+                "version_code": 65048000,
+                "version_name": "2.65048.0",
+                "package_path": "AndroZoo/apks/c2/academy.noteone_C24F67B8A6A3B1428078A702D8ABB2F3601B57AF084C0CF822A6CC93972F330D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BP_55_PIN_SERVICE_UUID`."
             }
         ]
     },
@@ -50633,6 +50685,10 @@
                 "URL": "https://developer.sumup.com/terminal-payments/sdks/android/setup/",
                 "description": "SumUp documents its Android SDK for Bluetooth payment readers.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of academy.noteone v2.65048.0 (versionCode 65048000), in Java field `AIR_LITE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: naming-convention. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -51825,6 +51881,13 @@
                 "version_name": "2.68159.1",
                 "package_path": "AndroZoo/apks/01/com.quantazone.store_01C40B2C170BA590971BCF33167524A3FEF43F0DAD723197B69CAE1A00E4E9CE.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_LITE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "academy.noteone",
+                "version_code": 65048000,
+                "version_name": "2.65048.0",
+                "package_path": "AndroZoo/apks/c2/academy.noteone_C24F67B8A6A3B1428078A702D8ABB2F3601B57AF084C0CF822A6CC93972F330D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_LITE_SERVICE_UUID`."
             }
         ]
     },
@@ -52538,6 +52601,10 @@
                 "URL": "https://developer.sumup.com/terminal-payments/sdks/android/setup/",
                 "description": "SumUp documents its Android SDK for Bluetooth payment readers.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of academy.noteone v2.65048.0 (versionCode 65048000), in Java field `AIR_PIN_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: naming-convention. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -53716,6 +53783,13 @@
                 "version_name": "2.68159.1",
                 "package_path": "AndroZoo/apks/01/com.quantazone.store_01C40B2C170BA590971BCF33167524A3FEF43F0DAD723197B69CAE1A00E4E9CE.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_PIN_SERVICE_UUID`."
+            },
+            {
+                "package_id": "academy.noteone",
+                "version_code": 65048000,
+                "version_name": "2.65048.0",
+                "package_path": "AndroZoo/apks/c2/academy.noteone_C24F67B8A6A3B1428078A702D8ABB2F3601B57AF084C0CF822A6CC93972F330D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_PIN_SERVICE_UUID`."
             }
         ]
     },
@@ -54417,6 +54491,10 @@
                 "URL": "https://developer.sumup.com/terminal-payments/sdks/android/setup/",
                 "description": "SumUp documents its Android SDK for Bluetooth payment readers.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of academy.noteone v2.65048.0 (versionCode 65048000), in Java field `AIR_LITE_V2_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: naming-convention. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -55573,6 +55651,13 @@
                 "version_code": 68159001,
                 "version_name": "2.68159.1",
                 "package_path": "AndroZoo/apks/01/com.quantazone.store_01C40B2C170BA590971BCF33167524A3FEF43F0DAD723197B69CAE1A00E4E9CE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_LITE_V2_SERVICE_UUID`."
+            },
+            {
+                "package_id": "academy.noteone",
+                "version_code": 65048000,
+                "version_name": "2.65048.0",
+                "package_path": "AndroZoo/apks/c2/academy.noteone_C24F67B8A6A3B1428078A702D8ABB2F3601B57AF084C0CF822A6CC93972F330D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_LITE_V2_SERVICE_UUID`."
             }
         ]
@@ -56275,6 +56360,10 @@
                 "URL": "https://developer.sumup.com/terminal-payments/sdks/android/setup/",
                 "description": "SumUp documents its Android SDK for Bluetooth payment readers.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of academy.noteone v2.65048.0 (versionCode 65048000), in Java field `AIR_V3_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: naming-convention. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -57431,6 +57520,13 @@
                 "version_code": 68159001,
                 "version_name": "2.68159.1",
                 "package_path": "AndroZoo/apks/01/com.quantazone.store_01C40B2C170BA590971BCF33167524A3FEF43F0DAD723197B69CAE1A00E4E9CE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_V3_SERVICE_UUID`."
+            },
+            {
+                "package_id": "academy.noteone",
+                "version_code": 65048000,
+                "version_name": "2.65048.0",
+                "package_path": "AndroZoo/apks/c2/academy.noteone_C24F67B8A6A3B1428078A702D8ABB2F3601B57AF084C0CF822A6CC93972F330D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_V3_SERVICE_UUID`."
             }
         ]
@@ -58857,14 +58953,18 @@
     {
         "UUID": "dfaf46e7-04f9-471c-8438-a72612619be9",
         "company": "Third-party SDK code (declared in Java package `com.cp.ui.activity.homecharger.install` — distinct from host com.coulombtech; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.coulombtech but declared in third-party SDK package `com.cp.ui.activity.homecharger.install`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "Home Flex WiFi Provisioning Service",
+        "UUID_purpose": "GATT service for provisioning the Home Flex charger's WiFi: scan for APs, then push SSID, security type and password, and apply the network config.",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.coulombtech v6.2.0-1523-15085 (versionCode 1523), declared in Java package `com.cp.ui.activity.homecharger.install` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Fetched via getService(UUID.fromString(\"DFAF46E7...\")) at BluetoothHelper.java:1457 (method s0()). Its characteristics are e5debb4b, eb61f605, 733ed10a, 25a03f00, 3be83845.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -62054,14 +62154,18 @@
     {
         "UUID": "dfc51530-e184-0f94-a23d-fd4f60599569",
         "company": "Third-party SDK code (declared in Java package `s2` — distinct from host com.djoglobal.corebelt; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.djoglobal.corebelt but declared in third-party SDK package `s2` as Java field `A`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: cross-file usage:getService(A).",
+        "UUID_name": "CoreBelt main application service",
+        "UUID_purpose": "Primary GATT service of the Compex CoreBelt EMS abdominal belt; hosts electro-stimulation control (load program, change intensity, pause/resume, statistics) plus device status/features. Advertised as the 'estFilter' scan filter.",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.djoglobal.corebelt v4.6.2-3179 (versionCode 3179), in Java field `A`, declared in Java package `s2` (third-party SDK). Classification source: cross-file usage:getService(A).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: v2/g.java A() returns this UUID and gatt.getService(UUID.fromString(A())) resolves it; dfc51531-535 are read from THIS service via service.getCharacteristic(). Also added as setServiceUuid scan filter in s2/r.java. Confidence high.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -62078,14 +62182,18 @@
     {
         "UUID": "dfc51531-e184-0f94-a23d-fd4f60599569",
         "company": "Third-party SDK code (declared in Java package `v2` — distinct from host com.djoglobal.corebelt; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.djoglobal.corebelt but declared in third-party SDK package `v2`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "Control Point",
+        "UUID_purpose": "Command/response control point of the CoreBelt app service: app writes opcodes (LoadProgram, Pause, Resume, ChangeIntensity, GetStatistics, Nop, TestError) and receives responses/statistics via indication.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.djoglobal.corebelt v4.6.2-3179 (versionCode 3179), declared in Java package `v2` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: CORRECTION: parent should be dfc51530, NOT c22d1630 as listed in the unit. Wrapped in a control-point helper (field f20875n; B()=isControlPointAvailable); indication handler is literally named controlPointCharacteristicIndication(no.nordicsemi.android.ble.data.Data) in v2/g.java. Confidence high.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -62103,14 +62211,18 @@
     {
         "UUID": "dfc51532-e184-0f94-a23d-fd4f60599569",
         "company": "Third-party SDK code (declared in Java package `v2` — distinct from host com.djoglobal.corebelt; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.djoglobal.corebelt but declared in third-party SDK package `v2`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "Active stimulation outputs",
+        "UUID_purpose": "Read/notify characteristic reporting the belt's active per-channel stimulation output levels.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.djoglobal.corebelt v4.6.2-3179 (versionCode 3179), declared in Java package `v2` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: CORRECTION: parent is dfc51530, not c22d1630. Read callback D()->H() parses bytes into v2.a stored as lastActiveStimOutputs ('Active Stim Outputs parsing' log). Confidence medium-high.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -62128,14 +62240,18 @@
     {
         "UUID": "dfc51533-e184-0f94-a23d-fd4f60599569",
         "company": "Third-party SDK code (declared in Java package `v2` — distinct from host com.djoglobal.corebelt; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.djoglobal.corebelt but declared in third-party SDK package `v2`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "Device status",
+        "UUID_purpose": "Read/notify characteristic reporting current device/session status of the belt.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.djoglobal.corebelt v4.6.2-3179 (versionCode 3179), declared in Java package `v2` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: CORRECTION: parent is dfc51530, not c22d1630. Read path G()->F()->I() parses bytes into v2.c stored as lastDeviceStatus ('Device status parsing' log); also subscribed for notifications in u(). Confidence medium-high.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -62153,14 +62269,18 @@
     {
         "UUID": "dfc51534-e184-0f94-a23d-fd4f60599569",
         "company": "Third-party SDK code (declared in Java package `v2` — distinct from host com.djoglobal.corebelt; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.djoglobal.corebelt but declared in third-party SDK package `v2`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "Device features",
+        "UUID_purpose": "Read characteristic exposing the belt's supported feature/capability descriptor (used to gate program loading and feature support).",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.djoglobal.corebelt v4.6.2-3179 (versionCode 3179), declared in Java package `v2` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: CORRECTION: parent is dfc51530, not c22d1630. Read via L(), callback M() calls DeviceFeatures.a(bytes) and stores it as deviceFeatures. Confidence medium-high.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -62178,14 +62298,18 @@
     {
         "UUID": "dfc51535-e184-0f94-a23d-fd4f60599569",
         "company": "Third-party SDK code (declared in Java package `v2` — distinct from host com.djoglobal.corebelt; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.djoglobal.corebelt but declared in third-party SDK package `v2`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "Activation / handshake (write)",
+        "UUID_purpose": "Write-only characteristic; app writes a fixed 4-byte value 0x11223344, most likely a session-activation/handshake before using the service.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.djoglobal.corebelt v4.6.2-3179 (versionCode 3179), declared in Java package `v2` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: CORRECTION: parent is dfc51530, not c22d1630. Written in U() as yVarQ.a(f20867f, new byte[]{17,34,51,68}, ...). Exact semantic name is inferred from the fixed magic write — role (write/activation) is solid, precise label is low confidence.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -62723,14 +62847,18 @@
     {
         "UUID": "d35c0f21-b2dc-41b5-8f05-c7d5d39518ea",
         "company": "Third-party SDK code (declared in Java package `y3` — distinct from host com.danfoss.lotto; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.danfoss.lotto but declared in third-party SDK package `y3`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "PIN Request Value characteristic",
+        "UUID_purpose": "Write a PIN entry/request to the thermostat (u0() writes to it). Compared to y3.a.f(); logs 'Found:PIN_REQUEST_VALUE_CHARACTERISTIC'.",
         "UUID_usage_array": [
             "GATT Service"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.danfoss.lotto v1.2.0 (versionCode 450), declared in Java package `y3` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Characteristic, NOT a service (unit mislabeled 'GATT Service').",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],

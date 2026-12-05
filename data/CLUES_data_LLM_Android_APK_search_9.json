@@ -5152,9 +5152,9 @@
     },
     {
         "UUID": "928a1007-c7b4-431e-b240-490bc916bdc5",
-        "company": "Block Inc.",
+        "company": "Square",
         "UUID_name": "UUID_CHARACTERISTIC_WRITE_DATA",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.squareup.restaurants.beta, declared as Java field `UUID_CHARACTERISTIC_WRITE_DATA`. Classification determined by naming-convention.",
+        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.squareup.restaurants.beta, declared as Java field `UUID_CHARACTERISTIC_WRITE_DATA`. Classification determined by naming-convention. Phase-4 SDK identification: Square Reader BLE GATT profile, declared in com.squareup.cardreader.ble.R12Gatt (R12 contactless+chip reader). Appears in unrelated apps because they bundle the Square Reader SDK..",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -5247,6 +5247,15 @@
             {
                 "description": "Exact target APK SHA-256 6bc9b62fe06cb18e83fadda6264f7dd324155b5efcfe6f069e567e6e01398824; decompiled source com.squareup.cardreader.ble.R12Gatt.java declares UUID_CHARACTERISTIC_WRITE_DATA and assigns 928a1007-c7b4-431e-b240-490bc916bdc5. R12Gatt.LCR_CHARACTERISTICS includes this value.",
                 "submitter": "GPT-6.1 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of Spllc.SalesPadMobile v1.6.0 (versionCode 90085), in Java field `UUID_CHARACTERISTIC_WRITE_DATA`, declared in Java package `com.squareup.cardreader.ble` (third-party SDK). Classification source: naming-convention. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=Spllc.SalesPadMobile",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -5395,6 +5404,13 @@
                 "version_code": 1788445294,
                 "version_name": "97.0.0",
                 "package_path": "AndroZoo/apks/6b/com.acuityscheduling.app.android_6BC9B62FE06CB18E83FADDA6264F7DD324155B5EFCFE6F069E567E6E01398824.apk"
+            },
+            {
+                "package_id": "Spllc.SalesPadMobile",
+                "version_code": 90085,
+                "version_name": "1.6.0",
+                "package_path": "AndroZoo/apks/8a/Spllc.SalesPadMobile_8AB50629D90F4DA0BA45E69FB36C2B6FC937E4D8EB7071F730AF002DFDB6ADF4.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_CHARACTERISTIC_WRITE_DATA`."
             }
         ],
         "parent_UUID": "4362f634-04e8-4f03-b07f-434f0d7551e0"
@@ -179122,8 +179138,8 @@
     {
         "UUID": "9876",
         "company": "DewMobile / Kuaiya",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.dewmobile.kuaiya.play. No Java field-name hint available (likely an obfuscated identifier).",
+        "UUID_name": "Zapya NearLink BLE link service",
+        "UUID_purpose": "Primary GATT service for Zapya's phone-to-phone 'NearLink' BLE data link. Created server-side as new BluetoothGattService(00009876-...,PRIMARY) in LollipopGattServer (i.java) and consumed client-side via getService(...) in GattClient (c.java). Custom, non-SIG 16-bit value placed in the SIG base UUID container. NOT advertised (advertiser h.java uses addManufacturerData only), so it is discoverable only after connect + service discovery.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -179144,6 +179160,10 @@
                 "URL": "None",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (Chinese P2P file-transfer app; uses Bluetooth and Wi-Fi Direct for cross-device sharing)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: First-party package com.dewmobile.kuaiya.nearlink.ble (log tag BLELINK); both GATT server and client implemented in-app => DewMobile's own P2P profile, not a 3rd-party SDK or hardware peripheral. Zapya = a.k.a. Kuaiya/快牙 file-sharing app. 0-file pre-fetch overridden by decompiling classes2.dex from the local corpus APK.",
+                "submitter": "Claude (Opus 4.7)"
             }
         ],
         "android_info_array": [
@@ -179159,8 +179179,8 @@
     {
         "UUID": "9a00",
         "company": "DewMobile / Kuaiya",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.dewmobile.kuaiya.play. No Java field-name hint available (likely an obfuscated identifier).",
+        "UUID_name": "Zapya NearLink write characteristic",
+        "UUID_purpose": "Write characteristic under service 9876. Declared server-side with properties=0x08 (WRITE) / permissions=0x10 (PERMISSION_WRITE); the GATT client caches it and sends payload bytes via setValue()+writeCharacteristic(). Client->server (uplink) data channel of the NearLink pipe.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -179177,6 +179197,10 @@
                 "URL": "None",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (Chinese P2P file-transfer app; uses Bluetooth and Wi-Fi Direct for cross-device sharing)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Role proven by both sides: server BluetoothGattCharacteristic(00009a00-...,8,16) in i.java and client writeCharacteristic on service.getCharacteristic(9a00) in c.java. parent service = 9876.",
+                "submitter": "Claude (Opus 4.7)"
             }
         ],
         "android_info_array": [
@@ -179193,8 +179217,8 @@
     {
         "UUID": "9a01",
         "company": "DewMobile / Kuaiya",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.dewmobile.kuaiya.play. No Java field-name hint available (likely an obfuscated identifier).",
+        "UUID_name": "Zapya NearLink notify characteristic",
+        "UUID_purpose": "Read/Notify characteristic under service 9876. Declared server-side with properties=0x12 (READ|NOTIFY) / permissions=0x01 (PERMISSION_READ); the server pushes bytes via notifyCharacteristicChanged(). The client enables notifications (writes CCCD ENABLE_NOTIFICATION_VALUE) and receives data in onCharacteristicChanged(). Server->client (downlink) data channel. Together 9a00+9a01 form a bidirectional UART-style pipe used to bootstrap Zapya's file transfer between two phones.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -179211,6 +179235,10 @@
                 "URL": "None",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (Chinese P2P file-transfer app; uses Bluetooth and Wi-Fi Direct for cross-device sharing)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Role proven by both sides: server BluetoothGattCharacteristic(00009a01-...,18,1) in i.java and client setCharacteristicNotification/CCCD subscribe on service.getCharacteristic(9a01) in c.java. parent service = 9876.",
+                "submitter": "Claude (Opus 4.7)"
             }
         ],
         "android_info_array": [
@@ -200049,6 +200077,10 @@
                 "URL": "https://developer.sumup.com/terminal-payments/sdks/android/readers/",
                 "description": "SumUp documents its Android SDK and payment readers.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of academy.noteone v2.65048.0 (versionCode 65048000), in Java field `POWER_STATE_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:POWER_STATE_CHARACTERISTIC. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -200142,6 +200174,13 @@
                 "version_code": 59778001,
                 "package_path": "AndroZoo/apks/13/com.livfitish_13330B1EBFDC2736C90CC24CBEDD6BD70B803C3535786327A76C3313E26E86EC.apk",
                 "description": "Notifies the SumUp SDK of the Solo reader power state. In the SumUp Solo profile, the parent service is 134441a1-384e-4100-9c1d-d0cff27c5a60."
+            },
+            {
+                "package_id": "academy.noteone",
+                "version_code": 65048000,
+                "version_name": "2.65048.0",
+                "package_path": "AndroZoo/apks/c2/academy.noteone_C24F67B8A6A3B1428078A702D8ABB2F3601B57AF084C0CF822A6CC93972F330D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `POWER_STATE_CHARACTERISTIC`."
             }
         ]
     },
@@ -204281,14 +204320,18 @@
     {
         "UUID": "9253a155-701a-4582-a0cf-5e517e553586",
         "company": "Third-party SDK code (declared in Java package `com.cp.ui.activity.homecharger.install` — distinct from host com.coulombtech; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.coulombtech but declared in third-party SDK package `com.cp.ui.activity.homecharger.install`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "Longitude",
+        "UUID_purpose": "Write charger location longitude as an 8-byte IEEE-754 double for NOS registration. Emits EVENT_SET_PANDA_LOCATION ('Panda' = Home Flex internal codename).",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.coulombtech v6.2.0-1523-15085 (versionCode 1523), declared in Java package `com.cp.ui.activity.homecharger.install` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Write helper G0() putDouble(location.getLongitude()); onCharacteristicWrite :632-635; characteristic of service 274bc3a3.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -207595,8 +207638,8 @@
     {
         "UUID": "95e30001-5737-45a9-a092-a88e2e5dd659",
         "company": "Third-party SDK code (declared in Java package `gj` — distinct from host cloud.blynk; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app cloud.blynk but declared in third-party SDK package `gj`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "Blynk Provisioning Service",
+        "UUID_purpose": "Primary GATT service advertised by Blynk-firmware devices while in provisioning/setup mode. The Blynk app scans exclusively for this service UUID to discover unconfigured hardware, then connects and uses the service's characteristics to read board info, list network interfaces, scan for Wi-Fi APs, push Wi-Fi credentials plus a Blynk auth token, and optionally perform a local over-the-air firmware update before the device joins the network.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -207608,6 +207651,10 @@
             {
                 "URL": "https://play.google.com/store/apps/details?id=cloud.blynk",
                 "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Decompiled from the APK (jadx). Used as ScanFilter.setServiceUuid(ParcelUuid.fromString(\"95e30001-...\")) in sources/gj/b.java:X0() and sources/hi/f.java:421, and as BluetoothGatt.getService(UUID.fromString(...)) in sources/ki/q.java:onServicesDiscovered. Name is descriptive of observed behaviour, not a vendor-published label.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -207658,8 +207705,8 @@
     {
         "UUID": "95e30003-5737-45a9-a092-a88e2e5dd659",
         "company": "Third-party SDK code (declared in Java package `ki` — distinct from host cloud.blynk; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app cloud.blynk but declared in third-party SDK package `ki`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "Blynk Provisioning Notify",
+        "UUID_purpose": "Notify characteristic, device to phone. Carries UTF-8 JSON response objects with a 't' (type) discriminator, parsed by Gson. Observed response types: info, ifs_start / if / ifs_end (network interface enumeration), scan_start / scan / scan_end (Wi-Fi AP scan results), connecting, connect_fail, set_ok, set_fail, reset_ok, error, and the OTA progress set ota_info, ota_start_ok, ota_start_fail, ota_block_ok, ota_block_fail, ota_ok, ota_fail, ota_cancel_ok. Also serves as application-layer flow control for the OTA data stream.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -207671,6 +207718,10 @@
             {
                 "URL": "https://play.google.com/store/apps/details?id=cloud.blynk",
                 "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: In sources/ki/q.java:onServicesDiscovered the app calls setCharacteristicNotification(char, true) on this UUID and writes ENABLE_NOTIFICATION_VALUE to its 0x2902 CCCD; onCharacteristicChanged decodes the value as UTF-8 and JsonParser.parseString()s it. Response type strings enumerated from string comparisons in sources/ki/s.java (lines 697-898).",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -207688,8 +207739,8 @@
     {
         "UUID": "95e30004-5737-45a9-a092-a88e2e5dd659",
         "company": "Third-party SDK code (declared in Java package `ki` — distinct from host cloud.blynk; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app cloud.blynk but declared in third-party SDK package `ki`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "Blynk OTA Firmware Data",
+        "UUID_purpose": "Write-without-response characteristic carrying raw binary firmware-image chunks during local over-the-air update, phone to device. The app slices the firmware byte array into fixed-size blocks and writes them in a loop with a CRC32 running checksum and an inter-chunk delay, relying on ota_block_ok / ota_block_fail notifications on 95e30003 for acknowledgement rather than on ATT responses. The characteristic's mere presence on the device is used as the OTA-capability probe: the app only issues the JSON 'ota_get_info' command if this characteristic was found.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -207701,6 +207752,10 @@
             {
                 "URL": "https://play.google.com/store/apps/details?id=cloud.blynk",
                 "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: In sources/ki/q.java the characteristic is fetched, setWriteType(1) (WRITE_TYPE_NO_RESPONSE) is applied, and it is stashed via s.H(). The chunk-write loop lives in the inner coroutine ki.s$j.invokeSuspend, which jadx fails to decompile (JadxOverflowException); recovered from the --show-bad-code register dump, which shows `s.s()` (the getter for this characteristic) passed to `s.o(...)` — the only method with a (BluetoothGattCharacteristic, byte[]) signature, i.e. s.R() -> BluetoothGatt.writeCharacteristic. The null-check gating \"ota_get_info\" is at sources/ki/s.java:988.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -212478,6 +212533,31 @@
         ]
     },
     {
+        "UUID": "985bf3c1-9cb2-11e5-8994-feff819cdc9f",
+        "company": "Unknown",
+        "UUID_name": "USER_DATA_EQUIPMENT_SETTING",
+        "UUID_purpose": "GATT Characteristic identified in Android app code.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Source review identified a gatt characteristic in com.lifefitness.connect.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.lifefitness.connect",
+                "version_code": 1224,
+                "version_name": "1.16.0",
+                "package_path": "AndroZoo/apks/42/com.lifefitness.connect_4280EB8EBAFA1EC66F9F0C4018741348F024209871A0228442F64B195F2008C4.apk",
+                "description": "Source review identified a gatt characteristic in com.lifefitness.connect."
+            }
+        ],
+        "parent_UUID": "fb694b91-f49e-4597-8306-171bba78f846"
+    },
+    {
         "UUID": "925c0002-4a18-42e8-9f1b-ad41caedc170",
         "company": "Unknown",
         "UUID_name": "GPS_RX_CHARACTERISTIC",
@@ -212620,31 +212700,6 @@
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
             }
         ]
-    },
-    {
-        "UUID": "985bf3c1-9cb2-11e5-8994-feff819cdc9f",
-        "company": "Unknown",
-        "UUID_name": "USER_DATA_EQUIPMENT_SETTING",
-        "UUID_purpose": "GATT Characteristic identified in Android app code.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Source review identified a gatt characteristic in com.lifefitness.connect.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.lifefitness.connect",
-                "version_code": 1224,
-                "version_name": "1.16.0",
-                "package_path": "AndroZoo/apks/42/com.lifefitness.connect_4280EB8EBAFA1EC66F9F0C4018741348F024209871A0228442F64B195F2008C4.apk",
-                "description": "Source review identified a gatt characteristic in com.lifefitness.connect."
-            }
-        ],
-        "parent_UUID": "fb694b91-f49e-4597-8306-171bba78f846"
     },
     {
         "UUID": "974cbe40-3e83-465e-acde-6f92fe712134",

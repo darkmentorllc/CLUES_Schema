@@ -20568,14 +20568,18 @@
     {
         "UUID": "6d6c23e9-cf57-4706-b7ae-a74936862f82",
         "company": "Balboa Water Group",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.controlmyspa.ownerappnew, declared as Java field `ULTRA_SERVICE`. Classification determined by naming-convention.",
+        "UUID_name": "ULTRA_SERVICE",
+        "UUID_purpose": "Proprietary primary GATT Service exposed by the ControlMySpa 'Ultra' spa gateway (WiFi/BLE module). It is the parent service under which the spa status characteristic is discovered. NOTE: this UUID is the Service (the input array mislabels it as a Characteristic).",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.controlmyspa.ownerappnew v3.2.1 (versionCode 74), in Java field `ULTRA_SERVICE`. Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Defined in AppConstantsKt as ULTRA_SERVICE = UUID.fromString(\"6d6c23e9-...\"); used as gatt.getService(ULTRA_SERVICE) in BleScannerActivity.java (onServicesDiscovered/onCharacteristicRead). 'Ultra' matches the shipping 'ControlMySpa Ultra' gateway product.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -22450,8 +22454,8 @@
     {
         "UUID": "681e",
         "company": "Bryte",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.bryte.mobile.consumer, declared as Java field `l`. Classification determined by file-level-default.",
+        "UUID_name": "Bryte Smart Bed V2 GATT Service",
+        "UUID_purpose": "Primary GATT service of the Bryte Balance smart bed (V2 BLE protocol); container for the bed's broadcast/request/message characteristics.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -22464,6 +22468,10 @@
                 "URL": "None",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (US; AI smart mattress for sleep tracking; BLE for sensor pairing with iOS/Android)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Full UUID is 0000681E-0000-1000-8000-00805f9b34fb (SIG base UUID + proprietary 16-bit 0x681E; 0x681E is NOT SIG-assigned). Confirmed as the SERVICE: it is w(), passed as the first (serviceUuid) arg to rxandroidble2 getCharacteristic(service, char) in BedTransmissionService.p()/TransactionalRequestDispatcher.",
+                "submitter": "Claude (Opus 4.7)"
             }
         ],
         "android_info_array": [
@@ -22758,6 +22766,19 @@
             {
                 "description": "Ability Hand alert-channel source: AndroZoo/apks/22/com.psyonic_22EC42E77362DF38C43CE39FA8DE825F1C976A6FB02FCD4F7ACD58750B479008.apk!/assets/index.android.bundle (Hermes functions #10861 and #10963).",
                 "submitter": "GPT-6.1 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of a.swift.eld v1.0.08 (versionCode 10014), in Java field `hlhluy`, declared in Java package `m.n56165fdd` (third-party SDK). Classification source: cross-file usage:getCharacteristic(hlhluy). APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "description": "Found in decompiled DEX of a.trendy.eld v1.0.03 (versionCode 10003), in Java field `RX_BIN_CHAR_UUID`, declared in Java package `com.pt.sdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(RX_BIN_CHAR_UUID). APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=a.swift.eld",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -23138,6 +23159,20 @@
                 "version_name": "2.2.25",
                 "package_path": "AndroZoo/apks/dd/com.virgite_DD036A2C3BAE6687FB5F3182072C75E7DD4FAF05261158EDDB08F8ED302E2345.apk",
                 "description": "Source review identified a gatt service in this app."
+            },
+            {
+                "package_id": "a.swift.eld",
+                "version_code": 10014,
+                "version_name": "1.0.08",
+                "package_path": "AndroZoo/apks/d5/a.swift.eld_D56FB9F68DCF1C96D28ADEDB0F357669F11D8C9DB56B690C793DEEB14CEA8BB7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `hlhluy`."
+            },
+            {
+                "package_id": "a.trendy.eld",
+                "version_code": 10003,
+                "version_name": "1.0.03",
+                "package_path": "AndroZoo/apks/19/a.trendy.eld_19338699CCF319EC254F3AD738226C59812FC43C2CF538B92CAC0AE783593C77.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `RX_BIN_CHAR_UUID`."
             }
         ]
     },
@@ -24344,8 +24379,8 @@
     {
         "UUID": "6435168a-982e-4761-9eaa-bbb072119496",
         "company": "Cooper-Atkins Corporation",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.cooperatkins.blue2reader. No Java field-name hint available (likely an obfuscated identifier).",
+        "UUID_name": "Force Sleep",
+        "UUID_purpose": "Command characteristic that immediately puts the Blue2 thermometer into sleep/low-power mode.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -24353,29 +24388,9 @@
             {
                 "description": "Found in decompiled DEX of com.cooperatkins.blue2reader v4.0.0 (versionCode 33). Classification source: naming-convention.",
                 "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
+            },
             {
-                "package_id": "com.cooperatkins.blue2reader",
-                "version_code": 33,
-                "version_name": "4.0.0",
-                "package_path": "BLUUID_APKS/0548/e94942dd6b4efa7c74cea122b3d987ea236f371b52c9eca1d403efc0a4b06e28/e94942dd6b4efa7c74cea122b3d987ea236f371b52c9eca1d403efc0a4b06e28.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
-            }
-        ]
-    },
-    {
-        "UUID": "64352455-982e-4761-9eaa-bbb072119496",
-        "company": "Cooper-Atkins Corporation",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.cooperatkins.blue2reader. No Java field-name hint available (likely an obfuscated identifier).",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.cooperatkins.blue2reader v4.0.0 (versionCode 33). Classification source: naming-convention.",
+                "description": "Phase-5 UUID-name resolution: KnownCharacteristic enum: ForceSleep(\"6435168a-...\",\"Force Sleep\") in com/copeland/blue2reader/ble/KnownCharacteristic.java",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -24392,8 +24407,8 @@
     {
         "UUID": "64353d6c-982e-4761-9eaa-bbb072119496",
         "company": "Cooper-Atkins Corporation",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.cooperatkins.blue2reader. No Java field-name hint available (likely an obfuscated identifier).",
+        "UUID_name": "Disconnect",
+        "UUID_purpose": "Command characteristic that requests the peripheral to drop the BLE connection.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -24401,101 +24416,9 @@
             {
                 "description": "Found in decompiled DEX of com.cooperatkins.blue2reader v4.0.0 (versionCode 33). Classification source: naming-convention.",
                 "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
+            },
             {
-                "package_id": "com.cooperatkins.blue2reader",
-                "version_code": 33,
-                "version_name": "4.0.0",
-                "package_path": "BLUUID_APKS/0548/e94942dd6b4efa7c74cea122b3d987ea236f371b52c9eca1d403efc0a4b06e28/e94942dd6b4efa7c74cea122b3d987ea236f371b52c9eca1d403efc0a4b06e28.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
-            }
-        ]
-    },
-    {
-        "UUID": "64357bbe-982e-4761-9eaa-bbb072119496",
-        "company": "Cooper-Atkins Corporation",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.cooperatkins.blue2reader. No Java field-name hint available (likely an obfuscated identifier).",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.cooperatkins.blue2reader v4.0.0 (versionCode 33). Classification source: naming-convention.",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.cooperatkins.blue2reader",
-                "version_code": 33,
-                "version_name": "4.0.0",
-                "package_path": "BLUUID_APKS/0548/e94942dd6b4efa7c74cea122b3d987ea236f371b52c9eca1d403efc0a4b06e28/e94942dd6b4efa7c74cea122b3d987ea236f371b52c9eca1d403efc0a4b06e28.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
-            }
-        ]
-    },
-    {
-        "UUID": "6435952a-982e-4761-9eaa-bbb072119496",
-        "company": "Cooper-Atkins Corporation",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.cooperatkins.blue2reader. No Java field-name hint available (likely an obfuscated identifier).",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.cooperatkins.blue2reader v4.0.0 (versionCode 33). Classification source: naming-convention.",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.cooperatkins.blue2reader",
-                "version_code": 33,
-                "version_name": "4.0.0",
-                "package_path": "BLUUID_APKS/0548/e94942dd6b4efa7c74cea122b3d987ea236f371b52c9eca1d403efc0a4b06e28/e94942dd6b4efa7c74cea122b3d987ea236f371b52c9eca1d403efc0a4b06e28.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
-            }
-        ]
-    },
-    {
-        "UUID": "6435d272-982e-4761-9eaa-bbb072119496",
-        "company": "Cooper-Atkins Corporation",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.cooperatkins.blue2reader. No Java field-name hint available (likely an obfuscated identifier).",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.cooperatkins.blue2reader v4.0.0 (versionCode 33). Classification source: naming-convention.",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.cooperatkins.blue2reader",
-                "version_code": 33,
-                "version_name": "4.0.0",
-                "package_path": "BLUUID_APKS/0548/e94942dd6b4efa7c74cea122b3d987ea236f371b52c9eca1d403efc0a4b06e28/e94942dd6b4efa7c74cea122b3d987ea236f371b52c9eca1d403efc0a4b06e28.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
-            }
-        ]
-    },
-    {
-        "UUID": "6435d55b-982e-4761-9eaa-bbb072119496",
-        "company": "Cooper-Atkins Corporation",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.cooperatkins.blue2reader. No Java field-name hint available (likely an obfuscated identifier).",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.cooperatkins.blue2reader v4.0.0 (versionCode 33). Classification source: naming-convention.",
+                "description": "Phase-5 UUID-name resolution: KnownCharacteristic enum: Disconnect(\"64353d6c-...\",\"Disconnect\")",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -24512,14 +24435,158 @@
     {
         "UUID": "6435fa3e-982e-4761-9eaa-bbb072119496",
         "company": "Cooper-Atkins Corporation",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.cooperatkins.blue2reader. No Java field-name hint available (likely an obfuscated identifier).",
+        "UUID_name": "Measurement Interval",
+        "UUID_purpose": "Configures how often the device takes/reports a temperature reading (e.g. every 1-5s on Blue2, 1-60s on Blue2-D/DIR).",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.cooperatkins.blue2reader v4.0.0 (versionCode 33). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: KnownCharacteristic enum: MeasurementInterval(\"6435fa3e-...\",\"Measurement Interval\")",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.cooperatkins.blue2reader",
+                "version_code": 33,
+                "version_name": "4.0.0",
+                "package_path": "BLUUID_APKS/0548/e94942dd6b4efa7c74cea122b3d987ea236f371b52c9eca1d403efc0a4b06e28/e94942dd6b4efa7c74cea122b3d987ea236f371b52c9eca1d403efc0a4b06e28.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ]
+    },
+    {
+        "UUID": "6435d55b-982e-4761-9eaa-bbb072119496",
+        "company": "Cooper-Atkins Corporation",
+        "UUID_name": "Auto Sleep Interval",
+        "UUID_purpose": "Configures the auto shut-off / auto-sleep inactivity interval to conserve battery.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.cooperatkins.blue2reader v4.0.0 (versionCode 33). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: KnownCharacteristic enum: AutoSleepInterval(\"6435d55b-...\",\"Auto Sleep Interval\")",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.cooperatkins.blue2reader",
+                "version_code": 33,
+                "version_name": "4.0.0",
+                "package_path": "BLUUID_APKS/0548/e94942dd6b4efa7c74cea122b3d987ea236f371b52c9eca1d403efc0a4b06e28/e94942dd6b4efa7c74cea122b3d987ea236f371b52c9eca1d403efc0a4b06e28.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ]
+    },
+    {
+        "UUID": "6435952a-982e-4761-9eaa-bbb072119496",
+        "company": "Cooper-Atkins Corporation",
+        "UUID_name": "Temperature Reading",
+        "UUID_purpose": "Live temperature measurement from the type-K thermocouple probe; member of the vendor Temperature Service (6435908b).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.cooperatkins.blue2reader v4.0.0 (versionCode 33). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: KnownCharacteristic enum: TemperatureReading(\"6435952a-...\",\"Temperature Reading\")",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.cooperatkins.blue2reader",
+                "version_code": 33,
+                "version_name": "4.0.0",
+                "package_path": "BLUUID_APKS/0548/e94942dd6b4efa7c74cea122b3d987ea236f371b52c9eca1d403efc0a4b06e28/e94942dd6b4efa7c74cea122b3d987ea236f371b52c9eca1d403efc0a4b06e28.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ]
+    },
+    {
+        "UUID": "64357bbe-982e-4761-9eaa-bbb072119496",
+        "company": "Cooper-Atkins Corporation",
+        "UUID_name": "Sleep Time",
+        "UUID_purpose": "Reads/sets the device sleep time value.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.cooperatkins.blue2reader v4.0.0 (versionCode 33). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: KnownCharacteristic enum: SleepTime(\"64357bbe-...\",\"Sleep Time\")",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.cooperatkins.blue2reader",
+                "version_code": 33,
+                "version_name": "4.0.0",
+                "package_path": "BLUUID_APKS/0548/e94942dd6b4efa7c74cea122b3d987ea236f371b52c9eca1d403efc0a4b06e28/e94942dd6b4efa7c74cea122b3d987ea236f371b52c9eca1d403efc0a4b06e28.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ]
+    },
+    {
+        "UUID": "64352455-982e-4761-9eaa-bbb072119496",
+        "company": "Cooper-Atkins Corporation",
+        "UUID_name": "Reset Sleep Timer",
+        "UUID_purpose": "Resets the auto-sleep inactivity timer to keep the thermometer awake.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.cooperatkins.blue2reader v4.0.0 (versionCode 33). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: KnownCharacteristic enum: ResetSleepTimer(\"64352455-...\",\"Reset Sleep Timer\")",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.cooperatkins.blue2reader",
+                "version_code": 33,
+                "version_name": "4.0.0",
+                "package_path": "BLUUID_APKS/0548/e94942dd6b4efa7c74cea122b3d987ea236f371b52c9eca1d403efc0a4b06e28/e94942dd6b4efa7c74cea122b3d987ea236f371b52c9eca1d403efc0a4b06e28.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ]
+    },
+    {
+        "UUID": "6435d272-982e-4761-9eaa-bbb072119496",
+        "company": "Cooper-Atkins Corporation",
+        "UUID_name": "Display Scale",
+        "UUID_purpose": "Selects the on-device temperature display scale (Fahrenheit/Celsius toggle).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.cooperatkins.blue2reader v4.0.0 (versionCode 33). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: KnownCharacteristic enum: DisplayScale(\"6435d272-...\",\"Display Scale\")",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
@@ -106388,6 +106455,19 @@
                 "URL": "https://pacifictrack.com/solutions/",
                 "description": "Pacific Track provides device SDKs; an ELD app resolves this UUID as a characteristic under service 6e400001-b5a3-f393-e0a9-e50e24dcca9e.",
                 "submitter": "GPT-6.1 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of a.swift.eld v1.0.08 (versionCode 10014), in Java field `gltet`, declared in Java package `m.n56165fdd` (third-party SDK). Classification source: cross-file usage:getCharacteristic(gltet). APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "description": "Found in decompiled DEX of a.trendy.eld v1.0.03 (versionCode 10003), in Java field `TX_BIN_CHAR_UUID`, declared in Java package `com.pt.sdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(TX_BIN_CHAR_UUID). APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=a.swift.eld",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -106740,6 +106820,20 @@
                 "version_name": "2.2.25",
                 "package_path": "AndroZoo/apks/dd/com.virgite_DD036A2C3BAE6687FB5F3182072C75E7DD4FAF05261158EDDB08F8ED302E2345.apk",
                 "description": "Source review identified a gatt service in this app."
+            },
+            {
+                "package_id": "a.swift.eld",
+                "version_code": 10014,
+                "version_name": "1.0.08",
+                "package_path": "AndroZoo/apks/d5/a.swift.eld_D56FB9F68DCF1C96D28ADEDB0F357669F11D8C9DB56B690C793DEEB14CEA8BB7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `gltet`."
+            },
+            {
+                "package_id": "a.trendy.eld",
+                "version_code": 10003,
+                "version_name": "1.0.03",
+                "package_path": "AndroZoo/apks/19/a.trendy.eld_19338699CCF319EC254F3AD738226C59812FC43C2CF538B92CAC0AE783593C77.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `TX_BIN_CHAR_UUID`."
             }
         ]
     },
@@ -107516,6 +107610,24 @@
             {
                 "description": "ASC review of AndroZoo/apks/11/com.sello.smartlock_11CBFD9F7787CDAADF612E469FC721D414B760902D7DD60CDEE615E0AB5D5E7D.apk traced this profile through com.ttlock.bl.sdk.service.BluetoothLeService.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of actualiza.skl v2.0.4 (versionCode 56), declared in Java package `com.ttlock.bl.sdk.api` (third-party SDK). Classification source: file-level-default. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "description": "Found in decompiled DEX of ad.or.app v4.0.3 (versionCode 400030005), declared in Java package `com.ttlock.bl.sdk.api` (third-party SDK). Classification source: file-level-default. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=actualiza.skl",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=ad.or.app",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -107755,6 +107867,20 @@
                 "version_name": "1.3.0",
                 "package_path": "AndroZoo/apks/14/com.bozo.smart_142D37A61B11C972A2188F6868479454737CED0C811A070BD7C50EE35C6625A3.apk",
                 "description": "TTLock BONG wristband communication service."
+            },
+            {
+                "package_id": "actualiza.skl",
+                "version_code": 56,
+                "version_name": "2.0.4",
+                "package_path": "AndroZoo/apks/09/actualiza.skl_09CBC02C41D89B406252D80A95F9C9E760CAC2B2C45FF3FEF201BE61A29CC568.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            },
+            {
+                "package_id": "ad.or.app",
+                "version_code": 400030005,
+                "version_name": "4.0.3",
+                "package_path": "AndroZoo/apks/e1/ad.or.app_E18C8CDA5F1D3F51E2DC23AC78AFD6F5B396AD2A4BF6D4EB6623B0F4BF463A95.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
             }
         ]
     },
@@ -107924,6 +108050,24 @@
             {
                 "description": "ASC review of AndroZoo/apks/11/com.sello.smartlock_11CBFD9F7787CDAADF612E469FC721D414B760902D7DD60CDEE615E0AB5D5E7D.apk traced this profile through com.ttlock.bl.sdk.service.BluetoothLeService.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of actualiza.skl v2.0.4 (versionCode 56), declared in Java package `com.ttlock.bl.sdk.api` (third-party SDK). Classification source: naming-convention. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "description": "Found in decompiled DEX of ad.or.app v4.0.3 (versionCode 400030005), declared in Java package `com.ttlock.bl.sdk.api` (third-party SDK). Classification source: naming-convention. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=actualiza.skl",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=ad.or.app",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -108198,6 +108342,20 @@
                 "version_name": "1.3.0",
                 "package_path": "AndroZoo/apks/14/com.bozo.smart_142D37A61B11C972A2188F6868479454737CED0C811A070BD7C50EE35C6625A3.apk",
                 "description": "Carries commands to a compatible TTLock BONG wristband."
+            },
+            {
+                "package_id": "actualiza.skl",
+                "version_code": 56,
+                "version_name": "2.0.4",
+                "package_path": "AndroZoo/apks/09/actualiza.skl_09CBC02C41D89B406252D80A95F9C9E760CAC2B2C45FF3FEF201BE61A29CC568.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            },
+            {
+                "package_id": "ad.or.app",
+                "version_code": 400030005,
+                "version_name": "4.0.3",
+                "package_path": "AndroZoo/apks/e1/ad.or.app_E18C8CDA5F1D3F51E2DC23AC78AFD6F5B396AD2A4BF6D4EB6623B0F4BF463A95.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
             }
         ],
         "parent_UUID": "6e400001-b5a3-f393-e0a9-e50e24dcca1e"
@@ -108368,6 +108526,24 @@
             {
                 "description": "ASC review of AndroZoo/apks/11/com.sello.smartlock_11CBFD9F7787CDAADF612E469FC721D414B760902D7DD60CDEE615E0AB5D5E7D.apk traced this profile through com.ttlock.bl.sdk.service.BluetoothLeService.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of actualiza.skl v2.0.4 (versionCode 56), declared in Java package `com.ttlock.bl.sdk.api` (third-party SDK). Classification source: naming-convention. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "description": "Found in decompiled DEX of ad.or.app v4.0.3 (versionCode 400030005), declared in Java package `com.ttlock.bl.sdk.api` (third-party SDK). Classification source: naming-convention. APK obtained from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=actualiza.skl",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=ad.or.app",
+                "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
+                "submitter": "Claude (Opus 5)"
             }
         ],
         "android_info_array": [
@@ -108642,6 +108818,20 @@
                 "version_name": "1.3.0",
                 "package_path": "AndroZoo/apks/14/com.bozo.smart_142D37A61B11C972A2188F6868479454737CED0C811A070BD7C50EE35C6625A3.apk",
                 "description": "Receives notification responses from a compatible TTLock BONG wristband."
+            },
+            {
+                "package_id": "actualiza.skl",
+                "version_code": 56,
+                "version_name": "2.0.4",
+                "package_path": "AndroZoo/apks/09/actualiza.skl_09CBC02C41D89B406252D80A95F9C9E760CAC2B2C45FF3FEF201BE61A29CC568.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            },
+            {
+                "package_id": "ad.or.app",
+                "version_code": 400030005,
+                "version_name": "4.0.3",
+                "package_path": "AndroZoo/apks/e1/ad.or.app_E18C8CDA5F1D3F51E2DC23AC78AFD6F5B396AD2A4BF6D4EB6623B0F4BF463A95.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
             }
         ],
         "parent_UUID": "6e400001-b5a3-f393-e0a9-e50e24dcca1e"
@@ -133690,8 +133880,8 @@
     {
         "UUID": "691cca40-68e0-49ce-bef9-39cce321d80a",
         "company": "Third-party SDK code (declared in Java package `d1` — distinct from host com.elac.z3control; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.elac.z3control but declared in third-party SDK package `d1`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_name": "ELAC Discovery Z3 BLE control/setup service",
+        "UUID_purpose": "Primary advertised GATT service of the ELAC Discovery Z3 wireless speaker. Used as the BLE scan filter (RxAndroidBle ScanFilter.setServiceUuid) to discover the speaker, and hosts the write+notify characteristic pair that carries the proprietary 'RUTP' control protocol (volume/bass/treble, Wi-Fi provisioning, firmware update).",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -137484,14 +137674,18 @@
     {
         "UUID": "6cca48ef-054f-4223-9fb6-2bdf54fa286b",
         "company": "Third-party SDK code (declared in Java package `z0` — distinct from host com.danfoss.sonoapp; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.danfoss.sonoapp but declared in third-party SDK package `z0` as Java field `f10503b`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: cross-file usage:getCharacteristic(f10503b).",
+        "UUID_name": "Transmit / send buffer (write)",
+        "UUID_purpose": "Write characteristic used to transmit request bytes to the meter through the serial bridge (j0(byte[]) writes the payload). Child of service 89A46800.",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "description": "Found in decompiled DEX of com.danfoss.sonoapp v1.22.1 (versionCode 3099), in Java field `f10503b`, declared in Java package `z0` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f10503b).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: z0.b.f10502b; characteristic of 89A46800 in y0/t.java:332. Write path j0() at y0/t.java:318-324, failure logs '- Write failed'.",
                 "submitter": "Claude (Opus 4.7)"
             }
         ],
