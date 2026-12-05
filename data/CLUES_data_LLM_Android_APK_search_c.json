@@ -2877,106 +2877,6 @@
         "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
     },
     {
-        "UUID": "c5d70002-c45d-4f12-8693-7ef838e96446",
-        "company": "Beeline Ltd.",
-        "UUID_name": "TX",
-        "UUID_purpose": "Write characteristic for the Beeline Device Service — the phone transmits vendor command packets to the Beeline device on it (opcodes from the enum at a.java:460, e.g. SET_BEARING, SET_DISTANCE, SET_SCREEN, SET_POLYLINE, REBOOT, PLAY_BEEPS).",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of co.beeline v3.3.1014 (versionCode 6941), in Java field `f9761c`. Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "None",
-                "submitter": "Claude (Opus 4.7)",
-                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (UK — Beeline Velo 2 cycling navigation device + Beeline Moto II motorcycle GPS; Bluetooth-paired smart compass)"
-            },
-            {
-                "description": "Exact target APK evidence: simple_jadx/sources/defpackage/we0.java:18 defines TX as this UUID. q35.java:11-16 constructs kb5(TRANSMISSION, TX); kb5.java:9-13 maps those arguments to fields a/b and kb5.java:48-50 labels them serviceUuid/characteristicUuid. Raw classes.dex string-pool inspection independently found the literal.",
-                "submitter": "GPT-6 Luna"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=co.beeline",
-                "description": "Official Google Play listing for package co.beeline identifies the app as Beeline and the developer as Relish Technologies Ltd. It describes compatibility with Beeline Velo and Moto devices.",
-                "submitter": "GPT-6 Luna"
-            },
-            {
-                "description": "Phase-5 UUID-name resolution: Name is a LITERAL from the app: f5/s.java:311 logs \"Discovered TX Characteristic\" in the lambda passed by M() (f5/s.java:457), which resolves getCharacteristic(service c5d70001, characteristic c5d70002). Confirmed by the surviving Kotlin parameter name `tx` in f5/v.java:25 (RxBleDeviceConnectionAdapter), where it is the only characteristic passed to connection.writeCharacteristic(tx, data) at f5/v.java:39. This app never subscribes to it, only writes. 'TX' is from the PHONE's perspective; on the peripheral this is its RX/write sink.",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "co.beeline",
-                "version_code": 6941,
-                "version_name": "3.3.1014",
-                "package_path": "BLUUID_APKS/0086/ee78f877d160e0a664d9c0ee2aef4add08a7a3ce2f202d39dab8b317104b6f2b/ee78f877d160e0a664d9c0ee2aef4add08a7a3ce2f202d39dab8b317104b6f2b.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `uuidFromString2`."
-            },
-            {
-                "package_id": "co.beeline",
-                "version_code": 14118,
-                "version_name": "4.2.8191",
-                "package_path": "AndroZoo/apks/04/co.beeline_0476FABB53F18516B9AA9723B5962F647754FD31FEB8061A1BF96DA94317398B.apk",
-                "description": "aapt-confirmed package/version; APK SHA-256 0476fabb53f18516b9aa9723b5962f647754fd31feb8061a1bf96da94317398b"
-            }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
-    },
-    {
-        "UUID": "c5d70003-c45d-4f12-8693-7ef838e96446",
-        "company": "Beeline Ltd.",
-        "UUID_name": "RX",
-        "UUID_purpose": "Notify characteristic for the Beeline Device Service — the Beeline device sends event/response packets to the phone on it (events from the enum at a.java:942, e.g. BUTTON_PRESS_SHORT, BUTTON_PRESS_LONG, BACKLIGHT_CHANGE, SCREEN_CHANGE, PAUSE_RIDE, RESUME_RIDE, END_RIDE, LOCATION_RATING).",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of co.beeline v3.3.1014 (versionCode 6941), in Java field `f9762d`. Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "None",
-                "submitter": "Claude (Opus 4.7)",
-                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (UK — Beeline Velo 2 cycling navigation device + Beeline Moto II motorcycle GPS; Bluetooth-paired smart compass)"
-            },
-            {
-                "description": "Exact target APK evidence: simple_jadx/sources/defpackage/we0.java:19 defines RX as this UUID. q35.java:17-21 constructs kb5(TRANSMISSION, RX); kb5.java:9-13 maps those arguments to fields a/b and kb5.java:48-50 labels them serviceUuid/characteristicUuid. Raw classes.dex string-pool inspection independently found the literal.",
-                "submitter": "GPT-6 Luna"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=co.beeline",
-                "description": "Official Google Play listing for package co.beeline identifies the app as Beeline and the developer as Relish Technologies Ltd. It describes compatibility with Beeline Velo and Moto devices.",
-                "submitter": "GPT-6 Luna"
-            },
-            {
-                "description": "Phase-5 UUID-name resolution: Name is a LITERAL from the app: f5/s.java:270 logs \"Discovered RX Characteristic\" in the lambda passed by J() (f5/s.java:423), which resolves getCharacteristic(service c5d70001, characteristic c5d70003) and then calls RxBleConnection.setupNotification() on it. Confirmed by the surviving Kotlin parameter name `rxNotification` in f5/v.java:25, exposed as an Observable<byte[]> stream. 'RX' is from the PHONE's perspective; on the peripheral this is its TX/notify source.",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "co.beeline",
-                "version_code": 6941,
-                "version_name": "3.3.1014",
-                "package_path": "BLUUID_APKS/0086/ee78f877d160e0a664d9c0ee2aef4add08a7a3ce2f202d39dab8b317104b6f2b/ee78f877d160e0a664d9c0ee2aef4add08a7a3ce2f202d39dab8b317104b6f2b.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `uuidFromString3`."
-            },
-            {
-                "package_id": "co.beeline",
-                "version_code": 14118,
-                "version_name": "4.2.8191",
-                "package_path": "AndroZoo/apks/04/co.beeline_0476FABB53F18516B9AA9723B5962F647754FD31FEB8061A1BF96DA94317398B.apk",
-                "description": "aapt-confirmed package/version; APK SHA-256 0476fabb53f18516b9aa9723b5962f647754fd31feb8061a1bf96da94317398b"
-            }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
-    },
-    {
         "UUID": "c7d64c44-42f0-11ec-81d3-0242ac130003",
         "company": "Third-party SDK code (declared in Java package `com.squareoff.ble.handler` — distinct from host com.miko.chess; Phase-4 identification needed)",
         "UUID_name": "MIKO_CONSOLE_WRITE_CHARACTERISTIC",
@@ -9027,6 +8927,114 @@
         ]
     },
     {
+        "UUID": "c5d70002-c45d-4f12-8693-7ef838e96446",
+        "company": "Beeline Ltd.",
+        "UUID_name": "TX",
+        "UUID_purpose": "Write characteristic for the Beeline Device Service — the phone transmits vendor command packets to the Beeline device on it (opcodes from the enum at a.java:460, e.g. SET_BEARING, SET_DISTANCE, SET_SCREEN, SET_POLYLINE, REBOOT, PLAY_BEEPS).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of co.beeline v3.3.1014 (versionCode 6941), in Java field `f9761c`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "None",
+                "submitter": "Claude (Opus 4.7)",
+                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (UK — Beeline Velo 2 cycling navigation device + Beeline Moto II motorcycle GPS; Bluetooth-paired smart compass)"
+            },
+            {
+                "description": "Exact target APK evidence: simple_jadx/sources/defpackage/we0.java:18 defines TX as this UUID. q35.java:11-16 constructs kb5(TRANSMISSION, TX); kb5.java:9-13 maps those arguments to fields a/b and kb5.java:48-50 labels them serviceUuid/characteristicUuid. Raw classes.dex string-pool inspection independently found the literal.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=co.beeline",
+                "description": "Official Google Play listing for package co.beeline identifies the app as Beeline and the developer as Relish Technologies Ltd. It describes compatibility with Beeline Velo and Moto devices.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Name is a LITERAL from the app: f5/s.java:311 logs \"Discovered TX Characteristic\" in the lambda passed by M() (f5/s.java:457), which resolves getCharacteristic(service c5d70001, characteristic c5d70002). Confirmed by the surviving Kotlin parameter name `tx` in f5/v.java:25 (RxBleDeviceConnectionAdapter), where it is the only characteristic passed to connection.writeCharacteristic(tx, data) at f5/v.java:39. This app never subscribes to it, only writes. 'TX' is from the PHONE's perspective; on the peripheral this is its RX/write sink.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "co.beeline (AndroZoo/apks/04/co.beeline_0476FABB53F18516B9AA9723B5962F647754FD31FEB8061A1BF96DA94317398B.apk): the app's GATT setup (class q35) pairs its service enum TRANSMISSION (c5d70001-c45d-4f12-8693-7ef838e96446) with its characteristic enums TX (c5d70002-c45d-4f12-8693-7ef838e96446) and RX (c5d70003-c45d-4f12-8693-7ef838e96446). LEGACY_DFU (00001530-1212-efde-1523-785feabcd123) is used only by the firmware-update path. parent_UUID set to the TRANSMISSION service.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "co.beeline",
+                "version_code": 6941,
+                "version_name": "3.3.1014",
+                "package_path": "BLUUID_APKS/0086/ee78f877d160e0a664d9c0ee2aef4add08a7a3ce2f202d39dab8b317104b6f2b/ee78f877d160e0a664d9c0ee2aef4add08a7a3ce2f202d39dab8b317104b6f2b.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `uuidFromString2`."
+            },
+            {
+                "package_id": "co.beeline",
+                "version_code": 14118,
+                "version_name": "4.2.8191",
+                "package_path": "AndroZoo/apks/04/co.beeline_0476FABB53F18516B9AA9723B5962F647754FD31FEB8061A1BF96DA94317398B.apk",
+                "description": "aapt-confirmed package/version; APK SHA-256 0476fabb53f18516b9aa9723b5962f647754fd31feb8061a1bf96da94317398b"
+            }
+        ],
+        "parent_UUID": "c5d70001-c45d-4f12-8693-7ef838e96446"
+    },
+    {
+        "UUID": "c5d70003-c45d-4f12-8693-7ef838e96446",
+        "company": "Beeline Ltd.",
+        "UUID_name": "RX",
+        "UUID_purpose": "Notify characteristic for the Beeline Device Service — the Beeline device sends event/response packets to the phone on it (events from the enum at a.java:942, e.g. BUTTON_PRESS_SHORT, BUTTON_PRESS_LONG, BACKLIGHT_CHANGE, SCREEN_CHANGE, PAUSE_RIDE, RESUME_RIDE, END_RIDE, LOCATION_RATING).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of co.beeline v3.3.1014 (versionCode 6941), in Java field `f9762d`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "None",
+                "submitter": "Claude (Opus 4.7)",
+                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (UK — Beeline Velo 2 cycling navigation device + Beeline Moto II motorcycle GPS; Bluetooth-paired smart compass)"
+            },
+            {
+                "description": "Exact target APK evidence: simple_jadx/sources/defpackage/we0.java:19 defines RX as this UUID. q35.java:17-21 constructs kb5(TRANSMISSION, RX); kb5.java:9-13 maps those arguments to fields a/b and kb5.java:48-50 labels them serviceUuid/characteristicUuid. Raw classes.dex string-pool inspection independently found the literal.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=co.beeline",
+                "description": "Official Google Play listing for package co.beeline identifies the app as Beeline and the developer as Relish Technologies Ltd. It describes compatibility with Beeline Velo and Moto devices.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Name is a LITERAL from the app: f5/s.java:270 logs \"Discovered RX Characteristic\" in the lambda passed by J() (f5/s.java:423), which resolves getCharacteristic(service c5d70001, characteristic c5d70003) and then calls RxBleConnection.setupNotification() on it. Confirmed by the surviving Kotlin parameter name `rxNotification` in f5/v.java:25, exposed as an Observable<byte[]> stream. 'RX' is from the PHONE's perspective; on the peripheral this is its TX/notify source.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "co.beeline (AndroZoo/apks/04/co.beeline_0476FABB53F18516B9AA9723B5962F647754FD31FEB8061A1BF96DA94317398B.apk): the app's GATT setup (class q35) pairs its service enum TRANSMISSION (c5d70001-c45d-4f12-8693-7ef838e96446) with its characteristic enums TX (c5d70002-c45d-4f12-8693-7ef838e96446) and RX (c5d70003-c45d-4f12-8693-7ef838e96446). LEGACY_DFU (00001530-1212-efde-1523-785feabcd123) is used only by the firmware-update path. parent_UUID set to the TRANSMISSION service.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "co.beeline",
+                "version_code": 6941,
+                "version_name": "3.3.1014",
+                "package_path": "BLUUID_APKS/0086/ee78f877d160e0a664d9c0ee2aef4add08a7a3ce2f202d39dab8b317104b6f2b/ee78f877d160e0a664d9c0ee2aef4add08a7a3ce2f202d39dab8b317104b6f2b.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `uuidFromString3`."
+            },
+            {
+                "package_id": "co.beeline",
+                "version_code": 14118,
+                "version_name": "4.2.8191",
+                "package_path": "AndroZoo/apks/04/co.beeline_0476FABB53F18516B9AA9723B5962F647754FD31FEB8061A1BF96DA94317398B.apk",
+                "description": "aapt-confirmed package/version; APK SHA-256 0476fabb53f18516b9aa9723b5962f647754fd31feb8061a1bf96da94317398b"
+            }
+        ],
+        "parent_UUID": "c5d70001-c45d-4f12-8693-7ef838e96446"
+    },
+    {
         "UUID": "cd01",
         "company": "Beijing Choice Electronic Technology Co., Ltd.; other vendors",
         "UUID_name": "iChoicePR1 reminder responses",
@@ -12598,6 +12606,772 @@
         "parent_UUID": "ce060020-43e5-11e4-916c-0800200c9a66"
     },
     {
+        "UUID": "ce060030-43e5-11e4-916c-0800200c9a66",
+        "company": "Concept2, Inc.",
+        "UUID_name": "PM5 Rowing Data",
+        "UUID_purpose": "Provides workout data from a PM5 performance monitor.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), in Java field `f20426c`, declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.kinomap.tunturiroutes v3.9.7 (versionCode 344), in Java field `H0`, declared in Java package `defpackage` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), in Java field `f20426c`, declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
+            },
+            {
+                "description": "GitHub source review established this UUID’s function.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "URL": "https://github.com/tijmenvangulik/ErgometerJS/blob/28b3020458182d25a9731e9ea4f3f68b72271bd7/api/typescript/ergometer/ble/typedefinitions.ts",
+                "description": "GitHub source supports the described UUID function.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "URL": "https://www.concept2.nl/files/pdf/us/monitors/PM5_BluetoothSmartInterfaceDefinition.pdf",
+                "description": "Concept2 documents the PM5 Bluetooth profile and this UUID’s function.",
+                "submitter": "GPT-6 Luna and GPT-6.1 Codex"
+            },
+            {
+                "description": "PM5 profile use appears in AndroZoo/apks_jadx/12/rs.rowe.android.qrscanner_127C0D4B09FED47FE4EB3889F632D6614FA451B57F0538B173D3C18704F30731.apk.jadx.tar.xz!/sources/rs/rowe/ergsticksdk/device/services/pm5/RowingPrimaryService.java.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.concept2.ergdata",
+                "version_code": 274,
+                "version_name": "2.2.19 (274)",
+                "package_path": "BLUUID_APKS/0294/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f20426c`."
+            },
+            {
+                "package_id": "com.kinomap.tunturiroutes",
+                "version_code": 344,
+                "version_name": "3.9.7",
+                "package_path": "BLUUID_APKS/0671/4718989c924ec63661eed269234ab1cef97dcb7c74c38cbda67eca0bc443df01/4718989c924ec63661eed269234ab1cef97dcb7c74c38cbda67eca0bc443df01.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `H0`."
+            },
+            {
+                "package_id": "rs.rowe.android.qrscanner",
+                "version_code": 18,
+                "version_name": "1.2.0",
+                "package_path": "AndroZoo/apks/12/rs.rowe.android.qrscanner_127C0D4B09FED47FE4EB3889F632D6614FA451B57F0538B173D3C18704F30731.apk"
+            }
+        ]
+    },
+    {
+        "UUID": "ce060031-43e5-11e4-916c-0800200c9a66",
+        "company": "Concept2, Inc.",
+        "UUID_name": "RowerGeneralStatusCharacteristic",
+        "UUID_purpose": "Possible GATT Characteristic; the role remains an extractor inference.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The extractor suggests a gatt characteristic in de.rowtrain.android; the role is unverified.",
+                "submitter": "OpenAI Codex (GPT-6)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "Concept2 PM5 service layout per erg-link's PM5 protocol definitions: 0x0011-0x0018 are characteristics of the C2 Device Information service 0x0010, and 0x0031-0x003F and 0x0080 are characteristics of the Rowing service 0x0030. Usage and parent_UUID set accordingly.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "The ce06xxxx-43e5-11e4-916c-0800200c9a66 UUIDs make up the Concept2 PM5 Bluetooth profile, per erg-link's PM5 protocol definitions. The apps where this UUID was found (Concept2 ErgData, Kinomap, Rowtrain) are PM5 clients, so the owner is Concept2. Company set to Concept2, Inc.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "de.rowtrain.android",
+                "version_code": 2025080601,
+                "version_name": "1.32.2025080601",
+                "package_path": "AndroZoo/apks/7d/de.rowtrain.android_7DCC435D1F7ABC5896BCF00568338D51B1701D1191A47E6B2AC3EE8AF0A0BABB.apk",
+                "description": "The extractor suggests a gatt characteristic in de.rowtrain.android; the role is unverified."
+            }
+        ],
+        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
+    },
+    {
+        "UUID": "ce060032-43e5-11e4-916c-0800200c9a66",
+        "company": "Concept2, Inc.",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Reports exercise trainer speed, cadence, and heart rate.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.kinomap.tunturiroutes v3.9.7 (versionCode 344), in Java field `I0`, declared in Java package `defpackage` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "APK source review established this UUID’s function.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "description": "Source review corrected the Bluetooth role or parent service.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "The ce06xxxx-43e5-11e4-916c-0800200c9a66 UUIDs make up the Concept2 PM5 Bluetooth profile, per erg-link's PM5 protocol definitions. The apps where this UUID was found (Concept2 ErgData, Kinomap, Rowtrain) are PM5 clients, so the owner is Concept2. Company set to Concept2, Inc.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.kinomap.tunturiroutes",
+                "version_code": 344,
+                "version_name": "3.9.7",
+                "package_path": "BLUUID_APKS/0671/4718989c924ec63661eed269234ab1cef97dcb7c74c38cbda67eca0bc443df01/4718989c924ec63661eed269234ab1cef97dcb7c74c38cbda67eca0bc443df01.apk",
+                "description": "Source review identified the Bluetooth role in the fitness app."
+            }
+        ],
+        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
+    },
+    {
+        "UUID": "ce060033-43e5-11e4-916c-0800200c9a66",
+        "company": "Concept2, Inc.",
+        "UUID_name": "RowerAdditionalStatus2Characteristic",
+        "UUID_purpose": "Possible GATT Characteristic; the role remains an extractor inference.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The extractor suggests a gatt characteristic in de.rowtrain.android; the role is unverified.",
+                "submitter": "OpenAI Codex (GPT-6)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "Concept2 PM5 service layout per erg-link's PM5 protocol definitions: 0x0011-0x0018 are characteristics of the C2 Device Information service 0x0010, and 0x0031-0x003F and 0x0080 are characteristics of the Rowing service 0x0030. Usage and parent_UUID set accordingly.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "The ce06xxxx-43e5-11e4-916c-0800200c9a66 UUIDs make up the Concept2 PM5 Bluetooth profile, per erg-link's PM5 protocol definitions. The apps where this UUID was found (Concept2 ErgData, Kinomap, Rowtrain) are PM5 clients, so the owner is Concept2. Company set to Concept2, Inc.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "de.rowtrain.android",
+                "version_code": 2025080601,
+                "version_name": "1.32.2025080601",
+                "package_path": "AndroZoo/apks/7d/de.rowtrain.android_7DCC435D1F7ABC5896BCF00568338D51B1701D1191A47E6B2AC3EE8AF0A0BABB.apk",
+                "description": "The extractor suggests a gatt characteristic in de.rowtrain.android; the role is unverified."
+            }
+        ],
+        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
+    },
+    {
+        "UUID": "ce060034-43e5-11e4-916c-0800200c9a66",
+        "company": "Concept2, Inc.",
+        "UUID_name": "C2 Rowing General Status and Additional Status Sample Rate Characteristic",
+        "UUID_purpose": "Sets the interval between workout-status notifications from the performance monitor.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), in Java field `f20433j`, declared in Java package `yh` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f20433j).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), in Java field `f20433j`, declared in Java package `yh` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f20433j).",
+                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
+            },
+            {
+                "description": "GitHub source review established this UUID’s function.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "URL": "https://github.com/tijmenvangulik/ErgometerJS/blob/28b3020458182d25a9731e9ea4f3f68b72271bd7/api/typescript/ergometer/ble/typedefinitions.ts",
+                "description": "GitHub source supports the described UUID function.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Spec Rev 1.30 Table 3 '0x0034'. Parent 0x0030 (rowing service).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "Concept2 PM5 service layout per erg-link's PM5 protocol definitions: 0x0011-0x0018 are characteristics of the C2 Device Information service 0x0010, and 0x0031-0x003F and 0x0080 are characteristics of the Rowing service 0x0030. Usage and parent_UUID set accordingly.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "The ce06xxxx-43e5-11e4-916c-0800200c9a66 UUIDs make up the Concept2 PM5 Bluetooth profile, per erg-link's PM5 protocol definitions. The apps where this UUID was found (Concept2 ErgData, Kinomap, Rowtrain) are PM5 clients, so the owner is Concept2. Company set to Concept2, Inc.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.concept2.ergdata",
+                "version_code": 274,
+                "version_name": "2.2.19 (274)",
+                "package_path": "BLUUID_APKS/0294/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f20433j`."
+            }
+        ],
+        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
+    },
+    {
+        "UUID": "ce060035-43e5-11e4-916c-0800200c9a66",
+        "company": "Concept2, Inc.",
+        "UUID_name": "C2 Rowing Stroke Data Characteristic",
+        "UUID_purpose": "Reports rowing stroke measurements, including force, distance, timing and work.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
+            },
+            {
+                "description": "GitHub source review established this UUID’s function.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "URL": "https://github.com/tijmenvangulik/ErgometerJS/blob/28b3020458182d25a9731e9ea4f3f68b72271bd7/api/typescript/ergometer/ble/typedefinitions.ts",
+                "description": "GitHub source supports the described UUID function.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Spec Rev 1.30 Table 3 '0x0035'. Input mislabels as 'GATT Service'; characteristic under 0x0030.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "Concept2 PM5 service layout per erg-link's PM5 protocol definitions: 0x0011-0x0018 are characteristics of the C2 Device Information service 0x0010, and 0x0031-0x003F and 0x0080 are characteristics of the Rowing service 0x0030. Usage and parent_UUID set accordingly.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "The ce06xxxx-43e5-11e4-916c-0800200c9a66 UUIDs make up the Concept2 PM5 Bluetooth profile, per erg-link's PM5 protocol definitions. The apps where this UUID was found (Concept2 ErgData, Kinomap, Rowtrain) are PM5 clients, so the owner is Concept2. Company set to Concept2, Inc.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.concept2.ergdata",
+                "version_code": 274,
+                "version_name": "2.2.19 (274)",
+                "package_path": "BLUUID_APKS/0294/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            }
+        ],
+        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
+    },
+    {
+        "UUID": "ce060036-43e5-11e4-916c-0800200c9a66",
+        "company": "Concept2, Inc.",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Reports exercise trainer power output.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.kinomap.tunturiroutes v3.9.7 (versionCode 344), in Java field `J0`, declared in Java package `defpackage` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "APK source review established this UUID’s function.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "description": "Source review corrected the Bluetooth role or parent service.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "The ce06xxxx-43e5-11e4-916c-0800200c9a66 UUIDs make up the Concept2 PM5 Bluetooth profile, per erg-link's PM5 protocol definitions. The apps where this UUID was found (Concept2 ErgData, Kinomap, Rowtrain) are PM5 clients, so the owner is Concept2. Company set to Concept2, Inc.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.kinomap.tunturiroutes",
+                "version_code": 344,
+                "version_name": "3.9.7",
+                "package_path": "BLUUID_APKS/0671/4718989c924ec63661eed269234ab1cef97dcb7c74c38cbda67eca0bc443df01/4718989c924ec63661eed269234ab1cef97dcb7c74c38cbda67eca0bc443df01.apk",
+                "description": "Source review identified the Bluetooth role in the fitness app."
+            }
+        ],
+        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
+    },
+    {
+        "UUID": "ce060037-43e5-11e4-916c-0800200c9a66",
+        "company": "Concept2, Inc.",
+        "UUID_name": "C2 Rowing Split/Interval Data Characteristic",
+        "UUID_purpose": "Reports split or interval results, including elapsed time and distance, interval time and distance, rest time and distance, interval type and interval number.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
+            },
+            {
+                "description": "GitHub source review established this UUID’s function.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "URL": "https://github.com/tijmenvangulik/ErgometerJS/blob/28b3020458182d25a9731e9ea4f3f68b72271bd7/api/typescript/ergometer/ble/typedefinitions.ts",
+                "description": "GitHub source supports the described UUID function.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Spec Rev 1.30 Table 3 '0x0037'. Input mislabels as 'GATT Service'; characteristic under 0x0030.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "Concept2 PM5 service layout per erg-link's PM5 protocol definitions: 0x0011-0x0018 are characteristics of the C2 Device Information service 0x0010, and 0x0031-0x003F and 0x0080 are characteristics of the Rowing service 0x0030. Usage and parent_UUID set accordingly.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "The ce06xxxx-43e5-11e4-916c-0800200c9a66 UUIDs make up the Concept2 PM5 Bluetooth profile, per erg-link's PM5 protocol definitions. The apps where this UUID was found (Concept2 ErgData, Kinomap, Rowtrain) are PM5 clients, so the owner is Concept2. Company set to Concept2, Inc.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.concept2.ergdata",
+                "version_code": 274,
+                "version_name": "2.2.19 (274)",
+                "package_path": "BLUUID_APKS/0294/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            }
+        ],
+        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
+    },
+    {
+        "UUID": "ce060038-43e5-11e4-916c-0800200c9a66",
+        "company": "Concept2, Inc.",
+        "UUID_name": "C2 Rowing Additional Split/Interval Data Characteristic",
+        "UUID_purpose": "Reports workout interval statistics, including heart rate, pace, speed, power and calories.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
+            },
+            {
+                "description": "GitHub source review established this UUID’s function.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "URL": "https://github.com/tijmenvangulik/ErgometerJS/blob/28b3020458182d25a9731e9ea4f3f68b72271bd7/api/typescript/ergometer/ble/typedefinitions.ts",
+                "description": "GitHub source supports the described UUID function.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Spec Rev 1.30 Table 3 '0x0038'. Input mislabels as 'GATT Service'; characteristic under 0x0030.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "Concept2 PM5 service layout per erg-link's PM5 protocol definitions: 0x0011-0x0018 are characteristics of the C2 Device Information service 0x0010, and 0x0031-0x003F and 0x0080 are characteristics of the Rowing service 0x0030. Usage and parent_UUID set accordingly.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "The ce06xxxx-43e5-11e4-916c-0800200c9a66 UUIDs make up the Concept2 PM5 Bluetooth profile, per erg-link's PM5 protocol definitions. The apps where this UUID was found (Concept2 ErgData, Kinomap, Rowtrain) are PM5 clients, so the owner is Concept2. Company set to Concept2, Inc.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.concept2.ergdata",
+                "version_code": 274,
+                "version_name": "2.2.19 (274)",
+                "package_path": "BLUUID_APKS/0294/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            }
+        ],
+        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
+    },
+    {
+        "UUID": "ce060039-43e5-11e4-916c-0800200c9a66",
+        "company": "Concept2, Inc.",
+        "UUID_name": "C2 Rowing End Of Workout Summary Data Characteristic",
+        "UUID_purpose": "Reports completed-workout results, including duration, distance, pace and heart-rate statistics.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
+            },
+            {
+                "description": "GitHub source review established this UUID’s function.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "URL": "https://github.com/tijmenvangulik/ErgometerJS/blob/28b3020458182d25a9731e9ea4f3f68b72271bd7/api/typescript/ergometer/ble/typedefinitions.ts",
+                "description": "GitHub source supports the described UUID function.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Spec Rev 1.30 Table 3 '0x0039'. Input mislabels as 'GATT Service'; characteristic under 0x0030.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "Concept2 PM5 service layout per erg-link's PM5 protocol definitions: 0x0011-0x0018 are characteristics of the C2 Device Information service 0x0010, and 0x0031-0x003F and 0x0080 are characteristics of the Rowing service 0x0030. Usage and parent_UUID set accordingly.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "The ce06xxxx-43e5-11e4-916c-0800200c9a66 UUIDs make up the Concept2 PM5 Bluetooth profile, per erg-link's PM5 protocol definitions. The apps where this UUID was found (Concept2 ErgData, Kinomap, Rowtrain) are PM5 clients, so the owner is Concept2. Company set to Concept2, Inc.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.concept2.ergdata",
+                "version_code": 274,
+                "version_name": "2.2.19 (274)",
+                "package_path": "BLUUID_APKS/0294/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            }
+        ],
+        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
+    },
+    {
+        "UUID": "ce06003a-43e5-11e4-916c-0800200c9a66",
+        "company": "Concept2, Inc.",
+        "UUID_name": "C2 Rowing End Of Workout Additional Summary Data Characteristic",
+        "UUID_purpose": "Reports additional workout statistics, including intervals, calories, power and rest time.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
+            },
+            {
+                "description": "GitHub source review established this UUID’s function.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "URL": "https://github.com/tijmenvangulik/ErgometerJS/blob/28b3020458182d25a9731e9ea4f3f68b72271bd7/api/typescript/ergometer/ble/typedefinitions.ts",
+                "description": "GitHub source supports the described UUID function.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Spec Rev 1.30 Table 3 '0x003A'. Parent 0x0030.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "Concept2 PM5 service layout per erg-link's PM5 protocol definitions: 0x0011-0x0018 are characteristics of the C2 Device Information service 0x0010, and 0x0031-0x003F and 0x0080 are characteristics of the Rowing service 0x0030. Usage and parent_UUID set accordingly.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "The ce06xxxx-43e5-11e4-916c-0800200c9a66 UUIDs make up the Concept2 PM5 Bluetooth profile, per erg-link's PM5 protocol definitions. The apps where this UUID was found (Concept2 ErgData, Kinomap, Rowtrain) are PM5 clients, so the owner is Concept2. Company set to Concept2, Inc.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.concept2.ergdata",
+                "version_code": 274,
+                "version_name": "2.2.19 (274)",
+                "package_path": "BLUUID_APKS/0294/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            }
+        ],
+        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
+    },
+    {
+        "UUID": "ce06003b-43e5-11e4-916c-0800200c9a66",
+        "company": "Concept2, Inc.",
+        "UUID_name": "RowerHeartRateBeltInformationCharacteristic",
+        "UUID_purpose": "Possible GATT Characteristic; the role remains an extractor inference.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The extractor suggests a gatt characteristic in de.rowtrain.android; the role is unverified.",
+                "submitter": "OpenAI Codex (GPT-6)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "Concept2 PM5 service layout per erg-link's PM5 protocol definitions: 0x0011-0x0018 are characteristics of the C2 Device Information service 0x0010, and 0x0031-0x003F and 0x0080 are characteristics of the Rowing service 0x0030. Usage and parent_UUID set accordingly.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "The ce06xxxx-43e5-11e4-916c-0800200c9a66 UUIDs make up the Concept2 PM5 Bluetooth profile, per erg-link's PM5 protocol definitions. The apps where this UUID was found (Concept2 ErgData, Kinomap, Rowtrain) are PM5 clients, so the owner is Concept2. Company set to Concept2, Inc.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "de.rowtrain.android",
+                "version_code": 2025080601,
+                "version_name": "1.32.2025080601",
+                "package_path": "AndroZoo/apks/7d/de.rowtrain.android_7DCC435D1F7ABC5896BCF00568338D51B1701D1191A47E6B2AC3EE8AF0A0BABB.apk",
+                "description": "The extractor suggests a gatt characteristic in de.rowtrain.android; the role is unverified."
+            }
+        ],
+        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
+    },
+    {
+        "UUID": "ce06003c-43e5-11e4-916c-0800200c9a66",
+        "company": "Concept2, Inc.",
+        "UUID_name": "C2 Rowing End Of Workout Additional Summary Data Characteristic 2",
+        "UUID_purpose": "Reports further completed-workout information, including average pace, game identifier and score, workout verification information and exercise machine type.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
+            },
+            {
+                "description": "GitHub source review established this UUID’s function.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "URL": "https://github.com/tijmenvangulik/ErgometerJS/blob/28b3020458182d25a9731e9ea4f3f68b72271bd7/api/typescript/ergometer/ble/typedefinitions.ts",
+                "description": "GitHub source supports the described UUID function.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "GitHub source supports the described UUID function.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Defined in spec Rev 1.30 Table 4 (Multiplexed Information Data Definitions), id 0x3C — no row in Table 3 but it is a real rowing-service characteristic (also multiplexed via 0x0080). Parent 0x0030.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "Concept2 PM5 service layout per erg-link's PM5 protocol definitions: 0x0011-0x0018 are characteristics of the C2 Device Information service 0x0010, and 0x0031-0x003F and 0x0080 are characteristics of the Rowing service 0x0030. Usage and parent_UUID set accordingly.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "The ce06xxxx-43e5-11e4-916c-0800200c9a66 UUIDs make up the Concept2 PM5 Bluetooth profile, per erg-link's PM5 protocol definitions. The apps where this UUID was found (Concept2 ErgData, Kinomap, Rowtrain) are PM5 clients, so the owner is Concept2. Company set to Concept2, Inc.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.concept2.ergdata",
+                "version_code": 274,
+                "version_name": "2.2.19 (274)",
+                "package_path": "BLUUID_APKS/0294/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            }
+        ],
+        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
+    },
+    {
+        "UUID": "ce06003d-43e5-11e4-916c-0800200c9a66",
+        "company": "Concept2, Inc.",
+        "UUID_name": "PM5 Force Curve",
+        "UUID_purpose": "Reports a rowing stroke’s force curve for display or analysis.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
+            },
+            {
+                "description": "GitHub source review established this UUID’s function.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "GitHub source supports the described UUID function.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "URL": "https://www.concept2.nl/files/pdf/us/monitors/PM5_BluetoothSmartInterfaceDefinition.pdf",
+                "description": "Concept2 documents the PM5 Bluetooth profile and this UUID’s function.",
+                "submitter": "GPT-6 Luna and GPT-6.1 Codex"
+            },
+            {
+                "description": "PM5 profile use appears in AndroZoo/apks_jadx/12/rs.rowe.android.qrscanner_127C0D4B09FED47FE4EB3889F632D6614FA451B57F0538B173D3C18704F30731.apk.jadx.tar.xz!/sources/rs/rowe/ergsticksdk/device/services/pm5/RowingPrimaryService.java.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.concept2.ergdata",
+                "version_code": 274,
+                "version_name": "2.2.19 (274)",
+                "package_path": "BLUUID_APKS/0294/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27.apk"
+            },
+            {
+                "package_id": "rs.rowe.android.qrscanner",
+                "version_code": 18,
+                "version_name": "1.2.0",
+                "package_path": "AndroZoo/apks/12/rs.rowe.android.qrscanner_127C0D4B09FED47FE4EB3889F632D6614FA451B57F0538B173D3C18704F30731.apk"
+            }
+        ],
+        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
+    },
+    {
+        "UUID": "ce06003e-43e5-11e4-916c-0800200c9a66",
+        "company": "Concept2, Inc.",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Reports performance monitor operational state, workout verification state, screen number, last error, calibration state and game identifier and score.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), in Java field `f20435l`, declared in Java package `yh` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f20435l).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), in Java field `f20435l`, declared in Java package `yh` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f20435l).",
+                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
+            },
+            {
+                "description": "GitHub source review established this UUID’s function.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "GitHub source supports the described UUID function.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "Concept2 PM5 service layout per erg-link's PM5 protocol definitions: 0x0011-0x0018 are characteristics of the C2 Device Information service 0x0010, and 0x0031-0x003F and 0x0080 are characteristics of the Rowing service 0x0030. Usage and parent_UUID set accordingly.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "The ce06xxxx-43e5-11e4-916c-0800200c9a66 UUIDs make up the Concept2 PM5 Bluetooth profile, per erg-link's PM5 protocol definitions. The apps where this UUID was found (Concept2 ErgData, Kinomap, Rowtrain) are PM5 clients, so the owner is Concept2. Company set to Concept2, Inc.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.concept2.ergdata",
+                "version_code": 274,
+                "version_name": "2.2.19 (274)",
+                "package_path": "BLUUID_APKS/0294/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f20435l`."
+            }
+        ],
+        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
+    },
+    {
+        "UUID": "ce060080-43e5-11e4-916c-0800200c9a66",
+        "company": "Concept2, Inc.",
+        "UUID_name": "PM5 Multiplexed Workout Data",
+        "UUID_purpose": "Reports multiple types of PM5 workout data through one characteristic.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), in Java field `f20434k`, declared in Java package `yh` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f20434k).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), in Java field `f20434k`, declared in Java package `yh` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f20434k).",
+                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
+            },
+            {
+                "description": "GitHub source review established this UUID’s function.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "URL": "https://github.com/tijmenvangulik/ErgometerJS/blob/28b3020458182d25a9731e9ea4f3f68b72271bd7/api/typescript/ergometer/ble/typedefinitions.ts",
+                "description": "GitHub source supports the described UUID function.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "URL": "https://www.concept2.nl/files/pdf/us/monitors/PM5_BluetoothSmartInterfaceDefinition.pdf",
+                "description": "Concept2 documents the PM5 Bluetooth profile and this UUID’s function.",
+                "submitter": "GPT-6 Luna and GPT-6.1 Codex"
+            },
+            {
+                "description": "PM5 profile use appears in AndroZoo/apks_jadx/12/rs.rowe.android.qrscanner_127C0D4B09FED47FE4EB3889F632D6614FA451B57F0538B173D3C18704F30731.apk.jadx.tar.xz!/sources/rs/rowe/ergsticksdk/device/services/pm5/RowingPrimaryService.java.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.concept2.ergdata",
+                "version_code": 274,
+                "version_name": "2.2.19 (274)",
+                "package_path": "BLUUID_APKS/0294/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f20434k`."
+            },
+            {
+                "package_id": "rs.rowe.android.qrscanner",
+                "version_code": 18,
+                "version_name": "1.2.0",
+                "package_path": "AndroZoo/apks/12/rs.rowe.android.qrscanner_127C0D4B09FED47FE4EB3889F632D6614FA451B57F0538B173D3C18704F30731.apk"
+            }
+        ],
+        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
+    },
+    {
         "UUID": "ce060010-43e5-11e4-916c-0800200c9a66",
         "company": "Concept2, Inc.",
         "UUID_name": "PM5 Device Information",
@@ -12651,7 +13425,7 @@
     },
     {
         "UUID": "ce060012-43e5-11e4-916c-0800200c9a66",
-        "company": "Third-party SDK code (declared in Java package `yh` — distinct from host com.concept2.ergdata; Phase-4 identification needed)",
+        "company": "Concept2, Inc.",
         "UUID_name": "C2 Serial Number String Characteristic",
         "UUID_purpose": "Reports the Concept2 performance monitor serial number.",
         "UUID_usage_array": [
@@ -12682,6 +13456,11 @@
             {
                 "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
                 "description": "Concept2 PM5 service layout per erg-link's PM5 protocol definitions: 0x0011-0x0018 are characteristics of the C2 Device Information service 0x0010, and 0x0031-0x003F and 0x0080 are characteristics of the Rowing service 0x0030. Usage and parent_UUID set accordingly.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "The ce06xxxx-43e5-11e4-916c-0800200c9a66 UUIDs make up the Concept2 PM5 Bluetooth profile, per erg-link's PM5 protocol definitions. The apps where this UUID was found (Concept2 ErgData, Kinomap, Rowtrain) are PM5 clients, so the owner is Concept2. Company set to Concept2, Inc.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -12804,7 +13583,7 @@
     },
     {
         "UUID": "ce060015-43e5-11e4-916c-0800200c9a66",
-        "company": "Third-party SDK code (declared in Java package `yh` — distinct from host com.concept2.ergdata; Phase-4 identification needed)",
+        "company": "Concept2, Inc.",
         "UUID_name": "C2 Manufacturer Name String Characteristic",
         "UUID_purpose": "Reports the manufacturer name of the Concept2 performance monitor.",
         "UUID_usage_array": [
@@ -12835,6 +13614,11 @@
             {
                 "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
                 "description": "Concept2 PM5 service layout per erg-link's PM5 protocol definitions: 0x0011-0x0018 are characteristics of the C2 Device Information service 0x0010, and 0x0031-0x003F and 0x0080 are characteristics of the Rowing service 0x0030. Usage and parent_UUID set accordingly.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "The ce06xxxx-43e5-11e4-916c-0800200c9a66 UUIDs make up the Concept2 PM5 Bluetooth profile, per erg-link's PM5 protocol definitions. The apps where this UUID was found (Concept2 ErgData, Kinomap, Rowtrain) are PM5 clients, so the owner is Concept2. Company set to Concept2, Inc.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -12904,7 +13688,7 @@
     },
     {
         "UUID": "ce060017-43e5-11e4-916c-0800200c9a66",
-        "company": "Third-party SDK code (declared in Java package `yh` — distinct from host com.concept2.ergdata; Phase-4 identification needed)",
+        "company": "Concept2, Inc.",
         "UUID_name": "C2 ATT MTU Characteristic",
         "UUID_purpose": "Reports the ATT maximum transmission unit used for communication with the Concept2 performance monitor.",
         "UUID_usage_array": [
@@ -12936,6 +13720,11 @@
                 "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
                 "description": "Concept2 PM5 service layout per erg-link's PM5 protocol definitions: 0x0011-0x0018 are characteristics of the C2 Device Information service 0x0010, and 0x0031-0x003F and 0x0080 are characteristics of the Rowing service 0x0030. Usage and parent_UUID set accordingly.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "The ce06xxxx-43e5-11e4-916c-0800200c9a66 UUIDs make up the Concept2 PM5 Bluetooth profile, per erg-link's PM5 protocol definitions. The apps where this UUID was found (Concept2 ErgData, Kinomap, Rowtrain) are PM5 clients, so the owner is Concept2. Company set to Concept2, Inc.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -12951,7 +13740,7 @@
     },
     {
         "UUID": "ce060018-43e5-11e4-916c-0800200c9a66",
-        "company": "Third-party SDK code (declared in Java package `yh` — distinct from host com.concept2.ergdata; Phase-4 identification needed)",
+        "company": "Concept2, Inc.",
         "UUID_name": "C2 LL DLE Characteristic",
         "UUID_purpose": "Reports the Bluetooth link-layer maximum byte count for the Concept2 performance monitor connection.",
         "UUID_usage_array": [
@@ -12983,6 +13772,11 @@
                 "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
                 "description": "Concept2 PM5 service layout per erg-link's PM5 protocol definitions: 0x0011-0x0018 are characteristics of the C2 Device Information service 0x0010, and 0x0031-0x003F and 0x0080 are characteristics of the Rowing service 0x0030. Usage and parent_UUID set accordingly.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
+                "description": "The ce06xxxx-43e5-11e4-916c-0800200c9a66 UUIDs make up the Concept2 PM5 Bluetooth profile, per erg-link's PM5 protocol definitions. The apps where this UUID was found (Concept2 ErgData, Kinomap, Rowtrain) are PM5 clients, so the owner is Concept2. Company set to Concept2, Inc.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -12995,707 +13789,6 @@
             }
         ],
         "parent_UUID": "ce060010-43e5-11e4-916c-0800200c9a66"
-    },
-    {
-        "UUID": "ce060030-43e5-11e4-916c-0800200c9a66",
-        "company": "Concept2, Inc.",
-        "UUID_name": "PM5 Rowing Data",
-        "UUID_purpose": "Provides workout data from a PM5 performance monitor.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), in Java field `f20426c`, declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.kinomap.tunturiroutes v3.9.7 (versionCode 344), in Java field `H0`, declared in Java package `defpackage` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), in Java field `f20426c`, declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
-            },
-            {
-                "description": "GitHub source review established this UUID’s function.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            },
-            {
-                "URL": "https://github.com/tijmenvangulik/ErgometerJS/blob/28b3020458182d25a9731e9ea4f3f68b72271bd7/api/typescript/ergometer/ble/typedefinitions.ts",
-                "description": "GitHub source supports the described UUID function.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            },
-            {
-                "URL": "https://www.concept2.nl/files/pdf/us/monitors/PM5_BluetoothSmartInterfaceDefinition.pdf",
-                "description": "Concept2 documents the PM5 Bluetooth profile and this UUID’s function.",
-                "submitter": "GPT-6 Luna and GPT-6.1 Codex"
-            },
-            {
-                "description": "PM5 profile use appears in AndroZoo/apks_jadx/12/rs.rowe.android.qrscanner_127C0D4B09FED47FE4EB3889F632D6614FA451B57F0538B173D3C18704F30731.apk.jadx.tar.xz!/sources/rs/rowe/ergsticksdk/device/services/pm5/RowingPrimaryService.java.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.concept2.ergdata",
-                "version_code": 274,
-                "version_name": "2.2.19 (274)",
-                "package_path": "BLUUID_APKS/0294/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f20426c`."
-            },
-            {
-                "package_id": "com.kinomap.tunturiroutes",
-                "version_code": 344,
-                "version_name": "3.9.7",
-                "package_path": "BLUUID_APKS/0671/4718989c924ec63661eed269234ab1cef97dcb7c74c38cbda67eca0bc443df01/4718989c924ec63661eed269234ab1cef97dcb7c74c38cbda67eca0bc443df01.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `H0`."
-            },
-            {
-                "package_id": "rs.rowe.android.qrscanner",
-                "version_code": 18,
-                "version_name": "1.2.0",
-                "package_path": "AndroZoo/apks/12/rs.rowe.android.qrscanner_127C0D4B09FED47FE4EB3889F632D6614FA451B57F0538B173D3C18704F30731.apk"
-            }
-        ]
-    },
-    {
-        "UUID": "ce060031-43e5-11e4-916c-0800200c9a66",
-        "company": "Rowtrain (inferred from package id)",
-        "UUID_name": "RowerGeneralStatusCharacteristic",
-        "UUID_purpose": "Possible GATT Characteristic; the role remains an extractor inference.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "The extractor suggests a gatt characteristic in de.rowtrain.android; the role is unverified.",
-                "submitter": "OpenAI Codex (GPT-6)"
-            },
-            {
-                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
-                "description": "Concept2 PM5 service layout per erg-link's PM5 protocol definitions: 0x0011-0x0018 are characteristics of the C2 Device Information service 0x0010, and 0x0031-0x003F and 0x0080 are characteristics of the Rowing service 0x0030. Usage and parent_UUID set accordingly.",
-                "submitter": "Claude (Opus 5.5)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "de.rowtrain.android",
-                "version_code": 2025080601,
-                "version_name": "1.32.2025080601",
-                "package_path": "AndroZoo/apks/7d/de.rowtrain.android_7DCC435D1F7ABC5896BCF00568338D51B1701D1191A47E6B2AC3EE8AF0A0BABB.apk",
-                "description": "The extractor suggests a gatt characteristic in de.rowtrain.android; the role is unverified."
-            }
-        ],
-        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
-    },
-    {
-        "UUID": "ce060032-43e5-11e4-916c-0800200c9a66",
-        "company": "Third-party SDK code (declared in Java package `defpackage` — distinct from host com.kinomap.tunturiroutes; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Reports exercise trainer speed, cadence, and heart rate.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.kinomap.tunturiroutes v3.9.7 (versionCode 344), in Java field `I0`, declared in Java package `defpackage` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "APK source review established this UUID’s function.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            },
-            {
-                "description": "Source review corrected the Bluetooth role or parent service.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.kinomap.tunturiroutes",
-                "version_code": 344,
-                "version_name": "3.9.7",
-                "package_path": "BLUUID_APKS/0671/4718989c924ec63661eed269234ab1cef97dcb7c74c38cbda67eca0bc443df01/4718989c924ec63661eed269234ab1cef97dcb7c74c38cbda67eca0bc443df01.apk",
-                "description": "Source review identified the Bluetooth role in the fitness app."
-            }
-        ],
-        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
-    },
-    {
-        "UUID": "ce060033-43e5-11e4-916c-0800200c9a66",
-        "company": "Rowtrain (inferred from package id)",
-        "UUID_name": "RowerAdditionalStatus2Characteristic",
-        "UUID_purpose": "Possible GATT Characteristic; the role remains an extractor inference.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "The extractor suggests a gatt characteristic in de.rowtrain.android; the role is unverified.",
-                "submitter": "OpenAI Codex (GPT-6)"
-            },
-            {
-                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
-                "description": "Concept2 PM5 service layout per erg-link's PM5 protocol definitions: 0x0011-0x0018 are characteristics of the C2 Device Information service 0x0010, and 0x0031-0x003F and 0x0080 are characteristics of the Rowing service 0x0030. Usage and parent_UUID set accordingly.",
-                "submitter": "Claude (Opus 5.5)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "de.rowtrain.android",
-                "version_code": 2025080601,
-                "version_name": "1.32.2025080601",
-                "package_path": "AndroZoo/apks/7d/de.rowtrain.android_7DCC435D1F7ABC5896BCF00568338D51B1701D1191A47E6B2AC3EE8AF0A0BABB.apk",
-                "description": "The extractor suggests a gatt characteristic in de.rowtrain.android; the role is unverified."
-            }
-        ],
-        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
-    },
-    {
-        "UUID": "ce060034-43e5-11e4-916c-0800200c9a66",
-        "company": "Third-party SDK code (declared in Java package `yh` — distinct from host com.concept2.ergdata; Phase-4 identification needed)",
-        "UUID_name": "C2 Rowing General Status and Additional Status Sample Rate Characteristic",
-        "UUID_purpose": "Sets the interval between workout-status notifications from the performance monitor.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), in Java field `f20433j`, declared in Java package `yh` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f20433j).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), in Java field `f20433j`, declared in Java package `yh` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f20433j).",
-                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
-            },
-            {
-                "description": "GitHub source review established this UUID’s function.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            },
-            {
-                "URL": "https://github.com/tijmenvangulik/ErgometerJS/blob/28b3020458182d25a9731e9ea4f3f68b72271bd7/api/typescript/ergometer/ble/typedefinitions.ts",
-                "description": "GitHub source supports the described UUID function.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            },
-            {
-                "description": "Phase-5 UUID-name resolution: Spec Rev 1.30 Table 3 '0x0034'. Parent 0x0030 (rowing service).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
-                "description": "Concept2 PM5 service layout per erg-link's PM5 protocol definitions: 0x0011-0x0018 are characteristics of the C2 Device Information service 0x0010, and 0x0031-0x003F and 0x0080 are characteristics of the Rowing service 0x0030. Usage and parent_UUID set accordingly.",
-                "submitter": "Claude (Opus 5.5)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.concept2.ergdata",
-                "version_code": 274,
-                "version_name": "2.2.19 (274)",
-                "package_path": "BLUUID_APKS/0294/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f20433j`."
-            }
-        ],
-        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
-    },
-    {
-        "UUID": "ce060035-43e5-11e4-916c-0800200c9a66",
-        "company": "Third-party SDK code (declared in Java package `yh` — distinct from host com.concept2.ergdata; Phase-4 identification needed)",
-        "UUID_name": "C2 Rowing Stroke Data Characteristic",
-        "UUID_purpose": "Reports rowing stroke measurements, including force, distance, timing and work.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
-            },
-            {
-                "description": "GitHub source review established this UUID’s function.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            },
-            {
-                "URL": "https://github.com/tijmenvangulik/ErgometerJS/blob/28b3020458182d25a9731e9ea4f3f68b72271bd7/api/typescript/ergometer/ble/typedefinitions.ts",
-                "description": "GitHub source supports the described UUID function.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            },
-            {
-                "description": "Phase-5 UUID-name resolution: Spec Rev 1.30 Table 3 '0x0035'. Input mislabels as 'GATT Service'; characteristic under 0x0030.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
-                "description": "Concept2 PM5 service layout per erg-link's PM5 protocol definitions: 0x0011-0x0018 are characteristics of the C2 Device Information service 0x0010, and 0x0031-0x003F and 0x0080 are characteristics of the Rowing service 0x0030. Usage and parent_UUID set accordingly.",
-                "submitter": "Claude (Opus 5.5)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.concept2.ergdata",
-                "version_code": 274,
-                "version_name": "2.2.19 (274)",
-                "package_path": "BLUUID_APKS/0294/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
-            }
-        ],
-        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
-    },
-    {
-        "UUID": "ce060036-43e5-11e4-916c-0800200c9a66",
-        "company": "Third-party SDK code (declared in Java package `defpackage` — distinct from host com.kinomap.tunturiroutes; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Reports exercise trainer power output.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.kinomap.tunturiroutes v3.9.7 (versionCode 344), in Java field `J0`, declared in Java package `defpackage` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "APK source review established this UUID’s function.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            },
-            {
-                "description": "Source review corrected the Bluetooth role or parent service.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.kinomap.tunturiroutes",
-                "version_code": 344,
-                "version_name": "3.9.7",
-                "package_path": "BLUUID_APKS/0671/4718989c924ec63661eed269234ab1cef97dcb7c74c38cbda67eca0bc443df01/4718989c924ec63661eed269234ab1cef97dcb7c74c38cbda67eca0bc443df01.apk",
-                "description": "Source review identified the Bluetooth role in the fitness app."
-            }
-        ],
-        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
-    },
-    {
-        "UUID": "ce060037-43e5-11e4-916c-0800200c9a66",
-        "company": "Third-party SDK code (declared in Java package `yh` — distinct from host com.concept2.ergdata; Phase-4 identification needed)",
-        "UUID_name": "C2 Rowing Split/Interval Data Characteristic",
-        "UUID_purpose": "Reports split or interval results, including elapsed time and distance, interval time and distance, rest time and distance, interval type and interval number.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
-            },
-            {
-                "description": "GitHub source review established this UUID’s function.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            },
-            {
-                "URL": "https://github.com/tijmenvangulik/ErgometerJS/blob/28b3020458182d25a9731e9ea4f3f68b72271bd7/api/typescript/ergometer/ble/typedefinitions.ts",
-                "description": "GitHub source supports the described UUID function.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            },
-            {
-                "description": "Phase-5 UUID-name resolution: Spec Rev 1.30 Table 3 '0x0037'. Input mislabels as 'GATT Service'; characteristic under 0x0030.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
-                "description": "Concept2 PM5 service layout per erg-link's PM5 protocol definitions: 0x0011-0x0018 are characteristics of the C2 Device Information service 0x0010, and 0x0031-0x003F and 0x0080 are characteristics of the Rowing service 0x0030. Usage and parent_UUID set accordingly.",
-                "submitter": "Claude (Opus 5.5)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.concept2.ergdata",
-                "version_code": 274,
-                "version_name": "2.2.19 (274)",
-                "package_path": "BLUUID_APKS/0294/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
-            }
-        ],
-        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
-    },
-    {
-        "UUID": "ce060038-43e5-11e4-916c-0800200c9a66",
-        "company": "Third-party SDK code (declared in Java package `yh` — distinct from host com.concept2.ergdata; Phase-4 identification needed)",
-        "UUID_name": "C2 Rowing Additional Split/Interval Data Characteristic",
-        "UUID_purpose": "Reports workout interval statistics, including heart rate, pace, speed, power and calories.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
-            },
-            {
-                "description": "GitHub source review established this UUID’s function.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            },
-            {
-                "URL": "https://github.com/tijmenvangulik/ErgometerJS/blob/28b3020458182d25a9731e9ea4f3f68b72271bd7/api/typescript/ergometer/ble/typedefinitions.ts",
-                "description": "GitHub source supports the described UUID function.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            },
-            {
-                "description": "Phase-5 UUID-name resolution: Spec Rev 1.30 Table 3 '0x0038'. Input mislabels as 'GATT Service'; characteristic under 0x0030.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
-                "description": "Concept2 PM5 service layout per erg-link's PM5 protocol definitions: 0x0011-0x0018 are characteristics of the C2 Device Information service 0x0010, and 0x0031-0x003F and 0x0080 are characteristics of the Rowing service 0x0030. Usage and parent_UUID set accordingly.",
-                "submitter": "Claude (Opus 5.5)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.concept2.ergdata",
-                "version_code": 274,
-                "version_name": "2.2.19 (274)",
-                "package_path": "BLUUID_APKS/0294/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
-            }
-        ],
-        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
-    },
-    {
-        "UUID": "ce060039-43e5-11e4-916c-0800200c9a66",
-        "company": "Third-party SDK code (declared in Java package `yh` — distinct from host com.concept2.ergdata; Phase-4 identification needed)",
-        "UUID_name": "C2 Rowing End Of Workout Summary Data Characteristic",
-        "UUID_purpose": "Reports completed-workout results, including duration, distance, pace and heart-rate statistics.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
-            },
-            {
-                "description": "GitHub source review established this UUID’s function.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            },
-            {
-                "URL": "https://github.com/tijmenvangulik/ErgometerJS/blob/28b3020458182d25a9731e9ea4f3f68b72271bd7/api/typescript/ergometer/ble/typedefinitions.ts",
-                "description": "GitHub source supports the described UUID function.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            },
-            {
-                "description": "Phase-5 UUID-name resolution: Spec Rev 1.30 Table 3 '0x0039'. Input mislabels as 'GATT Service'; characteristic under 0x0030.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
-                "description": "Concept2 PM5 service layout per erg-link's PM5 protocol definitions: 0x0011-0x0018 are characteristics of the C2 Device Information service 0x0010, and 0x0031-0x003F and 0x0080 are characteristics of the Rowing service 0x0030. Usage and parent_UUID set accordingly.",
-                "submitter": "Claude (Opus 5.5)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.concept2.ergdata",
-                "version_code": 274,
-                "version_name": "2.2.19 (274)",
-                "package_path": "BLUUID_APKS/0294/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
-            }
-        ],
-        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
-    },
-    {
-        "UUID": "ce06003a-43e5-11e4-916c-0800200c9a66",
-        "company": "Third-party SDK code (declared in Java package `yh` — distinct from host com.concept2.ergdata; Phase-4 identification needed)",
-        "UUID_name": "C2 Rowing End Of Workout Additional Summary Data Characteristic",
-        "UUID_purpose": "Reports additional workout statistics, including intervals, calories, power and rest time.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
-            },
-            {
-                "description": "GitHub source review established this UUID’s function.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            },
-            {
-                "URL": "https://github.com/tijmenvangulik/ErgometerJS/blob/28b3020458182d25a9731e9ea4f3f68b72271bd7/api/typescript/ergometer/ble/typedefinitions.ts",
-                "description": "GitHub source supports the described UUID function.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            },
-            {
-                "description": "Phase-5 UUID-name resolution: Spec Rev 1.30 Table 3 '0x003A'. Parent 0x0030.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
-                "description": "Concept2 PM5 service layout per erg-link's PM5 protocol definitions: 0x0011-0x0018 are characteristics of the C2 Device Information service 0x0010, and 0x0031-0x003F and 0x0080 are characteristics of the Rowing service 0x0030. Usage and parent_UUID set accordingly.",
-                "submitter": "Claude (Opus 5.5)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.concept2.ergdata",
-                "version_code": 274,
-                "version_name": "2.2.19 (274)",
-                "package_path": "BLUUID_APKS/0294/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
-            }
-        ],
-        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
-    },
-    {
-        "UUID": "ce06003b-43e5-11e4-916c-0800200c9a66",
-        "company": "Rowtrain (inferred from package id)",
-        "UUID_name": "RowerHeartRateBeltInformationCharacteristic",
-        "UUID_purpose": "Possible GATT Characteristic; the role remains an extractor inference.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "The extractor suggests a gatt characteristic in de.rowtrain.android; the role is unverified.",
-                "submitter": "OpenAI Codex (GPT-6)"
-            },
-            {
-                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
-                "description": "Concept2 PM5 service layout per erg-link's PM5 protocol definitions: 0x0011-0x0018 are characteristics of the C2 Device Information service 0x0010, and 0x0031-0x003F and 0x0080 are characteristics of the Rowing service 0x0030. Usage and parent_UUID set accordingly.",
-                "submitter": "Claude (Opus 5.5)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "de.rowtrain.android",
-                "version_code": 2025080601,
-                "version_name": "1.32.2025080601",
-                "package_path": "AndroZoo/apks/7d/de.rowtrain.android_7DCC435D1F7ABC5896BCF00568338D51B1701D1191A47E6B2AC3EE8AF0A0BABB.apk",
-                "description": "The extractor suggests a gatt characteristic in de.rowtrain.android; the role is unverified."
-            }
-        ],
-        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
-    },
-    {
-        "UUID": "ce06003c-43e5-11e4-916c-0800200c9a66",
-        "company": "Third-party SDK code (declared in Java package `yh` — distinct from host com.concept2.ergdata; Phase-4 identification needed)",
-        "UUID_name": "C2 Rowing End Of Workout Additional Summary Data Characteristic 2",
-        "UUID_purpose": "Reports further completed-workout information, including average pace, game identifier and score, workout verification information and exercise machine type.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
-            },
-            {
-                "description": "GitHub source review established this UUID’s function.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            },
-            {
-                "URL": "https://github.com/tijmenvangulik/ErgometerJS/blob/28b3020458182d25a9731e9ea4f3f68b72271bd7/api/typescript/ergometer/ble/typedefinitions.ts",
-                "description": "GitHub source supports the described UUID function.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            },
-            {
-                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
-                "description": "GitHub source supports the described UUID function.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            },
-            {
-                "description": "Phase-5 UUID-name resolution: Defined in spec Rev 1.30 Table 4 (Multiplexed Information Data Definitions), id 0x3C — no row in Table 3 but it is a real rowing-service characteristic (also multiplexed via 0x0080). Parent 0x0030.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
-                "description": "Concept2 PM5 service layout per erg-link's PM5 protocol definitions: 0x0011-0x0018 are characteristics of the C2 Device Information service 0x0010, and 0x0031-0x003F and 0x0080 are characteristics of the Rowing service 0x0030. Usage and parent_UUID set accordingly.",
-                "submitter": "Claude (Opus 5.5)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.concept2.ergdata",
-                "version_code": 274,
-                "version_name": "2.2.19 (274)",
-                "package_path": "BLUUID_APKS/0294/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
-            }
-        ],
-        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
-    },
-    {
-        "UUID": "ce06003d-43e5-11e4-916c-0800200c9a66",
-        "company": "Concept2, Inc.",
-        "UUID_name": "PM5 Force Curve",
-        "UUID_purpose": "Reports a rowing stroke’s force curve for display or analysis.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), declared in Java package `yh` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
-            },
-            {
-                "description": "GitHub source review established this UUID’s function.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            },
-            {
-                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
-                "description": "GitHub source supports the described UUID function.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            },
-            {
-                "URL": "https://www.concept2.nl/files/pdf/us/monitors/PM5_BluetoothSmartInterfaceDefinition.pdf",
-                "description": "Concept2 documents the PM5 Bluetooth profile and this UUID’s function.",
-                "submitter": "GPT-6 Luna and GPT-6.1 Codex"
-            },
-            {
-                "description": "PM5 profile use appears in AndroZoo/apks_jadx/12/rs.rowe.android.qrscanner_127C0D4B09FED47FE4EB3889F632D6614FA451B57F0538B173D3C18704F30731.apk.jadx.tar.xz!/sources/rs/rowe/ergsticksdk/device/services/pm5/RowingPrimaryService.java.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.concept2.ergdata",
-                "version_code": 274,
-                "version_name": "2.2.19 (274)",
-                "package_path": "BLUUID_APKS/0294/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27.apk"
-            },
-            {
-                "package_id": "rs.rowe.android.qrscanner",
-                "version_code": 18,
-                "version_name": "1.2.0",
-                "package_path": "AndroZoo/apks/12/rs.rowe.android.qrscanner_127C0D4B09FED47FE4EB3889F632D6614FA451B57F0538B173D3C18704F30731.apk"
-            }
-        ],
-        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
-    },
-    {
-        "UUID": "ce06003e-43e5-11e4-916c-0800200c9a66",
-        "company": "Third-party SDK code (declared in Java package `yh` — distinct from host com.concept2.ergdata; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Reports performance monitor operational state, workout verification state, screen number, last error, calibration state and game identifier and score.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), in Java field `f20435l`, declared in Java package `yh` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f20435l).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), in Java field `f20435l`, declared in Java package `yh` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f20435l).",
-                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
-            },
-            {
-                "description": "GitHub source review established this UUID’s function.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            },
-            {
-                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
-                "description": "GitHub source supports the described UUID function.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            },
-            {
-                "URL": "https://github.com/gamalamadingdong/erg-link/blob/155d4c876309cd8387ee95006cae3f9932c13aa8/packages/erglink/src/pm5/protocol/types.ts",
-                "description": "Concept2 PM5 service layout per erg-link's PM5 protocol definitions: 0x0011-0x0018 are characteristics of the C2 Device Information service 0x0010, and 0x0031-0x003F and 0x0080 are characteristics of the Rowing service 0x0030. Usage and parent_UUID set accordingly.",
-                "submitter": "Claude (Opus 5.5)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.concept2.ergdata",
-                "version_code": 274,
-                "version_name": "2.2.19 (274)",
-                "package_path": "BLUUID_APKS/0294/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f20435l`."
-            }
-        ],
-        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
-    },
-    {
-        "UUID": "ce060080-43e5-11e4-916c-0800200c9a66",
-        "company": "Concept2, Inc.",
-        "UUID_name": "PM5 Multiplexed Workout Data",
-        "UUID_purpose": "Reports multiple types of PM5 workout data through one characteristic.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), in Java field `f20434k`, declared in Java package `yh` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f20434k).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.concept2.ergdata v2.2.19 (274) (versionCode 274), in Java field `f20434k`, declared in Java package `yh` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f20434k).",
-                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
-            },
-            {
-                "description": "GitHub source review established this UUID’s function.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            },
-            {
-                "URL": "https://github.com/tijmenvangulik/ErgometerJS/blob/28b3020458182d25a9731e9ea4f3f68b72271bd7/api/typescript/ergometer/ble/typedefinitions.ts",
-                "description": "GitHub source supports the described UUID function.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            },
-            {
-                "URL": "https://www.concept2.nl/files/pdf/us/monitors/PM5_BluetoothSmartInterfaceDefinition.pdf",
-                "description": "Concept2 documents the PM5 Bluetooth profile and this UUID’s function.",
-                "submitter": "GPT-6 Luna and GPT-6.1 Codex"
-            },
-            {
-                "description": "PM5 profile use appears in AndroZoo/apks_jadx/12/rs.rowe.android.qrscanner_127C0D4B09FED47FE4EB3889F632D6614FA451B57F0538B173D3C18704F30731.apk.jadx.tar.xz!/sources/rs/rowe/ergsticksdk/device/services/pm5/RowingPrimaryService.java.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.concept2.ergdata",
-                "version_code": 274,
-                "version_name": "2.2.19 (274)",
-                "package_path": "BLUUID_APKS/0294/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27/e01bae9a0cb3ecfc9aca53eda6ff3b017e726fba5bfb5b15008c7d98af27ca27.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f20434k`."
-            },
-            {
-                "package_id": "rs.rowe.android.qrscanner",
-                "version_code": 18,
-                "version_name": "1.2.0",
-                "package_path": "AndroZoo/apks/12/rs.rowe.android.qrscanner_127C0D4B09FED47FE4EB3889F632D6614FA451B57F0538B173D3C18704F30731.apk"
-            }
-        ],
-        "parent_UUID": "ce060030-43e5-11e4-916c-0800200c9a66"
     },
     {
         "UUID": "ce060000-43e5-11e4-916c-0800200c9a66",
