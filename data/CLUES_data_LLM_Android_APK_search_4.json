@@ -24896,8 +24896,8 @@
     {
         "UUID": "4fcb0001-890c-46a3-ab5e-1e1f3ed3d352",
         "company": "Third-party SDK code (declared in Java package `bc` — distinct from host com.cuehealth.healthapp; Phase-4 identification needed)",
-        "UUID_name": "NUS_SERVICE_UUID",
-        "UUID_purpose": "GATT Service observed in Android app com.cuehealth.healthapp but declared in third-party SDK package `bc` as Java field `f8228m`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
+        "UUID_name": "Cue Reader UART service (Nordic UART Service-style)",
+        "UUID_purpose": "Primary GATT service of the Cue Health Reader (a BLE molecular-diagnostic test reader). Advertised by the reader and used by the app as the BLE ScanFilter service UUID to discover it, then discovered on connect (getService) as the parent of the UART-style write characteristic 4FCB0002 (host->reader) and notify characteristic 4FCB0003 (reader->host) over which the reader exchanges protobuf data with the app.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -24917,6 +24917,10 @@
             {
                 "description": "Phase-5 UUID-name resolution: Cached JADX source declares this UUID in a CueBlue UUID field at sources/com/cuehealth/android/core/cueblue/c.java:1177 and at sources/t7/f1.java:718; sources/t7/f1.java:561-563 retrieves the matching GATT service and reports “failed to discover NUS service” when absent.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Confirmed real advertised+GATT service UUID: bc/x1.java stores it as a ParcelUuid and bc/p1.java feeds it to ScanFilter.Builder.setServiceUuid(); bc/g2.java calls bluetoothGatt.getService() on it. App's own log strings call this profile 'NUS' ('failed to discover NUS service/write characteristic/notify characteristic/notify CCCD descriptor') — a Nordic-UART-Service pattern, but with Cue's own custom UUIDs (not the standard Nordic 6E40xxxx base). Member of vendor base 4FCB000X-890C-46A3-AB5E-1E1F3ED3D352.",
+                "submitter": "Claude (Opus 4.7)"
             }
         ],
         "android_info_array": [

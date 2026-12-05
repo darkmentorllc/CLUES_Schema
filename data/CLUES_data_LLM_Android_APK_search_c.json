@@ -2880,7 +2880,7 @@
         "UUID": "c5d70002-c45d-4f12-8693-7ef838e96446",
         "company": "Beeline Ltd.",
         "UUID_name": "TX",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app co.beeline, declared as Java field `uuidFromString2`. Classification determined by cross-file usage:getCharacteristic(uuidFromString2).",
+        "UUID_purpose": "Write characteristic for the Beeline Device Service — the phone transmits vendor command packets to the Beeline device on it (opcodes from the enum at a.java:460, e.g. SET_BEARING, SET_DISTANCE, SET_SCREEN, SET_POLYLINE, REBOOT, PLAY_BEEPS).",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -2902,6 +2902,10 @@
                 "URL": "https://play.google.com/store/apps/details?id=co.beeline",
                 "description": "Official Google Play listing for package co.beeline identifies the app as Beeline and the developer as Relish Technologies Ltd. It describes compatibility with Beeline Velo and Moto devices.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Name is a LITERAL from the app: f5/s.java:311 logs \"Discovered TX Characteristic\" in the lambda passed by M() (f5/s.java:457), which resolves getCharacteristic(service c5d70001, characteristic c5d70002). Confirmed by the surviving Kotlin parameter name `tx` in f5/v.java:25 (RxBleDeviceConnectionAdapter), where it is the only characteristic passed to connection.writeCharacteristic(tx, data) at f5/v.java:39. This app never subscribes to it, only writes. 'TX' is from the PHONE's perspective; on the peripheral this is its RX/write sink.",
+                "submitter": "Claude (Opus 4.7)"
             }
         ],
         "android_info_array": [
@@ -2926,7 +2930,7 @@
         "UUID": "c5d70003-c45d-4f12-8693-7ef838e96446",
         "company": "Beeline Ltd.",
         "UUID_name": "RX",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app co.beeline, declared as Java field `uuidFromString3`. Classification determined by cross-file usage:getCharacteristic(uuidFromString3).",
+        "UUID_purpose": "Notify characteristic for the Beeline Device Service — the Beeline device sends event/response packets to the phone on it (events from the enum at a.java:942, e.g. BUTTON_PRESS_SHORT, BUTTON_PRESS_LONG, BACKLIGHT_CHANGE, SCREEN_CHANGE, PAUSE_RIDE, RESUME_RIDE, END_RIDE, LOCATION_RATING).",
         "UUID_usage_array": [
             "GATT Characteristic"
         ],
@@ -2948,6 +2952,10 @@
                 "URL": "https://play.google.com/store/apps/details?id=co.beeline",
                 "description": "Official Google Play listing for package co.beeline identifies the app as Beeline and the developer as Relish Technologies Ltd. It describes compatibility with Beeline Velo and Moto devices.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Name is a LITERAL from the app: f5/s.java:270 logs \"Discovered RX Characteristic\" in the lambda passed by J() (f5/s.java:423), which resolves getCharacteristic(service c5d70001, characteristic c5d70003) and then calls RxBleConnection.setupNotification() on it. Confirmed by the surviving Kotlin parameter name `rxNotification` in f5/v.java:25, exposed as an Observable<byte[]> stream. 'RX' is from the PHONE's perspective; on the peripheral this is its TX/notify source.",
+                "submitter": "Claude (Opus 4.7)"
             }
         ],
         "android_info_array": [
@@ -8973,7 +8981,7 @@
         "UUID": "c5d70001-c45d-4f12-8693-7ef838e96446",
         "company": "Beeline Ltd.",
         "UUID_name": "TRANSMISSION",
-        "UUID_purpose": "Custom GATT Service observed in Android app co.beeline, declared as Java field `uuidFromString`. Classification determined by file-level-default.",
+        "UUID_purpose": "Proprietary primary GATT service of the Beeline Velo / Moto / Moto II bicycle and motorcycle navigation computers. Advertised by the device and used by the app as its BLE scan filter to discover Beeline units. Parent service of the TX (c5d70002) and RX (c5d70003) characteristics, which together carry a vendor binary command/event protocol for navigation (SET_BEARING, SET_DISTANCE, SET_POLYLINE, SET_ROUTE_PROGRESS, SET_ETA), display/settings control (SET_SCREEN, SET_BACKLIGHT, PLAY_BEEPS), and device info (GET_FIRMWARE_VERSION, GET_MAC_ADDRESS).",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -8995,6 +9003,10 @@
                 "URL": "https://play.google.com/store/apps/details?id=co.beeline",
                 "description": "Official Google Play listing for package co.beeline identifies the app as Beeline and the developer as Relish Technologies Ltd. It describes compatibility with Beeline Velo and Moto devices.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Declared at co/beeline/beelinedevice/a.java:980 (jadx marks the source as BeelineDevice.kt) as the first of three c5d7000x UUIDs sharing the base -c45d-4f12-8693-7ef838e96446. Used as the service argument to RxAndroidBle's getCharacteristic() in f5/s.java:423 and f5/s.java:457, and as a scan-filter service UUID in co/beeline/beelinedevice/e0.java:155. UUID_name is DESCRIPTIVE (from its role in code) — the APK contains no literal name string for the service itself, unlike its two characteristics. Command/event opcode enums are in a.java:460 (outbound) and a.java:942 (inbound).",
+                "submitter": "Claude (Opus 4.7)"
             }
         ],
         "android_info_array": [

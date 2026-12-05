@@ -118954,7 +118954,7 @@
     {
         "UUID": "a026e005-0a7d-4ab3-97fa-f1500f9feb8b",
         "company": "Wahoo Fitness (trainer profile)",
-        "UUID_name": "GEN2_POWER_METER_CONTROL_POINT",
+        "UUID_name": "Wahoo Trainer Control Point",
         "UUID_purpose": "Carries Wahoo smart-trainer control commands such as target power and simulated riding settings; command results are acknowledged with indications.",
         "UUID_usage_array": [
             "GATT Characteristic"
@@ -118975,6 +118975,10 @@
             {
                 "description": "In cc.join.cycling, the source-supported parent context is 00001818-0000-1000-8000-00805f9b34fb.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Identified from the UUID itself, not from APK code: the pre-fetched decompilation contained 0 Java files, so no in-APK string or android.bluetooth.* context was available to me. It is unambiguously a real GATT characteristic UUID, not a random v4 id — it sits in Wahoo's structured proprietary base a026XXXX-0a7d-4ab3-97fa-f1500f9feb8b (other members of the same base are seen on Wahoo hardware, e.g. a026e03a on KICKR BIKE), and it is independently documented in multiple open-source trainer clients. GoldenCheetah defines it as `#define WAHOO_BRAKE_CONTROL_UUID \"{A026E005-0A7D-4AB3-97FA-F1500F9FEB8B}\"` and enables indications on it as a Cycling Power Service extension (https://github.com/GoldenCheetah/GoldenCheetah/blob/master/src/Train/BT40Device.cpp). The Auuki issue 'add Support for Wahoo trainer control' describes it as Wahoo's custom addition to the Cycling Power Service supporting 'User weight, Simulation parameters, ERG target power, Load level and intensity' and notes it has no public Wahoo documentation, citing SensorsSwiftTrainers and GoldenCheetah as the reference implementations (https://github.com/dvmarinoff/Auuki/issues/50). 'Wahoo Trainer Control Point' is a descriptive name, NOT an official Wahoo name — the only widely published constant name is GoldenCheetah's 'Wahoo Brake Control'; a curator may prefer that label. The opcode list above comes from third-party reverse engineering, so treat individual opcodes as community-derived rather than vendor-confirmed.",
+                "submitter": "Claude (Opus 4.7)"
             }
         ],
         "android_info_array": [
