@@ -166,6 +166,1185 @@
         "parent_UUID": "13147100-1000-9000-7000-301291e21220"
     },
     {
+        "UUID": "11127000-b364-11e4-ab27-0800200c9a66",
+        "company": "A&D Company, Limited",
+        "UUID_name": "BP_ABPM_SERVICE",
+        "UUID_purpose": "Custom GATT Service observed in Android app com.vivalnk.feverscout, declared as Java field `BP_ABPM_SERVICE_UUID`. Classification determined by usage:getService. Shared-SDK signal: this UUID appeared in many host apps whose package vendors don't share any token, so the original SDK vendor isn't visible from the host-app side. Phase-4 identification (scripts/list_shared_sdk_clusters.py) will upgrade this record.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.vivalnk.feverscout v2.3.1.238 (versionCode 238), in Java field `BP_ABPM_SERVICE_UUID`. Classification source: usage:getService.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of com.vivalnk.vitalsmonitor v3.5.3 (versionCode 399), in Java field `BP_ABPM_SERVICE_UUID`. Classification source: field-name:BP_ABPM_SERVICE_UUID.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of com.swisscloudportal.corsanotrials v1.22.1 (versionCode 517), in Java field `o`, declared in Java package `com.vivalnk.sdk.vvi` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of vigo.life.android v4.14.0-Release (versionCode 123), in Java field `K`, declared in Java package `com.vivalnk.sdk.yg` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.vivalnk.feverscout",
+                "description": "Verified current Google Play listing for com.vivalnk.feverscout. This listing does not establish that archived APK version 2.3.1.238 is available to download.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.vivalnk.vitalsmonitor",
+                "description": "Verified current Google Play listing for com.vivalnk.vitalsmonitor. This listing does not establish that archived APK version 3.5.3 is available to download.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.swisscloudportal.corsanotrials",
+                "description": "Verified current Google Play listing for com.swisscloudportal.corsanotrials. This listing does not establish that archived APK version 1.22.1 is available to download.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=vigo.life.android",
+                "description": "Verified current Google Play listing for vigo.life.android. This listing does not establish that archived APK version 4.14.0-Release is available to download.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of com.fuyo.anshinnet.mobile.patient.logger v1.0.46 (versionCode 10462), in Java field `AndCustomtrackerService`. Classification source: field-name:AndCustomtrackerService.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.fuyo.anshinnet.mobile.patient.logger v1.0.46: used as a GATT Service. It is added to ADGattUUID.ServicesUUIDs, and both getGattSearvice and getGattService loop over that list into bluetoothGatt.getService.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Owner: in this APK it sits in com/fuyo/vitaldevice/ADGattUUID.java:58 (AndCustomtrackerService) next to A&D's confirmed custom UUIDs, and the BLE flows run only for device names containing 'A&D' (VitalDeviceCommon.java:5-6), with UW-302BLE special cases (BleConnectService.java:71,138,174,240). In this APK it is only part of the getService() discovery loop (ADGattUUID.java:73). Function comes from the VivaLNK SDK in corpus APK com.vivalnk.vitalsmonitor 3.5.3 (box apks_jadx/a1/…A158FFDC…). com/vivalnk/sdk/base/bp/DeviceMaster_ABPM_BP.java:50 names it BP_ABPM_SERVICE_UUID. DeviceHub.java:233-234 creates that handler only for DeviceModel.ABPM. VitalScanWrapper.java:117-121 and DeviceInfoUtils.java:64-65 assign that model only to devices that advertise the SIG Blood Pressure service and whose name starts with 'TM-' (A&D TM-2440/TM-2441 ABPM; the TM-2441 has an accelerometer, matching VivaLNK's 'ABPM ACC' data). It is a version-1 UUID generated 2015-02-13 with the online generator's default node 0800200c9a66. Searches: Chrome unavailable (claude-in-chrome tools not loaded), so no Chrome or GitHub code search; WebSearch for the dashed, undashed, fully reversed undashed and spaced reversed C-array forms found nothing; UUID16 form not applicable.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.vivalnk.feverscout",
+                "version_code": 238,
+                "version_name": "2.3.1.238",
+                "package_path": "AndroZoo/apks/39/com.vivalnk.feverscout_394F68591AEE27424D3A3CF6CA5D237E5A10D94103B04D5624232B806CD53ABE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BP_ABPM_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.vivalnk.vitalsmonitor",
+                "version_code": 399,
+                "version_name": "3.5.3",
+                "package_path": "AndroZoo/apks/a1/com.vivalnk.vitalsmonitor_A158FFDC05FF6D7196AC1CD037C33D941173EBA30FB6C49E68B86332BC6F667A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BP_ABPM_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.swisscloudportal.corsanotrials",
+                "version_code": 517,
+                "version_name": "1.22.1",
+                "package_path": "AndroZoo/apks/a8/com.swisscloudportal.corsanotrials_A819D87CB125ED3D90BFB6FF6E7DAB94B0834CF6CDD5ACD44C939FC3A873362B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `o`."
+            },
+            {
+                "package_id": "vigo.life.android",
+                "version_code": 123,
+                "version_name": "4.14.0-Release",
+                "package_path": "AndroZoo/apks/6f/vigo.life.android_6F1FD2C4FE291C0DE5FFD4382D78DC0C1A1AB9B9B02D3AEA012CB16B1E456C8F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `K`."
+            },
+            {
+                "package_id": "com.fuyo.anshinnet.mobile.patient.logger",
+                "version_code": 10462,
+                "version_name": "1.0.46",
+                "package_path": "AndroZoo/apks/29/com.fuyo.anshinnet.mobile.patient.logger_290FD8E234D0B9A3137F359A4DB4FDD25FD6D0ADF0F35DFD3B82CD80EF88F3B5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AndCustomtrackerService`."
+            }
+        ],
+        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+    },
+    {
+        "UUID": "11127001-b364-11e4-ab27-0800200c9a66",
+        "company": "A&D Company, Limited",
+        "UUID_name": "BP_ABPM_CHARACTERISTIC",
+        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.vivalnk.feverscout, declared as Java field `BP_ABPM_CHARACTERISTIC_UUID`. Classification determined by usage:getCharacteristic. Shared-SDK signal: this UUID appeared in many host apps whose package vendors don't share any token, so the original SDK vendor isn't visible from the host-app side. Phase-4 identification (scripts/list_shared_sdk_clusters.py) will upgrade this record.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.vivalnk.feverscout v2.3.1.238 (versionCode 238), in Java field `BP_ABPM_CHARACTERISTIC_UUID`. Classification source: usage:getCharacteristic.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of com.vivalnk.vitalsmonitor v3.5.3 (versionCode 399), in Java field `BP_ABPM_CHARACTERISTIC_UUID`. Classification source: field-name:BP_ABPM_CHARACTERISTIC_UUID.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of com.swisscloudportal.corsanotrials v1.22.1 (versionCode 517), in Java field `p`, declared in Java package `com.vivalnk.sdk.vvi` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of vigo.life.android v4.14.0-Release (versionCode 123), in Java field `L`, declared in Java package `com.vivalnk.sdk.yg` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.vivalnk.feverscout",
+                "description": "Verified current Google Play listing for com.vivalnk.feverscout. This listing does not establish that archived APK version 2.3.1.238 is available to download.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.vivalnk.vitalsmonitor",
+                "description": "Verified current Google Play listing for com.vivalnk.vitalsmonitor. This listing does not establish that archived APK version 3.5.3 is available to download.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.swisscloudportal.corsanotrials",
+                "description": "Verified current Google Play listing for com.swisscloudportal.corsanotrials. This listing does not establish that archived APK version 1.22.1 is available to download.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=vigo.life.android",
+                "description": "Verified current Google Play listing for vigo.life.android. This listing does not establish that archived APK version 4.14.0-Release is available to download.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of com.fuyo.anshinnet.mobile.patient.logger v1.0.46 (versionCode 10462), in Java field `AndCustomtrackerChar1`. Classification source: field-name:AndCustomtrackerChar1.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.fuyo.anshinnet.mobile.patient.logger v1.0.46: used as a GATT Characteristic. It is in ADGattUUID.MeasuCharacUUIDs, which getGattMeasuCharacteristic passes to service.getCharacteristic before setIndication turns on notifications and writes the CCCD.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: In this APK: ADGattUUID.java:60/79 (MeasuCharacUUIDs). setIndication() enables notifications on it, and onDescriptorWrite matches it exactly (BleReceivedService.java:100). Function comes from the VivaLNK SDK (com.vivalnk.vitalsmonitor 3.5.3). Every command class in com/vivalnk/sdk/command/bp_abpm/ (Read/SetDisplay, Read/SetSleepMode, Read/SetSectionInterval, Read/SetSectionStartTime, Read/SetStartEndTime, SetName, SetTime, GetAccelerationRaw) extends base/BaseCommand, which writes to (11127000, 11127001) (BaseCommand.java:20). DeviceMaster_ABPM_BP.java:324-370 enables notifications on it and reads it; a 5-byte value with byte[4]==1 is logged 'ABPM init success' and triggers readABPMSettings(). The frames are length-prefixed (e.g. 07 01 53 01 requests acceleration data). Parent is 11127000; VivaLNK binds the pair explicitly. Same search coverage as 11127000 (no hits; Chrome/GitHub blocked).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.vivalnk.feverscout",
+                "version_code": 238,
+                "version_name": "2.3.1.238",
+                "package_path": "AndroZoo/apks/39/com.vivalnk.feverscout_394F68591AEE27424D3A3CF6CA5D237E5A10D94103B04D5624232B806CD53ABE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BP_ABPM_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "com.vivalnk.vitalsmonitor",
+                "version_code": 399,
+                "version_name": "3.5.3",
+                "package_path": "AndroZoo/apks/a1/com.vivalnk.vitalsmonitor_A158FFDC05FF6D7196AC1CD037C33D941173EBA30FB6C49E68B86332BC6F667A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BP_ABPM_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "com.swisscloudportal.corsanotrials",
+                "version_code": 517,
+                "version_name": "1.22.1",
+                "package_path": "AndroZoo/apks/a8/com.swisscloudportal.corsanotrials_A819D87CB125ED3D90BFB6FF6E7DAB94B0834CF6CDD5ACD44C939FC3A873362B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `p`."
+            },
+            {
+                "package_id": "vigo.life.android",
+                "version_code": 123,
+                "version_name": "4.14.0-Release",
+                "package_path": "AndroZoo/apks/6f/vigo.life.android_6F1FD2C4FE291C0DE5FFD4382D78DC0C1A1AB9B9B02D3AEA012CB16B1E456C8F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `L`."
+            },
+            {
+                "package_id": "com.fuyo.anshinnet.mobile.patient.logger",
+                "version_code": 10462,
+                "version_name": "1.0.46",
+                "package_path": "AndroZoo/apks/29/com.fuyo.anshinnet.mobile.patient.logger_290FD8E234D0B9A3137F359A4DB4FDD25FD6D0ADF0F35DFD3B82CD80EF88F3B5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `AndCustomtrackerChar1`."
+            }
+        ],
+        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+    },
+    {
+        "UUID": "151c0000-4580-4111-9ca1-5056f3454fbc",
+        "company": "Third-party SDK code (declared in Java package `com.jawbone.ble.sparta` — distinct from host health.all; Phase-4 identification needed)",
+        "UUID_name": "UUID",
+        "UUID_purpose": "GATT Characteristic observed in Android app health.all but declared in third-party SDK package `com.jawbone.ble.sparta` as Java field `UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of health.all v2025.9.1 (versionCode 420), in Java field `UUID`, declared in Java package `com.jawbone.ble.sparta` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=health.all",
+                "description": "Verified current Google Play listing for health.all. This listing does not establish that archived APK version 2025.9.1 is available to download.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "health.all",
+                "version_code": 420,
+                "version_name": "2025.9.1",
+                "package_path": "AndroZoo/apks/dc/health.all_DC469DE251D8BA4CB2860C99EDBF0FD4E3C3FA4582C40B188691344CC97B0E1C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID`."
+            }
+        ],
+        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+    },
+    {
+        "UUID": "151c0001-4580-4111-9ca1-5056f3454fbc",
+        "company": "Third-party SDK code (declared in Java package `com.jawbone.ble.sparta` — distinct from host health.all; Phase-4 identification needed)",
+        "UUID_name": "DATE_TIME",
+        "UUID_purpose": "GATT Characteristic observed in Android app health.all but declared in third-party SDK package `com.jawbone.ble.sparta` as Java field `DATE_TIME`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of health.all v2025.9.1 (versionCode 420), in Java field `DATE_TIME`, declared in Java package `com.jawbone.ble.sparta` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=health.all",
+                "description": "Verified current Google Play listing for health.all. This listing does not establish that archived APK version 2025.9.1 is available to download.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "health.all",
+                "version_code": 420,
+                "version_name": "2025.9.1",
+                "package_path": "AndroZoo/apks/dc/health.all_DC469DE251D8BA4CB2860C99EDBF0FD4E3C3FA4582C40B188691344CC97B0E1C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `DATE_TIME`."
+            }
+        ],
+        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+    },
+    {
+        "UUID": "151c0002-4580-4111-9ca1-5056f3454fbc",
+        "company": "Third-party SDK code (declared in Java package `com.jawbone.ble.sparta` — distinct from host health.all; Phase-4 identification needed)",
+        "UUID_name": "CONNECT_MODE",
+        "UUID_purpose": "GATT Characteristic observed in Android app health.all but declared in third-party SDK package `com.jawbone.ble.sparta` as Java field `CONNECT_MODE`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of health.all v2025.9.1 (versionCode 420), in Java field `CONNECT_MODE`, declared in Java package `com.jawbone.ble.sparta` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=health.all",
+                "description": "Verified current Google Play listing for health.all. This listing does not establish that archived APK version 2025.9.1 is available to download.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "health.all",
+                "version_code": 420,
+                "version_name": "2025.9.1",
+                "package_path": "AndroZoo/apks/dc/health.all_DC469DE251D8BA4CB2860C99EDBF0FD4E3C3FA4582C40B188691344CC97B0E1C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CONNECT_MODE`."
+            }
+        ],
+        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+    },
+    {
+        "UUID": "151c1000-4580-4111-9ca1-5056f3454fbc",
+        "company": "Third-party SDK code (declared in Java package `com.jawbone.ble.sparta` — distinct from host health.all; Phase-4 identification needed)",
+        "UUID_name": "UUID",
+        "UUID_purpose": "GATT Characteristic observed in Android app health.all but declared in third-party SDK package `com.jawbone.ble.sparta` as Java field `UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of health.all v2025.9.1 (versionCode 420), in Java field `UUID`, declared in Java package `com.jawbone.ble.sparta` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=health.all",
+                "description": "Verified current Google Play listing for health.all. This listing does not establish that archived APK version 2025.9.1 is available to download.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "health.all",
+                "version_code": 420,
+                "version_name": "2025.9.1",
+                "package_path": "AndroZoo/apks/dc/health.all_DC469DE251D8BA4CB2860C99EDBF0FD4E3C3FA4582C40B188691344CC97B0E1C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID`."
+            }
+        ],
+        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+    },
+    {
+        "UUID": "151c1001-4580-4111-9ca1-5056f3454fbc",
+        "company": "Third-party SDK code (declared in Java package `com.jawbone.ble.sparta` — distinct from host health.all; Phase-4 identification needed)",
+        "UUID_name": "STREAM_RX",
+        "UUID_purpose": "GATT Characteristic observed in Android app health.all but declared in third-party SDK package `com.jawbone.ble.sparta` as Java field `STREAM_RX`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of health.all v2025.9.1 (versionCode 420), in Java field `STREAM_RX`, declared in Java package `com.jawbone.ble.sparta` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=health.all",
+                "description": "Verified current Google Play listing for health.all. This listing does not establish that archived APK version 2025.9.1 is available to download.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "health.all",
+                "version_code": 420,
+                "version_name": "2025.9.1",
+                "package_path": "AndroZoo/apks/dc/health.all_DC469DE251D8BA4CB2860C99EDBF0FD4E3C3FA4582C40B188691344CC97B0E1C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `STREAM_RX`."
+            }
+        ],
+        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+    },
+    {
+        "UUID": "151c1002-4580-4111-9ca1-5056f3454fbc",
+        "company": "Third-party SDK code (declared in Java package `com.jawbone.ble.sparta` — distinct from host health.all; Phase-4 identification needed)",
+        "UUID_name": "STREAM_TX",
+        "UUID_purpose": "GATT Characteristic observed in Android app health.all but declared in third-party SDK package `com.jawbone.ble.sparta` as Java field `STREAM_TX`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of health.all v2025.9.1 (versionCode 420), in Java field `STREAM_TX`, declared in Java package `com.jawbone.ble.sparta` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=health.all",
+                "description": "Verified current Google Play listing for health.all. This listing does not establish that archived APK version 2025.9.1 is available to download.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "health.all",
+                "version_code": 420,
+                "version_name": "2025.9.1",
+                "package_path": "AndroZoo/apks/dc/health.all_DC469DE251D8BA4CB2860C99EDBF0FD4E3C3FA4582C40B188691344CC97B0E1C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `STREAM_TX`."
+            }
+        ],
+        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+    },
+    {
+        "UUID": "151c1003-4580-4111-9ca1-5056f3454fbc",
+        "company": "Third-party SDK code (declared in Java package `com.jawbone.ble.sparta` — distinct from host health.all; Phase-4 identification needed)",
+        "UUID_name": "HB_STREAM_TX",
+        "UUID_purpose": "GATT Characteristic observed in Android app health.all but declared in third-party SDK package `com.jawbone.ble.sparta` as Java field `HB_STREAM_TX`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of health.all v2025.9.1 (versionCode 420), in Java field `HB_STREAM_TX`, declared in Java package `com.jawbone.ble.sparta` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=health.all",
+                "description": "Verified current Google Play listing for health.all. This listing does not establish that archived APK version 2025.9.1 is available to download.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "health.all",
+                "version_code": 420,
+                "version_name": "2025.9.1",
+                "package_path": "AndroZoo/apks/dc/health.all_DC469DE251D8BA4CB2860C99EDBF0FD4E3C3FA4582C40B188691344CC97B0E1C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `HB_STREAM_TX`."
+            }
+        ],
+        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+    },
+    {
+        "UUID": "151c3000-4580-4111-9ca1-5056f3454fbc",
+        "company": "Third-party SDK code (declared in Java package `com.jawbone.ble.sparta` — distinct from host health.all; Phase-4 identification needed)",
+        "UUID_name": "UUID",
+        "UUID_purpose": "GATT Characteristic observed in Android app health.all but declared in third-party SDK package `com.jawbone.ble.sparta` as Java field `UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: cross-file usage:getCharacteristic(UUID).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of health.all v2025.9.1 (versionCode 420), in Java field `UUID`, declared in Java package `com.jawbone.ble.sparta` (third-party SDK). Classification source: cross-file usage:getCharacteristic(UUID).",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=health.all",
+                "description": "Verified current Google Play listing for health.all. This listing does not establish that archived APK version 2025.9.1 is available to download.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "health.all",
+                "version_code": 420,
+                "version_name": "2025.9.1",
+                "package_path": "AndroZoo/apks/dc/health.all_DC469DE251D8BA4CB2860C99EDBF0FD4E3C3FA4582C40B188691344CC97B0E1C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID`."
+            }
+        ],
+        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+    },
+    {
+        "UUID": "1532",
+        "company": "Third-party SDK code (declared in Java package `i0` — distinct from host com.titan.fastrack.reflex; Phase-4 identification needed)",
+        "UUID_name": "OTA_READ_ID",
+        "UUID_purpose": "GATT Characteristic observed in Android app com.titan.fastrack.reflex but declared in third-party SDK package `i0`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.titan.fastrack.reflex v3.14.6 (versionCode 122), declared in Java package `i0` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.noisefit v4.3.5 (versionCode 520), in Java field `f6194m`, declared in Java package `cn.appscomm.bluetooth` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f6897s).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.huawo.ufit v1.1.6 (versionCode 77), in Java field `OTA_READ_ID`. Classification source: field-name:OTA_READ_ID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.titan.smartworld v1.17.17 (versionCode 70), declared in Java package `i0` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/noisefit/com.noisefit/versions",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.titan.fastrack.reflex",
+                "version_code": 122,
+                "version_name": "3.14.6",
+                "package_path": "BLUUID_APKS/0207/f6d643a04283d304ab0e47d240da2bf1f601978a879c91cc6d7b5ed7ba73ff97/f6d643a04283d304ab0e47d240da2bf1f601978a879c91cc6d7b5ed7ba73ff97.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.noisefit",
+                "version_code": 520,
+                "version_name": "4.3.5",
+                "package_path": "BLUUID_APKS/0216/c950f22a09cef621279f74d6733f2b845b028243d6e1fbd9405358646a8c6764/c950f22a09cef621279f74d6733f2b845b028243d6e1fbd9405358646a8c6764.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f6194m`."
+            },
+            {
+                "package_id": "com.huawo.ufit",
+                "version_code": 77,
+                "version_name": "1.1.6",
+                "package_path": "BLUUID_APKS/0218/27637d45c65ba80804714df0b41dfa006e170495af74fa387313f00395e0be2f/27637d45c65ba80804714df0b41dfa006e170495af74fa387313f00395e0be2f.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `OTA_READ_ID`."
+            },
+            {
+                "package_id": "com.titan.smartworld",
+                "version_code": 70,
+                "version_name": "1.17.17",
+                "package_path": "BLUUID_APKS/0497/7a5ff3ca8963fbb888d0f4badc1118cb07d24735dc17b95bf4092c6f318cae8d/7a5ff3ca8963fbb888d0f4badc1118cb07d24735dc17b95bf4092c6f318cae8d.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ],
+        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+    },
+    {
+        "UUID": "18692344-e512-4595-8f06-c10b21430f30",
+        "company": "JANITRI",
+        "UUID_name": "CHARACTERISTIC_UUID_WRITE",
+        "UUID_purpose": "Custom GATT Characteristic observed in Android app in.janitri.wardapp.daksh, declared as Java field `CHARACTERISTIC_UUID_WRITE`. Classification determined by cross-file usage:getCharacteristic(CHARACTERISTIC_UUID_WRITE).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of in.janitri.wardapp.daksh vv4.41.0.642 (versionCode 642), in Java field `CHARACTERISTIC_UUID_WRITE`. Classification source: cross-file usage:getCharacteristic(CHARACTERISTIC_UUID_WRITE).",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=in.janitri.wardapp.daksh",
+                "description": "Verified current Google Play listing for in.janitri.wardapp.daksh. This listing does not establish that archived APK version v4.41.0.642 is available to download.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "in.janitri.wardapp.daksh",
+                "version_code": 642,
+                "version_name": "v4.41.0.642",
+                "package_path": "AndroZoo/apks/59/in.janitri.wardapp.daksh_599CD987845D3B1A1D55E5343232507BB9D89E546945C50970351C5A80445DE0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CHARACTERISTIC_UUID_WRITE`."
+            }
+        ],
+        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+    },
+    {
+        "UUID": "18692345-e512-4595-8f06-c10b21430f31",
+        "company": "JANITRI",
+        "UUID_name": "CHARACTERISTIC_UUID_READ",
+        "UUID_purpose": "Custom GATT Characteristic observed in Android app in.janitri.wardapp.daksh, declared as Java field `CHARACTERISTIC_UUID_READ`. Classification determined by usage:getCharacteristic.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of in.janitri.wardapp.daksh vv4.41.0.642 (versionCode 642), in Java field `CHARACTERISTIC_UUID_READ`. Classification source: usage:getCharacteristic.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=in.janitri.wardapp.daksh",
+                "description": "Verified current Google Play listing for in.janitri.wardapp.daksh. This listing does not establish that archived APK version v4.41.0.642 is available to download.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "in.janitri.wardapp.daksh",
+                "version_code": 642,
+                "version_name": "v4.41.0.642",
+                "package_path": "AndroZoo/apks/59/in.janitri.wardapp.daksh_599CD987845D3B1A1D55E5343232507BB9D89E546945C50970351C5A80445DE0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CHARACTERISTIC_UUID_READ`."
+            }
+        ],
+        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+    },
+    {
+        "UUID": "18692346-e512-4595-8f06-c10b21430f32",
+        "company": "JANITRI",
+        "UUID_name": "CHARACTERISTIC_UUID_BATTERY",
+        "UUID_purpose": "Custom GATT Characteristic observed in Android app in.janitri.wardapp.daksh, declared as Java field `CHARACTERISTIC_UUID_BATTERY`. Classification determined by usage:getCharacteristic.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of in.janitri.wardapp.daksh vv4.41.0.642 (versionCode 642), in Java field `CHARACTERISTIC_UUID_BATTERY`. Classification source: usage:getCharacteristic.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=in.janitri.wardapp.daksh",
+                "description": "Verified current Google Play listing for in.janitri.wardapp.daksh. This listing does not establish that archived APK version v4.41.0.642 is available to download.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "in.janitri.wardapp.daksh",
+                "version_code": 642,
+                "version_name": "v4.41.0.642",
+                "package_path": "AndroZoo/apks/59/in.janitri.wardapp.daksh_599CD987845D3B1A1D55E5343232507BB9D89E546945C50970351C5A80445DE0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CHARACTERISTIC_UUID_BATTERY`."
+            }
+        ],
+        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+    },
+    {
+        "UUID": "190c",
+        "company": "Third-party SDK code (declared in Java package `no.nordicsemi.android.dfu` — distinct from host com.hyst.oyefit; Phase-4 identification needed)",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "GATT Characteristic observed in Android app com.hyst.oyefit but declared in third-party SDK package `no.nordicsemi.android.dfu` as Java field `DEFAULT_DFU_SERVICE_UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.hyst.oyefit v1.2.0(20231206.1) (versionCode 65), in Java field `DEFAULT_DFU_SERVICE_UUID`, declared in Java package `no.nordicsemi.android.dfu` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.hyst.oyefit",
+                "version_code": 65,
+                "version_name": "1.2.0(20231206.1)",
+                "package_path": "BLUUID_APKS/0433/6d5c78ffed62d21a263f05f1ae4403968eaa9ff4df02374529e37e50163a2c8a/6d5c78ffed62d21a263f05f1ae4403968eaa9ff4df02374529e37e50163a2c8a.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `DEFAULT_DFU_SERVICE_UUID`."
+            }
+        ],
+        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+    },
+    {
+        "UUID": "1961",
+        "company": "e-TakesCare",
+        "UUID_name": "ALERT_CHARACTERISTIC",
+        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.etakescare.tucky, declared as Java field `ALERT_CHARACTERISTIC`. Classification determined by cross-file usage:getCharacteristic(p).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.etakescare.tucky v1.4.4 (versionCode 137), in Java field `ALERT_CHARACTERISTIC`. Classification source: cross-file usage:getCharacteristic(p).",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of fr.cooper.etorm v1.3.4 (versionCode 128), in Java field `ALERT_CHARACTERISTIC`, declared in Java package `com.etakescare.tucky.utils` (third-party SDK). Classification source: cross-file usage:getCharacteristic(ALERT_CHARACTERISTIC).",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.etakescare.tucky",
+                "description": "Verified current Google Play listing for com.etakescare.tucky. This listing does not establish that archived APK version 1.4.4 is available to download.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.etakescare.tucky",
+                "version_code": 137,
+                "version_name": "1.4.4",
+                "package_path": "AndroZoo/apks/81/com.etakescare.tucky_81145B342F03444A6227A00FACCF6E544767E9315B4999E390538F7492C6F0EB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `ALERT_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "fr.cooper.etorm",
+                "version_code": 128,
+                "version_name": "1.3.4",
+                "package_path": "AndroZoo/apks/eb/fr.cooper.etorm_EBF6F4F43305700BCCA0494C7C567F7239384CF0231F45C9A1251E2CE9AE9342.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `ALERT_CHARACTERISTIC`."
+            }
+        ],
+        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+    },
+    {
+        "UUID": "1972",
+        "company": "e-TakesCare",
+        "UUID_name": "RED_LIMIT_CHARACTERISTIC",
+        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.etakescare.tucky, declared as Java field `RED_LIMIT_CHARACTERISTIC`. Classification determined by cross-file usage:getCharacteristic(n).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.etakescare.tucky v1.4.4 (versionCode 137), in Java field `RED_LIMIT_CHARACTERISTIC`. Classification source: cross-file usage:getCharacteristic(n).",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of fr.cooper.etorm v1.3.4 (versionCode 128), in Java field `RED_LIMIT_CHARACTERISTIC`, declared in Java package `com.etakescare.tucky.utils` (third-party SDK). Classification source: cross-file usage:getCharacteristic(RED_LIMIT_CHARACTERISTIC).",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.etakescare.tucky",
+                "description": "Verified current Google Play listing for com.etakescare.tucky. This listing does not establish that archived APK version 1.4.4 is available to download.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.etakescare.tucky",
+                "version_code": 137,
+                "version_name": "1.4.4",
+                "package_path": "AndroZoo/apks/81/com.etakescare.tucky_81145B342F03444A6227A00FACCF6E544767E9315B4999E390538F7492C6F0EB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `RED_LIMIT_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "fr.cooper.etorm",
+                "version_code": 128,
+                "version_name": "1.3.4",
+                "package_path": "AndroZoo/apks/eb/fr.cooper.etorm_EBF6F4F43305700BCCA0494C7C567F7239384CF0231F45C9A1251E2CE9AE9342.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `RED_LIMIT_CHARACTERISTIC`."
+            }
+        ],
+        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+    },
+    {
+        "UUID": "1981",
+        "company": "e-TakesCare",
+        "UUID_name": "BODY_POSITION_CHARACTERISTIC",
+        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.etakescare.tucky, declared as Java field `BODY_POSITION_CHARACTERISTIC`. Classification determined by cross-file usage:getCharacteristic(r).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.etakescare.tucky v1.4.4 (versionCode 137), in Java field `BODY_POSITION_CHARACTERISTIC`. Classification source: cross-file usage:getCharacteristic(r).",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of fr.cooper.etorm v1.3.4 (versionCode 128), in Java field `BODY_POSITION_CHARACTERISTIC`, declared in Java package `com.etakescare.tucky.utils` (third-party SDK). Classification source: cross-file usage:getCharacteristic(BODY_POSITION_CHARACTERISTIC).",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.etakescare.tucky",
+                "description": "Verified current Google Play listing for com.etakescare.tucky. This listing does not establish that archived APK version 1.4.4 is available to download.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.etakescare.tucky",
+                "version_code": 137,
+                "version_name": "1.4.4",
+                "package_path": "AndroZoo/apks/81/com.etakescare.tucky_81145B342F03444A6227A00FACCF6E544767E9315B4999E390538F7492C6F0EB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BODY_POSITION_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "fr.cooper.etorm",
+                "version_code": 128,
+                "version_name": "1.3.4",
+                "package_path": "AndroZoo/apks/eb/fr.cooper.etorm_EBF6F4F43305700BCCA0494C7C567F7239384CF0231F45C9A1251E2CE9AE9342.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BODY_POSITION_CHARACTERISTIC`."
+            }
+        ],
+        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+    },
+    {
+        "UUID": "1a0934f0-b364-11e4-ab27-0800200c9a66",
+        "company": "A&D Company, Limited",
+        "UUID_name": "BP_ABPM_SERVICE_UUID2",
+        "UUID_purpose": "Custom GATT Service observed in Android app com.vivalnk.vitalsmonitor, declared as Java field `BP_ABPM_SERVICE_UUID2`. Classification determined by field-name:BP_ABPM_SERVICE_UUID2. Shared-SDK signal: this UUID appeared in many host apps whose package vendors don't share any token, so the original SDK vendor isn't visible from the host-app side. Phase-4 identification (scripts/list_shared_sdk_clusters.py) will upgrade this record.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.vivalnk.vitalsmonitor v3.5.3 (versionCode 399), in Java field `BP_ABPM_SERVICE_UUID2`. Classification source: field-name:BP_ABPM_SERVICE_UUID2.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of com.swisscloudportal.corsanotrials v1.22.1 (versionCode 517), in Java field `q`, declared in Java package `com.vivalnk.sdk.vvi` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of vigo.life.android v4.14.0-Release (versionCode 123), in Java field `M`, declared in Java package `com.vivalnk.sdk.yg` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.vivalnk.vitalsmonitor",
+                "description": "Verified current Google Play listing for com.vivalnk.vitalsmonitor. This listing does not establish that archived APK version 3.5.3 is available to download.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.swisscloudportal.corsanotrials",
+                "description": "Verified current Google Play listing for com.swisscloudportal.corsanotrials. This listing does not establish that archived APK version 1.22.1 is available to download.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=vigo.life.android",
+                "description": "Verified current Google Play listing for vigo.life.android. This listing does not establish that archived APK version 4.14.0-Release is available to download.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of com.fuyo.anshinnet.mobile.patient.logger v1.0.46 (versionCode 10462), in Java field `AndCustomtrackerService2`. Classification source: field-name:AndCustomtrackerService2.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.fuyo.anshinnet.mobile.patient.logger v1.0.46: used as a GATT Service. It is added to ADGattUUID.ServicesUUIDs, which getGattSearvice and getGattService loop over into bluetoothGatt.getService.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: This APK: ADGattUUID.java:64/74, service-discovery loop only. VivaLNK SDK: DeviceMaster_ABPM_BP.java:52 (BP_ABPM_SERVICE_UUID2), used only for A&D 'TM-' ABPM devices. Generated 15 s after 11127000 with the same generator node. Its only use is enabling notifications on 1a0934f1, and VivaLNK routes all notification payloads by length and opcode, so what it carries is not established.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.vivalnk.vitalsmonitor",
+                "version_code": 399,
+                "version_name": "3.5.3",
+                "package_path": "AndroZoo/apks/a1/com.vivalnk.vitalsmonitor_A158FFDC05FF6D7196AC1CD037C33D941173EBA30FB6C49E68B86332BC6F667A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BP_ABPM_SERVICE_UUID2`."
+            },
+            {
+                "package_id": "com.swisscloudportal.corsanotrials",
+                "version_code": 517,
+                "version_name": "1.22.1",
+                "package_path": "AndroZoo/apks/a8/com.swisscloudportal.corsanotrials_A819D87CB125ED3D90BFB6FF6E7DAB94B0834CF6CDD5ACD44C939FC3A873362B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `q`."
+            },
+            {
+                "package_id": "vigo.life.android",
+                "version_code": 123,
+                "version_name": "4.14.0-Release",
+                "package_path": "AndroZoo/apks/6f/vigo.life.android_6F1FD2C4FE291C0DE5FFD4382D78DC0C1A1AB9B9B02D3AEA012CB16B1E456C8F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `M`."
+            },
+            {
+                "package_id": "com.fuyo.anshinnet.mobile.patient.logger",
+                "version_code": 10462,
+                "version_name": "1.0.46",
+                "package_path": "AndroZoo/apks/29/com.fuyo.anshinnet.mobile.patient.logger_290FD8E234D0B9A3137F359A4DB4FDD25FD6D0ADF0F35DFD3B82CD80EF88F3B5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AndCustomtrackerService2`."
+            }
+        ],
+        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+    },
+    {
+        "UUID": "1a0934f1-b364-11e4-ab27-0800200c9a66",
+        "company": "A&D Company, Limited",
+        "UUID_name": "BP_ABPM_CHARACTERISTIC_UUID2",
+        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.vivalnk.vitalsmonitor, declared as Java field `BP_ABPM_CHARACTERISTIC_UUID2`. Classification determined by field-name:BP_ABPM_CHARACTERISTIC_UUID2. Shared-SDK signal: this UUID appeared in many host apps whose package vendors don't share any token, so the original SDK vendor isn't visible from the host-app side. Phase-4 identification (scripts/list_shared_sdk_clusters.py) will upgrade this record.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.vivalnk.vitalsmonitor v3.5.3 (versionCode 399), in Java field `BP_ABPM_CHARACTERISTIC_UUID2`. Classification source: field-name:BP_ABPM_CHARACTERISTIC_UUID2.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of com.swisscloudportal.corsanotrials v1.22.1 (versionCode 517), in Java field `r`, declared in Java package `com.vivalnk.sdk.vvi` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of vigo.life.android v4.14.0-Release (versionCode 123), in Java field `N`, declared in Java package `com.vivalnk.sdk.yg` (third-party SDK). Classification source: cross-file usage:getCharacteristic(N).",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.vivalnk.vitalsmonitor",
+                "description": "Verified current Google Play listing for com.vivalnk.vitalsmonitor. This listing does not establish that archived APK version 3.5.3 is available to download.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.swisscloudportal.corsanotrials",
+                "description": "Verified current Google Play listing for com.swisscloudportal.corsanotrials. This listing does not establish that archived APK version 1.22.1 is available to download.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=vigo.life.android",
+                "description": "Verified current Google Play listing for vigo.life.android. This listing does not establish that archived APK version 4.14.0-Release is available to download.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of com.fuyo.anshinnet.mobile.patient.logger v1.0.46 (versionCode 10462), in Java field `AndCustomtrackerService2Char2`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.fuyo.anshinnet.mobile.patient.logger v1.0.46: used as a GATT Characteristic. The extractor called this a service, but it is a characteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: It is a characteristic, not a service; the Phase-1 extractor mislabelled it. In this APK it is in MeasuCharacUUIDs (ADGattUUID.java:66/81), and onDescriptorWrite matches it exactly (BleReceivedService.java:100). VivaLNK DeviceMaster_ABPM_BP.java:53/307 subscribes to it with enableNotification(BP_ABPM_SERVICE_UUID2, BP_ABPM_CHARACTERISTIC_UUID2), so its parent is 1a0934f0. DeviceMaster_ABPM_BP.onDataReceive (~L401-425) dispatches notifications by content, not by characteristic, so which replies or data blocks arrive on it is unproven.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.vivalnk.vitalsmonitor",
+                "version_code": 399,
+                "version_name": "3.5.3",
+                "package_path": "AndroZoo/apks/a1/com.vivalnk.vitalsmonitor_A158FFDC05FF6D7196AC1CD037C33D941173EBA30FB6C49E68B86332BC6F667A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BP_ABPM_CHARACTERISTIC_UUID2`."
+            },
+            {
+                "package_id": "com.swisscloudportal.corsanotrials",
+                "version_code": 517,
+                "version_name": "1.22.1",
+                "package_path": "AndroZoo/apks/a8/com.swisscloudportal.corsanotrials_A819D87CB125ED3D90BFB6FF6E7DAB94B0834CF6CDD5ACD44C939FC3A873362B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `r`."
+            },
+            {
+                "package_id": "vigo.life.android",
+                "version_code": 123,
+                "version_name": "4.14.0-Release",
+                "package_path": "AndroZoo/apks/6f/vigo.life.android_6F1FD2C4FE291C0DE5FFD4382D78DC0C1A1AB9B9B02D3AEA012CB16B1E456C8F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `N`."
+            },
+            {
+                "package_id": "com.fuyo.anshinnet.mobile.patient.logger",
+                "version_code": 10462,
+                "version_name": "1.0.46",
+                "package_path": "AndroZoo/apks/29/com.fuyo.anshinnet.mobile.patient.logger_290FD8E234D0B9A3137F359A4DB4FDD25FD6D0ADF0F35DFD3B82CD80EF88F3B5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AndCustomtrackerService2Char2`."
+            }
+        ],
+        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+    },
+    {
+        "UUID": "1c120004-88dd-4e3e-afc2-df43e0574e43",
+        "company": "Verizon",
+        "UUID_name": "RAPS_PROXY_CHARACTERISTIC",
+        "UUID_purpose": "Custom GATT Characteristic observed in Android app oneapp.verizon.com.oneapplauncher, declared as Java field `f3632w`. Classification determined by usage:getCharacteristic.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of oneapp.verizon.com.oneapplauncher v2305031522 (versionCode 130), in Java field `f3632w`. Classification source: usage:getCharacteristic.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of raps.verizon.com.oneapplaunchersso vpi24q1_81 (versionCode 131), in Java field `f4073v`. Classification source: usage:getCharacteristic.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "None",
+                "submitter": "Claude (Opus 4.7)",
+                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (US telecom) — OneApp launcher for retail-store workforce; BLE for inventory beacons"
+            },
+            {
+                "description": "Deep Phase-5 UUID-name resolution: Deep Phase-5 RE recovered name from UUID-field dataflow, GATT alias usage, and nearby UI/log strings: BleService.java:393 getCharacteristic(f4073v); RepeaterControl.java:554 getCharacteristic(f4073v)",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "oneapp.verizon.com.oneapplauncher",
+                "version_code": 130,
+                "version_name": "2305031522",
+                "package_path": "BLUUID_APKS/0288/d2fca44e02a76cdb64eb72ffe99d4ac027ad5e457f67b4e65cd1ac7afc010712/d2fca44e02a76cdb64eb72ffe99d4ac027ad5e457f67b4e65cd1ac7afc010712.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f3632w`."
+            },
+            {
+                "package_id": "raps.verizon.com.oneapplaunchersso",
+                "version_code": 131,
+                "version_name": "pi24q1_81",
+                "package_path": "BLUUID_APKS/0703/c69c8f795dd8041bdcdec7a2dab55b6ec785c1e6e7575473ace462f801a40d8c/c69c8f795dd8041bdcdec7a2dab55b6ec785c1e6e7575473ace462f801a40d8c.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f4073v`."
+            }
+        ],
+        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+    },
+    {
+        "UUID": "1c12000a-88dd-4e3e-afc2-df43e0574e43",
+        "company": "Verizon",
+        "UUID_name": "RAPS_PROXY_CHARACTERISTIC",
+        "UUID_purpose": "Custom GATT Characteristic observed in Android app oneapp.verizon.com.oneapplauncher, declared as Java field `f3634y`. Classification determined by usage:getCharacteristic.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of oneapp.verizon.com.oneapplauncher v2305031522 (versionCode 130), in Java field `f3634y`. Classification source: usage:getCharacteristic.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of raps.verizon.com.oneapplaunchersso vpi24q1_81 (versionCode 131), in Java field `f4074x`. Classification source: usage:getCharacteristic.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "None",
+                "submitter": "Claude (Opus 4.7)",
+                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (US telecom) — OneApp launcher for retail-store workforce; BLE for inventory beacons"
+            },
+            {
+                "description": "Deep Phase-5 UUID-name resolution: Deep Phase-5 RE recovered name from UUID-field dataflow, GATT alias usage, and nearby UI/log strings: BleService.java:372 getCharacteristic(f4074x)",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "oneapp.verizon.com.oneapplauncher",
+                "version_code": 130,
+                "version_name": "2305031522",
+                "package_path": "BLUUID_APKS/0288/d2fca44e02a76cdb64eb72ffe99d4ac027ad5e457f67b4e65cd1ac7afc010712/d2fca44e02a76cdb64eb72ffe99d4ac027ad5e457f67b4e65cd1ac7afc010712.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f3634y`."
+            },
+            {
+                "package_id": "raps.verizon.com.oneapplaunchersso",
+                "version_code": 131,
+                "version_name": "pi24q1_81",
+                "package_path": "BLUUID_APKS/0703/c69c8f795dd8041bdcdec7a2dab55b6ec785c1e6e7575473ace462f801a40d8c/c69c8f795dd8041bdcdec7a2dab55b6ec785c1e6e7575473ace462f801a40d8c.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f4074x`."
+            }
+        ],
+        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+    },
+    {
+        "UUID": "1c12000c-88dd-4e3e-afc2-df43e0574e43",
+        "company": "Verizon",
+        "UUID_name": "RAPS_PROXY_CHARACTERISTIC",
+        "UUID_purpose": "Custom GATT Characteristic observed in Android app oneapp.verizon.com.oneapplauncher, declared as Java field `f3631v`. Classification determined by usage:getCharacteristic.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of oneapp.verizon.com.oneapplauncher v2305031522 (versionCode 130), in Java field `f3631v`. Classification source: usage:getCharacteristic.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of raps.verizon.com.oneapplaunchersso vpi24q1_81 (versionCode 131), in Java field `u`. Classification source: usage:getCharacteristic.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "None",
+                "submitter": "Claude (Opus 4.7)",
+                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (US telecom) — OneApp launcher for retail-store workforce; BLE for inventory beacons"
+            },
+            {
+                "description": "Deep Phase-5 UUID-name resolution: Deep Phase-5 RE recovered name from UUID-field dataflow, GATT alias usage, and nearby UI/log strings: BleService.java:352 getCharacteristic(u)",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "oneapp.verizon.com.oneapplauncher",
+                "version_code": 130,
+                "version_name": "2305031522",
+                "package_path": "BLUUID_APKS/0288/d2fca44e02a76cdb64eb72ffe99d4ac027ad5e457f67b4e65cd1ac7afc010712/d2fca44e02a76cdb64eb72ffe99d4ac027ad5e457f67b4e65cd1ac7afc010712.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f3631v`."
+            },
+            {
+                "package_id": "raps.verizon.com.oneapplaunchersso",
+                "version_code": 131,
+                "version_name": "pi24q1_81",
+                "package_path": "BLUUID_APKS/0703/c69c8f795dd8041bdcdec7a2dab55b6ec785c1e6e7575473ace462f801a40d8c/c69c8f795dd8041bdcdec7a2dab55b6ec785c1e6e7575473ace462f801a40d8c.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `u`."
+            }
+        ],
+        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+    },
+    {
+        "UUID": "1c12000d-88dd-4e3e-afc2-df43e0574e43",
+        "company": "Verizon",
+        "UUID_name": "RAPS_PROXY_CHARACTERISTIC",
+        "UUID_purpose": "Custom GATT Characteristic observed in Android app oneapp.verizon.com.oneapplauncher, declared as Java field `f3633x`. Classification determined by usage:getCharacteristic.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of oneapp.verizon.com.oneapplauncher v2305031522 (versionCode 130), in Java field `f3633x`. Classification source: usage:getCharacteristic.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of raps.verizon.com.oneapplaunchersso vpi24q1_81 (versionCode 131), in Java field `w`. Classification source: usage:getCharacteristic.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "None",
+                "submitter": "Claude (Opus 4.7)",
+                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (US telecom) — OneApp launcher for retail-store workforce; BLE for inventory beacons"
+            },
+            {
+                "description": "Deep Phase-5 UUID-name resolution: Deep Phase-5 RE recovered name from UUID-field dataflow, GATT alias usage, and nearby UI/log strings: BleService.java:335 getCharacteristic(w); BleService.java:412 getCharacteristic(w)",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "oneapp.verizon.com.oneapplauncher",
+                "version_code": 130,
+                "version_name": "2305031522",
+                "package_path": "BLUUID_APKS/0288/d2fca44e02a76cdb64eb72ffe99d4ac027ad5e457f67b4e65cd1ac7afc010712/d2fca44e02a76cdb64eb72ffe99d4ac027ad5e457f67b4e65cd1ac7afc010712.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f3633x`."
+            },
+            {
+                "package_id": "raps.verizon.com.oneapplaunchersso",
+                "version_code": 131,
+                "version_name": "pi24q1_81",
+                "package_path": "BLUUID_APKS/0703/c69c8f795dd8041bdcdec7a2dab55b6ec785c1e6e7575473ace462f801a40d8c/c69c8f795dd8041bdcdec7a2dab55b6ec785c1e6e7575473ace462f801a40d8c.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `w`."
+            }
+        ],
+        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+    },
+    {
+        "UUID": "1c120010-88dd-4e3e-afc2-df43e0574e43",
+        "company": "Verizon",
+        "UUID_name": "RAPS_PROXY_CHARACTERISTIC",
+        "UUID_purpose": "Custom GATT Characteristic observed in Android app oneapp.verizon.com.oneapplauncher, declared as Java field `f3630t`. Classification determined by usage:getCharacteristic.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of oneapp.verizon.com.oneapplauncher v2305031522 (versionCode 130), in Java field `f3630t`. Classification source: usage:getCharacteristic.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of raps.verizon.com.oneapplaunchersso vpi24q1_81 (versionCode 131), in Java field `f4071s`. Classification source: usage:getCharacteristic.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "None",
+                "submitter": "Claude (Opus 4.7)",
+                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (US telecom) — OneApp launcher for retail-store workforce; BLE for inventory beacons"
+            },
+            {
+                "description": "Deep Phase-5 UUID-name resolution: Deep Phase-5 RE recovered name from UUID-field dataflow, GATT alias usage, and nearby UI/log strings: BleService.java:247 getCharacteristic(f4071s)",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "oneapp.verizon.com.oneapplauncher",
+                "version_code": 130,
+                "version_name": "2305031522",
+                "package_path": "BLUUID_APKS/0288/d2fca44e02a76cdb64eb72ffe99d4ac027ad5e457f67b4e65cd1ac7afc010712/d2fca44e02a76cdb64eb72ffe99d4ac027ad5e457f67b4e65cd1ac7afc010712.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f3630t`."
+            },
+            {
+                "package_id": "raps.verizon.com.oneapplaunchersso",
+                "version_code": 131,
+                "version_name": "pi24q1_81",
+                "package_path": "BLUUID_APKS/0703/c69c8f795dd8041bdcdec7a2dab55b6ec785c1e6e7575473ace462f801a40d8c/c69c8f795dd8041bdcdec7a2dab55b6ec785c1e6e7575473ace462f801a40d8c.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f4071s`."
+            }
+        ],
+        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+    },
+    {
+        "UUID": "1cabd360-5402-4698-afa9-3112fd164fb3",
+        "company": "Third-party SDK code (declared in Java package `com.newrelic.agent.android` — distinct from host com.virginpulse.virginpulse; Phase-4 identification needed)",
+        "UUID_name": "BUILD_ID",
+        "UUID_purpose": "GATT Characteristic observed in Android app com.virginpulse.virginpulse but declared in third-party SDK package `com.newrelic.agent.android` as Java field `BUILD_ID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:BUILD_ID.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.virginpulse.virginpulse v3.225.1 (versionCode 30725), in Java field `BUILD_ID`, declared in Java package `com.newrelic.agent.android` (third-party SDK). Classification source: field-name:BUILD_ID.",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.virginpulse.virginpulse",
+                "version_code": 30725,
+                "version_name": "3.225.1",
+                "package_path": "BLUUID_APKS/0382/ab73a34a3955766f25c80c4cef14f493e765975853341e7c48921722188831b3/ab73a34a3955766f25c80c4cef14f493e765975853341e7c48921722188831b3.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BUILD_ID`."
+            }
+        ],
+        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
+    },
+    {
+        "UUID": "11127002-b364-11e4-ab27-0800200c9a66",
+        "company": "A&D Company, Limited",
+        "UUID_name": "AndCustomtrackerChar2",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.fuyo.anshinnet.mobile.patient.logger v1.0.46 (versionCode 10462), in Java field `AndCustomtrackerChar2`. Classification source: field-name:AndCustomtrackerChar2.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.fuyo.anshinnet.mobile.patient.logger v1.0.46: used as a GATT Characteristic. It is in ADGattUUID.MeasuCharacUUIDs, which getGattMeasuCharacteristic passes to service.getCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Only this APK has it: ADGattUUID.java:62/80 lists it in MeasuCharacUUIDs. It is reached only through the generic getGattMeasuCharacteristic()/setIndication() loop (BleReceivedService.java:304,417), and no parser handles its value. VivaLNK does not use it. The A&D owner is inferred from family membership: same version-1 batch (time_low one step after 11127001) and the A&D-only ADGattUUID class. Medium confidence.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.fuyo.anshinnet.mobile.patient.logger",
+                "version_code": 10462,
+                "version_name": "1.0.46",
+                "package_path": "AndroZoo/apks/29/com.fuyo.anshinnet.mobile.patient.logger_290FD8E234D0B9A3137F359A4DB4FDD25FD6D0ADF0F35DFD3B82CD80EF88F3B5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `AndCustomtrackerChar2`."
+            }
+        ]
+    },
+    {
         "UUID": "14964222-0875-4831-b38a-60785db0cf39",
         "company": "ABB",
         "UUID_name": "gatewayWifiConfigGet",
@@ -1149,6 +2328,10 @@
             {
                 "description": "Source review of com.fuyo.anshinnet.mobile.patient.logger v1.0.46: used as a GATT Characteristic of service 1ef19620-a803-4af0-ae95-4b4b0aa26f29. getService(UUID_BLESERIAL_SERVICE).getCharacteristic(UUID_BLESERIAL_RX) is followed by setCharacteristicNotification and a CCCD write.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Parent 1ef19620. This APK: getService(SERVICE).getCharacteristic(RX), then setCharacteristicNotification and a CCCD write (BleReceivedService.java:385-388). broadcastUpdate matches it (BleReceivedService.java:138). ReadDevice parses E7 frames: 通信終了 (L257), 血圧計メモリ呼び出し (L260), SpO2/PR (L404-413), 体温計データ取得 'bt' (L424-455), 血圧計データ取得 bp_h/bp_l/pr (L465-597), all device_type 'nissei'. Error codes include 0x23 Device certificate error (L614-660). ARKRAY's app logs these notifications as 'MSDP_TXD' and parses E7 00 / E7 FD replies (Spo2RealtimeGraph.java:664-700).",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -1194,6 +2377,10 @@
             {
                 "description": "Source review of com.fuyo.anshinnet.mobile.patient.logger v1.0.46: used as a GATT Characteristic of service 1ef19620-a803-4af0-ae95-4b4b0aa26f29. In sendData, getService(UUID_BLESERIAL_SERVICE).getCharacteristic(UUID_BLESERIAL_TX) is followed by setValue and writeCharacteristic.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Parent 1ef19620. This APK: sendData() does getService(SERVICE).getCharacteristic(TX), setValue and writeCharacteristic (BleReceivedService.java:374-377). The frames are at ReadDevice.java:52-58, sent at L700-760: E7 FD + 4 ASCII digits (certificate check, 'Device certificate is time out' at L719); E7 40 (blood-pressure memory list, DS-S10/WS-M50BT) then E7 41 <id> per record; E7 80 (MT-500 thermometer); E7 62 01 01 (BO-750 oximeter); E7 FE 00 / E7 FE 00 01 (end of session). Byte 19 is the checksum (convCheckSum). ARKRAY's app writes '[SEND]Request connect' and '[SEND]Connection close' frames to it after the NISSEI check (Spo2RealtimeGraph.java:624-648, 684-697).",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -1238,6 +2425,10 @@
             },
             {
                 "description": "Source review of com.fuyo.anshinnet.mobile.patient.logger v1.0.46: used as a GATT Service. sendData and setCharacteristicNotification both call bluetoothGatt.getService(UUID.fromString(UUID_BLESERIAL_SERVICE)).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: This APK: BleReceivedService.java:44-46 (constants), 374-388 (sendData writes TX; RX notifications enabled). These run only for VitalDeviceCommon.isNisseiDevice() names: MT-500, DS-S10, BO-750, WS-M50BT (VitalDeviceCommon.java:9-11; ReadDevice.java:864-1015). Corroborated by ARKRAY corpus APK jp.co.arkray.android.SmarteSMBPJPN (box apks_jadx/0a/…0AB29289…). There, DiabetesSmartToolCore/Vital/Spo2RealtimeGraph.java:607-700 opens this service only after the Manufacturer Name String (0x2A29) reads 'NISSEI', and disconnects otherwise. A&D's BO-750BT catalog (https://www.aandd.co.jp/pdf_storage/catalog/me/c_bo750bt.pdf) lists 製造販売業者 日本精密測器株式会社. The UUID could belong to a BLE-module serial service that Nissei embeds, but no evidence of that was found. Searches: Chrome/GitHub blocked; WebSearch for the dashed, undashed and fully reversed undashed forms and the reversed C arrays with and without spaces found nothing; UUID16 form not applicable.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -1688,1077 +2879,6 @@
             }
         ],
         "parent_UUID": "00001000-1115-1000-4c44-5341524e4f4f"
-    },
-    {
-        "UUID": "11127000-b364-11e4-ab27-0800200c9a66",
-        "company": "Unidentified shared SDK (observed in 4 unrelated host apps with non-overlapping vendor tokens — Phase-4 identification needed)",
-        "UUID_name": "BP_ABPM_SERVICE",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.vivalnk.feverscout, declared as Java field `BP_ABPM_SERVICE_UUID`. Classification determined by usage:getService. Shared-SDK signal: this UUID appeared in many host apps whose package vendors don't share any token, so the original SDK vendor isn't visible from the host-app side. Phase-4 identification (scripts/list_shared_sdk_clusters.py) will upgrade this record.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.vivalnk.feverscout v2.3.1.238 (versionCode 238), in Java field `BP_ABPM_SERVICE_UUID`. Classification source: usage:getService.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "description": "Found in decompiled DEX of com.vivalnk.vitalsmonitor v3.5.3 (versionCode 399), in Java field `BP_ABPM_SERVICE_UUID`. Classification source: field-name:BP_ABPM_SERVICE_UUID.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "description": "Found in decompiled DEX of com.swisscloudportal.corsanotrials v1.22.1 (versionCode 517), in Java field `o`, declared in Java package `com.vivalnk.sdk.vvi` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "description": "Found in decompiled DEX of vigo.life.android v4.14.0-Release (versionCode 123), in Java field `K`, declared in Java package `com.vivalnk.sdk.yg` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=com.vivalnk.feverscout",
-                "description": "Verified current Google Play listing for com.vivalnk.feverscout. This listing does not establish that archived APK version 2.3.1.238 is available to download.",
-                "submitter": "GPT-6 Luna"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=com.vivalnk.vitalsmonitor",
-                "description": "Verified current Google Play listing for com.vivalnk.vitalsmonitor. This listing does not establish that archived APK version 3.5.3 is available to download.",
-                "submitter": "GPT-6 Luna"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=com.swisscloudportal.corsanotrials",
-                "description": "Verified current Google Play listing for com.swisscloudportal.corsanotrials. This listing does not establish that archived APK version 1.22.1 is available to download.",
-                "submitter": "GPT-6 Luna"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=vigo.life.android",
-                "description": "Verified current Google Play listing for vigo.life.android. This listing does not establish that archived APK version 4.14.0-Release is available to download.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.vivalnk.feverscout",
-                "version_code": 238,
-                "version_name": "2.3.1.238",
-                "package_path": "AndroZoo/apks/39/com.vivalnk.feverscout_394F68591AEE27424D3A3CF6CA5D237E5A10D94103B04D5624232B806CD53ABE.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BP_ABPM_SERVICE_UUID`."
-            },
-            {
-                "package_id": "com.vivalnk.vitalsmonitor",
-                "version_code": 399,
-                "version_name": "3.5.3",
-                "package_path": "AndroZoo/apks/a1/com.vivalnk.vitalsmonitor_A158FFDC05FF6D7196AC1CD037C33D941173EBA30FB6C49E68B86332BC6F667A.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BP_ABPM_SERVICE_UUID`."
-            },
-            {
-                "package_id": "com.swisscloudportal.corsanotrials",
-                "version_code": 517,
-                "version_name": "1.22.1",
-                "package_path": "AndroZoo/apks/a8/com.swisscloudportal.corsanotrials_A819D87CB125ED3D90BFB6FF6E7DAB94B0834CF6CDD5ACD44C939FC3A873362B.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `o`."
-            },
-            {
-                "package_id": "vigo.life.android",
-                "version_code": 123,
-                "version_name": "4.14.0-Release",
-                "package_path": "AndroZoo/apks/6f/vigo.life.android_6F1FD2C4FE291C0DE5FFD4382D78DC0C1A1AB9B9B02D3AEA012CB16B1E456C8F.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `K`."
-            }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
-    },
-    {
-        "UUID": "11127001-b364-11e4-ab27-0800200c9a66",
-        "company": "Unidentified shared SDK (observed in 4 unrelated host apps with non-overlapping vendor tokens — Phase-4 identification needed)",
-        "UUID_name": "BP_ABPM_CHARACTERISTIC",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.vivalnk.feverscout, declared as Java field `BP_ABPM_CHARACTERISTIC_UUID`. Classification determined by usage:getCharacteristic. Shared-SDK signal: this UUID appeared in many host apps whose package vendors don't share any token, so the original SDK vendor isn't visible from the host-app side. Phase-4 identification (scripts/list_shared_sdk_clusters.py) will upgrade this record.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.vivalnk.feverscout v2.3.1.238 (versionCode 238), in Java field `BP_ABPM_CHARACTERISTIC_UUID`. Classification source: usage:getCharacteristic.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "description": "Found in decompiled DEX of com.vivalnk.vitalsmonitor v3.5.3 (versionCode 399), in Java field `BP_ABPM_CHARACTERISTIC_UUID`. Classification source: field-name:BP_ABPM_CHARACTERISTIC_UUID.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "description": "Found in decompiled DEX of com.swisscloudportal.corsanotrials v1.22.1 (versionCode 517), in Java field `p`, declared in Java package `com.vivalnk.sdk.vvi` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "description": "Found in decompiled DEX of vigo.life.android v4.14.0-Release (versionCode 123), in Java field `L`, declared in Java package `com.vivalnk.sdk.yg` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=com.vivalnk.feverscout",
-                "description": "Verified current Google Play listing for com.vivalnk.feverscout. This listing does not establish that archived APK version 2.3.1.238 is available to download.",
-                "submitter": "GPT-6 Luna"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=com.vivalnk.vitalsmonitor",
-                "description": "Verified current Google Play listing for com.vivalnk.vitalsmonitor. This listing does not establish that archived APK version 3.5.3 is available to download.",
-                "submitter": "GPT-6 Luna"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=com.swisscloudportal.corsanotrials",
-                "description": "Verified current Google Play listing for com.swisscloudportal.corsanotrials. This listing does not establish that archived APK version 1.22.1 is available to download.",
-                "submitter": "GPT-6 Luna"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=vigo.life.android",
-                "description": "Verified current Google Play listing for vigo.life.android. This listing does not establish that archived APK version 4.14.0-Release is available to download.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.vivalnk.feverscout",
-                "version_code": 238,
-                "version_name": "2.3.1.238",
-                "package_path": "AndroZoo/apks/39/com.vivalnk.feverscout_394F68591AEE27424D3A3CF6CA5D237E5A10D94103B04D5624232B806CD53ABE.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BP_ABPM_CHARACTERISTIC_UUID`."
-            },
-            {
-                "package_id": "com.vivalnk.vitalsmonitor",
-                "version_code": 399,
-                "version_name": "3.5.3",
-                "package_path": "AndroZoo/apks/a1/com.vivalnk.vitalsmonitor_A158FFDC05FF6D7196AC1CD037C33D941173EBA30FB6C49E68B86332BC6F667A.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BP_ABPM_CHARACTERISTIC_UUID`."
-            },
-            {
-                "package_id": "com.swisscloudportal.corsanotrials",
-                "version_code": 517,
-                "version_name": "1.22.1",
-                "package_path": "AndroZoo/apks/a8/com.swisscloudportal.corsanotrials_A819D87CB125ED3D90BFB6FF6E7DAB94B0834CF6CDD5ACD44C939FC3A873362B.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `p`."
-            },
-            {
-                "package_id": "vigo.life.android",
-                "version_code": 123,
-                "version_name": "4.14.0-Release",
-                "package_path": "AndroZoo/apks/6f/vigo.life.android_6F1FD2C4FE291C0DE5FFD4382D78DC0C1A1AB9B9B02D3AEA012CB16B1E456C8F.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `L`."
-            }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
-    },
-    {
-        "UUID": "151c0000-4580-4111-9ca1-5056f3454fbc",
-        "company": "Third-party SDK code (declared in Java package `com.jawbone.ble.sparta` — distinct from host health.all; Phase-4 identification needed)",
-        "UUID_name": "UUID",
-        "UUID_purpose": "GATT Characteristic observed in Android app health.all but declared in third-party SDK package `com.jawbone.ble.sparta` as Java field `UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of health.all v2025.9.1 (versionCode 420), in Java field `UUID`, declared in Java package `com.jawbone.ble.sparta` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=health.all",
-                "description": "Verified current Google Play listing for health.all. This listing does not establish that archived APK version 2025.9.1 is available to download.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "health.all",
-                "version_code": 420,
-                "version_name": "2025.9.1",
-                "package_path": "AndroZoo/apks/dc/health.all_DC469DE251D8BA4CB2860C99EDBF0FD4E3C3FA4582C40B188691344CC97B0E1C.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID`."
-            }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
-    },
-    {
-        "UUID": "151c0001-4580-4111-9ca1-5056f3454fbc",
-        "company": "Third-party SDK code (declared in Java package `com.jawbone.ble.sparta` — distinct from host health.all; Phase-4 identification needed)",
-        "UUID_name": "DATE_TIME",
-        "UUID_purpose": "GATT Characteristic observed in Android app health.all but declared in third-party SDK package `com.jawbone.ble.sparta` as Java field `DATE_TIME`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of health.all v2025.9.1 (versionCode 420), in Java field `DATE_TIME`, declared in Java package `com.jawbone.ble.sparta` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=health.all",
-                "description": "Verified current Google Play listing for health.all. This listing does not establish that archived APK version 2025.9.1 is available to download.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "health.all",
-                "version_code": 420,
-                "version_name": "2025.9.1",
-                "package_path": "AndroZoo/apks/dc/health.all_DC469DE251D8BA4CB2860C99EDBF0FD4E3C3FA4582C40B188691344CC97B0E1C.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `DATE_TIME`."
-            }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
-    },
-    {
-        "UUID": "151c0002-4580-4111-9ca1-5056f3454fbc",
-        "company": "Third-party SDK code (declared in Java package `com.jawbone.ble.sparta` — distinct from host health.all; Phase-4 identification needed)",
-        "UUID_name": "CONNECT_MODE",
-        "UUID_purpose": "GATT Characteristic observed in Android app health.all but declared in third-party SDK package `com.jawbone.ble.sparta` as Java field `CONNECT_MODE`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of health.all v2025.9.1 (versionCode 420), in Java field `CONNECT_MODE`, declared in Java package `com.jawbone.ble.sparta` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=health.all",
-                "description": "Verified current Google Play listing for health.all. This listing does not establish that archived APK version 2025.9.1 is available to download.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "health.all",
-                "version_code": 420,
-                "version_name": "2025.9.1",
-                "package_path": "AndroZoo/apks/dc/health.all_DC469DE251D8BA4CB2860C99EDBF0FD4E3C3FA4582C40B188691344CC97B0E1C.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CONNECT_MODE`."
-            }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
-    },
-    {
-        "UUID": "151c1000-4580-4111-9ca1-5056f3454fbc",
-        "company": "Third-party SDK code (declared in Java package `com.jawbone.ble.sparta` — distinct from host health.all; Phase-4 identification needed)",
-        "UUID_name": "UUID",
-        "UUID_purpose": "GATT Characteristic observed in Android app health.all but declared in third-party SDK package `com.jawbone.ble.sparta` as Java field `UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of health.all v2025.9.1 (versionCode 420), in Java field `UUID`, declared in Java package `com.jawbone.ble.sparta` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=health.all",
-                "description": "Verified current Google Play listing for health.all. This listing does not establish that archived APK version 2025.9.1 is available to download.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "health.all",
-                "version_code": 420,
-                "version_name": "2025.9.1",
-                "package_path": "AndroZoo/apks/dc/health.all_DC469DE251D8BA4CB2860C99EDBF0FD4E3C3FA4582C40B188691344CC97B0E1C.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID`."
-            }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
-    },
-    {
-        "UUID": "151c1001-4580-4111-9ca1-5056f3454fbc",
-        "company": "Third-party SDK code (declared in Java package `com.jawbone.ble.sparta` — distinct from host health.all; Phase-4 identification needed)",
-        "UUID_name": "STREAM_RX",
-        "UUID_purpose": "GATT Characteristic observed in Android app health.all but declared in third-party SDK package `com.jawbone.ble.sparta` as Java field `STREAM_RX`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of health.all v2025.9.1 (versionCode 420), in Java field `STREAM_RX`, declared in Java package `com.jawbone.ble.sparta` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=health.all",
-                "description": "Verified current Google Play listing for health.all. This listing does not establish that archived APK version 2025.9.1 is available to download.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "health.all",
-                "version_code": 420,
-                "version_name": "2025.9.1",
-                "package_path": "AndroZoo/apks/dc/health.all_DC469DE251D8BA4CB2860C99EDBF0FD4E3C3FA4582C40B188691344CC97B0E1C.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `STREAM_RX`."
-            }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
-    },
-    {
-        "UUID": "151c1002-4580-4111-9ca1-5056f3454fbc",
-        "company": "Third-party SDK code (declared in Java package `com.jawbone.ble.sparta` — distinct from host health.all; Phase-4 identification needed)",
-        "UUID_name": "STREAM_TX",
-        "UUID_purpose": "GATT Characteristic observed in Android app health.all but declared in third-party SDK package `com.jawbone.ble.sparta` as Java field `STREAM_TX`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of health.all v2025.9.1 (versionCode 420), in Java field `STREAM_TX`, declared in Java package `com.jawbone.ble.sparta` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=health.all",
-                "description": "Verified current Google Play listing for health.all. This listing does not establish that archived APK version 2025.9.1 is available to download.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "health.all",
-                "version_code": 420,
-                "version_name": "2025.9.1",
-                "package_path": "AndroZoo/apks/dc/health.all_DC469DE251D8BA4CB2860C99EDBF0FD4E3C3FA4582C40B188691344CC97B0E1C.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `STREAM_TX`."
-            }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
-    },
-    {
-        "UUID": "151c1003-4580-4111-9ca1-5056f3454fbc",
-        "company": "Third-party SDK code (declared in Java package `com.jawbone.ble.sparta` — distinct from host health.all; Phase-4 identification needed)",
-        "UUID_name": "HB_STREAM_TX",
-        "UUID_purpose": "GATT Characteristic observed in Android app health.all but declared in third-party SDK package `com.jawbone.ble.sparta` as Java field `HB_STREAM_TX`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of health.all v2025.9.1 (versionCode 420), in Java field `HB_STREAM_TX`, declared in Java package `com.jawbone.ble.sparta` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=health.all",
-                "description": "Verified current Google Play listing for health.all. This listing does not establish that archived APK version 2025.9.1 is available to download.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "health.all",
-                "version_code": 420,
-                "version_name": "2025.9.1",
-                "package_path": "AndroZoo/apks/dc/health.all_DC469DE251D8BA4CB2860C99EDBF0FD4E3C3FA4582C40B188691344CC97B0E1C.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `HB_STREAM_TX`."
-            }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
-    },
-    {
-        "UUID": "151c3000-4580-4111-9ca1-5056f3454fbc",
-        "company": "Third-party SDK code (declared in Java package `com.jawbone.ble.sparta` — distinct from host health.all; Phase-4 identification needed)",
-        "UUID_name": "UUID",
-        "UUID_purpose": "GATT Characteristic observed in Android app health.all but declared in third-party SDK package `com.jawbone.ble.sparta` as Java field `UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: cross-file usage:getCharacteristic(UUID).",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of health.all v2025.9.1 (versionCode 420), in Java field `UUID`, declared in Java package `com.jawbone.ble.sparta` (third-party SDK). Classification source: cross-file usage:getCharacteristic(UUID).",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=health.all",
-                "description": "Verified current Google Play listing for health.all. This listing does not establish that archived APK version 2025.9.1 is available to download.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "health.all",
-                "version_code": 420,
-                "version_name": "2025.9.1",
-                "package_path": "AndroZoo/apks/dc/health.all_DC469DE251D8BA4CB2860C99EDBF0FD4E3C3FA4582C40B188691344CC97B0E1C.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID`."
-            }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
-    },
-    {
-        "UUID": "1532",
-        "company": "Third-party SDK code (declared in Java package `i0` — distinct from host com.titan.fastrack.reflex; Phase-4 identification needed)",
-        "UUID_name": "OTA_READ_ID",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.titan.fastrack.reflex but declared in third-party SDK package `i0`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.titan.fastrack.reflex v3.14.6 (versionCode 122), declared in Java package `i0` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.noisefit v4.3.5 (versionCode 520), in Java field `f6194m`, declared in Java package `cn.appscomm.bluetooth` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f6897s).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.huawo.ufit v1.1.6 (versionCode 77), in Java field `OTA_READ_ID`. Classification source: field-name:OTA_READ_ID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.titan.smartworld v1.17.17 (versionCode 70), declared in Java package `i0` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/noisefit/com.noisefit/versions",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.titan.fastrack.reflex",
-                "version_code": 122,
-                "version_name": "3.14.6",
-                "package_path": "BLUUID_APKS/0207/f6d643a04283d304ab0e47d240da2bf1f601978a879c91cc6d7b5ed7ba73ff97/f6d643a04283d304ab0e47d240da2bf1f601978a879c91cc6d7b5ed7ba73ff97.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
-            },
-            {
-                "package_id": "com.noisefit",
-                "version_code": 520,
-                "version_name": "4.3.5",
-                "package_path": "BLUUID_APKS/0216/c950f22a09cef621279f74d6733f2b845b028243d6e1fbd9405358646a8c6764/c950f22a09cef621279f74d6733f2b845b028243d6e1fbd9405358646a8c6764.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f6194m`."
-            },
-            {
-                "package_id": "com.huawo.ufit",
-                "version_code": 77,
-                "version_name": "1.1.6",
-                "package_path": "BLUUID_APKS/0218/27637d45c65ba80804714df0b41dfa006e170495af74fa387313f00395e0be2f/27637d45c65ba80804714df0b41dfa006e170495af74fa387313f00395e0be2f.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `OTA_READ_ID`."
-            },
-            {
-                "package_id": "com.titan.smartworld",
-                "version_code": 70,
-                "version_name": "1.17.17",
-                "package_path": "BLUUID_APKS/0497/7a5ff3ca8963fbb888d0f4badc1118cb07d24735dc17b95bf4092c6f318cae8d/7a5ff3ca8963fbb888d0f4badc1118cb07d24735dc17b95bf4092c6f318cae8d.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
-            }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
-    },
-    {
-        "UUID": "18692344-e512-4595-8f06-c10b21430f30",
-        "company": "JANITRI",
-        "UUID_name": "CHARACTERISTIC_UUID_WRITE",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app in.janitri.wardapp.daksh, declared as Java field `CHARACTERISTIC_UUID_WRITE`. Classification determined by cross-file usage:getCharacteristic(CHARACTERISTIC_UUID_WRITE).",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of in.janitri.wardapp.daksh vv4.41.0.642 (versionCode 642), in Java field `CHARACTERISTIC_UUID_WRITE`. Classification source: cross-file usage:getCharacteristic(CHARACTERISTIC_UUID_WRITE).",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=in.janitri.wardapp.daksh",
-                "description": "Verified current Google Play listing for in.janitri.wardapp.daksh. This listing does not establish that archived APK version v4.41.0.642 is available to download.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "in.janitri.wardapp.daksh",
-                "version_code": 642,
-                "version_name": "v4.41.0.642",
-                "package_path": "AndroZoo/apks/59/in.janitri.wardapp.daksh_599CD987845D3B1A1D55E5343232507BB9D89E546945C50970351C5A80445DE0.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CHARACTERISTIC_UUID_WRITE`."
-            }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
-    },
-    {
-        "UUID": "18692345-e512-4595-8f06-c10b21430f31",
-        "company": "JANITRI",
-        "UUID_name": "CHARACTERISTIC_UUID_READ",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app in.janitri.wardapp.daksh, declared as Java field `CHARACTERISTIC_UUID_READ`. Classification determined by usage:getCharacteristic.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of in.janitri.wardapp.daksh vv4.41.0.642 (versionCode 642), in Java field `CHARACTERISTIC_UUID_READ`. Classification source: usage:getCharacteristic.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=in.janitri.wardapp.daksh",
-                "description": "Verified current Google Play listing for in.janitri.wardapp.daksh. This listing does not establish that archived APK version v4.41.0.642 is available to download.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "in.janitri.wardapp.daksh",
-                "version_code": 642,
-                "version_name": "v4.41.0.642",
-                "package_path": "AndroZoo/apks/59/in.janitri.wardapp.daksh_599CD987845D3B1A1D55E5343232507BB9D89E546945C50970351C5A80445DE0.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CHARACTERISTIC_UUID_READ`."
-            }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
-    },
-    {
-        "UUID": "18692346-e512-4595-8f06-c10b21430f32",
-        "company": "JANITRI",
-        "UUID_name": "CHARACTERISTIC_UUID_BATTERY",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app in.janitri.wardapp.daksh, declared as Java field `CHARACTERISTIC_UUID_BATTERY`. Classification determined by usage:getCharacteristic.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of in.janitri.wardapp.daksh vv4.41.0.642 (versionCode 642), in Java field `CHARACTERISTIC_UUID_BATTERY`. Classification source: usage:getCharacteristic.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=in.janitri.wardapp.daksh",
-                "description": "Verified current Google Play listing for in.janitri.wardapp.daksh. This listing does not establish that archived APK version v4.41.0.642 is available to download.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "in.janitri.wardapp.daksh",
-                "version_code": 642,
-                "version_name": "v4.41.0.642",
-                "package_path": "AndroZoo/apks/59/in.janitri.wardapp.daksh_599CD987845D3B1A1D55E5343232507BB9D89E546945C50970351C5A80445DE0.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CHARACTERISTIC_UUID_BATTERY`."
-            }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
-    },
-    {
-        "UUID": "190c",
-        "company": "Third-party SDK code (declared in Java package `no.nordicsemi.android.dfu` — distinct from host com.hyst.oyefit; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.hyst.oyefit but declared in third-party SDK package `no.nordicsemi.android.dfu` as Java field `DEFAULT_DFU_SERVICE_UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.hyst.oyefit v1.2.0(20231206.1) (versionCode 65), in Java field `DEFAULT_DFU_SERVICE_UUID`, declared in Java package `no.nordicsemi.android.dfu` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.hyst.oyefit",
-                "version_code": 65,
-                "version_name": "1.2.0(20231206.1)",
-                "package_path": "BLUUID_APKS/0433/6d5c78ffed62d21a263f05f1ae4403968eaa9ff4df02374529e37e50163a2c8a/6d5c78ffed62d21a263f05f1ae4403968eaa9ff4df02374529e37e50163a2c8a.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `DEFAULT_DFU_SERVICE_UUID`."
-            }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
-    },
-    {
-        "UUID": "1961",
-        "company": "e-TakesCare",
-        "UUID_name": "ALERT_CHARACTERISTIC",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.etakescare.tucky, declared as Java field `ALERT_CHARACTERISTIC`. Classification determined by cross-file usage:getCharacteristic(p).",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.etakescare.tucky v1.4.4 (versionCode 137), in Java field `ALERT_CHARACTERISTIC`. Classification source: cross-file usage:getCharacteristic(p).",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "description": "Found in decompiled DEX of fr.cooper.etorm v1.3.4 (versionCode 128), in Java field `ALERT_CHARACTERISTIC`, declared in Java package `com.etakescare.tucky.utils` (third-party SDK). Classification source: cross-file usage:getCharacteristic(ALERT_CHARACTERISTIC).",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=com.etakescare.tucky",
-                "description": "Verified current Google Play listing for com.etakescare.tucky. This listing does not establish that archived APK version 1.4.4 is available to download.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.etakescare.tucky",
-                "version_code": 137,
-                "version_name": "1.4.4",
-                "package_path": "AndroZoo/apks/81/com.etakescare.tucky_81145B342F03444A6227A00FACCF6E544767E9315B4999E390538F7492C6F0EB.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `ALERT_CHARACTERISTIC`."
-            },
-            {
-                "package_id": "fr.cooper.etorm",
-                "version_code": 128,
-                "version_name": "1.3.4",
-                "package_path": "AndroZoo/apks/eb/fr.cooper.etorm_EBF6F4F43305700BCCA0494C7C567F7239384CF0231F45C9A1251E2CE9AE9342.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `ALERT_CHARACTERISTIC`."
-            }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
-    },
-    {
-        "UUID": "1972",
-        "company": "e-TakesCare",
-        "UUID_name": "RED_LIMIT_CHARACTERISTIC",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.etakescare.tucky, declared as Java field `RED_LIMIT_CHARACTERISTIC`. Classification determined by cross-file usage:getCharacteristic(n).",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.etakescare.tucky v1.4.4 (versionCode 137), in Java field `RED_LIMIT_CHARACTERISTIC`. Classification source: cross-file usage:getCharacteristic(n).",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "description": "Found in decompiled DEX of fr.cooper.etorm v1.3.4 (versionCode 128), in Java field `RED_LIMIT_CHARACTERISTIC`, declared in Java package `com.etakescare.tucky.utils` (third-party SDK). Classification source: cross-file usage:getCharacteristic(RED_LIMIT_CHARACTERISTIC).",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=com.etakescare.tucky",
-                "description": "Verified current Google Play listing for com.etakescare.tucky. This listing does not establish that archived APK version 1.4.4 is available to download.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.etakescare.tucky",
-                "version_code": 137,
-                "version_name": "1.4.4",
-                "package_path": "AndroZoo/apks/81/com.etakescare.tucky_81145B342F03444A6227A00FACCF6E544767E9315B4999E390538F7492C6F0EB.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `RED_LIMIT_CHARACTERISTIC`."
-            },
-            {
-                "package_id": "fr.cooper.etorm",
-                "version_code": 128,
-                "version_name": "1.3.4",
-                "package_path": "AndroZoo/apks/eb/fr.cooper.etorm_EBF6F4F43305700BCCA0494C7C567F7239384CF0231F45C9A1251E2CE9AE9342.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `RED_LIMIT_CHARACTERISTIC`."
-            }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
-    },
-    {
-        "UUID": "1981",
-        "company": "e-TakesCare",
-        "UUID_name": "BODY_POSITION_CHARACTERISTIC",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.etakescare.tucky, declared as Java field `BODY_POSITION_CHARACTERISTIC`. Classification determined by cross-file usage:getCharacteristic(r).",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.etakescare.tucky v1.4.4 (versionCode 137), in Java field `BODY_POSITION_CHARACTERISTIC`. Classification source: cross-file usage:getCharacteristic(r).",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "description": "Found in decompiled DEX of fr.cooper.etorm v1.3.4 (versionCode 128), in Java field `BODY_POSITION_CHARACTERISTIC`, declared in Java package `com.etakescare.tucky.utils` (third-party SDK). Classification source: cross-file usage:getCharacteristic(BODY_POSITION_CHARACTERISTIC).",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=com.etakescare.tucky",
-                "description": "Verified current Google Play listing for com.etakescare.tucky. This listing does not establish that archived APK version 1.4.4 is available to download.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.etakescare.tucky",
-                "version_code": 137,
-                "version_name": "1.4.4",
-                "package_path": "AndroZoo/apks/81/com.etakescare.tucky_81145B342F03444A6227A00FACCF6E544767E9315B4999E390538F7492C6F0EB.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BODY_POSITION_CHARACTERISTIC`."
-            },
-            {
-                "package_id": "fr.cooper.etorm",
-                "version_code": 128,
-                "version_name": "1.3.4",
-                "package_path": "AndroZoo/apks/eb/fr.cooper.etorm_EBF6F4F43305700BCCA0494C7C567F7239384CF0231F45C9A1251E2CE9AE9342.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BODY_POSITION_CHARACTERISTIC`."
-            }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
-    },
-    {
-        "UUID": "1a0934f0-b364-11e4-ab27-0800200c9a66",
-        "company": "Unidentified shared SDK (observed in 3 unrelated host apps with non-overlapping vendor tokens — Phase-4 identification needed)",
-        "UUID_name": "BP_ABPM_SERVICE_UUID2",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.vivalnk.vitalsmonitor, declared as Java field `BP_ABPM_SERVICE_UUID2`. Classification determined by field-name:BP_ABPM_SERVICE_UUID2. Shared-SDK signal: this UUID appeared in many host apps whose package vendors don't share any token, so the original SDK vendor isn't visible from the host-app side. Phase-4 identification (scripts/list_shared_sdk_clusters.py) will upgrade this record.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.vivalnk.vitalsmonitor v3.5.3 (versionCode 399), in Java field `BP_ABPM_SERVICE_UUID2`. Classification source: field-name:BP_ABPM_SERVICE_UUID2.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "description": "Found in decompiled DEX of com.swisscloudportal.corsanotrials v1.22.1 (versionCode 517), in Java field `q`, declared in Java package `com.vivalnk.sdk.vvi` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "description": "Found in decompiled DEX of vigo.life.android v4.14.0-Release (versionCode 123), in Java field `M`, declared in Java package `com.vivalnk.sdk.yg` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=com.vivalnk.vitalsmonitor",
-                "description": "Verified current Google Play listing for com.vivalnk.vitalsmonitor. This listing does not establish that archived APK version 3.5.3 is available to download.",
-                "submitter": "GPT-6 Luna"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=com.swisscloudportal.corsanotrials",
-                "description": "Verified current Google Play listing for com.swisscloudportal.corsanotrials. This listing does not establish that archived APK version 1.22.1 is available to download.",
-                "submitter": "GPT-6 Luna"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=vigo.life.android",
-                "description": "Verified current Google Play listing for vigo.life.android. This listing does not establish that archived APK version 4.14.0-Release is available to download.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.vivalnk.vitalsmonitor",
-                "version_code": 399,
-                "version_name": "3.5.3",
-                "package_path": "AndroZoo/apks/a1/com.vivalnk.vitalsmonitor_A158FFDC05FF6D7196AC1CD037C33D941173EBA30FB6C49E68B86332BC6F667A.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BP_ABPM_SERVICE_UUID2`."
-            },
-            {
-                "package_id": "com.swisscloudportal.corsanotrials",
-                "version_code": 517,
-                "version_name": "1.22.1",
-                "package_path": "AndroZoo/apks/a8/com.swisscloudportal.corsanotrials_A819D87CB125ED3D90BFB6FF6E7DAB94B0834CF6CDD5ACD44C939FC3A873362B.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `q`."
-            },
-            {
-                "package_id": "vigo.life.android",
-                "version_code": 123,
-                "version_name": "4.14.0-Release",
-                "package_path": "AndroZoo/apks/6f/vigo.life.android_6F1FD2C4FE291C0DE5FFD4382D78DC0C1A1AB9B9B02D3AEA012CB16B1E456C8F.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `M`."
-            }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
-    },
-    {
-        "UUID": "1a0934f1-b364-11e4-ab27-0800200c9a66",
-        "company": "Unidentified shared SDK (observed in 3 unrelated host apps with non-overlapping vendor tokens — Phase-4 identification needed)",
-        "UUID_name": "BP_ABPM_CHARACTERISTIC_UUID2",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.vivalnk.vitalsmonitor, declared as Java field `BP_ABPM_CHARACTERISTIC_UUID2`. Classification determined by field-name:BP_ABPM_CHARACTERISTIC_UUID2. Shared-SDK signal: this UUID appeared in many host apps whose package vendors don't share any token, so the original SDK vendor isn't visible from the host-app side. Phase-4 identification (scripts/list_shared_sdk_clusters.py) will upgrade this record.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.vivalnk.vitalsmonitor v3.5.3 (versionCode 399), in Java field `BP_ABPM_CHARACTERISTIC_UUID2`. Classification source: field-name:BP_ABPM_CHARACTERISTIC_UUID2.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "description": "Found in decompiled DEX of com.swisscloudportal.corsanotrials v1.22.1 (versionCode 517), in Java field `r`, declared in Java package `com.vivalnk.sdk.vvi` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "description": "Found in decompiled DEX of vigo.life.android v4.14.0-Release (versionCode 123), in Java field `N`, declared in Java package `com.vivalnk.sdk.yg` (third-party SDK). Classification source: cross-file usage:getCharacteristic(N).",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=com.vivalnk.vitalsmonitor",
-                "description": "Verified current Google Play listing for com.vivalnk.vitalsmonitor. This listing does not establish that archived APK version 3.5.3 is available to download.",
-                "submitter": "GPT-6 Luna"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=com.swisscloudportal.corsanotrials",
-                "description": "Verified current Google Play listing for com.swisscloudportal.corsanotrials. This listing does not establish that archived APK version 1.22.1 is available to download.",
-                "submitter": "GPT-6 Luna"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=vigo.life.android",
-                "description": "Verified current Google Play listing for vigo.life.android. This listing does not establish that archived APK version 4.14.0-Release is available to download.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.vivalnk.vitalsmonitor",
-                "version_code": 399,
-                "version_name": "3.5.3",
-                "package_path": "AndroZoo/apks/a1/com.vivalnk.vitalsmonitor_A158FFDC05FF6D7196AC1CD037C33D941173EBA30FB6C49E68B86332BC6F667A.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BP_ABPM_CHARACTERISTIC_UUID2`."
-            },
-            {
-                "package_id": "com.swisscloudportal.corsanotrials",
-                "version_code": 517,
-                "version_name": "1.22.1",
-                "package_path": "AndroZoo/apks/a8/com.swisscloudportal.corsanotrials_A819D87CB125ED3D90BFB6FF6E7DAB94B0834CF6CDD5ACD44C939FC3A873362B.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `r`."
-            },
-            {
-                "package_id": "vigo.life.android",
-                "version_code": 123,
-                "version_name": "4.14.0-Release",
-                "package_path": "AndroZoo/apks/6f/vigo.life.android_6F1FD2C4FE291C0DE5FFD4382D78DC0C1A1AB9B9B02D3AEA012CB16B1E456C8F.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `N`."
-            }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
-    },
-    {
-        "UUID": "1c120004-88dd-4e3e-afc2-df43e0574e43",
-        "company": "Verizon",
-        "UUID_name": "RAPS_PROXY_CHARACTERISTIC",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app oneapp.verizon.com.oneapplauncher, declared as Java field `f3632w`. Classification determined by usage:getCharacteristic.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of oneapp.verizon.com.oneapplauncher v2305031522 (versionCode 130), in Java field `f3632w`. Classification source: usage:getCharacteristic.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of raps.verizon.com.oneapplaunchersso vpi24q1_81 (versionCode 131), in Java field `f4073v`. Classification source: usage:getCharacteristic.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "None",
-                "submitter": "Claude (Opus 4.7)",
-                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (US telecom) — OneApp launcher for retail-store workforce; BLE for inventory beacons"
-            },
-            {
-                "description": "Deep Phase-5 UUID-name resolution: Deep Phase-5 RE recovered name from UUID-field dataflow, GATT alias usage, and nearby UI/log strings: BleService.java:393 getCharacteristic(f4073v); RepeaterControl.java:554 getCharacteristic(f4073v)",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "oneapp.verizon.com.oneapplauncher",
-                "version_code": 130,
-                "version_name": "2305031522",
-                "package_path": "BLUUID_APKS/0288/d2fca44e02a76cdb64eb72ffe99d4ac027ad5e457f67b4e65cd1ac7afc010712/d2fca44e02a76cdb64eb72ffe99d4ac027ad5e457f67b4e65cd1ac7afc010712.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f3632w`."
-            },
-            {
-                "package_id": "raps.verizon.com.oneapplaunchersso",
-                "version_code": 131,
-                "version_name": "pi24q1_81",
-                "package_path": "BLUUID_APKS/0703/c69c8f795dd8041bdcdec7a2dab55b6ec785c1e6e7575473ace462f801a40d8c/c69c8f795dd8041bdcdec7a2dab55b6ec785c1e6e7575473ace462f801a40d8c.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f4073v`."
-            }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
-    },
-    {
-        "UUID": "1c12000a-88dd-4e3e-afc2-df43e0574e43",
-        "company": "Verizon",
-        "UUID_name": "RAPS_PROXY_CHARACTERISTIC",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app oneapp.verizon.com.oneapplauncher, declared as Java field `f3634y`. Classification determined by usage:getCharacteristic.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of oneapp.verizon.com.oneapplauncher v2305031522 (versionCode 130), in Java field `f3634y`. Classification source: usage:getCharacteristic.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of raps.verizon.com.oneapplaunchersso vpi24q1_81 (versionCode 131), in Java field `f4074x`. Classification source: usage:getCharacteristic.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "None",
-                "submitter": "Claude (Opus 4.7)",
-                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (US telecom) — OneApp launcher for retail-store workforce; BLE for inventory beacons"
-            },
-            {
-                "description": "Deep Phase-5 UUID-name resolution: Deep Phase-5 RE recovered name from UUID-field dataflow, GATT alias usage, and nearby UI/log strings: BleService.java:372 getCharacteristic(f4074x)",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "oneapp.verizon.com.oneapplauncher",
-                "version_code": 130,
-                "version_name": "2305031522",
-                "package_path": "BLUUID_APKS/0288/d2fca44e02a76cdb64eb72ffe99d4ac027ad5e457f67b4e65cd1ac7afc010712/d2fca44e02a76cdb64eb72ffe99d4ac027ad5e457f67b4e65cd1ac7afc010712.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f3634y`."
-            },
-            {
-                "package_id": "raps.verizon.com.oneapplaunchersso",
-                "version_code": 131,
-                "version_name": "pi24q1_81",
-                "package_path": "BLUUID_APKS/0703/c69c8f795dd8041bdcdec7a2dab55b6ec785c1e6e7575473ace462f801a40d8c/c69c8f795dd8041bdcdec7a2dab55b6ec785c1e6e7575473ace462f801a40d8c.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f4074x`."
-            }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
-    },
-    {
-        "UUID": "1c12000c-88dd-4e3e-afc2-df43e0574e43",
-        "company": "Verizon",
-        "UUID_name": "RAPS_PROXY_CHARACTERISTIC",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app oneapp.verizon.com.oneapplauncher, declared as Java field `f3631v`. Classification determined by usage:getCharacteristic.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of oneapp.verizon.com.oneapplauncher v2305031522 (versionCode 130), in Java field `f3631v`. Classification source: usage:getCharacteristic.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of raps.verizon.com.oneapplaunchersso vpi24q1_81 (versionCode 131), in Java field `u`. Classification source: usage:getCharacteristic.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "None",
-                "submitter": "Claude (Opus 4.7)",
-                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (US telecom) — OneApp launcher for retail-store workforce; BLE for inventory beacons"
-            },
-            {
-                "description": "Deep Phase-5 UUID-name resolution: Deep Phase-5 RE recovered name from UUID-field dataflow, GATT alias usage, and nearby UI/log strings: BleService.java:352 getCharacteristic(u)",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "oneapp.verizon.com.oneapplauncher",
-                "version_code": 130,
-                "version_name": "2305031522",
-                "package_path": "BLUUID_APKS/0288/d2fca44e02a76cdb64eb72ffe99d4ac027ad5e457f67b4e65cd1ac7afc010712/d2fca44e02a76cdb64eb72ffe99d4ac027ad5e457f67b4e65cd1ac7afc010712.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f3631v`."
-            },
-            {
-                "package_id": "raps.verizon.com.oneapplaunchersso",
-                "version_code": 131,
-                "version_name": "pi24q1_81",
-                "package_path": "BLUUID_APKS/0703/c69c8f795dd8041bdcdec7a2dab55b6ec785c1e6e7575473ace462f801a40d8c/c69c8f795dd8041bdcdec7a2dab55b6ec785c1e6e7575473ace462f801a40d8c.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `u`."
-            }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
-    },
-    {
-        "UUID": "1c12000d-88dd-4e3e-afc2-df43e0574e43",
-        "company": "Verizon",
-        "UUID_name": "RAPS_PROXY_CHARACTERISTIC",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app oneapp.verizon.com.oneapplauncher, declared as Java field `f3633x`. Classification determined by usage:getCharacteristic.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of oneapp.verizon.com.oneapplauncher v2305031522 (versionCode 130), in Java field `f3633x`. Classification source: usage:getCharacteristic.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of raps.verizon.com.oneapplaunchersso vpi24q1_81 (versionCode 131), in Java field `w`. Classification source: usage:getCharacteristic.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "None",
-                "submitter": "Claude (Opus 4.7)",
-                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (US telecom) — OneApp launcher for retail-store workforce; BLE for inventory beacons"
-            },
-            {
-                "description": "Deep Phase-5 UUID-name resolution: Deep Phase-5 RE recovered name from UUID-field dataflow, GATT alias usage, and nearby UI/log strings: BleService.java:335 getCharacteristic(w); BleService.java:412 getCharacteristic(w)",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "oneapp.verizon.com.oneapplauncher",
-                "version_code": 130,
-                "version_name": "2305031522",
-                "package_path": "BLUUID_APKS/0288/d2fca44e02a76cdb64eb72ffe99d4ac027ad5e457f67b4e65cd1ac7afc010712/d2fca44e02a76cdb64eb72ffe99d4ac027ad5e457f67b4e65cd1ac7afc010712.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f3633x`."
-            },
-            {
-                "package_id": "raps.verizon.com.oneapplaunchersso",
-                "version_code": 131,
-                "version_name": "pi24q1_81",
-                "package_path": "BLUUID_APKS/0703/c69c8f795dd8041bdcdec7a2dab55b6ec785c1e6e7575473ace462f801a40d8c/c69c8f795dd8041bdcdec7a2dab55b6ec785c1e6e7575473ace462f801a40d8c.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `w`."
-            }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
-    },
-    {
-        "UUID": "1c120010-88dd-4e3e-afc2-df43e0574e43",
-        "company": "Verizon",
-        "UUID_name": "RAPS_PROXY_CHARACTERISTIC",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app oneapp.verizon.com.oneapplauncher, declared as Java field `f3630t`. Classification determined by usage:getCharacteristic.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of oneapp.verizon.com.oneapplauncher v2305031522 (versionCode 130), in Java field `f3630t`. Classification source: usage:getCharacteristic.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of raps.verizon.com.oneapplaunchersso vpi24q1_81 (versionCode 131), in Java field `f4071s`. Classification source: usage:getCharacteristic.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "None",
-                "submitter": "Claude (Opus 4.7)",
-                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (US telecom) — OneApp launcher for retail-store workforce; BLE for inventory beacons"
-            },
-            {
-                "description": "Deep Phase-5 UUID-name resolution: Deep Phase-5 RE recovered name from UUID-field dataflow, GATT alias usage, and nearby UI/log strings: BleService.java:247 getCharacteristic(f4071s)",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "oneapp.verizon.com.oneapplauncher",
-                "version_code": 130,
-                "version_name": "2305031522",
-                "package_path": "BLUUID_APKS/0288/d2fca44e02a76cdb64eb72ffe99d4ac027ad5e457f67b4e65cd1ac7afc010712/d2fca44e02a76cdb64eb72ffe99d4ac027ad5e457f67b4e65cd1ac7afc010712.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f3630t`."
-            },
-            {
-                "package_id": "raps.verizon.com.oneapplaunchersso",
-                "version_code": 131,
-                "version_name": "pi24q1_81",
-                "package_path": "BLUUID_APKS/0703/c69c8f795dd8041bdcdec7a2dab55b6ec785c1e6e7575473ace462f801a40d8c/c69c8f795dd8041bdcdec7a2dab55b6ec785c1e6e7575473ace462f801a40d8c.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f4071s`."
-            }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
-    },
-    {
-        "UUID": "1cabd360-5402-4698-afa9-3112fd164fb3",
-        "company": "Third-party SDK code (declared in Java package `com.newrelic.agent.android` — distinct from host com.virginpulse.virginpulse; Phase-4 identification needed)",
-        "UUID_name": "BUILD_ID",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.virginpulse.virginpulse but declared in third-party SDK package `com.newrelic.agent.android` as Java field `BUILD_ID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:BUILD_ID.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.virginpulse.virginpulse v3.225.1 (versionCode 30725), in Java field `BUILD_ID`, declared in Java package `com.newrelic.agent.android` (third-party SDK). Classification source: field-name:BUILD_ID.",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.virginpulse.virginpulse",
-                "version_code": 30725,
-                "version_name": "3.225.1",
-                "package_path": "BLUUID_APKS/0382/ab73a34a3955766f25c80c4cef14f493e765975853341e7c48921722188831b3/ab73a34a3955766f25c80c4cef14f493e765975853341e7c48921722188831b3.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BUILD_ID`."
-            }
-        ],
-        "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
     },
     {
         "UUID": "1603",
