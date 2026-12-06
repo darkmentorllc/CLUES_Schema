@@ -2997,6 +2997,14 @@
             {
                 "description": "Found in decompiled DEX of com.aldi_project v1.0.77 (versionCode 79), in Java field `p`, declared in Java package `com.cqkct.fundo` (third-party SDK). Classification source: cross-file usage:getService(p).",
                 "submitter": "GPT-6 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of com.wwfit.wwfit v2.23.1 (versionCode 119), in Java field `f27729j`, declared in Java package `s1` (third-party SDK). Classification source: cross-file usage:getService(f27729j).",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.wwfit.wwfit v2.23.1: used as a GATT Service. The KCT GATT callbacks match this exact UUID as an allowed discovered service and retrieve that service from BluetoothGatt.",
+                "submitter": "GPT-6 Luna (High)"
             }
         ],
         "android_info_array": [
@@ -3244,6 +3252,13 @@
                 "version_name": "1.0.77",
                 "package_path": "AndroZoo/apks/45/com.aldi_project_4536038C856F7290F4D1B71C10B8234CFCDC69C8832AA93D458E90BF1493B343.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `p`."
+            },
+            {
+                "package_id": "com.wwfit.wwfit",
+                "version_code": 119,
+                "version_name": "2.23.1",
+                "package_path": "AndroZoo/apks/28/com.wwfit.wwfit_2807D92AF9E3CD6ADD330C3A2DFB8535C49E706EBE230ECB72C54F8E1CD2A1C2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f27729j`."
             }
         ]
     },
@@ -4233,6 +4248,36 @@
         ]
     },
     {
+        "UUID": "b46e6240-dc0f-11e3-b30d-0002a5d5c51b",
+        "company": "Kindara",
+        "UUID_name": "PACKET_CHAR",
+        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.kindara.pgap, declared as Java field `PACKET_CHAR`. Classification determined by cross-file usage:getCharacteristic(PACKET_CHAR).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.kindara.pgap v7.4.3 (versionCode 7040301), in Java field `PACKET_CHAR`. Classification source: cross-file usage:getCharacteristic(PACKET_CHAR).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "None",
+                "submitter": "Claude (Opus 4.7)",
+                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (US fertility-tracking app; BLE-paired Wink basal-thermometer)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.kindara.pgap",
+                "version_code": 7040301,
+                "version_name": "7.4.3",
+                "package_path": "BLUUID_APKS/0247/ff2a64143696174abbd759e97f463ac9dbba3a06e3320d809a1717b13e4166bc/ff2a64143696174abbd759e97f463ac9dbba3a06e3320d809a1717b13e4166bc.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PACKET_CHAR`."
+            }
+        ],
+        "parent_UUID": "9e5d1e47-5c13-43a0-8635-82ad38a1386f"
+    },
+    {
         "UUID": "b90247a1-f90e-11e7-9138-a0999b10cf73",
         "company": "PocketSuite",
         "UUID_name": "PREMIUM_SUITE_ANNUAL_ID",
@@ -5135,6 +5180,18 @@
             {
                 "description": "Phase-5 UUID-name resolution: iCOquit 2.0.2: enableSensor, disableSensorDirect, handleZeroing and stopBreathTest write ENABLE {1} or DISABLE {0} through SmokerlyzerBle.write, which calls RxBleConnection.writeCharacteristic (SmokerlyzerBluetoothLeManager.java:201, 219, 341, 856). The Insight v1 SDK names it COSENSOR_STATE_CHAR and writes 1 or 0 in setSensorState ('Enabling Sensor...' / 'Disabling Sensor...', v1 lines 427-437). Bedfont's iOS SDK changelog 1.0.0 lists a 'CoEnable' characteristic. The current CLUES name DIGITHERA_CONSOLE_WRITE_CHARACTERISTIC comes from the Quit Genius host package (co.digithera), not from code.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.icoVita.myapp v1.0.8 (versionCode 1663556596), in Java field `ON_OFF_CHARACTERISTIC`, declared in Java package `com.bedfont.icosdk.ble.v1` (third-party SDK). Classification source: cross-file usage:getCharacteristic(COSENSOR_STATE_CHAR).",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.icoVita.myapp v1.0.8: used as a GATT Characteristic of service 1960c00d-be78-4af4-9aa3-a0944b368ea0. The v1 manager resolves COSENSOR_STATE_CHAR under COSENSOR_SERVICE before writing; the v2 manager writes ON_OFF_CHARACTERISTIC through its GATT wrapper:.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: v2 enableSensor and handleZeroing write ENABLE {1}, and disableSensorDirect and stopBreathTest write DISABLE {0}, to UUIDConstants.ON_OFF_CHARACTERISTIC through RxBleConnection.writeCharacteristic. v1 setSensorState writes {1}/{0} to COSENSOR_STATE_CHAR under COSENSOR_SERVICE (write type 2, with response), and onCharacteristicWrite reports SensorState Enabled/Disabled. The stage name DIGITHERA_CONSOLE_WRITE_CHARACTERISTIC came from obfuscated Quit Genius code and duplicates 46eb0d85's name; it needs a manual rename.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -5150,6 +5207,13 @@
                 "version_code": 2009,
                 "version_name": "2.0.2",
                 "package_path": "AndroZoo/apks/29/com.bedfont.iCOquit_29313C43A79543CBC394831BE8FB5ED344BECE6100BE298C46AF865CF8F3C615.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `ON_OFF_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "com.icoVita.myapp",
+                "version_code": 1663556596,
+                "version_name": "1.0.8",
+                "package_path": "AndroZoo/apks/27/com.icoVita.myapp_277B203CCF7CC9B96A692C32FD6192DF33C25E75518C47652F79BBB665197E32.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `ON_OFF_CHARACTERISTIC`."
             }
         ],
@@ -5179,6 +5243,18 @@
             {
                 "description": "Phase-5 UUID-name resolution: iCOquit 2.0.2: after writing ON_OFF=0x01, if fwVersion > 110 the app reads this characteristic. In the connect path, a nonzero byte reports ZEROING and waits for a PPM notification ('Finished zeroing') (SmokerlyzerBluetoothLeManager.java:590-669). In enableSensor, a nonzero byte returns ERROR_ZEROING_REQUIRED and disconnects (lines 423-450). Bedfont's Android SDK changelog 2.0.0.13 adds 'New error codes ERROR_ZEROING_REQUIRED and ERROR_DEVICE_NOT_READY' for when 'the sensor needs to zero or is currently zeroing'. The code binds no parent service (RxAndroidBle looks it up by UUID only).",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.icoVita.myapp v1.0.8 (versionCode 1663556596), in Java field `ZEROING_CHARACTERISTIC`, declared in Java package `com.bedfont.icosdk.ble.v2` (third-party SDK). Classification source: field-name:ZEROING_CHARACTERISTIC.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.icoVita.myapp v1.0.8: used as a GATT Characteristic. The manager reads ZEROING_CHARACTERISTIC after sensor enable and again during zeroing handling; SmokerlyzerBle forwards the UUID to RxBleConnection.readCharacteristic:.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: v2 only. handleZeroing, the scanAndConnect path, writes ON_OFF=1 and then reads UUIDConstants.ZEROING_CHARACTERISTIC. If byte 0 is nonzero it reports ConnectCodeConstants.ZEROING, waits for one PPM_CHARACTERISTIC notification ('Finished zeroing') and disables the sensor; if it is zero it disables the sensor and reports SUCCESS. In enableSensor, a nonzero byte after switching the sensor on returns StatusCodeConstants.ERROR_ZEROING_REQUIRED and calls disconnect().",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -5194,6 +5270,13 @@
                 "version_code": 2009,
                 "version_name": "2.0.2",
                 "package_path": "AndroZoo/apks/29/com.bedfont.iCOquit_29313C43A79543CBC394831BE8FB5ED344BECE6100BE298C46AF865CF8F3C615.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `ZEROING_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "com.icoVita.myapp",
+                "version_code": 1663556596,
+                "version_name": "1.0.8",
+                "package_path": "AndroZoo/apks/27/com.icoVita.myapp_277B203CCF7CC9B96A692C32FD6192DF33C25E75518C47652F79BBB665197E32.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `ZEROING_CHARACTERISTIC`."
             }
         ]
@@ -6767,6 +6850,30 @@
                 "URL": "None",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (BluPass Inc., US; access-control SDK com.blub0x.BluIDSDK) — used by 51+ corporate-tenant and commercial-real-estate apps (Rise Software, CBRE, DCI Edge, First Street, etc.). UUIDs in the 0000XXXX-0000-1000-8000-00805f9b0131 namespace are a custom-base typo of the SIG base (note the trailing 0131 instead of 34fb)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.risesoftware.centro v23.12.020 (versionCode 600941), in Java field `SERVICE_ID`, declared in Java package `com.blub0x.BluIDSDK` (third-party SDK). Classification source: field-name:SERVICE_ID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.risesoftware.centro v23.12.020: used as a GATT Service. BLECentral includes this UUID in its service-discovery list and uses the discovered application service to retrieve the API characteristic.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.risesoftware.copthall v22.10.200 (versionCode 600898), in Java field `SERVICE_ID`, declared in Java package `com.blub0x.BluIDSDK` (third-party SDK). Classification source: field-name:SERVICE_ID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.risesoftware.larson v24.03.100 (versionCode 600946), in Java field `SERVICE_ID`, declared in Java package `com.blub0x.BluIDSDK` (third-party SDK). Classification source: field-name:SERVICE_ID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.risesoftware.copthall v22.10.200: used as a GATT Service. BLECentral matches discovered GATT services against SERVICE_ID and obtains API_CHARACTERISTIC_ID from that service.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of com.risesoftware.larson v24.03.100: used as a GATT Service. BLECentral compares discovered service UUIDs against SERVICE_ID and uses a matching service to retrieve the API characteristic.",
+                "submitter": "GPT-6 Luna (High)"
             }
         ],
         "android_info_array": [
@@ -7812,6 +7919,27 @@
                 "version_name": "24.01.110",
                 "package_path": "BLUUID_APKS/0997/8af204285028a0f7f07a7adae777bacd3c10fc88e2970f81b36c0cca2fd9a676/8af204285028a0f7f07a7adae777bacd3c10fc88e2970f81b36c0cca2fd9a676.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_ID`."
+            },
+            {
+                "package_id": "com.risesoftware.centro",
+                "version_code": 600941,
+                "version_name": "23.12.020",
+                "package_path": "AndroZoo/apks/27/com.risesoftware.centro_27FF3D9B0A5DF75B4E352D477BC92E5005845B1FE1B504E422B6D6F6CA8F92A3.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_ID`."
+            },
+            {
+                "package_id": "com.risesoftware.copthall",
+                "version_code": 600898,
+                "version_name": "22.10.200",
+                "package_path": "AndroZoo/apks/28/com.risesoftware.copthall_284C33D2759B2143DDCDD8FC750FB19CFF545BCFF05F6A5A9287073189A62DF2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_ID`."
+            },
+            {
+                "package_id": "com.risesoftware.larson",
+                "version_code": 600946,
+                "version_name": "24.03.100",
+                "package_path": "AndroZoo/apks/28/com.risesoftware.larson_281222E909CB20F2A79515E3F46B33238A28E99A4677CF88B9B492AA22CB37EE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_ID`."
             }
         ]
     },
@@ -8497,6 +8625,118 @@
             {
                 "description": "Source review of branded.it.centromedicinsieme v2.100155.0: used as a GATT Service. It is in PINPLUS_SERVICE_UUIDS, which handleServicesDiscovered iterates into gatt.getService(uuid).",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.co.unsignedmodels v2.77494.0 (versionCode 77494000), in Java field `GMX_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_SERVICE_UUID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.club.edsgourmet v2.79835.0 (versionCode 79835000), in Java field `GMX_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_SERVICE_UUID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.ablesarees v2.83110.3 (versionCode 83110003), in Java field `GMX_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_SERVICE_UUID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.exoticdreamsresort v2.88916.0 (versionCode 88916000), in Java field `GMX_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_SERVICE_UUID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of branded.co.unsignedmodels v2.77494.0: used as a GATT Service. GMX_SERVICE enters PINPLUS_SERVICE_UUIDS and the inherited getService lookup, then selects DATA_CHARACTERISTIC:.",
+                "submitter": "GPT-6.1 Sol (High)"
+            },
+            {
+                "description": "Source review of branded.club.edsgourmet v2.79835.0: used as a GATT Service. The UUID is part of PINPLUS_SERVICE_UUIDS returned by the PinPlus transport for reader service discovery.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of branded.com.ablesarees v2.83110.3: used as a GATT Service. This UUID is in the PinPlus transport's service list, which the shared discovery flow passes to `BluetoothGatt.getService`.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of branded.com.exoticdreamsresort v2.88916.0: used as a GATT Service. This GMX service UUID is in the PinPlus discovery list checked through BluetoothGatt.getService.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.yummy.comitty.app v1.0 (versionCode 21), in Java field `GMX_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_SERVICE_UUID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.yummy.comitty.app v1.0: used as a GATT Service. GMX_SERVICE_UUID is included in PINPLUS_SERVICE_UUIDS returned by the PinPlus transport for discovery.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.au.com.popandpour v2.68159.0 (versionCode 68159000), in Java field `GMX_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_SERVICE_UUID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.sabrinasnaturaloils v2.83110.0 (versionCode 83110000), in Java field `GMX_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_SERVICE_UUID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.hopsshop v2.84985.54 (versionCode 84985054), in Java field `GMX_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_SERVICE_UUID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.mae42e4d18c08484091b0e0dff6854484.tmgproject v2.87075.0 (versionCode 87075000), in Java field `GMX_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_SERVICE_UUID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.net.thejoyhouseshop v2.88916.0 (versionCode 88916000), in Java field `GMX_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_SERVICE_UUID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of branded.au.com.popandpour v2.68159.0: used as a GATT Service. The UUID is included in PINPLUS_SERVICE_UUIDS, which the transport uses for exact getService discovery.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of branded.com.sabrinasnaturaloils v2.83110.0: used as a GATT Service. This UUID is included in the PinPlus discovery list consumed by the GATT service lookup.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of branded.com.hopsshop v2.84985.54: used as a GATT Service. This service UUID is in PINPLUS_SERVICE_UUIDS, which the base transport probes using BluetoothGatt.getService.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of branded.mae42e4d18c08484091b0e0dff6854484.tmgproject v2.87075.0: used as a GATT Service. This UUID is included in the PinPlus service list used by the host discovery controller; PinPlus branches on whether the discovered service UUID matches its five special profiles.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of branded.net.thejoyhouseshop v2.88916.0: used as a GATT Service. This UUID is included in the Pin Plus service list consumed by BluetoothGatt.getService during discovery.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.nmjandm v2.59778.0 (versionCode 59778000), in Java field `GMX_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_SERVICE_UUID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.nmjandm v2.59778.0: used as a GATT Service. The UUID is included in PINPLUS_SERVICE_UUIDS, returned by the PinPlus transport, and checked with BluetoothGatt.getService during discovery.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.tbfxlive v2.83110.23 (versionCode 83110023), in Java field `GMX_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_SERVICE_UUID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.thegreengoddessbakery v2.52542.1 (versionCode 52542001), in Java field `GMX_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_SERVICE_UUID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.tbfxlive v2.83110.23: used as a GATT Service. The profile declares this UUID in its PinPlus discovery list, and the base transport queries listed UUIDs with GATT getService.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of com.thegreengoddessbakery v2.52542.1: used as a GATT Service. The UUID is in the service list consumed by getService, and this service falls into the branch that selects the shared data characteristic.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of uk.co.londonrhinoplastycourse v2.100155.0 (versionCode 100155000), in Java field `GMX_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_SERVICE_UUID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of uk.co.londonrhinoplastycourse v2.100155.0: used as a GATT Service. The declaration is included in the PinPlus discovery UUID list; the transport tests discovered services and uses the generic data characteristic outside its listed PinCSR cases.",
+                "submitter": "GPT-6 Luna (High)"
             }
         ],
         "android_info_array": [
@@ -9566,6 +9806,104 @@
                 "version_name": "2.100155.0",
                 "package_path": "AndroZoo/apks/29/branded.it.centromedicinsieme_29433B7CAEB3378DFF82624A901128730A71F7AD98E3DA4FE73FFCF16CBE1623.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.co.unsignedmodels",
+                "version_code": 77494000,
+                "version_name": "2.77494.0",
+                "package_path": "AndroZoo/apks/27/branded.co.unsignedmodels_278658896F5D1B40A9F4438C6A3D3D600C8035DCB0B8CA924B84272A7E59D312.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.club.edsgourmet",
+                "version_code": 79835000,
+                "version_name": "2.79835.0",
+                "package_path": "AndroZoo/apks/27/branded.club.edsgourmet_27FEE3F3F5ED24ADF6FD46B0DC0C37E97498202F384524013029B997029DF19E.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.com.ablesarees",
+                "version_code": 83110003,
+                "version_name": "2.83110.3",
+                "package_path": "AndroZoo/apks/27/branded.com.ablesarees_2777D992FE0777C438841431F136D48BD6A4EC65BC57E6FFA553158CB83A6637.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.com.exoticdreamsresort",
+                "version_code": 88916000,
+                "version_name": "2.88916.0",
+                "package_path": "AndroZoo/apks/27/branded.com.exoticdreamsresort_277273EC677B9379E4FB63756CE0F9FA10A5E1D743C40EB8851859D8129C19DE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.yummy.comitty.app",
+                "version_code": 21,
+                "version_name": "1.0",
+                "package_path": "AndroZoo/apks/27/com.yummy.comitty.app_27E8759071500E3CDE78A8D7DC940DCE6C461F608AF037E9FD7AF44FA64B63E5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.au.com.popandpour",
+                "version_code": 68159000,
+                "version_name": "2.68159.0",
+                "package_path": "AndroZoo/apks/28/branded.au.com.popandpour_2841CD030365F1F004FBD0400CD5A73FEC1E724961B7FACD677448E7AE1467AC.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.com.sabrinasnaturaloils",
+                "version_code": 83110000,
+                "version_name": "2.83110.0",
+                "package_path": "AndroZoo/apks/28/branded.com.sabrinasnaturaloils_28CE87EB759E0580F09FE7307C09A7DC26855AEDFD30570AD11064BBA6220AB1.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.com.hopsshop",
+                "version_code": 84985054,
+                "version_name": "2.84985.54",
+                "package_path": "AndroZoo/apks/28/branded.com.hopsshop_28E3FAAC2F03C301CF82041477793FA39EDBCBEA9A667C6BE11108097A1C8B4B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.mae42e4d18c08484091b0e0dff6854484.tmgproject",
+                "version_code": 87075000,
+                "version_name": "2.87075.0",
+                "package_path": "AndroZoo/apks/28/branded.mae42e4d18c08484091b0e0dff6854484.tmgproject_285BF905F36698963984F83F794EBCE699750ED0E34A7A7DF7C02A86F403BEF6.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.net.thejoyhouseshop",
+                "version_code": 88916000,
+                "version_name": "2.88916.0",
+                "package_path": "AndroZoo/apks/28/branded.net.thejoyhouseshop_287600085AC97CD3CEFBEAAE2232F976BEB9F71D4DEAC3BDF490B16D7E496F72.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.nmjandm",
+                "version_code": 59778000,
+                "version_name": "2.59778.0",
+                "package_path": "AndroZoo/apks/28/com.nmjandm_285114402FCD36EA095E41A45137EF044309E26981F737298C420EA95BA8B63C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.tbfxlive",
+                "version_code": 83110023,
+                "version_name": "2.83110.23",
+                "package_path": "AndroZoo/apks/28/com.tbfxlive_287E98752718B6A2BA54C0A142D2DB407BB9F8A77975D304069A70C07CBFCE48.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.thegreengoddessbakery",
+                "version_code": 52542001,
+                "version_name": "2.52542.1",
+                "package_path": "AndroZoo/apks/28/com.thegreengoddessbakery_28FD392D6A3FFC73A742C8531F673534310332145958AAA945F089ED5B92BA3F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_SERVICE_UUID`."
+            },
+            {
+                "package_id": "uk.co.londonrhinoplastycourse",
+                "version_code": 100155000,
+                "version_name": "2.100155.0",
+                "package_path": "AndroZoo/apks/28/uk.co.londonrhinoplastycourse_28567FCEA8A02289018F5E079387B7178E5C6B451F0C72B17C730FAD6439CBF3.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_SERVICE_UUID`."
             }
         ]
     },
@@ -10323,6 +10661,60 @@
         ]
     },
     {
+        "UUID": "b606c7f9-e5a1-4e75-b313-2a920054a8eb",
+        "company": "Third-party SDK code (declared in Java package `jp.co.yamaha_motor.motoconsdk` — distinct from host jp.co.yamahamotor.yamahamotorcycleconnect.sccu; Phase-4 identification needed)",
+        "UUID_name": "YAMAHAMOTOR_PROXY_OUTPUT_NOTIFY_CHARACTERISTIC",
+        "UUID_purpose": "GATT Characteristic observed in Android app jp.co.yamahamotor.yamahamotorcycleconnect.sccu but declared in third-party SDK package `jp.co.yamaha_motor.motoconsdk` as Java field `b`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: cross-file usage:getCharacteristic(b).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of jp.co.yamahamotor.yamahamotorcycleconnect.sccu v3.3.0 (versionCode 1397), in Java field `b`, declared in Java package `jp.co.yamaha_motor.motoconsdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(b).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Deep Phase-5 UUID-name resolution: Deep Phase-5 RE recovered name from UUID-field dataflow, GATT alias usage, and nearby UI/log strings: CommonInformationTransferStore.java:649 write path; CommonInformationTransferStore.java:785 write path; DdtToPhoneV3Session.java:126 changed value broadcast/handler; MediaSessionCompat.java:62 write path; ParcelableVolumeInfo.java:46 write path; PlaybackStateCompat.java:128 write path; PlaybackStateCompat.java:70 write path; RatingCompat.java:46 write path",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "jp.co.yamahamotor.yamahamotorcycleconnect.sccu",
+                "version_code": 1397,
+                "version_name": "3.3.0",
+                "package_path": "BLUUID_APKS/0764/8250b0adfed7e3ea38588c782bdb35d489a3b14c5e2b65518b4429a748687376/8250b0adfed7e3ea38588c782bdb35d489a3b14c5e2b65518b4429a748687376.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `b`."
+            }
+        ],
+        "parent_UUID": "6e400001-b5a3-f393-e0a9-e50e24dcca9e"
+    },
+    {
+        "UUID": "ba590514-fcce-4dcf-80f1-0968760a04bf",
+        "company": "InBody",
+        "UUID_name": "INBODYON_ADVERTISING",
+        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.lookinbody.bwa, declared as Java field `INBODYON_ADVERTISING_UUID`. Classification determined by file-level-default.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.lookinbody.bwa v1.3.06 (versionCode 26), in Java field `INBODYON_ADVERTISING_UUID`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.lookinbody.bwa",
+                "version_code": 26,
+                "version_name": "1.3.06",
+                "package_path": "BLUUID_APKS/0611/8c705be52699921a66af22667b0cba3d8d22f5de663e62b07ecadb05446a743e/8c705be52699921a66af22667b0cba3d8d22f5de663e62b07ecadb05446a743e.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `INBODYON_ADVERTISING_UUID`."
+            }
+        ],
+        "parent_UUID": "6e400001-b5a3-f393-e0a9-e50e24dcca9e"
+    },
+    {
         "UUID": "b7374b79-12ef-4b6d-a717-ef1194b10729",
         "company": "Cambridge Mobile Telematics (DriveWell SDK context)",
         "UUID_name": "DriveWell Tag audio data",
@@ -10541,36 +10933,6 @@
             }
         ],
         "parent_UUID": "333e15dd-3535-4076-9f89-25d62271ad95"
-    },
-    {
-        "UUID": "b46e6240-dc0f-11e3-b30d-0002a5d5c51b",
-        "company": "Kindara",
-        "UUID_name": "PACKET_CHAR",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.kindara.pgap, declared as Java field `PACKET_CHAR`. Classification determined by cross-file usage:getCharacteristic(PACKET_CHAR).",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.kindara.pgap v7.4.3 (versionCode 7040301), in Java field `PACKET_CHAR`. Classification source: cross-file usage:getCharacteristic(PACKET_CHAR).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "None",
-                "submitter": "Claude (Opus 4.7)",
-                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (US fertility-tracking app; BLE-paired Wink basal-thermometer)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.kindara.pgap",
-                "version_code": 7040301,
-                "version_name": "7.4.3",
-                "package_path": "BLUUID_APKS/0247/ff2a64143696174abbd759e97f463ac9dbba3a06e3320d809a1717b13e4166bc/ff2a64143696174abbd759e97f463ac9dbba3a06e3320d809a1717b13e4166bc.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PACKET_CHAR`."
-            }
-        ],
-        "parent_UUID": "9e5d1e47-5c13-43a0-8635-82ad38a1386f"
     },
     {
         "UUID": "b139f58c-b4db-4807-98f5-8810b0eb11a8",
@@ -113144,60 +113506,6 @@
         ]
     },
     {
-        "UUID": "b606c7f9-e5a1-4e75-b313-2a920054a8eb",
-        "company": "Third-party SDK code (declared in Java package `jp.co.yamaha_motor.motoconsdk` — distinct from host jp.co.yamahamotor.yamahamotorcycleconnect.sccu; Phase-4 identification needed)",
-        "UUID_name": "YAMAHAMOTOR_PROXY_OUTPUT_NOTIFY_CHARACTERISTIC",
-        "UUID_purpose": "GATT Characteristic observed in Android app jp.co.yamahamotor.yamahamotorcycleconnect.sccu but declared in third-party SDK package `jp.co.yamaha_motor.motoconsdk` as Java field `b`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: cross-file usage:getCharacteristic(b).",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of jp.co.yamahamotor.yamahamotorcycleconnect.sccu v3.3.0 (versionCode 1397), in Java field `b`, declared in Java package `jp.co.yamaha_motor.motoconsdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(b).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Deep Phase-5 UUID-name resolution: Deep Phase-5 RE recovered name from UUID-field dataflow, GATT alias usage, and nearby UI/log strings: CommonInformationTransferStore.java:649 write path; CommonInformationTransferStore.java:785 write path; DdtToPhoneV3Session.java:126 changed value broadcast/handler; MediaSessionCompat.java:62 write path; ParcelableVolumeInfo.java:46 write path; PlaybackStateCompat.java:128 write path; PlaybackStateCompat.java:70 write path; RatingCompat.java:46 write path",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "jp.co.yamahamotor.yamahamotorcycleconnect.sccu",
-                "version_code": 1397,
-                "version_name": "3.3.0",
-                "package_path": "BLUUID_APKS/0764/8250b0adfed7e3ea38588c782bdb35d489a3b14c5e2b65518b4429a748687376/8250b0adfed7e3ea38588c782bdb35d489a3b14c5e2b65518b4429a748687376.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `b`."
-            }
-        ],
-        "parent_UUID": "6e400001-b5a3-f393-e0a9-e50e24dcca9e"
-    },
-    {
-        "UUID": "ba590514-fcce-4dcf-80f1-0968760a04bf",
-        "company": "InBody",
-        "UUID_name": "INBODYON_ADVERTISING",
-        "UUID_purpose": "Custom GATT Characteristic observed in Android app com.lookinbody.bwa, declared as Java field `INBODYON_ADVERTISING_UUID`. Classification determined by file-level-default.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.lookinbody.bwa v1.3.06 (versionCode 26), in Java field `INBODYON_ADVERTISING_UUID`. Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.lookinbody.bwa",
-                "version_code": 26,
-                "version_name": "1.3.06",
-                "package_path": "BLUUID_APKS/0611/8c705be52699921a66af22667b0cba3d8d22f5de663e62b07ecadb05446a743e/8c705be52699921a66af22667b0cba3d8d22f5de663e62b07ecadb05446a743e.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `INBODYON_ADVERTISING_UUID`."
-            }
-        ],
-        "parent_UUID": "6e400001-b5a3-f393-e0a9-e50e24dcca9e"
-    },
-    {
         "UUID": "b48c92c4-ec0e-4165-a052-21e3bd93170a",
         "company": "DCI Edge",
         "UUID_name": "DEBUG_LOG_SERVICE",
@@ -192299,6 +192607,14 @@
             {
                 "URL": "https://blueparrott-developer.net/Home/InterfaceSpecificationBLE",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of com.app.appwebview v20.7.1 (versionCode 51246), declared in Java package `p309q4` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.app.appwebview v20.7.1: used as a GATT Characteristic of service 95665a00-8704-11e5-960c-0002a5d5c51b. The VXi profile enables notifications and queues reads for this UUID under service 95665a00; callbacks parse it as proximity status.",
+                "submitter": "GPT-6 Luna (High)"
             }
         ],
         "android_info_array": [
@@ -192363,6 +192679,13 @@
                 "version_code": 120050002,
                 "version_name": "r.1.20.2.prd-BYOD-9-gbb64ae8ff",
                 "package_path": "AndroZoo/apks/25/com.nineteenlabs.gale_25F86270927B773FE7704A1ED665B66FDFA63D91AE6F2FE8FBED1EFBA5A632FB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.app.appwebview",
+                "version_code": 51246,
+                "version_name": "20.7.1",
+                "package_path": "AndroZoo/apks/28/com.app.appwebview_28C7C86E5A0426704518600D10E46C006F6F674F0FCDF5D6E5D2308D92F36ED2.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
             }
         ],
@@ -193202,6 +193525,38 @@
         ]
     },
     {
+        "UUID": "b7de1eea-823d-43bb-a3af-c4903dfce23c",
+        "company": "Hangzhou Dashi Wisdom Technology Co., Ltd.",
+        "UUID_name": "SUOTA_MTU",
+        "UUID_purpose": "Reports the connection's current ATT MTU so the SUOTA updater can size its firmware-image writes.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of org.xcontest.XCTrack v0.9.12.6 (versionCode 91260), in Java field `H`, declared in Java package `com.activelook.activelooksdk.core.ble` (third-party SDK). Classification source: cross-file usage:getCharacteristic(H).",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of org.xcontest.XCTrack v0.9.12.6: used as a GATT Characteristic. ActiveLook’s SUOTA flow requests this characteristic from a GATT service and reads its integer value; the parent service is not established by this call path.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Dialog/Renesas SUOTA characteristic; the human-verified CLUES record (SUOTA_MTU_UUID, Renesas, parent fef5) agrees. Dialog UM-B-056 Table 14: MTU, since v1.3, READ, 2 bytes, 'Stores the current value of the MTU, which is going to be either 23 (default), or a bigger value, if MTU exchange took place'; a client that cannot query the MTU reads it to size PATCH_DATA writes (same URL as SUOTA_VERSION). SEM-Meter v1.3.7 only declares it in Statics. FE-Shunt reads it as uint16 'suotaMtu' (SuotaManager lines 180-181; BluetoothUtils.onCharacteristicRead lines 169-171). The parent should be fef5.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "org.xcontest.XCTrack",
+                "version_code": 91260,
+                "version_name": "0.9.12.6",
+                "package_path": "AndroZoo/apks/27/org.xcontest.XCTrack_27AB4D0FB2B74A0DD5C148AFA55E827882A9632276DEFB4D137989CA642C4B9F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `H`."
+            }
+        ]
+    },
+    {
         "UUID": "baa7bd15-2930-4150-a5e0-a7a2bee3e3de",
         "company": "Hearing Lab Technology, LLC",
         "UUID_name": "CHARACTERISTIC_TREBLE",
@@ -193287,6 +193642,38 @@
                 "version_name": "3.4.6",
                 "package_path": "AndroZoo/apks/db/com.aliasapps.lucidhearing_DB122FD2601A7168D7C9549B1D68482BE426376515259852914F70EDA5942298.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `PICO_RIGHT_SOC`."
+            }
+        ]
+    },
+    {
+        "UUID": "b792a4bb-db87-436a-9066-db63c5fb3f00",
+        "company": "Hero MotoCorp Ltd",
+        "UUID_name": "HMCL UART data TX",
+        "UUID_purpose": "Notifies the app of commands from the Hero two-wheeler's instrument cluster, which the app carries out on the phone: answer or end a call, play/pause, next or previous track, call or music volume up/down, and mute. One code reports that the link is connected.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.customerapp.hero v10.0.5 (versionCode 91084). Classification source: file-level-default.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.customerapp.hero v10.0.5: used as a GATT Characteristic. The HMCL profile assigns this value to a2.c, whose notification setup is followed by sending initial credits",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: This UUID is stored in a2.c, the field the Telit branch fills with TELIT_TX_UUID. When the indication descriptor write for 36e8614b completes, onDescriptorWrite (callback lines 553-563) calls notifyAndIndicateCharacterstic(a2.c, ENABLE_NOTIFICATION_VALUE). That method (BluetoothConnectionService.java:499-534) calls setCharacteristicNotification and writes the notification descriptor. onCharacteristicChanged (callback lines 102-326) reads the payload's third byte. As a number: 10 answers the ringing call, 15 ends the call, 35 toggles play/pause, and 53 marks the link connected. As a character: '(' is next track, '-' previous track, '2' mute toggle, '7'/'<' call volume up/down, and 'A'/'F' music volume up/down. The parser doesn't check the characteristic UUID. These commands are attributed to this UUID because, apart from the credit indications on 36e8614b, it is the only characteristic the app subscribes to. The name comes from the Telit TX constant that fills the same field and from the HMCL label. TX is from the cluster's point of view. No public source was found.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.customerapp.hero",
+                "version_code": 91084,
+                "version_name": "10.0.5",
+                "package_path": "AndroZoo/apks/28/com.customerapp.hero_2809E2FDF82F8E4CC76FC4F9737C6167C5207BAC7814A47ED7D65CA55B12CD3A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
             }
         ]
     },
@@ -210712,6 +211099,118 @@
                 "URL": "https://play.google.com/store/apps/details?id=ac.jp.tuj.student",
                 "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
                 "submitter": "Claude (Opus 5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.guestexpressapp.treetopsresort v1.3 (versionCode 4), in Java field `a`, declared in Java package `com.saltosystems.justinmobile.sdk` (third-party SDK). Classification source: cross-file usage:getService(a).",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.guestexpressapp.treetopsresort v1.3: used as a GATT Service. JustinBleService passes this UUID to BluetoothGatt.getService when returning its supported GATT services.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.monbuilding.app.mystories v3.2.2 (versionCode 3318), in Java field `f26519a`, declared in Java package `com.saltosystems.justinmobile.sdk` (third-party SDK). Classification source: cross-file usage:getService(f26519a).",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.monbuilding.app.m57 v4.1.7 (versionCode 3355), in Java field `f5a`, declared in Java package `com.saltosystems.justinmobile.obscured` (third-party SDK). Classification source: cross-file usage:getService(f5a).",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.monbuilding.app.mystories v3.2.2: used as a GATT Service. JustinBleService passes this constant to `BluetoothGatt.getService` when returning supported GATT services:.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of com.monbuilding.app.m57 v4.1.7: used as a GATT Service. Salto's service wrapper looks up this UUID with BluetoothGatt.getService and returns the resulting service for characteristic access.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.pacesettertechnology.android.golfer.reservaconchal v1.0.20 (20221010.1514) (versionCode 6108), in Java field `a`, declared in Java package `com.saltosystems.justinmobile.sdk` (third-party SDK). Classification source: cross-file usage:getService(a).",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.pacesettertechnology.android.golfer.reservaconchal v1.0.20 (20221010.1514): used as a GATT Service. JustinBleService passes this UUID to BluetoothGatt.getService and returns the resulting service through its supported-services helper.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.risesoftware.centro v23.12.020 (versionCode 600941), in Java field `f6797a`, declared in Java package `com.saltosystems.justinmobile.sdk` (third-party SDK). Classification source: cross-file usage:getService(f6797a).",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.risesoftware.centro v23.12.020: used as a GATT Service. The JustIN SDK defines this as its service UUID and uses it in its BLE service flow.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.uninow.hslu v3.138.1 (versionCode 10005247), in Java field `f60269b`, declared in Java package `com.saltosystems.justinmobile.obscured` (third-party SDK). Classification source: cross-file usage:getService(f60269b).",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.uninow.hslu v3.138.1: used as a GATT Service. The declared UUID is passed to `BluetoothGatt.getService`; the returned service is then used by Salto profile code to look up characteristics.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of eu.sharry.swp.masarycka v4.0.14 (versionCode 5959), declared in Java package `com.saltosystems.justinmobile.sdk.ble` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of eu.sharry.swp.masarycka v4.0.14: used as a GATT Service. JustinBleService.q calls getService with this UUID and returns that service; the characteristic calls use the returned service..",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.chainelsbv.chainels.diskuss v4.6.1 (versionCode 259), declared in Java package `com.saltosystems.justinmobile.sdk.ble` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.curacaotech.app v250929 (versionCode 250929), in Java field `SALTO_GATT_SERVICE`, declared in Java package `com.saltosystems.justinmobile.obscured` (third-party SDK). Classification source: cross-file usage:getService(SALTO_GATT_SERVICE).",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.chainelsbv.chainels.diskuss v4.6.1: used as a GATT Service. JustinBleService.q passes this UUID to BluetoothGatt.getService and returns that service for the lock managers.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of com.curacaotech.app v250929: used as a GATT Service. The SDK passes this field to `BluetoothGatt.getService`; its supported-service helper returns that service, and the app’s `sendDigitalKey` entry point invokes the BLE unlocking flow.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.iwgplc.iwg v26.03.01 (versionCode 260319100), declared in Java package `com.saltosystems.justinmobile.sdk.ble` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.iwgplc.iwg v26.03.01: used as a GATT Service. JustinBleService.getSupportedGattServices passes this UUID to BluetoothGatt.getService and returns that service for the JustIN profile [, ].",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.pacesettertechnology.android.golfer.cateecheeclub v1.0.14 (20220824.2007) (versionCode 5907), in Java field `a`, declared in Java package `com.saltosystems.justinmobile.sdk` (third-party SDK). Classification source: cross-file usage:getService(a).",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.pacesettertechnology.android.golfer.spanishpeaks v23.03.3 (20230310.2142) (versionCode 6941), in Java field `a`, declared in Java package `com.saltosystems.justinmobile.sdk` (third-party SDK). Classification source: cross-file usage:getService(a).",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.pacesettertechnology.android.golfer.cateecheeclub v1.0.14 (20220824.2007): used as a GATT Service. JustinBleService passes this UUID to BluetoothGatt.getService and returns that service to the profile flow.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of com.pacesettertechnology.android.golfer.spanishpeaks v23.03.3 (20230310.2142): used as a GATT Service. JustinBleService passes this exact UUID to BluetoothGatt.getService; the host app starts the Salto JustIN BLE flow from SaltoUnlockView.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.risesoftware.copthall v22.10.200 (versionCode 600898), in Java field `f6931a`, declared in Java package `com.saltosystems.justinmobile.sdk` (third-party SDK). Classification source: cross-file usage:getService(f6931a).",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.risesoftware.larson v24.03.100 (versionCode 600946), in Java field `f6545a`, declared in Java package `com.saltosystems.justinmobile.sdk` (third-party SDK). Classification source: cross-file usage:getService(f6545a).",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.risesoftware.copthall v22.10.200: used as a GATT Service. JustinBleService passes the obfuscated field holding this UUID to BluetoothGatt.getService.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of com.risesoftware.larson v24.03.100: used as a GATT Service. JustinBleService retrieves this UUID with BluetoothGatt.getService as its supported service.",
+                "submitter": "GPT-6 Luna (High)"
             }
         ],
         "android_info_array": [
@@ -218343,6 +218842,104 @@
                 "version_name": "1.1.6",
                 "package_path": "AndroZoo/apks/8b/ac.jp.tuj.student_8BB21793EAE06C7F9698F6B94B562EDB647941C6A3673AED4D2E93740D64DDCA.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SALTO_GATT_SERVICE`."
+            },
+            {
+                "package_id": "com.guestexpressapp.treetopsresort",
+                "version_code": 4,
+                "version_name": "1.3",
+                "package_path": "AndroZoo/apks/27/com.guestexpressapp.treetopsresort_277A2ECDDDFF032534D2673A3E2FA69505048E2FFCBC29F7A3A34FC5AD31E043.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `a`."
+            },
+            {
+                "package_id": "com.monbuilding.app.mystories",
+                "version_code": 3318,
+                "version_name": "3.2.2",
+                "package_path": "AndroZoo/apks/27/com.monbuilding.app.mystories_276BF9CCD41AE6ACF2254C71F5DB69A494329AB09445D0A8A1B74AB6C8D264A9.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f26519a`."
+            },
+            {
+                "package_id": "com.monbuilding.app.m57",
+                "version_code": 3355,
+                "version_name": "4.1.7",
+                "package_path": "AndroZoo/apks/27/com.monbuilding.app.m57_27A829F897339A60914C9B34286318602DC140195E71D408149D2DF03146A1C1.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f5a`."
+            },
+            {
+                "package_id": "com.pacesettertechnology.android.golfer.reservaconchal",
+                "version_code": 6108,
+                "version_name": "1.0.20 (20221010.1514)",
+                "package_path": "AndroZoo/apks/27/com.pacesettertechnology.android.golfer.reservaconchal_27862FE8252364CF1056699AF116B613FBC7A28D15FAAC73A7EB7F7EDD484DE9.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `a`."
+            },
+            {
+                "package_id": "com.risesoftware.centro",
+                "version_code": 600941,
+                "version_name": "23.12.020",
+                "package_path": "AndroZoo/apks/27/com.risesoftware.centro_27FF3D9B0A5DF75B4E352D477BC92E5005845B1FE1B504E422B6D6F6CA8F92A3.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f6797a`."
+            },
+            {
+                "package_id": "com.uninow.hslu",
+                "version_code": 10005247,
+                "version_name": "3.138.1",
+                "package_path": "AndroZoo/apks/27/com.uninow.hslu_274A7224920194399D98E8BBE3930687DB76DE6B5E571C988E4235DCE88FA0BD.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f60269b`."
+            },
+            {
+                "package_id": "eu.sharry.swp.masarycka",
+                "version_code": 5959,
+                "version_name": "4.0.14",
+                "package_path": "AndroZoo/apks/27/eu.sharry.swp.masarycka_271D2EB68ED262979728D29A4CB0ACD7C049F63FFB04616B1CB55EC69582F9AA.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            },
+            {
+                "package_id": "com.chainelsbv.chainels.diskuss",
+                "version_code": 259,
+                "version_name": "4.6.1",
+                "package_path": "AndroZoo/apks/28/com.chainelsbv.chainels.diskuss_2800CEA4D9E4CBAF98724522F0BF1EAAA24E61CAF14B857AC9FF3E6D8A17E54E.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            },
+            {
+                "package_id": "com.curacaotech.app",
+                "version_code": 250929,
+                "version_name": "250929",
+                "package_path": "AndroZoo/apks/28/com.curacaotech.app_287CBB15F90EEFE122AA7C87500EEEEC54A889E2B07998A6DDF7DF51811B8D00.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SALTO_GATT_SERVICE`."
+            },
+            {
+                "package_id": "com.iwgplc.iwg",
+                "version_code": 260319100,
+                "version_name": "26.03.01",
+                "package_path": "AndroZoo/apks/28/com.iwgplc.iwg_28BD5A1255B150D2F8CEFA742F3CE412B67BAE73A39AF4ECBBEE9952B2819E02.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            },
+            {
+                "package_id": "com.pacesettertechnology.android.golfer.cateecheeclub",
+                "version_code": 5907,
+                "version_name": "1.0.14 (20220824.2007)",
+                "package_path": "AndroZoo/apks/28/com.pacesettertechnology.android.golfer.cateecheeclub_28E6EF114336B2F269BB6F2E50732DD6DFEDBCE8BCA6071D907048D47E1C261F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `a`."
+            },
+            {
+                "package_id": "com.pacesettertechnology.android.golfer.spanishpeaks",
+                "version_code": 6941,
+                "version_name": "23.03.3 (20230310.2142)",
+                "package_path": "AndroZoo/apks/28/com.pacesettertechnology.android.golfer.spanishpeaks_2825D828E95F172AF53D12C8FE23BBA83EE1F56975F9BD06A2F5D6E617C08B5A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `a`."
+            },
+            {
+                "package_id": "com.risesoftware.copthall",
+                "version_code": 600898,
+                "version_name": "22.10.200",
+                "package_path": "AndroZoo/apks/28/com.risesoftware.copthall_284C33D2759B2143DDCDD8FC750FB19CFF545BCFF05F6A5A9287073189A62DF2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f6931a`."
+            },
+            {
+                "package_id": "com.risesoftware.larson",
+                "version_code": 600946,
+                "version_name": "24.03.100",
+                "package_path": "AndroZoo/apks/28/com.risesoftware.larson_281222E909CB20F2A79515E3F46B33238A28E99A4677CF88B9B492AA22CB37EE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f6545a`."
             }
         ]
     },
@@ -223592,6 +224189,102 @@
                 "URL": "https://play.google.com/store/apps/details?id=ac.jp.tuj.student",
                 "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
                 "submitter": "Claude (Opus 5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.guestexpressapp.treetopsresort v1.3 (versionCode 4), in Java field `b`, declared in Java package `com.saltosystems.justinmobile.sdk` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.guestexpressapp.treetopsresort v1.3: used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. The Salto UUID label map names this characteristic; Salto's helper obtains it from the service and enables indications, while another path reads it.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.monbuilding.app.m57 v4.1.7 (versionCode 3355), in Java field `f21267b`, declared in Java package `com.saltosystems.justinmobile.obscured` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.monbuilding.app.m57 v4.1.7: used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. Salto retrieves this characteristic from the singleton service selected by JustinBleService and enables indications on it.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.pacesettertechnology.android.golfer.reservaconchal v1.0.20 (20221010.1514) (versionCode 6108), in Java field `b`, declared in Java package `com.saltosystems.justinmobile.sdk` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.pacesettertechnology.android.golfer.reservaconchal v1.0.20 (20221010.1514): used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. The SDK reads this characteristic from the first supported service; that helper returns the service selected by getService(b.a).",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.uninow.hslu v3.138.1 (versionCode 10005247), in Java field `f60271d`, declared in Java package `com.saltosystems.justinmobile.obscured` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.uninow.hslu v3.138.1: used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. This UUID is looked up on the service returned by the Salto service helper, then read as protocol/version information; the profile also enables indications on it.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of eu.sharry.swp.masarycka v4.0.14 (versionCode 5959), declared in Java package `com.saltosystems.justinmobile.obscured` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of eu.sharry.swp.masarycka v4.0.14: used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. The SDK gets characteristic 02 from service returned by JustinBleService.q, then enables indications or reads it..",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.chainelsbv.chainels.diskuss v4.6.1 (versionCode 259), declared in Java package `mi` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.curacaotech.app v250929 (versionCode 250929), in Java field `SALTO_CHARACTERISTIC_READ_ONLY`, declared in Java package `com.saltosystems.justinmobile.obscured` (third-party SDK). Classification source: field-name:SALTO_CHARACTERISTIC_READ_ONLY.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.chainelsbv.chainels.diskuss v4.6.1: used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. The lock managers obtain this characteristic from the service returned by JustinBleService.q, then read it through JustinBleService.s.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of com.curacaotech.app v250929: used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. The SDK obtains this characteristic from the supported service, reads it for protocol information, and enables notifications on it; the supported service is the one selected by `SALTO_GATT_SERVICE`.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.iwgplc.iwg v26.03.01 (versionCode 260319100), in Java field `saltoCharacteristicIndicationResult`, declared in Java package `com.saltosystems.justinmobile.obscured` (third-party SDK). Classification source: field-name:saltoBleCharacteristic.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.iwgplc.iwg v26.03.01: used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. The SDK gets this characteristic from the service returned by getSupportedGattServices, enables notifications in the 0200 profile, and also reads it as protocol information in the legacy profile [, ].",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.pacesettertechnology.android.golfer.cateecheeclub v1.0.14 (20220824.2007) (versionCode 5907), in Java field `b`, declared in Java package `com.saltosystems.justinmobile.sdk` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.pacesettertechnology.android.golfer.spanishpeaks v23.03.3 (20230310.2142) (versionCode 6941), in Java field `b`, declared in Java package `com.saltosystems.justinmobile.sdk` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.pacesettertechnology.android.golfer.cateecheeclub v1.0.14 (20220824.2007): used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. The profile gets this characteristic from the sole service returned by JustinBleService, reads it for version information, and enables indications on it.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of com.pacesettertechnology.android.golfer.spanishpeaks v23.03.3 (20230310.2142): used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. The SDK gets this characteristic from the service returned by getSupportedGattServices and reads it as protocol version information.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.risesoftware.copthall v22.10.200 (versionCode 600898), in Java field `f6932b`, declared in Java package `com.saltosystems.justinmobile.sdk` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.risesoftware.larson v24.03.100 (versionCode 600946), in Java field `f6546b`, declared in Java package `com.saltosystems.justinmobile.sdk` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.risesoftware.copthall v22.10.200: used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. The obfuscated UUID field is passed to getCharacteristic on the service returned from the JustIN supported-service list.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of com.risesoftware.larson v24.03.100: used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. Salto notification and read flows retrieve this UUID from the service supplied by JustinBleService.",
+                "submitter": "GPT-6 Luna (High)"
             }
         ],
         "android_info_array": [
@@ -231230,6 +231923,90 @@
                 "version_name": "1.1.6",
                 "package_path": "AndroZoo/apks/8b/ac.jp.tuj.student_8BB21793EAE06C7F9698F6B94B562EDB647941C6A3673AED4D2E93740D64DDCA.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SALTO_CHARACTERISTIC_READ_ONLY`."
+            },
+            {
+                "package_id": "com.guestexpressapp.treetopsresort",
+                "version_code": 4,
+                "version_name": "1.3",
+                "package_path": "AndroZoo/apks/27/com.guestexpressapp.treetopsresort_277A2ECDDDFF032534D2673A3E2FA69505048E2FFCBC29F7A3A34FC5AD31E043.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `b`."
+            },
+            {
+                "package_id": "com.monbuilding.app.m57",
+                "version_code": 3355,
+                "version_name": "4.1.7",
+                "package_path": "AndroZoo/apks/27/com.monbuilding.app.m57_27A829F897339A60914C9B34286318602DC140195E71D408149D2DF03146A1C1.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f21267b`."
+            },
+            {
+                "package_id": "com.pacesettertechnology.android.golfer.reservaconchal",
+                "version_code": 6108,
+                "version_name": "1.0.20 (20221010.1514)",
+                "package_path": "AndroZoo/apks/27/com.pacesettertechnology.android.golfer.reservaconchal_27862FE8252364CF1056699AF116B613FBC7A28D15FAAC73A7EB7F7EDD484DE9.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `b`."
+            },
+            {
+                "package_id": "com.uninow.hslu",
+                "version_code": 10005247,
+                "version_name": "3.138.1",
+                "package_path": "AndroZoo/apks/27/com.uninow.hslu_274A7224920194399D98E8BBE3930687DB76DE6B5E571C988E4235DCE88FA0BD.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f60271d`."
+            },
+            {
+                "package_id": "eu.sharry.swp.masarycka",
+                "version_code": 5959,
+                "version_name": "4.0.14",
+                "package_path": "AndroZoo/apks/27/eu.sharry.swp.masarycka_271D2EB68ED262979728D29A4CB0ACD7C049F63FFB04616B1CB55EC69582F9AA.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.chainelsbv.chainels.diskuss",
+                "version_code": 259,
+                "version_name": "4.6.1",
+                "package_path": "AndroZoo/apks/28/com.chainelsbv.chainels.diskuss_2800CEA4D9E4CBAF98724522F0BF1EAAA24E61CAF14B857AC9FF3E6D8A17E54E.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.curacaotech.app",
+                "version_code": 250929,
+                "version_name": "250929",
+                "package_path": "AndroZoo/apks/28/com.curacaotech.app_287CBB15F90EEFE122AA7C87500EEEEC54A889E2B07998A6DDF7DF51811B8D00.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SALTO_CHARACTERISTIC_READ_ONLY`."
+            },
+            {
+                "package_id": "com.iwgplc.iwg",
+                "version_code": 260319100,
+                "version_name": "26.03.01",
+                "package_path": "AndroZoo/apks/28/com.iwgplc.iwg_28BD5A1255B150D2F8CEFA742F3CE412B67BAE73A39AF4ECBBEE9952B2819E02.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `saltoCharacteristicIndicationResult`."
+            },
+            {
+                "package_id": "com.pacesettertechnology.android.golfer.cateecheeclub",
+                "version_code": 5907,
+                "version_name": "1.0.14 (20220824.2007)",
+                "package_path": "AndroZoo/apks/28/com.pacesettertechnology.android.golfer.cateecheeclub_28E6EF114336B2F269BB6F2E50732DD6DFEDBCE8BCA6071D907048D47E1C261F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `b`."
+            },
+            {
+                "package_id": "com.pacesettertechnology.android.golfer.spanishpeaks",
+                "version_code": 6941,
+                "version_name": "23.03.3 (20230310.2142)",
+                "package_path": "AndroZoo/apks/28/com.pacesettertechnology.android.golfer.spanishpeaks_2825D828E95F172AF53D12C8FE23BBA83EE1F56975F9BD06A2F5D6E617C08B5A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `b`."
+            },
+            {
+                "package_id": "com.risesoftware.copthall",
+                "version_code": 600898,
+                "version_name": "22.10.200",
+                "package_path": "AndroZoo/apks/28/com.risesoftware.copthall_284C33D2759B2143DDCDD8FC750FB19CFF545BCFF05F6A5A9287073189A62DF2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f6932b`."
+            },
+            {
+                "package_id": "com.risesoftware.larson",
+                "version_code": 600946,
+                "version_name": "24.03.100",
+                "package_path": "AndroZoo/apks/28/com.risesoftware.larson_281222E909CB20F2A79515E3F46B33238A28E99A4677CF88B9B492AA22CB37EE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f6546b`."
             }
         ],
         "parent_UUID": "b6e60001-e2e3-bc82-4c72-929d0d29ca17"
@@ -236484,6 +237261,102 @@
                 "URL": "https://play.google.com/store/apps/details?id=ac.jp.tuj.student",
                 "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
                 "submitter": "Claude (Opus 5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.guestexpressapp.treetopsresort v1.3 (versionCode 4), in Java field `c`, declared in Java package `com.saltosystems.justinmobile.sdk` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.guestexpressapp.treetopsresort v1.3: used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. The Salto helper obtains this UUID from the discovered Salto service and writes through it; the UUID label map calls it the write only characteristic.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.monbuilding.app.m57 v4.1.7 (versionCode 3355), in Java field `f21268c`, declared in Java package `com.saltosystems.justinmobile.obscured` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.monbuilding.app.m57 v4.1.7: used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. Salto retrieves this characteristic from the singleton service selected by JustinBleService and writes a value to it.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.pacesettertechnology.android.golfer.reservaconchal v1.0.20 (20221010.1514) (versionCode 6108), in Java field `c`, declared in Java package `com.saltosystems.justinmobile.sdk` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.pacesettertechnology.android.golfer.reservaconchal v1.0.20 (20221010.1514): used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. The SDK gets this characteristic from the first supported service and writes it; that helper returns the service selected by getService(b.a).",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.uninow.hslu v3.138.1 (versionCode 10005247), in Java field `f60272e`, declared in Java package `com.saltosystems.justinmobile.obscured` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.uninow.hslu v3.138.1: used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. This UUID is looked up on the service returned by the Salto service helper and written during protocol activation; the SDK also uses it for subsequent protocol writes.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of eu.sharry.swp.masarycka v4.0.14 (versionCode 5959), declared in Java package `com.saltosystems.justinmobile.obscured` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of eu.sharry.swp.masarycka v4.0.14: used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. The SDK gets characteristic 03 from service returned by JustinBleService.q and writes to it..",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.chainelsbv.chainels.diskuss v4.6.1 (versionCode 259), declared in Java package `mi` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.curacaotech.app v250929 (versionCode 250929), in Java field `SALTO_CHARACTERISTIC_WRITE_ONLY`, declared in Java package `com.saltosystems.justinmobile.obscured` (third-party SDK). Classification source: field-name:SALTO_CHARACTERISTIC_WRITE_ONLY.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.chainelsbv.chainels.diskuss v4.6.1: used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. The lock managers obtain this characteristic from the service returned by JustinBleService.q, set its value, and write it through JustinBleService.t.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of com.curacaotech.app v250929: used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. The SDK obtains this characteristic from the supported service and writes to it after converting protocol output; the supported service is the one selected by `SALTO_GATT_SERVICE`.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.iwgplc.iwg v26.03.01 (versionCode 260319100), in Java field `saltoBleCharacteristic`, declared in Java package `com.saltosystems.justinmobile.obscured` (third-party SDK). Classification source: cross-file usage:getCharacteristic(saltoBleCharacteristic).",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.iwgplc.iwg v26.03.01: used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. The 0200 profile gets this characteristic from the service returned by getSupportedGattServices, sets its value and passes it to JustinBleService.writeCharacteristic [, ].",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.pacesettertechnology.android.golfer.cateecheeclub v1.0.14 (20220824.2007) (versionCode 5907), in Java field `c`, declared in Java package `com.saltosystems.justinmobile.sdk` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.pacesettertechnology.android.golfer.spanishpeaks v23.03.3 (20230310.2142) (versionCode 6941), in Java field `c`, declared in Java package `com.saltosystems.justinmobile.sdk` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.pacesettertechnology.android.golfer.cateecheeclub v1.0.14 (20220824.2007): used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. The profile gets this characteristic from the sole service returned by JustinBleService, sets its value, and writes it for lock protocol data.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of com.pacesettertechnology.android.golfer.spanishpeaks v23.03.3 (20230310.2142): used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. SDK protocol handlers retrieve this characteristic from the service returned by getSupportedGattServices and write protocol data to it.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.risesoftware.copthall v22.10.200 (versionCode 600898), in Java field `f6933c`, declared in Java package `com.saltosystems.justinmobile.sdk` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.risesoftware.larson v24.03.100 (versionCode 600946), in Java field `f6547c`, declared in Java package `com.saltosystems.justinmobile.sdk` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.risesoftware.copthall v22.10.200: used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. The obfuscated UUID field is passed to getCharacteristic on the service returned from the JustIN supported-service list.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of com.risesoftware.larson v24.03.100: used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. Salto flows retrieve this UUID from the service supplied by JustinBleService while reading its characteristic.",
+                "submitter": "GPT-6 Luna (High)"
             }
         ],
         "android_info_array": [
@@ -244122,6 +244995,90 @@
                 "version_name": "1.1.6",
                 "package_path": "AndroZoo/apks/8b/ac.jp.tuj.student_8BB21793EAE06C7F9698F6B94B562EDB647941C6A3673AED4D2E93740D64DDCA.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SALTO_CHARACTERISTIC_WRITE_ONLY`."
+            },
+            {
+                "package_id": "com.guestexpressapp.treetopsresort",
+                "version_code": 4,
+                "version_name": "1.3",
+                "package_path": "AndroZoo/apks/27/com.guestexpressapp.treetopsresort_277A2ECDDDFF032534D2673A3E2FA69505048E2FFCBC29F7A3A34FC5AD31E043.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `c`."
+            },
+            {
+                "package_id": "com.monbuilding.app.m57",
+                "version_code": 3355,
+                "version_name": "4.1.7",
+                "package_path": "AndroZoo/apks/27/com.monbuilding.app.m57_27A829F897339A60914C9B34286318602DC140195E71D408149D2DF03146A1C1.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f21268c`."
+            },
+            {
+                "package_id": "com.pacesettertechnology.android.golfer.reservaconchal",
+                "version_code": 6108,
+                "version_name": "1.0.20 (20221010.1514)",
+                "package_path": "AndroZoo/apks/27/com.pacesettertechnology.android.golfer.reservaconchal_27862FE8252364CF1056699AF116B613FBC7A28D15FAAC73A7EB7F7EDD484DE9.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `c`."
+            },
+            {
+                "package_id": "com.uninow.hslu",
+                "version_code": 10005247,
+                "version_name": "3.138.1",
+                "package_path": "AndroZoo/apks/27/com.uninow.hslu_274A7224920194399D98E8BBE3930687DB76DE6B5E571C988E4235DCE88FA0BD.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f60272e`."
+            },
+            {
+                "package_id": "eu.sharry.swp.masarycka",
+                "version_code": 5959,
+                "version_name": "4.0.14",
+                "package_path": "AndroZoo/apks/27/eu.sharry.swp.masarycka_271D2EB68ED262979728D29A4CB0ACD7C049F63FFB04616B1CB55EC69582F9AA.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.chainelsbv.chainels.diskuss",
+                "version_code": 259,
+                "version_name": "4.6.1",
+                "package_path": "AndroZoo/apks/28/com.chainelsbv.chainels.diskuss_2800CEA4D9E4CBAF98724522F0BF1EAAA24E61CAF14B857AC9FF3E6D8A17E54E.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.curacaotech.app",
+                "version_code": 250929,
+                "version_name": "250929",
+                "package_path": "AndroZoo/apks/28/com.curacaotech.app_287CBB15F90EEFE122AA7C87500EEEEC54A889E2B07998A6DDF7DF51811B8D00.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SALTO_CHARACTERISTIC_WRITE_ONLY`."
+            },
+            {
+                "package_id": "com.iwgplc.iwg",
+                "version_code": 260319100,
+                "version_name": "26.03.01",
+                "package_path": "AndroZoo/apks/28/com.iwgplc.iwg_28BD5A1255B150D2F8CEFA742F3CE412B67BAE73A39AF4ECBBEE9952B2819E02.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `saltoBleCharacteristic`."
+            },
+            {
+                "package_id": "com.pacesettertechnology.android.golfer.cateecheeclub",
+                "version_code": 5907,
+                "version_name": "1.0.14 (20220824.2007)",
+                "package_path": "AndroZoo/apks/28/com.pacesettertechnology.android.golfer.cateecheeclub_28E6EF114336B2F269BB6F2E50732DD6DFEDBCE8BCA6071D907048D47E1C261F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `c`."
+            },
+            {
+                "package_id": "com.pacesettertechnology.android.golfer.spanishpeaks",
+                "version_code": 6941,
+                "version_name": "23.03.3 (20230310.2142)",
+                "package_path": "AndroZoo/apks/28/com.pacesettertechnology.android.golfer.spanishpeaks_2825D828E95F172AF53D12C8FE23BBA83EE1F56975F9BD06A2F5D6E617C08B5A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `c`."
+            },
+            {
+                "package_id": "com.risesoftware.copthall",
+                "version_code": 600898,
+                "version_name": "22.10.200",
+                "package_path": "AndroZoo/apks/28/com.risesoftware.copthall_284C33D2759B2143DDCDD8FC750FB19CFF545BCFF05F6A5A9287073189A62DF2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f6933c`."
+            },
+            {
+                "package_id": "com.risesoftware.larson",
+                "version_code": 600946,
+                "version_name": "24.03.100",
+                "package_path": "AndroZoo/apks/28/com.risesoftware.larson_281222E909CB20F2A79515E3F46B33238A28E99A4677CF88B9B492AA22CB37EE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f6547c`."
             }
         ],
         "parent_UUID": "b6e60001-e2e3-bc82-4c72-929d0d29ca17"
@@ -247136,8 +248093,8 @@
     },
     {
         "UUID": "b5a0badd-7739-4712-8804-a60a0ed9bdec",
-        "company": "Starkey (inferred from package id)",
-        "UUID_name": "Unknown",
+        "company": "Starkey Hearing Technologies",
+        "UUID_name": "GASS_AUDIOCONTROLPOINT",
         "UUID_purpose": "Receives audio-stream control-point commands for the hearing aid smart voice assistant, including stopping the microphone stream.",
         "UUID_usage_array": [
             "GATT Characteristic"
@@ -247150,6 +248107,18 @@
             {
                 "description": "APK source review established this UUID’s function.",
                 "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.starkey.myaudibel.release v6.0.1 (versionCode 514). Classification source: naming-convention.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.starkey.myaudibel.release v6.0.1: used as a GATT Characteristic. The voice assistant stores this characteristic as its control point and writes GASS control point commands to it.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: voiceassistant/c.java:181 stores it, and d() writes GASS$ControlPointCommands to it (:209-211). Opcodes in GASS$ControlPointCommands.java: 1 StartStream, 2 stop (sent by b() with a 3 s timeout), 3 StreamRequest (audio type PVA) and 4 ping. NewLink 3.9.2 GASS.java names these StartStream, StopStream, StreamRequest and Ping. Name from NewLink BluetoothConstantsKt.java:51. No parent is shown.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -247159,6 +248128,13 @@
                 "version_name": "7.0.0",
                 "package_path": "AndroZoo/apks/04/com.starkey.myaudibel.release_040539D4B4BE646DED5EC75394369FC67484503CD68DBCD4010CF4D1D1668355.apk",
                 "description": "Source review identified a gatt characteristic in com.starkey.myaudibel.release."
+            },
+            {
+                "package_id": "com.starkey.myaudibel.release",
+                "version_code": 514,
+                "version_name": "6.0.1",
+                "package_path": "AndroZoo/apks/28/com.starkey.myaudibel.release_28F87757CF6DCD8A473FAD57B2ED1431E9983E131271F12265514F8D87389C4F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
             }
         ]
     },
@@ -247978,6 +248954,118 @@
             {
                 "description": "Source review of branded.it.centromedicinsieme v2.100155.0: used as a GATT Characteristic. The code calls getCharacteristic(WRITE_TO_PERIPHERAL_CHARACTERISTIC) and stores it as mWriteCharacteristic.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.co.unsignedmodels v2.77494.0 (versionCode 77494000), in Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(WRITE_TO_PERIPHERAL_CHARACTERISTIC).",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.club.edsgourmet v2.79835.0 (versionCode 79835000), in Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(WRITE_TO_PERIPHERAL_CHARACTERISTIC).",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.ablesarees v2.83110.3 (versionCode 83110003), in Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(WRITE_TO_PERIPHERAL_CHARACTERISTIC).",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.exoticdreamsresort v2.88916.0 (versionCode 88916000), in Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(WRITE_TO_PERIPHERAL_CHARACTERISTIC).",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of branded.co.unsignedmodels v2.77494.0: used as a GATT Characteristic. The Air-like service callback assigns this characteristic to mWriteCharacteristic, consumed by sendData; the selected service varies:.",
+                "submitter": "GPT-6.1 Sol (High)"
+            },
+            {
+                "description": "Source review of branded.club.edsgourmet v2.79835.0: used as a GATT Characteristic. The Air transport resolves this characteristic from the discovered service and assigns it as its write characteristic; the service UUID varies across Air profiles.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of branded.com.ablesarees v2.83110.3: used as a GATT Characteristic. The Air transport gets this characteristic from the discovered service as its write characteristic.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of branded.com.exoticdreamsresort v2.88916.0: used as a GATT Characteristic. The Air transport retrieves this characteristic from the discovered service as its write channel; the selected parent varies across the Air-family services.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.yummy.comitty.app v1.0 (versionCode 21), in Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(WRITE_TO_PERIPHERAL_CHARACTERISTIC).",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.yummy.comitty.app v1.0: used as a GATT Characteristic. BtSmartAirTransport passes this UUID to getCharacteristic on the discovered service and stores the result as mWriteCharacteristic; the Air service can vary across supported profiles.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.au.com.popandpour v2.68159.0 (versionCode 68159000), in Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:WRITE_TO_PERIPHERAL_CHARACTERISTIC.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.sabrinasnaturaloils v2.83110.0 (versionCode 83110000), in Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(WRITE_TO_PERIPHERAL_CHARACTERISTIC).",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.hopsshop v2.84985.54 (versionCode 84985054), in Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(WRITE_TO_PERIPHERAL_CHARACTERISTIC).",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.mae42e4d18c08484091b0e0dff6854484.tmgproject v2.87075.0 (versionCode 87075000), in Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(WRITE_TO_PERIPHERAL_CHARACTERISTIC).",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.net.thejoyhouseshop v2.88916.0 (versionCode 88916000), in Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(WRITE_TO_PERIPHERAL_CHARACTERISTIC).",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of branded.au.com.popandpour v2.68159.0: used as a GATT Characteristic. The Air transport returns this UUID for the write-characteristic accessor, which the shared Air-like handler passes to getCharacteristic on the discovered service.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of branded.com.sabrinasnaturaloils v2.83110.0: used as a GATT Characteristic. Air transport retrieves this characteristic from its selected service and assigns it as the write characteristic used for outgoing data.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of branded.com.hopsshop v2.84985.54: used as a GATT Characteristic. The Air transport obtains this characteristic from the discovered service and assigns it as the outgoing write characteristic.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of branded.mae42e4d18c08484091b0e0dff6854484.tmgproject v2.87075.0: used as a GATT Characteristic. BtSmartAirTransport retrieves this UUID from its discovered service and stores the result as its write characteristic.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of branded.net.thejoyhouseshop v2.88916.0: used as a GATT Characteristic. The selected Air service’s getCharacteristic result is stored as the write characteristic; shared transport data writes use that field.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.nmjandm v2.59778.0 (versionCode 59778000), in Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:WRITE_TO_PERIPHERAL_CHARACTERISTIC.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.nmjandm v2.59778.0: used as a GATT Characteristic. The Air transport returns this UUID through getWriteToPeripheralCharacteristicUUID, and the base handler passes it to the selected service's getCharacteristic; the Air profile supports five service UUIDs.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.tbfxlive v2.83110.23 (versionCode 83110023), in Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(WRITE_TO_PERIPHERAL_CHARACTERISTIC).",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.thegreengoddessbakery v2.52542.1 (versionCode 52542001), in Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:WRITE_TO_PERIPHERAL_CHARACTERISTIC.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.tbfxlive v2.83110.23: used as a GATT Characteristic. The Air transport obtains this characteristic from its discovered service, assigns it for writes, and the base transport writes outgoing chunks there.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of com.thegreengoddessbakery v2.52542.1: used as a GATT Characteristic. The Air transport returns this UUID to the shared onCardReaderServiceFound method, which selects it from the discovered service; the Air service list has five service UUIDs.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of uk.co.londonrhinoplastycourse v2.100155.0 (versionCode 100155000), in Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(WRITE_TO_PERIPHERAL_CHARACTERISTIC).",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of uk.co.londonrhinoplastycourse v2.100155.0: used as a GATT Characteristic. The Air transport assigns it as the write characteristic, which the shared transport uses to send queued data.",
+                "submitter": "GPT-6 Luna (High)"
             }
         ],
         "android_info_array": [
@@ -249212,6 +250300,104 @@
                 "version_name": "2.100155.0",
                 "package_path": "AndroZoo/apks/29/branded.it.centromedicinsieme_29433B7CAEB3378DFF82624A901128730A71F7AD98E3DA4FE73FFCF16CBE1623.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "branded.co.unsignedmodels",
+                "version_code": 77494000,
+                "version_name": "2.77494.0",
+                "package_path": "AndroZoo/apks/27/branded.co.unsignedmodels_278658896F5D1B40A9F4438C6A3D3D600C8035DCB0B8CA924B84272A7E59D312.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "branded.club.edsgourmet",
+                "version_code": 79835000,
+                "version_name": "2.79835.0",
+                "package_path": "AndroZoo/apks/27/branded.club.edsgourmet_27FEE3F3F5ED24ADF6FD46B0DC0C37E97498202F384524013029B997029DF19E.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "branded.com.ablesarees",
+                "version_code": 83110003,
+                "version_name": "2.83110.3",
+                "package_path": "AndroZoo/apks/27/branded.com.ablesarees_2777D992FE0777C438841431F136D48BD6A4EC65BC57E6FFA553158CB83A6637.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "branded.com.exoticdreamsresort",
+                "version_code": 88916000,
+                "version_name": "2.88916.0",
+                "package_path": "AndroZoo/apks/27/branded.com.exoticdreamsresort_277273EC677B9379E4FB63756CE0F9FA10A5E1D743C40EB8851859D8129C19DE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "com.yummy.comitty.app",
+                "version_code": 21,
+                "version_name": "1.0",
+                "package_path": "AndroZoo/apks/27/com.yummy.comitty.app_27E8759071500E3CDE78A8D7DC940DCE6C461F608AF037E9FD7AF44FA64B63E5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "branded.au.com.popandpour",
+                "version_code": 68159000,
+                "version_name": "2.68159.0",
+                "package_path": "AndroZoo/apks/28/branded.au.com.popandpour_2841CD030365F1F004FBD0400CD5A73FEC1E724961B7FACD677448E7AE1467AC.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "branded.com.sabrinasnaturaloils",
+                "version_code": 83110000,
+                "version_name": "2.83110.0",
+                "package_path": "AndroZoo/apks/28/branded.com.sabrinasnaturaloils_28CE87EB759E0580F09FE7307C09A7DC26855AEDFD30570AD11064BBA6220AB1.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "branded.com.hopsshop",
+                "version_code": 84985054,
+                "version_name": "2.84985.54",
+                "package_path": "AndroZoo/apks/28/branded.com.hopsshop_28E3FAAC2F03C301CF82041477793FA39EDBCBEA9A667C6BE11108097A1C8B4B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "branded.mae42e4d18c08484091b0e0dff6854484.tmgproject",
+                "version_code": 87075000,
+                "version_name": "2.87075.0",
+                "package_path": "AndroZoo/apks/28/branded.mae42e4d18c08484091b0e0dff6854484.tmgproject_285BF905F36698963984F83F794EBCE699750ED0E34A7A7DF7C02A86F403BEF6.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "branded.net.thejoyhouseshop",
+                "version_code": 88916000,
+                "version_name": "2.88916.0",
+                "package_path": "AndroZoo/apks/28/branded.net.thejoyhouseshop_287600085AC97CD3CEFBEAAE2232F976BEB9F71D4DEAC3BDF490B16D7E496F72.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "com.nmjandm",
+                "version_code": 59778000,
+                "version_name": "2.59778.0",
+                "package_path": "AndroZoo/apks/28/com.nmjandm_285114402FCD36EA095E41A45137EF044309E26981F737298C420EA95BA8B63C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "com.tbfxlive",
+                "version_code": 83110023,
+                "version_name": "2.83110.23",
+                "package_path": "AndroZoo/apks/28/com.tbfxlive_287E98752718B6A2BA54C0A142D2DB407BB9F8A77975D304069A70C07CBFCE48.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "com.thegreengoddessbakery",
+                "version_code": 52542001,
+                "version_name": "2.52542.1",
+                "package_path": "AndroZoo/apks/28/com.thegreengoddessbakery_28FD392D6A3FFC73A742C8531F673534310332145958AAA945F089ED5B92BA3F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "uk.co.londonrhinoplastycourse",
+                "version_code": 100155000,
+                "version_name": "2.100155.0",
+                "package_path": "AndroZoo/apks/28/uk.co.londonrhinoplastycourse_28567FCEA8A02289018F5E079387B7178E5C6B451F0C72B17C730FAD6439CBF3.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`."
             }
         ]
     },
@@ -249953,6 +251139,118 @@
             {
                 "description": "Source review of branded.it.centromedicinsieme v2.100155.0: used as a GATT Service. It is in PINPLUS_SERVICE_UUIDS, which handleServicesDiscovered iterates into gatt.getService(uuid).",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.co.unsignedmodels v2.77494.0 (versionCode 77494000), in Java field `GMX_WUBLE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_WUBLE_SERVICE_UUID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.club.edsgourmet v2.79835.0 (versionCode 79835000), in Java field `GMX_WUBLE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_WUBLE_SERVICE_UUID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.ablesarees v2.83110.3 (versionCode 83110003), in Java field `GMX_WUBLE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_WUBLE_SERVICE_UUID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.exoticdreamsresort v2.88916.0 (versionCode 88916000), in Java field `GMX_WUBLE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_WUBLE_SERVICE_UUID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of branded.co.unsignedmodels v2.77494.0: used as a GATT Service. GMX_WUBLE_SERVICE enters PINPLUS_SERVICE_UUIDS and the inherited getService lookup, then selects DATA_CHARACTERISTIC:.",
+                "submitter": "GPT-6.1 Sol (High)"
+            },
+            {
+                "description": "Source review of branded.club.edsgourmet v2.79835.0: used as a GATT Service. The UUID is part of PINPLUS_SERVICE_UUIDS returned by the PinPlus transport for reader service discovery.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of branded.com.ablesarees v2.83110.3: used as a GATT Service. This UUID is in the PinPlus transport's service list, which the shared discovery flow passes to `BluetoothGatt.getService`.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of branded.com.exoticdreamsresort v2.88916.0: used as a GATT Service. This WUBLE service UUID is in the PinPlus discovery list checked through BluetoothGatt.getService.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.yummy.comitty.app v1.0 (versionCode 21), in Java field `GMX_WUBLE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_WUBLE_SERVICE_UUID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.yummy.comitty.app v1.0: used as a GATT Service. GMX_WUBLE_SERVICE_UUID is included in PINPLUS_SERVICE_UUIDS returned by the PinPlus transport for discovery.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.au.com.popandpour v2.68159.0 (versionCode 68159000), in Java field `GMX_WUBLE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_WUBLE_SERVICE_UUID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.sabrinasnaturaloils v2.83110.0 (versionCode 83110000), in Java field `GMX_WUBLE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_WUBLE_SERVICE_UUID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.hopsshop v2.84985.54 (versionCode 84985054), in Java field `GMX_WUBLE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_WUBLE_SERVICE_UUID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.mae42e4d18c08484091b0e0dff6854484.tmgproject v2.87075.0 (versionCode 87075000), in Java field `GMX_WUBLE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_WUBLE_SERVICE_UUID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.net.thejoyhouseshop v2.88916.0 (versionCode 88916000), in Java field `GMX_WUBLE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_WUBLE_SERVICE_UUID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of branded.au.com.popandpour v2.68159.0: used as a GATT Service. The UUID is included in PINPLUS_SERVICE_UUIDS, which the transport uses for exact getService discovery.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of branded.com.sabrinasnaturaloils v2.83110.0: used as a GATT Service. This UUID is included in the PinPlus discovery list consumed by the GATT service lookup.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of branded.com.hopsshop v2.84985.54: used as a GATT Service. This service UUID is in PINPLUS_SERVICE_UUIDS, which the base transport probes using BluetoothGatt.getService.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of branded.mae42e4d18c08484091b0e0dff6854484.tmgproject v2.87075.0: used as a GATT Service. This UUID is included in the PinPlus service list used by the host discovery controller; PinPlus branches on whether the discovered service UUID matches its five special profiles.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of branded.net.thejoyhouseshop v2.88916.0: used as a GATT Service. This UUID is included in the Pin Plus service list consumed by BluetoothGatt.getService during discovery.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.nmjandm v2.59778.0 (versionCode 59778000), in Java field `GMX_WUBLE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_WUBLE_SERVICE_UUID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.nmjandm v2.59778.0: used as a GATT Service. The UUID is included in PINPLUS_SERVICE_UUIDS, returned by the PinPlus transport, and checked with BluetoothGatt.getService during discovery.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.tbfxlive v2.83110.23 (versionCode 83110023), in Java field `GMX_WUBLE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_WUBLE_SERVICE_UUID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.thegreengoddessbakery v2.52542.1 (versionCode 52542001), in Java field `GMX_WUBLE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_WUBLE_SERVICE_UUID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.tbfxlive v2.83110.23: used as a GATT Service. The profile declares this UUID in its PinPlus discovery list, and the base transport queries listed UUIDs with GATT getService.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Source review of com.thegreengoddessbakery v2.52542.1: used as a GATT Service. The UUID is in the service list consumed by getService, and this service falls into the branch that selects the shared data characteristic.",
+                "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of uk.co.londonrhinoplastycourse v2.100155.0 (versionCode 100155000), in Java field `GMX_WUBLE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_WUBLE_SERVICE_UUID.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of uk.co.londonrhinoplastycourse v2.100155.0: used as a GATT Service. The declaration is included in the PinPlus discovery UUID list; the transport tests discovered services and uses the generic data characteristic outside its listed PinCSR cases.",
+                "submitter": "GPT-6 Luna (High)"
             }
         ],
         "android_info_array": [
@@ -251152,6 +252450,104 @@
                 "version_name": "2.100155.0",
                 "package_path": "AndroZoo/apks/29/branded.it.centromedicinsieme_29433B7CAEB3378DFF82624A901128730A71F7AD98E3DA4FE73FFCF16CBE1623.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_WUBLE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.co.unsignedmodels",
+                "version_code": 77494000,
+                "version_name": "2.77494.0",
+                "package_path": "AndroZoo/apks/27/branded.co.unsignedmodels_278658896F5D1B40A9F4438C6A3D3D600C8035DCB0B8CA924B84272A7E59D312.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_WUBLE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.club.edsgourmet",
+                "version_code": 79835000,
+                "version_name": "2.79835.0",
+                "package_path": "AndroZoo/apks/27/branded.club.edsgourmet_27FEE3F3F5ED24ADF6FD46B0DC0C37E97498202F384524013029B997029DF19E.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_WUBLE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.com.ablesarees",
+                "version_code": 83110003,
+                "version_name": "2.83110.3",
+                "package_path": "AndroZoo/apks/27/branded.com.ablesarees_2777D992FE0777C438841431F136D48BD6A4EC65BC57E6FFA553158CB83A6637.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_WUBLE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.com.exoticdreamsresort",
+                "version_code": 88916000,
+                "version_name": "2.88916.0",
+                "package_path": "AndroZoo/apks/27/branded.com.exoticdreamsresort_277273EC677B9379E4FB63756CE0F9FA10A5E1D743C40EB8851859D8129C19DE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_WUBLE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.yummy.comitty.app",
+                "version_code": 21,
+                "version_name": "1.0",
+                "package_path": "AndroZoo/apks/27/com.yummy.comitty.app_27E8759071500E3CDE78A8D7DC940DCE6C461F608AF037E9FD7AF44FA64B63E5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_WUBLE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.au.com.popandpour",
+                "version_code": 68159000,
+                "version_name": "2.68159.0",
+                "package_path": "AndroZoo/apks/28/branded.au.com.popandpour_2841CD030365F1F004FBD0400CD5A73FEC1E724961B7FACD677448E7AE1467AC.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_WUBLE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.com.sabrinasnaturaloils",
+                "version_code": 83110000,
+                "version_name": "2.83110.0",
+                "package_path": "AndroZoo/apks/28/branded.com.sabrinasnaturaloils_28CE87EB759E0580F09FE7307C09A7DC26855AEDFD30570AD11064BBA6220AB1.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_WUBLE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.com.hopsshop",
+                "version_code": 84985054,
+                "version_name": "2.84985.54",
+                "package_path": "AndroZoo/apks/28/branded.com.hopsshop_28E3FAAC2F03C301CF82041477793FA39EDBCBEA9A667C6BE11108097A1C8B4B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_WUBLE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.mae42e4d18c08484091b0e0dff6854484.tmgproject",
+                "version_code": 87075000,
+                "version_name": "2.87075.0",
+                "package_path": "AndroZoo/apks/28/branded.mae42e4d18c08484091b0e0dff6854484.tmgproject_285BF905F36698963984F83F794EBCE699750ED0E34A7A7DF7C02A86F403BEF6.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_WUBLE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.net.thejoyhouseshop",
+                "version_code": 88916000,
+                "version_name": "2.88916.0",
+                "package_path": "AndroZoo/apks/28/branded.net.thejoyhouseshop_287600085AC97CD3CEFBEAAE2232F976BEB9F71D4DEAC3BDF490B16D7E496F72.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_WUBLE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.nmjandm",
+                "version_code": 59778000,
+                "version_name": "2.59778.0",
+                "package_path": "AndroZoo/apks/28/com.nmjandm_285114402FCD36EA095E41A45137EF044309E26981F737298C420EA95BA8B63C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_WUBLE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.tbfxlive",
+                "version_code": 83110023,
+                "version_name": "2.83110.23",
+                "package_path": "AndroZoo/apks/28/com.tbfxlive_287E98752718B6A2BA54C0A142D2DB407BB9F8A77975D304069A70C07CBFCE48.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_WUBLE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.thegreengoddessbakery",
+                "version_code": 52542001,
+                "version_name": "2.52542.1",
+                "package_path": "AndroZoo/apks/28/com.thegreengoddessbakery_28FD392D6A3FFC73A742C8531F673534310332145958AAA945F089ED5B92BA3F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_WUBLE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "uk.co.londonrhinoplastycourse",
+                "version_code": 100155000,
+                "version_name": "2.100155.0",
+                "package_path": "AndroZoo/apks/28/uk.co.londonrhinoplastycourse_28567FCEA8A02289018F5E079387B7178E5C6B451F0C72B17C730FAD6439CBF3.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_WUBLE_SERVICE_UUID`."
             }
         ]
     },
@@ -251445,6 +252841,14 @@
             {
                 "description": "Found in decompiled DEX of com.optilifeeastwichita v6.5.4 (versionCode 19), declared in Java package `zu` (third-party SDK). Classification source: file-level-default.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.mywellness.kinezis v7.35.1 (versionCode 13), in Java field `f12005b`. Classification source: file-level-default.",
+                "submitter": "OpenAI Codex (model unspecified)"
+            },
+            {
+                "description": "Source review of com.technogym.mywellness.kinezis v7.35.1: used as a GATT Service. mf.a compares discovered BluetoothGattService UUIDs with this value and constructs UartEndpoint on the matching branch.",
+                "submitter": "GPT-6.1 Sol (High)"
             }
         ],
         "android_info_array": [
@@ -251468,6 +252872,13 @@
                 "version_name": "6.5.4",
                 "package_path": "AndroZoo/apks/01/com.optilifeeastwichita_019148341A8388CFFF6A39BA31373E4C4A6AD8F93870F2E55411BBE4C3B6CAEA.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            },
+            {
+                "package_id": "com.technogym.mywellness.kinezis",
+                "version_code": 13,
+                "version_name": "7.35.1",
+                "package_path": "AndroZoo/apks/27/com.technogym.mywellness.kinezis_2749A5289E3601272CF0CEA29C8CB3208FDB99C15D82A0BA85FB3FEB6E2E9FCF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f12005b`."
             }
         ]
     },
