@@ -39645,6 +39645,38 @@
         ]
     },
     {
+        "UUID": "c521f000-0d70-4d4f-8e43-40d84c50ab38",
+        "company": "Holman Industries",
+        "UUID_name": "SERVICE_UUID",
+        "UUID_purpose": "Identifies Holman's Bluetooth irrigation devices (BX1/BX2/BX4 tap timers and BTX1/BTX6/BTX8/BTXM4 controllers). The app filters its BLE scan on this service UUID. Once connected, it uses the characteristics in this service to read the device's status, clock and passcode, and to write manual-watering commands and zone watering programs.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of au.com.holmanindustries.igardener v2.8.453 (versionCode 453), in Java field `SERVICE_UUID`. Classification source: field-name:SERVICE_UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of au.com.holmanindustries.igardener v2.8.453: used as a GATT Service. iWaterIdentifier.SERVICE_UUID is passed directly to gatt.getService in FTBleManager.isRequiredServiceSupported, and to BluetoothGattServer.getService in onServerReady.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: iGardener v2.8.453 (versionCode 453; APK SHA-256 2A1E5F3E9148B61711DDD70C37FA74A43CEB7A84DCD1A380A15F52CE28407266, verified). iWaterIdentifier.SERVICE_UUID = \"C521F000-0D70-4D4F-8E43-40D84C50AB38\" (iWaterIdentifier.java:11). It is also BlueTooth.ADV_UUID (BlueTooth.java:106). iWater.java:734 builds the only iWater ScanFilter with setServiceUuid(SERVICE_UUID). FTBleManager.isRequiredServiceSupported (FTBleManager.java:157) calls gatt.getService(C521F000) and takes these characteristics from it: 0xF003 (MAC), 0xF004 (device info, read), 0xF005 (clock, read and written), 0xF006 (manual watering, written), 0xC001 (command, resolved but unused in this build), 0xC002 (passcode, read and written) and 0xE001-0xE008 (zone programs, written). The device table in iWaterDevice.java lists BX1/BX2/BX4 Bluetooth Tap Timers, BTX1A/BTX1B, the BTX6/BTX8 AC controllers and the BTXM4 4-station DC motor-valve controller. The App Store listing names BTX1, BTX6 and BTX8 as iGardener irrigation products (https://apps.apple.com/au/app/igardener/id1128848827). The older Holman Water app (v1.5.39) uses a different service, 0a75f000-f9ad-467a-e564-3c19163ad543, for the CO3015 tap timer, with the same 0xF003-0xF006 and 0xE001-0xE008 characteristic values. Searches: WebSearch for the dashed form found nothing relevant. Sourcegraph code search returned 0 files for six forms: dashed, undashed, fully byte-reversed undashed (38AB504CD840438E4F4D700D00F021C5), C array with spaces, C array without spaces, and the 0D70-4D4F-8E43-40D84C50AB38 tail. Its positive control, 6e400001-b5a3-f393-e0a9-e50e24dcca9e, returned 154 files. grep.app returned HTTP 429 (Vercel challenge) even for the positive control, and Claude in Chrome was unavailable. GitHub code search is therefore incomplete, not negative. Only Holman's app uses this value, so it is attributed to the brand. The BLE code is built on Hong Kong helper libraries (hk.com.futuretechs, hk.com.syntek), so a contractor may have designed the firmware.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "au.com.holmanindustries.igardener",
+                "version_code": 453,
+                "version_name": "2.8.453",
+                "package_path": "AndroZoo/apks/2a/au.com.holmanindustries.igardener_2A1E5F3E9148B61711DDD70C37FA74A43CEB7A84DCD1A380A15F52CE28407266.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
+            }
+        ]
+    },
+    {
         "UUID": "ca49e05e-4b7b-4b7c-9270-4ab42bf17d99",
         "company": "Huma Therapeutics Limited",
         "UUID_name": "QUESTION_SLEEP_QUALITY_ID",

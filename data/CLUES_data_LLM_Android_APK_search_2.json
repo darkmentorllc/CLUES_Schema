@@ -64376,6 +64376,71 @@
         "parent_UUID": "6217ff49-ac7b-547e-eecf-016a06970ba9"
     },
     {
+        "UUID": "2a1e0001-fd51-d882-8ba8-b98c0000cd1e",
+        "company": "Nordic Semiconductor ASA",
+        "UUID_name": "SERVICE_UUID",
+        "UUID_purpose": "Exposes a Nordic rbc_mesh (nRF OpenMesh before v0.7.0) node's shared mesh data to a connected phone. It holds a metadata characteristic with the mesh access address, advertising interval, value count and radio channel, plus one value characteristic per mesh value handle.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bibox.bisoft v4.0.19 (versionCode 49), in Java field `SERVICE_UUID`. Classification source: cross-file usage:getService(SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bibox.bisoft v4.0.19: used as a GATT Service. BiboxMesh.writeRXCharacteristic passes SERVICE_UUID to BluetoothGatt.getService before getCharacteristic(WRITE_CHAR_UUID); however, nothing ever creates a BiboxMesh (BasicBluetooth.getInstance returns only BiboxSpp or…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Nordic's own source defines it. NordicPlayground/nRF51-ble-bcast-mesh v0.6.3 (Copyright Nordic Semiconductor ASA) nRF51/rbc_mesh/include/mesh_srv.h has MESH_SRV_UUID (0x0001) 'Mesh service UUID'. src/mesh_srv.c registers it on the vendor base mesh_base_uuid {0x1E,0xCD,0x00,0x00,0x8C,0xB9,0xA8,0x8B,0x82,0xD8,0x51,0xFD,0xA1,0x77,0x1E,0x2A}; with the 16-bit slot set to 0x0001 that is exactly 2A1E0001-FD51-D882-8BA8-B98C0000CD1E. mesh_srv_init adds it as a primary service, followed by the 0x0002 metadata and 0x0003 value characteristics (https://github.com/NordicPlayground/nRF51-ble-bcast-mesh/blob/v0.6.3/nRF51/rbc_mesh/include/mesh_srv.h). Nordic's docs/how_it_works.adoc (Wayback 20241220204819) says v0.7.0 changed the characteristics' format and UUIDs (service 0xFEE4, metadata 2A1E0004, value 2A1E0005), so this is the pre-v0.7.0 profile. The UUID_name is Nordic's macro with the _UUID suffix stripped. In com.bibox.bisoft v4.0.19, BiboxMesh.writeRXCharacteristic passes it to BluetoothGatt.getService (com/bibox/bisoft/io/bluetooth/BiboxMesh.java:166). However, nothing constructs BiboxMesh: BasicBluetooth.getInstance returns only BiboxSpp or BiboxBLE. The path is therefore dormant, and no Bibox kit is shown to run the mesh. The company is the protocol owner, not the app publisher.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bibox.bisoft",
+                "version_code": 49,
+                "version_name": "4.0.19",
+                "package_path": "AndroZoo/apks/2a/com.bibox.bisoft_2A683FBB46B544A8A21DA6C2C048CC503B77BA918890AC4E1CC49C40DA98082C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
+            }
+        ]
+    },
+    {
+        "UUID": "2a1e0003-fd51-d882-8ba8-b98c0000cd1e",
+        "company": "Nordic Semiconductor ASA",
+        "UUID_name": "WRITE_CHAR",
+        "UUID_purpose": "Reads, sets and reports one rbc_mesh value of up to 28 bytes. A write without response makes the connected node originate a new version of that value, which the mesh rebroadcasts to every node; the node notifies the phone when a newer version arrives from the mesh.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bibox.bisoft v4.0.19 (versionCode 49), in Java field `WRITE_CHAR_UUID`. Classification source: cross-file usage:getCharacteristic(WRITE_CHAR_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bibox.bisoft v4.0.19: used as a GATT Characteristic of service 2a1e0001-fd51-d882-8ba8-b98c0000cd1e. service.getCharacteristic(WRITE_CHAR_UUID), taken from getService(SERVICE_UUID), is passed to write, which sends data in chunks via setValue and BluetoothGatt.writeCharacteristic; this is in the same dormant BiboxMesh…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Parent is 2a1e0001-fd51-d882-8ba8-b98c0000cd1e. Nordic's v0.6.3 mesh_srv.h defines MESH_VALUE_CHAR_UUID (0x0003) 'Mesh value characteristic UUID'. In src/mesh_srv.c, mesh_value_char_add gives each of up to 155 handles a characteristic with this same UUID (read, write without response, notify, max length 28) and a Presentation Format descriptor holding the handle number. mesh_srv_gatts_evt_write_handle increments the value's version and triggers Trickle rebroadcast. mesh_srv_char_val_set sends a notification when a newer version arrives (https://github.com/NordicPlayground/nRF51-ble-bcast-mesh/blob/v0.6.3/nRF51/rbc_mesh/src/mesh_srv.c). The UUID_name is Nordic's macro with the _UUID suffix stripped. In com.bibox.bisoft v4.0.19, BiboxMesh calls getService(2a1e0001).getCharacteristic(2a1e0003) and writes its outgoing buffer in 20-byte chunks with writeCharacteristic (BiboxMesh.java:151-180). Android returns the first characteristic with that UUID, which is handle 1. BiboxMesh is never constructed, so this path is dormant in this build.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bibox.bisoft",
+                "version_code": 49,
+                "version_name": "4.0.19",
+                "package_path": "AndroZoo/apks/2a/com.bibox.bisoft_2A683FBB46B544A8A21DA6C2C048CC503B77BA918890AC4E1CC49C40DA98082C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WRITE_CHAR_UUID`."
+            }
+        ],
+        "parent_UUID": "2a1e0001-fd51-d882-8ba8-b98c0000cd1e"
+    },
+    {
         "UUID": "222a1feb-6173-4059-818a-b826a09526a2",
         "company": "NorthStar Battery Company",
         "UUID_name": "WAKE_UP",

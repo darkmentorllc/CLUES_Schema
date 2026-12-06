@@ -52589,6 +52589,71 @@
         "parent_UUID": "016e11b1-6c8a-4074-9e5a-076053f93784"
     },
     {
+        "UUID": "a876f000-7f10-4d70-b606-7df77c3eee0c",
+        "company": "Holman Industries",
+        "UUID_name": "SERVICE_UUID",
+        "UUID_purpose": "Identifies Holman's Bluetooth garden-light controllers that the app's Vibrance module handles: warm-white, RGB and warm/cool-white types, up to four per phone. The app scans for this service UUID. Through it, the app writes lighting, scene, clock and passcode commands to characteristic 0xF004 and receives the controller's replies on A876F003.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of au.com.holmanindustries.igardener v2.8.453 (versionCode 453), in Java field `SERVICE_UUID`, declared in Java package `hk.com.syntek.stdfulibrary.Support.DFU` (third-party SDK). Classification source: field-name:SERVICE_UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of au.com.holmanindustries.igardener v2.8.453: used as a GATT Service. Holman Vibrance code (VibranceConnector, VibranceFinder, VibranceResetController) constructs FTConnector(ctx, 'A876F000-...'), whose uuid reaches gatt.getService.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: iGardener v2.8.453 (versionCode 453; APK SHA-256 2A1E5F3E9148B61711DDD70C37FA74A43CEB7A84DCD1A380A15F52CE28407266, verified). VibranceIdentifier.SERVICE_UUID = \"A876F000-7F10-4D70-B606-7DF77C3EEE0C\" is in Holman's own package au.com.holmanindustries.vibrancelabrary. The same class has UUID_TX = A876F003, UUID_RX = 0000F004, TYPE_WW/TYPE_RGB/TYPE_WW_CW, MAX_COUNT_OF_DEVICES = 4 and scene/FX command codes. Holman's Vibrance classes reference it: VibranceConnector, VibranceFinder, VibranceInitialor, VibranceResetController, VibranceDFUController and VibranceDFUCheckingController. VibranceConnector passes it to the hk.com.futuretechs FTConnector, which calls gatt.getService(), and it is an FTScanner ScanFilter UUID. The bundled hk.com.syntek.stdfulibrary DFU helper repeats it as DFUIdentify.SERVICE_UUID. After writing 0xF5 to the 46A60001 enter-DFU characteristic, that helper scans for A876F000 together with the Nordic FE59 bootloader service (EnterDFUController.java:113). That reference is why Phase 1 tagged it 'Third-party SDK code (hk.com.syntek...)'; the GATT use is Holman's Vibrance code. Searches: WebSearch for the dashed form found nothing relevant. Sourcegraph returned 0 files for six forms: dashed, undashed, fully byte-reversed undashed (0CEE3E7CF77D06B6704D107F00F076A8), C array with spaces, C array without spaces, and the 7F10-4D70-B606-7DF77C3EEE0C tail. Its positive control returned 154 files. grep.app was blocked (HTTP 429 Vercel challenge) and Claude in Chrome was unavailable, so GitHub code search is incomplete. No other app or public code is known to use this UUID, so it is attributed to Holman Industries. The Hong Kong firm behind hk.com.syntek may have designed the controller firmware (unverified).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "au.com.holmanindustries.igardener",
+                "version_code": 453,
+                "version_name": "2.8.453",
+                "package_path": "AndroZoo/apks/2a/au.com.holmanindustries.igardener_2A1E5F3E9148B61711DDD70C37FA74A43CEB7A84DCD1A380A15F52CE28407266.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
+            }
+        ]
+    },
+    {
+        "UUID": "a876f003-7f10-4d70-b606-7df77c3eee0c",
+        "company": "Holman Industries",
+        "UUID_name": "UUID_TX",
+        "UUID_purpose": "Carries the garden-light controller's replies to the app as notifications. In reply to the app's device-info request (command 31), it reports the light type (warm white, RGB or warm/cool white), the firmware version and the controller's 16-bit passcode. The app checks the passcode against its saved one and uses the firmware version to prompt for an update.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of au.com.holmanindustries.igardener v2.8.453 (versionCode 453), in Java field `UUID_TX`. Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of au.com.holmanindustries.igardener v2.8.453: used as a GATT Characteristic of service a876f000-7f10-4d70-b606-7df77c3eee0c. UUID_TX is returned by onFTConnectorSetNotification of the A876F000 FTConnector; FTConnector.setNotification resolves it with service.getCharacteristic and enables notifications.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: iGardener v2.8.453 (versionCode 453; APK SHA-256 2A1E5F3E9148B61711DDD70C37FA74A43CEB7A84DCD1A380A15F52CE28407266, verified). VibranceIdentifier.UUID_TX = \"A876F003-7F10-4D70-B606-7DF77C3EEE0C\". VibranceConnector.onFTConnectorSetNotification() returns it, and FTConnector.setNotification() resolves it under service A876F000 and enables notifications. On connect the app writes VibrancePacket.getDeviceInfo() (byte[1] = 31, COMMAND_READ_DEVICE_INFO) to 0xF004. onFTConnectorCharacteristicChanged() handles a notification whose byte[1] is 31. It writes the current time (command 36) to 0xF004 and passes on three fields: byte[2] (saved as VibranceDeviceInfo.type), byte[4] (saved as fwVersion) and bytes[11..12]. VibranceMyLightFragment.onVibranceConnectFinished() shows a wrong-passcode dialog when bytes[11..12] are nonzero and differ from the saved passcode. It shows the firmware-update reminder (vibrance_slider_dfu_cover) when the version is not 9 (VIBRANCE_LAST_FIRMWARE_VERSION). Searches: Sourcegraph returned 0 files for the dashed, undashed and both C-array forms; its positive control returned 154 files. The fully byte-reversed form (0CEE3E7CF77D06B6704D107F03F076A8) timed out after 61 s, so that search is incomplete. grep.app was blocked (HTTP 429) and Claude in Chrome was unavailable.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "au.com.holmanindustries.igardener",
+                "version_code": 453,
+                "version_name": "2.8.453",
+                "package_path": "AndroZoo/apks/2a/au.com.holmanindustries.igardener_2A1E5F3E9148B61711DDD70C37FA74A43CEB7A84DCD1A380A15F52CE28407266.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_TX`."
+            }
+        ],
+        "parent_UUID": "a876f000-7f10-4d70-b606-7df77c3eee0c"
+    },
+    {
         "UUID": "aad6f860-2b88-d792-58ef-927b960fe2f6",
         "company": "Honeywell International Inc.",
         "UUID_name": "Honeywell DALI64 advertising identifier",

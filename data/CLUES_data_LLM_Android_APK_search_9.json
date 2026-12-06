@@ -6530,6 +6530,992 @@
         "parent_UUID": "00010203-0405-0607-0809-0a0b0c0d1910"
     },
     {
+        "UUID": "97cedf7a-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "vapeDeviceService",
+        "UUID_purpose": "Main ePen control service: the app requires it before accepting a device as an ePen, and sends ePen commands through its Device Control characteristic.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `vapeDeviceService`. Classification source: field-name:vapeDeviceService.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Service. This is the required ePen service: EPen.setup calls vapeDeviceService.setup(gattServices), which matches discovered BluetoothGattService UUIDs exactly, and setup fails with 'vaping service is missing' if it is absent.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ePen BatService \"Vape Device\" (devices/EPen.java:144); EPen.setup fails with 'vaping service is missing' without it (EPen.java:354-355); holds Device Control, Device Time, Device State, Records Available, Events Available and Device Charging.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `vapeDeviceService`."
+            }
+        ]
+    },
+    {
+        "UUID": "97cedf7b-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "deviceControlCharacteristic",
+        "UUID_purpose": "Accepts ePen command codes: soft reset, clear records, sleep, LED on or off, inhibit or release the record buffer, clear the BLE queue, and start record transfer (with a record count) or stop it.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `deviceControlCharacteristic`. Classification source: field-name:deviceControlCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 97cedf7a-984c-11ea-bb37-0242ac130002. BatCharacteristic('Device Control') is bound by exact UUID match inside the 97cedf7a Vape Device service.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: DeviceControlClient.encode: one-byte codes 0-7 and 10, plus {9, count, 0} for start records (client/epen/DeviceControlClient.java); EpenPuffReader writes UnInhibitBuffer/InhibitBuffer around reading puff files over the Nordic UART (#SR commands; sync/EpenPuffReader.java:133-135), but nothing in this build calls EpenPuffReader.read.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `deviceControlCharacteristic`."
+            }
+        ],
+        "parent_UUID": "97cedf7a-984c-11ea-bb37-0242ac130002"
+    },
+    {
+        "UUID": "97cedf7c-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "deviceTimeCharacteristic",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `deviceTimeCharacteristic`. Classification source: field-name:deviceTimeCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 97cedf7a-984c-11ea-bb37-0242ac130002. BatCharacteristic('Device Time') is in the Vape Device service's list and is bound by exact UUID match within the matched 97cedf7a service's characteristics.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ePen BatCharacteristic \"Device Time\" in the \"Vape Device\" service (devices/EPen.java:86-144); only matched by UUID during service discovery (BatService/BatCharacteristic.setup); no read, write or notify client exists in this build, so the code does not establish its function.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `deviceTimeCharacteristic`."
+            }
+        ],
+        "parent_UUID": "97cedf7a-984c-11ea-bb37-0242ac130002"
+    },
+    {
+        "UUID": "97cedf7d-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "deviceStateCharacteristic",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `deviceStateCharacteristic`. Classification source: field-name:deviceStateCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 97cedf7a-984c-11ea-bb37-0242ac130002. BatCharacteristic('Device State') is in the Vape Device service's list and is bound by exact UUID match within the matched 97cedf7a service's characteristics.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ePen BatCharacteristic \"Device State\" in the \"Vape Device\" service (devices/EPen.java:86-144); only matched by UUID during service discovery (BatService/BatCharacteristic.setup); no read, write or notify client exists in this build, so the code does not establish its function.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `deviceStateCharacteristic`."
+            }
+        ],
+        "parent_UUID": "97cedf7a-984c-11ea-bb37-0242ac130002"
+    },
+    {
+        "UUID": "97cedf7e-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "recordsAvailableCharacteristic",
+        "UUID_purpose": "Reports how many records the ePen has available to read, as a single integer.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `recordsAvailableCharacteristic`. Classification source: field-name:recordsAvailableCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 97cedf7a-984c-11ea-bb37-0242ac130002. BatCharacteristic('Records Available') is in the Vape Device service's list and is bound by exact UUID match within the matched 97cedf7a service's characteristics.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: RecordsAvailableClient.decode (client/epen/RecordsAvailableClient.java); the client is registered in Koin but never read or subscribed in this build.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `recordsAvailableCharacteristic`."
+            }
+        ],
+        "parent_UUID": "97cedf7a-984c-11ea-bb37-0242ac130002"
+    },
+    {
+        "UUID": "97cedf7f-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "eventsAvailableCharacteristic",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `eventsAvailableCharacteristic`. Classification source: field-name:eventsAvailableCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 97cedf7a-984c-11ea-bb37-0242ac130002. BatCharacteristic('Events Available') is in the Vape Device service's list and is bound by exact UUID match within the matched 97cedf7a service's characteristics.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ePen BatCharacteristic \"Events Available\" in the \"Vape Device\" service (devices/EPen.java:86-144); only matched by UUID during service discovery (BatService/BatCharacteristic.setup); no read, write or notify client exists in this build, so the code does not establish its function.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `eventsAvailableCharacteristic`."
+            }
+        ],
+        "parent_UUID": "97cedf7a-984c-11ea-bb37-0242ac130002"
+    },
+    {
+        "UUID": "97cedf80-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "deviceChargingCharacteristic",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `deviceChargingCharacteristic`. Classification source: field-name:deviceChargingCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 97cedf7a-984c-11ea-bb37-0242ac130002. BatCharacteristic('Device Charging') is in the Vape Device service's list and is bound by exact UUID match within the matched 97cedf7a service's characteristics.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ePen BatCharacteristic \"Device Charging\" in the \"Vape Device\" service (devices/EPen.java:86-144); only matched by UUID during service discovery (BatService/BatCharacteristic.setup); no read, write or notify client exists in this build, so the code does not establish its function.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `deviceChargingCharacteristic`."
+            }
+        ],
+        "parent_UUID": "97cedf7a-984c-11ea-bb37-0242ac130002"
+    },
+    {
+        "UUID": "97ceda70-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "sensorDataService",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `sensorDataService`. Classification source: field-name:sensorDataService.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Service. EPen BatService \"Sensor Data\" is in EPen.services and is matched against discovered services in EPen.setup, after the required vapeDeviceService 97cedf7a is found.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ePen BatService \"Sensor Data\" (devices/EPen.java:86-144); only matched by UUID during service discovery (BatService/BatCharacteristic.setup); no read, write or notify client exists in this build, so the code does not establish its function.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `sensorDataService`."
+            }
+        ]
+    },
+    {
+        "UUID": "97ceda71-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "coilActivationCharacteristic",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `coilActivationCharacteristic`. Classification source: field-name:coilActivationCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 97ceda70-984c-11ea-bb37-0242ac130002. EPen BatCharacteristic \"Coil Activation\" is in the sensorDataService list and is matched only inside that discovered service; this build has no read/write client for it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ePen BatCharacteristic \"Coil Activation\" in the \"Sensor Data\" service (devices/EPen.java:86-144); only matched by UUID during service discovery (BatService/BatCharacteristic.setup); no read, write or notify client exists in this build, so the code does not establish its function.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `coilActivationCharacteristic`."
+            }
+        ],
+        "parent_UUID": "97ceda70-984c-11ea-bb37-0242ac130002"
+    },
+    {
+        "UUID": "97ceda72-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "pressureSensorCharacteristic",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `pressureSensorCharacteristic`. Classification source: field-name:pressureSensorCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 97ceda70-984c-11ea-bb37-0242ac130002. EPen BatCharacteristic \"Pressure Sensor\" is in the sensorDataService list and is matched inside that discovered service; it is discovery-matched only, with no client.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ePen BatCharacteristic \"Pressure Sensor\" in the \"Sensor Data\" service (devices/EPen.java:86-144); only matched by UUID during service discovery (BatService/BatCharacteristic.setup); no read, write or notify client exists in this build, so the code does not establish its function.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `pressureSensorCharacteristic`."
+            }
+        ],
+        "parent_UUID": "97ceda70-984c-11ea-bb37-0242ac130002"
+    },
+    {
+        "UUID": "97ceda73-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "pressureThresholdCharacteristic",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `pressureThresholdCharacteristic`. Classification source: field-name:pressureThresholdCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 97ceda70-984c-11ea-bb37-0242ac130002. EPen BatCharacteristic \"Pressure Threshold\" is in the sensorDataService list and is matched inside that discovered service; it is discovery-matched only, with no client.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ePen BatCharacteristic \"Pressure Threshold\" in the \"Sensor Data\" service (devices/EPen.java:86-144); only matched by UUID during service discovery (BatService/BatCharacteristic.setup); no read, write or notify client exists in this build, so the code does not establish its function.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `pressureThresholdCharacteristic`."
+            }
+        ],
+        "parent_UUID": "97ceda70-984c-11ea-bb37-0242ac130002"
+    },
+    {
+        "UUID": "97ceda74-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "bufferTimeoutCharacteristic",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `bufferTimeoutCharacteristic`. Classification source: field-name:bufferTimeoutCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 97ceda70-984c-11ea-bb37-0242ac130002. EPen BatCharacteristic \"Buffer Timeout\" is in the sensorDataService list and is matched inside that discovered service; it is discovery-matched only, with no client.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ePen BatCharacteristic \"Buffer Timeout\" in the \"Sensor Data\" service (devices/EPen.java:86-144); only matched by UUID during service discovery (BatService/BatCharacteristic.setup); no read, write or notify client exists in this build, so the code does not establish its function.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `bufferTimeoutCharacteristic`."
+            }
+        ],
+        "parent_UUID": "97ceda70-984c-11ea-bb37-0242ac130002"
+    },
+    {
+        "UUID": "97cedbce-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "cartomiserService",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `cartomiserService`. Classification source: field-name:cartomiserService.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Service. EPen BatService \"Cartomiser\" is in EPen.services and is matched against discovered services in EPen.setup.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ePen BatService \"Cartomiser\" (devices/EPen.java:86-144); only matched by UUID during service discovery (BatService/BatCharacteristic.setup); no read, write or notify client exists in this build, so the code does not establish its function.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `cartomiserService`."
+            }
+        ]
+    },
+    {
+        "UUID": "97cedbcf-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "cartomiserIdCharacteristic",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `cartomiserIdCharacteristic`. Classification source: field-name:cartomiserIdCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 97cedbce-984c-11ea-bb37-0242ac130002. EPen BatCharacteristic \"Cartomiser Id\" is in the cartomiserService list and is matched inside that discovered service; it is discovery-matched only, with no client.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ePen BatCharacteristic \"Cartomiser Id\" in the \"Cartomiser\" service (devices/EPen.java:86-144); only matched by UUID during service discovery (BatService/BatCharacteristic.setup); no read, write or notify client exists in this build, so the code does not establish its function.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `cartomiserIdCharacteristic`."
+            }
+        ],
+        "parent_UUID": "97cedbce-984c-11ea-bb37-0242ac130002"
+    },
+    {
+        "UUID": "97cedbd0-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "flavourIdCharacteristic",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `flavourIdCharacteristic`. Classification source: field-name:flavourIdCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 97cedbce-984c-11ea-bb37-0242ac130002. EPen BatCharacteristic \"Flavour Id\" is in the cartomiserService list and is matched inside that discovered service; it is discovery-matched only, with no client.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ePen BatCharacteristic \"Flavour Id\" in the \"Cartomiser\" service (devices/EPen.java:86-144); only matched by UUID during service discovery (BatService/BatCharacteristic.setup); no read, write or notify client exists in this build, so the code does not establish its function.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `flavourIdCharacteristic`."
+            }
+        ],
+        "parent_UUID": "97cedbce-984c-11ea-bb37-0242ac130002"
+    },
+    {
+        "UUID": "97cedbd1-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "joulesRemainingCharacteristic",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `joulesRemainingCharacteristic`. Classification source: field-name:joulesRemainingCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 97cedbce-984c-11ea-bb37-0242ac130002. EPen BatCharacteristic \"Joules Remaining\" is in the cartomiserService list and is matched inside that discovered service; it is discovery-matched only, with no client.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ePen BatCharacteristic \"Joules Remaining\" in the \"Cartomiser\" service (devices/EPen.java:86-144); only matched by UUID during service discovery (BatService/BatCharacteristic.setup); no read, write or notify client exists in this build, so the code does not establish its function.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `joulesRemainingCharacteristic`."
+            }
+        ],
+        "parent_UUID": "97cedbce-984c-11ea-bb37-0242ac130002"
+    },
+    {
+        "UUID": "97cedbd2-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "totalPuffsCharacteristic",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `totalPuffsCharacteristic`. Classification source: field-name:totalPuffsCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 97cedbce-984c-11ea-bb37-0242ac130002. EPen BatCharacteristic \"Total Puffs\" is in the cartomiserService list and is matched inside that discovered service; it is discovery-matched only, with no client.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ePen BatCharacteristic \"Total Puffs\" in the \"Cartomiser\" service (devices/EPen.java:86-144); only matched by UUID during service discovery (BatService/BatCharacteristic.setup); no read, write or notify client exists in this build, so the code does not establish its function.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `totalPuffsCharacteristic`."
+            }
+        ],
+        "parent_UUID": "97cedbce-984c-11ea-bb37-0242ac130002"
+    },
+    {
+        "UUID": "97cedbd3-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "totalUseTimeCharacteristic",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `totalUseTimeCharacteristic`. Classification source: field-name:totalUseTimeCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 97cedbce-984c-11ea-bb37-0242ac130002. EPen BatCharacteristic \"Total Use Time\" is in the cartomiserService list and is matched inside that discovered service; it is discovery-matched only, with no client.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ePen BatCharacteristic \"Total Use Time\" in the \"Cartomiser\" service (devices/EPen.java:86-144); only matched by UUID during service discovery (BatService/BatCharacteristic.setup); no read, write or notify client exists in this build, so the code does not establish its function.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `totalUseTimeCharacteristic`."
+            }
+        ],
+        "parent_UUID": "97cedbce-984c-11ea-bb37-0242ac130002"
+    },
+    {
+        "UUID": "97cedbd4-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "devicePowerLevelCharacteristic",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `devicePowerLevelCharacteristic`. Classification source: field-name:devicePowerLevelCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 97cedbce-984c-11ea-bb37-0242ac130002. EPen BatCharacteristic \"Device Power Level\" is in the cartomiserService list and is matched inside that discovered service; it is discovery-matched only, with no client.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ePen BatCharacteristic \"Device Power Level\" in the \"Cartomiser\" service (devices/EPen.java:86-144); only matched by UUID during service discovery (BatService/BatCharacteristic.setup); no read, write or notify client exists in this build, so the code does not establish its function.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `devicePowerLevelCharacteristic`."
+            }
+        ],
+        "parent_UUID": "97cedbce-984c-11ea-bb37-0242ac130002"
+    },
+    {
+        "UUID": "97cedbd5-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "cartomiserPresentCharacteristic",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `cartomiserPresentCharacteristic`. Classification source: field-name:cartomiserPresentCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 97cedbce-984c-11ea-bb37-0242ac130002. EPen BatCharacteristic \"Cartomiser Present\" is in the cartomiserService list and is matched inside that discovered service; it is discovery-matched only, with no client.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ePen BatCharacteristic \"Cartomiser Present\" in the \"Cartomiser\" service (devices/EPen.java:86-144); only matched by UUID during service discovery (BatService/BatCharacteristic.setup); no read, write or notify client exists in this build, so the code does not establish its function.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `cartomiserPresentCharacteristic`."
+            }
+        ],
+        "parent_UUID": "97cedbce-984c-11ea-bb37-0242ac130002"
+    },
+    {
+        "UUID": "97cedcb4-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "accelerometerService",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `accelerometerService`. Classification source: field-name:accelerometerService.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Service. The EPen profile wraps this UUID in BatService('Accelerometer').",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ePen BatService \"Accelerometer\" (devices/EPen.java:86-144); only matched by UUID during service discovery (BatService/BatCharacteristic.setup); no read, write or notify client exists in this build, so the code does not establish its function.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `accelerometerService`."
+            }
+        ]
+    },
+    {
+        "UUID": "97cedcb5-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "accelerometerXCharacteristic",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `accelerometerXCharacteristic`. Classification source: field-name:accelerometerXCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 97cedcb4-984c-11ea-bb37-0242ac130002. BatCharacteristic('Accelerometer X') is in the Accelerometer service's list, and BatService.setup binds it by exact UUID match within the matched 97cedcb4 service's getCharacteristics.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ePen BatCharacteristic \"Accelerometer X\" in the \"Accelerometer\" service (devices/EPen.java:86-144); only matched by UUID during service discovery (BatService/BatCharacteristic.setup); no read, write or notify client exists in this build, so the code does not establish its function.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `accelerometerXCharacteristic`."
+            }
+        ],
+        "parent_UUID": "97cedcb4-984c-11ea-bb37-0242ac130002"
+    },
+    {
+        "UUID": "97cedcb6-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "accelerometerYCharacteristic",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `accelerometerYCharacteristic`. Classification source: field-name:accelerometerYCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 97cedcb4-984c-11ea-bb37-0242ac130002. BatCharacteristic('Accelerometer Y') is in the Accelerometer service's list and is bound by exact UUID match within the matched 97cedcb4 service's characteristics.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ePen BatCharacteristic \"Accelerometer Y\" in the \"Accelerometer\" service (devices/EPen.java:86-144); only matched by UUID during service discovery (BatService/BatCharacteristic.setup); no read, write or notify client exists in this build, so the code does not establish its function.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `accelerometerYCharacteristic`."
+            }
+        ],
+        "parent_UUID": "97cedcb4-984c-11ea-bb37-0242ac130002"
+    },
+    {
+        "UUID": "97cedcb7-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "accelerometerZCharacteristic",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `accelerometerZCharacteristic`. Classification source: field-name:accelerometerZCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 97cedcb4-984c-11ea-bb37-0242ac130002. BatCharacteristic('Accelerometer Z') is in the Accelerometer service's list and is bound by exact UUID match within the matched 97cedcb4 service's characteristics.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ePen BatCharacteristic \"Accelerometer Z\" in the \"Accelerometer\" service (devices/EPen.java:86-144); only matched by UUID during service discovery (BatService/BatCharacteristic.setup); no read, write or notify client exists in this build, so the code does not establish its function.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `accelerometerZCharacteristic`."
+            }
+        ],
+        "parent_UUID": "97cedcb4-984c-11ea-bb37-0242ac130002"
+    },
+    {
+        "UUID": "97cedcb8-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "accelerometerSensitivityCharacteristic",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `accelerometerSensitivityCharacteristic`. Classification source: field-name:accelerometerSensitivityCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 97cedcb4-984c-11ea-bb37-0242ac130002. BatCharacteristic('Accelerometer Sensitivity') is in the Accelerometer service's list and is bound by exact UUID match within the matched 97cedcb4 service's characteristics.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ePen BatCharacteristic \"Accelerometer Sensitivity\" in the \"Accelerometer\" service (devices/EPen.java:86-144); only matched by UUID during service discovery (BatService/BatCharacteristic.setup); no read, write or notify client exists in this build, so the code does not establish its function.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `accelerometerSensitivityCharacteristic`."
+            }
+        ],
+        "parent_UUID": "97cedcb4-984c-11ea-bb37-0242ac130002"
+    },
+    {
+        "UUID": "97cedcb9-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "rotationXCharacteristic",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `rotationXCharacteristic`. Classification source: field-name:rotationXCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 97cedcb4-984c-11ea-bb37-0242ac130002. BatCharacteristic('Rotation X') is in the Accelerometer service's list and is bound by exact UUID match within the matched 97cedcb4 service's characteristics.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ePen BatCharacteristic \"Rotation X\" in the \"Accelerometer\" service (devices/EPen.java:86-144); only matched by UUID during service discovery (BatService/BatCharacteristic.setup); no read, write or notify client exists in this build, so the code does not establish its function.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `rotationXCharacteristic`."
+            }
+        ],
+        "parent_UUID": "97cedcb4-984c-11ea-bb37-0242ac130002"
+    },
+    {
+        "UUID": "97cedcba-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "rotationYCharacteristic",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `rotationYCharacteristic`. Classification source: field-name:rotationYCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 97cedcb4-984c-11ea-bb37-0242ac130002. BatCharacteristic('Rotation Y') is in the Accelerometer service's list and is bound by exact UUID match within the matched 97cedcb4 service's characteristics.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ePen BatCharacteristic \"Rotation Y\" in the \"Accelerometer\" service (devices/EPen.java:86-144); only matched by UUID during service discovery (BatService/BatCharacteristic.setup); no read, write or notify client exists in this build, so the code does not establish its function.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `rotationYCharacteristic`."
+            }
+        ],
+        "parent_UUID": "97cedcb4-984c-11ea-bb37-0242ac130002"
+    },
+    {
+        "UUID": "97cedcbb-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "rotationZCharacteristic",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `rotationZCharacteristic`. Classification source: field-name:rotationZCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 97cedcb4-984c-11ea-bb37-0242ac130002. BatCharacteristic('Rotation Z') is in the Accelerometer service's list and is bound by exact UUID match within the matched 97cedcb4 service's characteristics.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ePen BatCharacteristic \"Rotation Z\" in the \"Accelerometer\" service (devices/EPen.java:86-144); only matched by UUID during service discovery (BatService/BatCharacteristic.setup); no read, write or notify client exists in this build, so the code does not establish its function.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `rotationZCharacteristic`."
+            }
+        ],
+        "parent_UUID": "97cedcb4-984c-11ea-bb37-0242ac130002"
+    },
+    {
+        "UUID": "97cedcbc-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "gyroscopeSensitivityCharacteristic",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `gyroscopeSensitivityCharacteristic`. Classification source: field-name:gyroscopeSensitivityCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 97cedcb4-984c-11ea-bb37-0242ac130002. BatCharacteristic('Gyroscope Sensitivity') is in the Accelerometer service's list and is bound by exact UUID match within the matched 97cedcb4 service's characteristics.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ePen BatCharacteristic \"Gyroscope Sensitivity\" in the \"Accelerometer\" service (devices/EPen.java:86-144); only matched by UUID during service discovery (BatService/BatCharacteristic.setup); no read, write or notify client exists in this build, so the code does not establish its function.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `gyroscopeSensitivityCharacteristic`."
+            }
+        ],
+        "parent_UUID": "97cedcb4-984c-11ea-bb37-0242ac130002"
+    },
+    {
+        "UUID": "97cedcbd-984c-11ea-bb37-0242ac130002",
+        "company": "BAT",
+        "UUID_name": "accelerometerInterruptCharacteristic",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `accelerometerInterruptCharacteristic`. Classification source: field-name:accelerometerInterruptCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 97cedcb4-984c-11ea-bb37-0242ac130002. BatCharacteristic('Accelerometer Interrupt') is in the Accelerometer service's list and is bound by exact UUID match within the matched 97cedcb4 service's characteristics.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ePen BatCharacteristic \"Accelerometer Interrupt\" in the \"Accelerometer\" service (devices/EPen.java:86-144); only matched by UUID during service discovery (BatService/BatCharacteristic.setup); no read, write or notify client exists in this build, so the code does not establish its function.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `accelerometerInterruptCharacteristic`."
+            }
+        ],
+        "parent_UUID": "97cedcb4-984c-11ea-bb37-0242ac130002"
+    },
+    {
         "UUID": "94e54dc4-f69a-4c0c-8a6f-cc8f3135c665",
         "company": "BDR Thermea Group",
         "UUID_name": "Authentication Challenge",

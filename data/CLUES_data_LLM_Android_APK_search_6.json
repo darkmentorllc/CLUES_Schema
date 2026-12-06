@@ -16577,6 +16577,137 @@
         "parent_UUID": "442f1570-8a00-9a28-cbe1-e1d4212d53eb"
     },
     {
+        "UUID": "60366e80-cf3a-11e1-9ab4-0002a5d5c51b",
+        "company": "Aidmed Sp. z o.o.",
+        "UUID_name": "Motion Service",
+        "UUID_purpose": "Groups the motion characteristics (activity, steps, orientation and, in this SDK build, raw IMU motion) that the SDK subscribes to for movement tracking.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.aidmed v2.0.42 (versionCode 212), in Java field `M`, declared in Java package `i1` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.aidmed v2.0.42: used as a GATT Service. Field M, labelled \"motionService\" in a Kotlin null check, is passed to helper i1.c.b, which returns the discovered service with that UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: APK: field M carries the Kotlin null-check label motionService and is resolved by i1.c.b. The 61/62/63366e80 characteristics, and in this build 49366e80, are matched inside it (i1/b.java:915-927). If it is missing, the SDK only logs 'Motion service not found on device'. Aidlab's SDKs call it MotionService.uuid (Swift 1.7.4 BluetoothUUIDs.swift:41-46) and motionService (Kotlin 1.6.0 DevicePeripheral.kt:462, collectLegacy at :265-279). aidmed.ai describes an inertial motion sensor that detects patient and chest movements.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.aidmed",
+                "version_code": 212,
+                "version_name": "2.0.42",
+                "package_path": "AndroZoo/apks/2a/com.aidmed_2A3C0B52D2B28B699CD217E8B50BF6DF0863EB2B532D0DEB4503A81245F7042A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `M`."
+            }
+        ]
+    },
+    {
+        "UUID": "61366e80-cf3a-11e1-9ab4-0002a5d5c51b",
+        "company": "Aidmed Sp. z o.o.",
+        "UUID_name": "Activity",
+        "UUID_purpose": "Streams activity data that the SDK decodes into the wearer's current activity type (automotive, walking, running, cycling or still).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.aidmed v2.0.42 (versionCode 212), in Java field `N`, declared in Java package `i1` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.aidmed v2.0.42: used as a GATT Characteristic of service 60366e80-cf3a-11e1-9ab4-0002a5d5c51b. Field N is matched by equality among motionService's characteristics, gated by Signal.activity, and subscribed.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: APK: field N is matched in motionService with a Signal.activity gate (i1/b.java:921). Notifications go to didReceiveActivity (i1/b.java:810-814), then through Aidlab.n to processActivityPackage. The output is didReceiveActivity(IAidlab, long timestamp, ActivityType), with ActivityType values AUTOMOTIVE, WALKING, RUNNING, CYCLING and STILL (com/aidlab/sdk/communication/ActivityType.java). Aidlab's SDKs call it MotionService.activityUUID (Swift 1.7.4:43) and activityUUID (Kotlin 1.6.0:463). PyPI 2.9.2 lists it as DataType.RESERVED_3, 'Was ACTIVITY' (data_type.py:20; device.py:1486).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.aidmed",
+                "version_code": 212,
+                "version_name": "2.0.42",
+                "package_path": "AndroZoo/apks/2a/com.aidmed_2A3C0B52D2B28B699CD217E8B50BF6DF0863EB2B532D0DEB4503A81245F7042A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `N`."
+            }
+        ],
+        "parent_UUID": "60366e80-cf3a-11e1-9ab4-0002a5d5c51b"
+    },
+    {
+        "UUID": "62366e80-cf3a-11e1-9ab4-0002a5d5c51b",
+        "company": "Aidmed Sp. z o.o.",
+        "UUID_name": "Steps",
+        "UUID_purpose": "Streams step data that the SDK decodes into a time-stamped step count.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.aidmed v2.0.42 (versionCode 212), in Java field `O`, declared in Java package `i1` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.aidmed v2.0.42: used as a GATT Characteristic of service 60366e80-cf3a-11e1-9ab4-0002a5d5c51b. Field O is matched by equality among motionService's characteristics, gated by Signal.steps, and subscribed.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: APK: field O is matched in motionService with a Signal.steps gate (i1/b.java:921). Notifications go to didReceiveSteps (i1/b.java:805-809), then through Aidlab.m0 to processStepsPackage. The output is didReceiveSteps(IAidlab, long timestamp, long value). Aidlab's SDKs call it MotionService.stepsUUID (Swift 1.7.4:44), stepsUUID (Kotlin 1.6.0:464) and DataType.STEPS (PyPI 2.9.2 device.py:1487).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.aidmed",
+                "version_code": 212,
+                "version_name": "2.0.42",
+                "package_path": "AndroZoo/apks/2a/com.aidmed_2A3C0B52D2B28B699CD217E8B50BF6DF0863EB2B532D0DEB4503A81245F7042A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `O`."
+            }
+        ],
+        "parent_UUID": "60366e80-cf3a-11e1-9ab4-0002a5d5c51b"
+    },
+    {
+        "UUID": "63366e80-cf3a-11e1-9ab4-0002a5d5c51b",
+        "company": "Aidmed Sp. z o.o.",
+        "UUID_name": "Orientation",
+        "UUID_purpose": "Streams orientation data that the SDK decodes into roll, pitch and yaw angles and the wearer's body position (front, back, left or right side).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.aidmed v2.0.42 (versionCode 212), in Java field `P`, declared in Java package `i1` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.aidmed v2.0.42: used as a GATT Characteristic of service 60366e80-cf3a-11e1-9ab4-0002a5d5c51b. Field P is matched by equality among motionService's characteristics, gated by Signal.orientation, and subscribed.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: APK: field P is matched in motionService with a Signal.orientation gate (i1/b.java:921). Notifications go to didReceiveOrientation (i1/b.java:795-799), then through Aidlab.f0 to processOrientationPackage. The outputs are didReceiveOrientation(IAidlab, long, roll, pitch, yaw) and didReceiveBodyPosition, whose BodyPosition values are front, back, leftSide and rightSide. PyPI 2.9.2 maps both ORIENTATION and BODY_POSITION to this UUID (device.py:1491, 1496). Aidlab's SDKs call it MotionService.orientationUUID (Swift 1.7.4:45) and orientationUUID (Kotlin 1.6.0:465).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.aidmed",
+                "version_code": 212,
+                "version_name": "2.0.42",
+                "package_path": "AndroZoo/apks/2a/com.aidmed_2A3C0B52D2B28B699CD217E8B50BF6DF0863EB2B532D0DEB4503A81245F7042A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `P`."
+            }
+        ],
+        "parent_UUID": "60366e80-cf3a-11e1-9ab4-0002a5d5c51b"
+    },
+    {
         "UUID": "6262",
         "company": "Airoha Technology Corp",
         "UUID_name": "Unknown",
@@ -21122,6 +21253,1155 @@
             }
         ],
         "parent_UUID": "00010203-0405-0607-0809-0a0b0c0d1910"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0107-000d-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "ageVerificationService",
+        "UUID_purpose": "Age-verification service on the Alto2 profile: the device issues a challenge that the app has the backend sign, then reports whether the returned signature unlocked it.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `ageVerificationService`. Classification source: field-name:ageVerificationService.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Service. Alto2 BatService \"Age Verification\" (Age Challenge and Age Signature characteristics) is matched against discovered services in Alto2.setup.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: BatService \"Age Verification\" (devices/Alto2.java:69) with Age Challenge 0107-010D and Age Signature 0107-020D; flow in age/AgeVerifier.java; NodesModule.startAsav/doSecureAV (NodesModule.java:6797, 6324).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `ageVerificationService`."
+            }
+        ]
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0107-010d-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "ageChallengeCharacteristic",
+        "UUID_purpose": "Supplies the age-verification challenge on the Alto2 profile: a 12-byte device ID plus 20 bytes of random data, which the app sends to the backend for signing.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `ageChallengeCharacteristic`. Classification source: field-name:ageChallengeCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-0107-000d-1b9740683449. Alto2 BatCharacteristic \"Age Challenge\" is in the Alto2 ageVerificationService list; AgeChallengeClient performs GATT operations on it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: AgeChallengeClient.decode (bytes 0-11 device ID, 12-31 random data; client/AgeChallengeClient.java); AgeVerifier sends it to the age-verification API (age/AgeVerifier.java:107-152).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `ageChallengeCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-0107-000d-1b9740683449"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0107-020d-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "ageSignatureCharacteristic",
+        "UUID_purpose": "Receives the backend-signed age-verification response on the Alto2 profile and notifies whether the device unlocked.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `ageSignatureCharacteristic`. Classification source: field-name:ageSignatureCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-0107-000d-1b9740683449. Alto2 BatCharacteristic \"Age Signature\" is in the Alto2 ageVerificationService list; AgeSignatureClient performs GATT operations on it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: AgeSignatureClient: encode = original data + signature, decode = unlocked flag from the last byte (client/AgeSignatureClient.java); AgeVerifier enables notifications, writes the signature and reads the result (age/AgeVerifier.java:159-168, 250-262).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `ageSignatureCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-0107-000d-1b9740683449"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0107-000b-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "logService",
+        "UUID_purpose": "Fault and event-log service on the Alto2 profile: Last Error reports the latest fault code and Logs streams the device event log.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `logService`. Classification source: field-name:logService.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Service. Alto2 BatService \"Log\" (Last Error and Logs characteristics) is matched against discovered services in Alto2.setup.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: BatService \"Log\" (devices/Alto2.java:64) with Last Error 0107-010B and Logs 0107-030B.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `logService`."
+            }
+        ]
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0107-010b-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "errorCharacteristic",
+        "UUID_purpose": "Reports the most recent fault code and its timestamp on the Alto2 profile, such as battery voltage out of range, over-temperature while puffing or charging, cartomiser current fault, vape too long or pressure-sensor failure.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `errorCharacteristic`. Classification source: field-name:errorCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-0107-000b-1b9740683449. Alto2 BatCharacteristic \"Last Error\" is in the Alto2 logService list; ErrorClient performs GATT operations on it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ErrorClient.decode (5- or 6-byte record: Unix time + code; client/ErrorClient.java); code texts in model/ErrorRecord.java; subscribed on connect; NodesModule logs errorClient.flow (NodesModule.java:1128-1183).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `errorCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-0107-000b-1b9740683449"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0107-030b-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "logCharacteristic",
+        "UUID_purpose": "Streams the Alto2 device's event log as indexed, timestamped records (power on/off, faults, lock/unlock, pairing, pod insertion and removal, alerts) between start-of-file and end-of-file markers.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `logCharacteristic`. Classification source: field-name:logCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-0107-000b-1b9740683449. Alto2 BatCharacteristic \"Logs\" is in the Alto2 logService list; LogsClient performs GATT operations on it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: LogsClient.decode (0xFFFFFFFE start and 0xFFFFFFFD end markers; client/LogsClient.java); event texts in model/LogRecord.java; subscribed on connect; NodesModule logsClient.flow (NodesModule.java:2363-2467).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `logCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-0107-000b-1b9740683449"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0105-000b-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "logsService",
+        "UUID_purpose": "Fault and event-log service on the VPro profile: its Last Error characteristic reports the latest fault code and its Logs characteristic streams the device event log.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `logsService`. Classification source: field-name:logsService.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Service. The VPro profile wraps BatVocabulary.VPro.Services.logsService in BatService \"Logs\" (characteristics Last Error 0105-010B and Logs 0105-020B) and matches it against discovered services in VPro.setup.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: BatService \"Logs\" (devices/VPro.java:62) holding Last Error 0105-010B and Logs 0105-020B; neither child is in this stage because the extractor kept one UUID per field name. ErrorClient and LogsClient read them.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `logsService`."
+            }
+        ]
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0105-000c-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "fotaService",
+        "UUID_purpose": "Firmware-over-the-air update service on the VPro profile: the app writes the new firmware header, follows the device's transfer-control codes and streams the image in chunks.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `fotaService`. Classification source: field-name:fotaService.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Service. VPro BatService \"Fota\" holds the OTA New/Control/Payload characteristics and is matched against discovered services in VPro.setup.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: BatService \"Fota\" (devices/VPro.java:69) with OTA New, OTA Control and OTA Payload; driven by fota/FotaUploader.java; NodesModule.startFOTA (NodesModule.java:6806).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `fotaService`."
+            }
+        ]
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0105-010c-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "otaNewCharacteristic",
+        "UUID_purpose": "Receives the header of a new firmware image on the VPro profile: version, tag, image length, firmware object ID and the first 5 bytes of its MD5.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `otaNewCharacteristic`. Classification source: field-name:otaNewCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-0105-000c-1b9740683449. VPro BatCharacteristic \"OTA New\" is in fotaService (0105-000C); OtaNewClient performs GATT operations on it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: OtaNewClient.encode (client/ota/OtaNewClient.java); used by fota/FotaUploader.java.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `otaNewCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-0105-000c-1b9740683449"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0105-020c-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "otaControlCharacteristic",
+        "UUID_purpose": "Paces firmware updates on the VPro profile: the device and app exchange Start, Continue, Complete, Done and Error codes.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `otaControlCharacteristic`. Classification source: field-name:otaControlCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-0105-000c-1b9740683449. VPro BatCharacteristic \"OTA Control\" is in fotaService (0105-000C); OtaControlClient performs GATT operations on it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: OtaControlClient decode/encode (client/ota/OtaControlClient.java); FotaUploader logs 'received start command' and finishes after the last chunk.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `otaControlCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-0105-000c-1b9740683449"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0105-030c-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "otaPayloadCharacteristic",
+        "UUID_purpose": "Receives the firmware image chunks during an update on the VPro profile.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `otaPayloadCharacteristic`. Classification source: field-name:otaPayloadCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-0105-000c-1b9740683449. VPro BatCharacteristic \"OTA Payload\" is in fotaService (0105-000C); OtaPayloadClient writes firmware chunks to it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: OtaPayloadClient.encode returns the raw chunk and counts writes (client/ota/OtaPayloadClient.java).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `otaPayloadCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-0105-000c-1b9740683449"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0107-000a-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "vapingService",
+        "UUID_purpose": "Main control service of the Alto2 profile: through it the app reads device info and battery state, sets the clock, locks and unlocks the device, sets LED and vibration levels, triggers the find-my-vape alert and resets the device.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `vapingService`. Classification source: field-name:vapingService.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Service. Alto2 BatService \"Vaping\" (a required service) is matched against discovered services in Alto2.setup, which BatServiceConverter.convert calls.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: BatService \"Vaping\" (devices/Alto2.java:59) with 9 characteristics (Alto2.java:41-57); Alto2.setup fails with 'vaping service is missing' without it (Alto2.java:163-164).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `vapingService`."
+            }
+        ]
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0107-010a-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "deviceInfoCharacteristic",
+        "UUID_purpose": "Reports firmware version, software revision, board classification, serial number, advertising name and bootloader version on the Alto2 profile; the app writes 0x0002 plus a zero-padded name of up to 14 ASCII characters to change the advertised device name.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `deviceInfoCharacteristic`. Classification source: field-name:deviceInfoCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-0107-000a-1b9740683449. Alto2 BatCharacteristic \"Device Info\" is in the Alto2 vapingService list; DeviceInfoClient reads and subscribes to it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: DeviceInfoClient.decode (18/20/34/38/39/40-byte layouts) and writeAdvName (client/DeviceInfoClient.java); NodesModule.getDeviceInfo/setAdvertisingName/getDeviceMss (NodesModule.java:6372, 6678, 6379); subscribed on connect.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `deviceInfoCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-0107-000a-1b9740683449"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0107-020a-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "timeCharacteristic",
+        "UUID_purpose": "Reads and sets the device clock on the Alto2 profile as Unix time in seconds, optionally with a time-zone offset.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `timeCharacteristic`. Classification source: field-name:timeCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-0107-000a-1b9740683449. Alto2 BatCharacteristic \"Time\" is in the Alto2 vapingService list; TimeClient reads and writes it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: TimeClient decode/encode (4 bytes, or 6 with time zone; client/TimeClient.java); NodesModule.getDeviceTime/updateDeviceTime (NodesModule.java:6386, 6909).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `timeCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-0107-000a-1b9740683449"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0107-030a-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "batteryCharacteristic",
+        "UUID_purpose": "Reports battery level (percent) and charging state on the Alto2 profile.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `batteryCharacteristic`. Classification source: field-name:batteryCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-0107-000a-1b9740683449. Alto2 BatCharacteristic \"Battery\" is in the Alto2 vapingService list; BatteryClient reads and subscribes to it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: BatteryClient.decode: byte 0 = level, byte 1 = charging state (client/BatteryClient.java, model/Battery.java); NodesModule.getBatteryInfo (NodesModule.java:6341).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `batteryCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-0107-000a-1b9740683449"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0107-040a-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "lockCharacteristic",
+        "UUID_purpose": "Reads and sets the device lock on the Alto2 profile (locked flag plus, depending on firmware, out-of-range lock, lock mode, auto-lock and a BLE timeout); the app's lock, unlock and proximity-unlock features use it.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `lockCharacteristic`. Classification source: field-name:lockCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-0107-000a-1b9740683449. Alto2 BatCharacteristic \"Lock\" is in the Alto2 vapingService list; LockClient reads, writes and subscribes to it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: LockClient decode/encode (1- to 5-byte layouts; client/LockClient.java); NodesModule.lock/unlock/getLockInfo/setLockInfo/startProximityUnlock (NodesModule.java:6593, 6891, 6449, 6767, 6843); subscribed on connect.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `lockCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-0107-000a-1b9740683449"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0107-090a-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "findCharacteristic",
+        "UUID_purpose": "Starts or stops the find-my-vape alert on the Alto2 profile, with its duration in seconds and an optional sound pattern; the device notifies the alert state.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `findCharacteristic`. Classification source: field-name:findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-0107-000a-1b9740683449. Alto2 BatCharacteristic \"Find\" is in the Alto2 vapingService list; FindVapeClient performs GATT operations on it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: FindVapeClient (isAlerting, seconds, soundPattern; client/FindVapeClient.java); NodesModule.setFindVapeConfig (NodesModule.java:6744); subscribed on connect.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `findCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-0107-000a-1b9740683449"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0107-0a0a-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "ledCharacteristic",
+        "UUID_purpose": "Reads and sets the LED brightness level on the Alto2 profile; some firmware also carries screen and power-save brightness.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `ledCharacteristic`. Classification source: field-name:ledCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-0107-000a-1b9740683449. Alto2 BatCharacteristic \"Led\" is in the Alto2 vapingService list; LedClient performs GATT operations on it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: LedClient decode/encode (1- or 3-byte layouts; client/LedClient.java); NodesModule.getLed/setLed (NodesModule.java:6441, 6759); subscribed on connect.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `ledCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-0107-000a-1b9740683449"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0107-0b0a-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "resetCharacteristic",
+        "UUID_purpose": "Resets the Alto2-profile device when the app writes 0x01 from its Reset Device action.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `resetCharacteristic`. Classification source: field-name:resetCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-0107-000a-1b9740683449. Alto2 BatCharacteristic \"Reset\" is in the Alto2 vapingService list; ResetClient writes to it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: ResetClient.encode returns {0x01} (client/ResetClient.java); NodesModule.startReset writes it (NodesModule.java:6851, 5803). The RN bundle's reset screens use keys such as DEVICE_SETT_FACTORY_RESET_TITLE, but the code does not show whether the device does a factory reset or a reboot.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `resetCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-0107-000a-1b9740683449"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0107-0d0a-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "hapticCharacteristic",
+        "UUID_purpose": "Reads and sets the vibration (haptic) level on the Alto2 profile.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `hapticCharacteristic`. Classification source: field-name:hapticCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-0107-000a-1b9740683449. Alto2 BatCharacteristic \"Haptic\" is in the Alto2 vapingService list; HapticClient performs GATT operations on it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: HapticClient (1 byte, level; client/HapticClient.java); NodesModule.getHapticLevel/setHapticLevel (NodesModule.java:6427, 6752).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `hapticCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-0107-000a-1b9740683449"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0107-0e0a-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "bleTimeoutCharacteristic",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `bleTimeoutCharacteristic`. Classification source: field-name:bleTimeoutCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-0107-000a-1b9740683449. Alto2 BatCharacteristic \"Ble Timeout\" is in the Alto2 vapingService list; BleTimeoutClient performs GATT operations on it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: SDK display name 'Ble Timeout' in the Alto2 Vaping service (devices/Alto2.java:57). BleTimeoutClient reads and writes a 2-byte big-endian timeout (client/BleTimeoutClient.java), but nothing in this build calls it and the code does not say what the timeout controls. Lock payloads on other firmware also carry a 'bleTimeout' field.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `bleTimeoutCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-0107-000a-1b9740683449"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0104-000c-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "deviceManagementService",
+        "UUID_purpose": "Market-enable service on the ePod 2+ (SDK profile EPod2): the app uploads a backend-signed country configuration to the device through its Version, Control, Payload and Challenge characteristics.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `deviceManagementService`. Classification source: field-name:deviceManagementService.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Service. The EPod2 profile wraps BatVocabulary.EPod2.Services.deviceManagementService in BatService \"Device Management\".",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: BatService \"Device Management\" (devices/EPod2.java:81). NodesModule.startMarketEnable (rncomponents/nodes/NodesModule.java:6823) runs PayloadUploader, which uploads country_config + challenge + challenge_signature + country_config_signature returned by the backend (payload/PayloadCaller.java:104). A live Vuse ePod 2+ GATT dump in red40maxxer's MyVuse blog shows this service with the four characteristics (https://red40maxxer.github.io/mad-cat-lon/blog/myvuse_pt2.html).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `deviceManagementService`."
+            }
+        ]
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0104-010c-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "versionCharacteristic",
+        "UUID_purpose": "Receives the header of a market-enable upload on the ePod 2+ (EPod2 profile): version, tag, payload length, object ID and an MD5 prefix, written before the payload chunks.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `versionCharacteristic`. Classification source: field-name:versionCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-0104-000c-1b9740683449. EPod2 BatCharacteristic \"Version\" is in the deviceManagementService characteristic list, is matched only inside that discovered service, and PayloadVersionClient drives GATT operations on it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: PayloadVersionClient.encode (client/payload/PayloadVersionClient.java); PayloadUploader writes PayloadVersion(1,0,0,tag,length,3,md5) (payload/PayloadUploader.java:373-378). Blog GATT dump: properties ['write'] (https://red40maxxer.github.io/mad-cat-lon/blog/myvuse_pt2.html).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `versionCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-0104-000c-1b9740683449"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0104-020c-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "controlCharacteristic",
+        "UUID_purpose": "Paces the market-enable upload on the ePod 2+ (EPod2 profile): the device notifies Start, Continue, Complete, Done or Error, and the app writes Complete after the last chunk.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `controlCharacteristic`. Classification source: field-name:controlCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-0104-000c-1b9740683449. EPod2 BatCharacteristic \"Control\" is bound to deviceManagementService (0104-000C); PayloadControlClient reads, writes and subscribes to it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: PayloadControlClient decode/encode (client/payload/PayloadControlClient.java); PayloadUploader sends chunks on Start/Continue and writes Complete (payload/PayloadUploader.java:216-253); subscribed on connect (ble/GattManager.java). Blog GATT dump: ['write', 'notify'] (https://red40maxxer.github.io/mad-cat-lon/blog/myvuse_pt2.html).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `controlCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-0104-000c-1b9740683449"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0104-030c-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "payloadCharacteristic",
+        "UUID_purpose": "Receives the chunks of the signed country-configuration payload during market enable on the ePod 2+ (EPod2 profile).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `payloadCharacteristic`. Classification source: field-name:payloadCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-0104-000c-1b9740683449. EPod2 BatCharacteristic \"Payload\" is bound to deviceManagementService (0104-000C); PayloadClient writes to it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: PayloadClient.encode returns the raw chunk; PayloadUploader writes PayloadChunk on Start/Continue (payload/PayloadUploader.java:222-244). Blog GATT dump: ['write'] (https://red40maxxer.github.io/mad-cat-lon/blog/myvuse_pt2.html).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `payloadCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-0104-000c-1b9740683449"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0104-040c-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "payloadChallengeCharacteristic",
+        "UUID_purpose": "Starts market enable on the ePod 2+ (EPod2 profile): the app writes a 2-byte payload code and the device notifies a challenge, which the app sends to the backend for signing.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `payloadChallengeCharacteristic`. Classification source: field-name:payloadChallengeCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-0104-000c-1b9740683449. EPod2 BatCharacteristic \"Challenge\" is bound to deviceManagementService (0104-000C); PayloadChallengeClient performs GATT operations on it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: PayloadChallengeClient (client/payload/PayloadChallengeClient.java); PayloadUploader$upload$1.java:74-80 writes PayloadChallengeRequest(payloadCode); the challenge goes into PayloadApi.postPayloadCode with the country code; subscribed on connect. Blog GATT dump: ['write', 'notify'] (https://red40maxxer.github.io/mad-cat-lon/blog/myvuse_pt2.html).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `payloadChallengeCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-0104-000c-1b9740683449"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-010f-050a-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "autoLockEnableCharacteristic",
+        "UUID_purpose": "Turns the timeout-based auto-lock on or off on the AquilaNS profile (one boolean byte).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `autoLockEnableCharacteristic`. Classification source: field-name:autoLockEnableCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-010f-000a-1b9740683449. AquilaNS BatCharacteristic \"Time Auto Lock Enable\" is in the AquilaNS vapingService (010F-000A) list; TimeoutAutoLockClient performs GATT operations on it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: TimeoutAutoLockClient decode/encode (client/TimeoutAutoLockClient.java); BatCharacteristic \"Time Auto Lock Enable\" (devices/AquilaNS.java:54). No app-level caller in this build.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `autoLockEnableCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-010f-000a-1b9740683449"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-010f-060a-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "puffsCharacteristic",
+        "UUID_purpose": "Transfers stored puff records on the AquilaNS profile (index, timestamp, puff duration and, for authenticated pods, pod ID and liquid details) between start-of-file and end-of-file markers; the app also writes requests such as Clear.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `puffsCharacteristic`. Classification source: field-name:puffsCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-010f-000a-1b9740683449. AquilaNS BatCharacteristic \"Puff Records\" is in the AquilaNS vapingService (010F-000A) list; PuffsClient subscribes to and reads it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: PuffsClient.decode (10/26/29-byte records, or batched lists per device version) and PuffRequest Clear/Dummy/Empty (client/PuffsClient.java, model/PuffRequest.java); subscribed on connect; used by NodesModule and BatSdk's Bluetooth receiver.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `puffsCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-010f-000a-1b9740683449"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-010f-070a-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "powerSaveModeCharacteristic",
+        "UUID_purpose": "Reads and sets power-save mode on the AquilaNS profile: manual and automatic enable flags, the battery threshold that triggers it and the battery-saving power level.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `powerSaveModeCharacteristic`. Classification source: field-name:powerSaveModeCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-010f-000a-1b9740683449. AquilaNS BatCharacteristic \"PowerSaveMode\" is in the AquilaNS vapingService (010F-000A) list; PowerSaveModeClient performs GATT operations on it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: PowerSaveModeClient decode/encode (3- or 4-byte layouts; client/PowerSaveModeClient.java); NodesModule reads and writes it (NodesModule.java:3295, 5139).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `powerSaveModeCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-010f-000a-1b9740683449"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-010f-0c0a-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "cloudCharacteristic",
+        "UUID_purpose": "Reads and sets the vapour cloud size (power level) on the AquilaNS profile, with heating power mode and battery-saving options on some firmware.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `cloudCharacteristic`. Classification source: field-name:cloudCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-010f-000a-1b9740683449. AquilaNS BatCharacteristic \"Cloud\" is in the AquilaNS vapingService (010F-000A) list; CloudClient performs GATT operations on it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: CloudClient decode/encode (1/2/3/5-byte layouts: level, currentLevel, heatingPowerMode, batterySaving*; client/CloudClient.java); NodesModule.getCloudInfo/setCloudInfo (NodesModule.java:6364, 6736); the RN bundle labels the feature CLOUD_CONTROL (e.g. CLOUD_CONTROL_SIZE_MAX_LABEL).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `cloudCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-010f-000a-1b9740683449"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-010f-0f0a-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "rechargeRemindersCharacteristic",
+        "UUID_purpose": "Reads and sets low-battery recharge reminders on the AquilaNS profile: battery thresholds, LED colours, alert type, trigger and duration, and a demo flag.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `rechargeRemindersCharacteristic`. Classification source: field-name:rechargeRemindersCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-010f-000a-1b9740683449. AquilaNS BatCharacteristic \"Recharge Reminders\" is in the AquilaNS vapingService (010F-000A) list; RechargeRemindersClient performs GATT operations on it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: RechargeRemindersClient (6- or 9-byte layouts; client/RechargeRemindersClient.java); NodesModule.getRechargeRemindersData/setBatteryAlertThreshold/setBatteryAlertType/previewBatteryAlert (NodesModule.java:6468, 6715, 6722, 6611).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `rechargeRemindersCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-010f-000a-1b9740683449"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0106-0e0a-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "buzzerCharacteristic",
+        "UUID_purpose": "Reads and sets the buzzer loudness on the EPod3 profile.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `buzzerCharacteristic`. Classification source: field-name:buzzerCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-0106-000a-1b9740683449. EPod3 BatCharacteristic \"Buzzer\" is in the EPod3 vapingService (0106-000A) list; BuzzerClient reads and writes it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: BuzzerClient (1 byte, loudness; client/BuzzerClient.java); NodesModule.getBuzzLevel/setBuzzLevel (NodesModule.java:6357, 6729).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `buzzerCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-0106-000a-1b9740683449"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0106-0f0a-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "podCharacteristic",
+        "UUID_purpose": "Reports whether a pod is inserted on the EPod3 profile and, for authenticated pods, the pod type, unique ID, liquid details (fill capacity, flavour, nicotine strength, heating power), remaining volume and pod puff count.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `podCharacteristic`. Classification source: field-name:podCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-0106-000a-1b9740683449. EPod3 BatCharacteristic \"Pod Connection\" (profile field podConnectionCharacteristic) is in the EPod3 vapingService (0106-000A); PodConnectionClient subscribes to and reads it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: PodConnectionClient.decode (19- and 22-byte layouts; 'FFFFFFFFFF' marks a non-authenticated pod; client/PodConnectionClient.java); subscribed on connect; NodesModule.getPodData (NodesModule.java:6461).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `podCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-0106-000a-1b9740683449"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0106-110a-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "usageReminderCharacteristic",
+        "UUID_purpose": "Reads and sets usage reminders on the EPod3 profile: usage goal, run cycle, time zone, alert type and duration, sound pattern, and haptic and LED on/off timing.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `usageReminderCharacteristic`. Classification source: field-name:usageReminderCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-0106-000a-1b9740683449. EPod3 BatCharacteristic \"Usage Reminder\" is in the EPod3 vapingService (0106-000A); UsageReminderClient reads and writes it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: UsageReminderClient (10- and 15-byte layouts; client/UsageReminderClient.java); NodesModule.getUsageGoal/setUsageGoal/getRunCycle/getUsageAlertType/previewUsageAlert (NodesModule.java:6489, 6790, 6475, 6482, 6618).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `usageReminderCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-0106-000a-1b9740683449"
+    },
+    {
+        "UUID": "6cd6c8b5-e378-0109-110a-1b9740683449",
+        "company": "BAT",
+        "UUID_name": "sessionIndicationCharacteristic",
+        "UUID_purpose": "Reports whether the puff session has been reached on the SmartBox profile (the SDK subscribes to it on connect) and holds the session-indication setting (enable flag and a 'times' count).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bat.myvuse.gb v1.63.2 (versionCode 2553774), in Java field `sessionIndicationCharacteristic`. Classification source: field-name:sessionIndicationCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bat.myvuse.gb v1.63.2: used as a GATT Characteristic of service 6cd6c8b5-e378-0109-000a-1b9740683449. SmartBox BatCharacteristic \"Session Indication\" is in the SmartBox vapingService (0109-000A) list; SessionIndicationClient subscribes to and writes it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: myVuse GB 1.63.2 (vc 2553774), BAT's in-house SDK com.bat.sdk: SessionIndicationClient: 3 bytes [enabled, times, sessionReached] (client/SessionIndicationClient.java); GattManager subscribes on connect; the device event-log table includes 'Puff Session Being Reached' (model/LogRecord.java). No app-level caller in this build, and the code does not say what 'times' counts.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bat.myvuse.gb",
+                "version_code": 2553774,
+                "version_name": "1.63.2",
+                "package_path": "AndroZoo/apks/2a/com.bat.myvuse.gb_2AC50DF35C49711F7D3422A771FF2EF543DA62860C0C5EBEC86108D6241531BE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `sessionIndicationCharacteristic`."
+            }
+        ],
+        "parent_UUID": "6cd6c8b5-e378-0109-000a-1b9740683449"
     },
     {
         "UUID": "6a37b97e-779d-457f-8182-edf334edd01f",

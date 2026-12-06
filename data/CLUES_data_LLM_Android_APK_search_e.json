@@ -30175,6 +30175,10 @@
             {
                 "description": "Source review of com.g_zhang.mywificam v2.6.2: used as a GATT Service. edde is always the first (service) argument from h.A, h.B and h.G into the wrapper calls I0.a.w and I0.a.B; J0.b.k then j calls BluetoothGatt.getService(edde), and ead0, ead1 and ead2 are fetched from that service.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source-verified GATT Service in iWFCam 2.6.2 (versionCode 85, APK SHA-256 2a6191a782390d02e445ef57f07fcf1476ebb7bf707ea63d42d490c99eed79c5; checked against the box copy). It is declared at com/g_zhang/p2pComm/tools/h.java:42 and is the service argument of every read and write (h.java:567, 577, 648). The bundled wrapper, derived from FastBle, resolves BluetoothGatt.getService(edde).getCharacteristic(...) at J0/b.java:185-195. h.V() calls UUID.fromString(edde) at h.java:555 but discards the result, so edde is not a scan filter; the app connects only to devices whose name starts with ESIPC- (h.java:766). ULooka 1.3.6 (SHA-256 639a00fecae93c3ee303793bd0713f43d433992b4468126538cb4b4cdd5eea4d) has the same flow at q0/k.java:229, 380 and 390, with the ESIPC- filter at C1/e.java:244. No name for the service appears in either source, so UUID_name is left out. 0xEDDE is not in any SIG assigned-numbers YAML. Company reasoning is in notes.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -30204,7 +30208,7 @@
     {
         "UUID": "ead0",
         "company": "G. Zhang",
-        "UUID_name": "Unknown",
+        "UUID_name": "Wi-Fi Config",
         "UUID_purpose": "Custom GATT Service observed in Android app com.g_zhang.mywificam. No Java field-name hint available (likely an obfuscated identifier).",
         "UUID_usage_array": [
             "GATT Service",
@@ -30234,6 +30238,10 @@
             },
             {
                 "description": "Source review of com.g_zhang.mywificam v2.6.2: used as a GATT Characteristic of service edde. h.G(ssid,pwd) sends a '#WF:<ssid>;<pwd>...' payload through F to I0.a.B(dev, edde, ead0...), and J0.b.k(service, char).l turns that into getService(edde).getCharacteristic(ead0) and then writeCharacteristic; the split…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Write-only GATT Characteristic under edde. h.G(ssid, password) at h.java:644-649 writes UTF-8 TAB + '#WF:<ssid>;<password>;<hex token>;' + TAB. The string is built in com/g_zhang/p2pComm/tools/i.java:25-41, which escapes backslash and semicolon; the token is a random int below 65535. The write goes through I0/a.java:76-104 to writeCharacteristic in J0/b.java:240-270, and long payloads go through the split writer J0/d. The caller is the Bluetooth branch (cfg_mode 2) of the Wi-Fi setup screen (WifiCfgInput.java:521 and 769), after the user enters the SSID and password. Write failures log 'Write BLE Config Error' (WifiCfgInput.java:819) and retries log 'RewriteBLEConfig' (:525). The token is later matched against device-search results (nvcP2PComm.java:595 via i.d()) to recognize the camera that was just set up. The name is descriptive, taken from these log strings, because the fields are obfuscated. ULooka does the same at q0/k.java:361-420, with the payload built in n2/c.java:129 and a 20-byte split writer.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -30265,7 +30273,7 @@
     {
         "UUID": "ead1",
         "company": "G. Zhang",
-        "UUID_name": "Unknown",
+        "UUID_name": "Wi-Fi Status",
         "UUID_purpose": "Custom GATT Service observed in Android app com.g_zhang.mywificam. No Java field-name hint available (likely an obfuscated identifier).",
         "UUID_usage_array": [
             "GATT Service",
@@ -30295,6 +30303,10 @@
             },
             {
                 "description": "Source review of com.g_zhang.mywificam v2.6.2: used as a GATT Characteristic of service edde. h.B logs 'BLE Read Wifi Status...' and then calls o(edde, ead1), which goes through I0.a.w to J0.b.k(service, char).g; that resolves getService(edde).getCharacteristic(ead1) and calls readCharacteristic, and the value…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Read-only GATT Characteristic under edde. h.B() logs 'BLE Read Wifi Status ...' and then reads edde/ead1 (h.java:570-578; readCharacteristic at J0/b.java:209-226). h.n() stores the text and logs 'BLE Get Dev Cfg Stu' (h.java:877-880). WifiCfgInput.J() (WifiCfgInput.java:669-698) handles the values; the strings below are the APK's English resources, read with aapt. WF-2 shows 'The WIFI connection has been configured, Wait for Device online.' WF-3 shows 'WiFi Wrong password!' WF-4, after at least 10 s, shows 'WiFi connection timed out, please check the password, and try again'. If the camera keeps answering WF-0 after a completed write, the app re-sends the credentials (WifiCfgInput.java:922-934), so WF-0 appears to mean the setup hasn't started. ULooka has the same WF- handling at cn/ailaika/ulooka/a.java:1965-2060. The name comes from the log string. Collision lead: the BLEScope (2019) dataset lists com.ethoscomponents.mastadon using 0000ead1 with ScanFilter.setServiceUuid and getService. That is a different role, and the app is unverified.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -30326,7 +30338,7 @@
     {
         "UUID": "ead2",
         "company": "G. Zhang",
-        "UUID_name": "Unknown",
+        "UUID_name": "Device UID",
         "UUID_purpose": "Custom GATT Service observed in Android app com.g_zhang.mywificam. No Java field-name hint available (likely an obfuscated identifier).",
         "UUID_usage_array": [
             "GATT Service",
@@ -30356,6 +30368,10 @@
             },
             {
                 "description": "Source review of com.g_zhang.mywificam v2.6.2: used as a GATT Characteristic of service edde. h.A sets read mode 1 and calls o(edde, ead2), which goes through I0.a.w to J0.b.k.g; that resolves getService(edde).getCharacteristic(ead2) and reads it, and the result is logged as 'BLE Get Dev UID' and used as the…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Read-only GATT Characteristic under edde. h.A() sets read mode 1 and reads edde/ead2 (h.java:562-568). h.n() stores the text as the device UID and logs 'BLE Get Dev UID' (h.java:873-876). WifiCfgInput reads it right after connecting (BLE_STATUS_READUID, WifiCfgInput.java:461-485 and 886-899) and passes it to B() (:528-546). B() adds the camera with m.D(uid), which calls BeanCam.setUID (com/g_zhang/p2pComm/m.java:262-273), and logs 'New Camera <uid> ,installed'. u() then looks for that UID in LAN device-search results to detect when the camera is online (WifiCfgInput.java:1152-1161). ULooka reads it at q0/k.java:342-346. The name comes from the log string. Collision lead: BLEScope (2019) lists com.ethoscomponents.mastadon calling getCharacteristic(0000ead2). That is unverified.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],

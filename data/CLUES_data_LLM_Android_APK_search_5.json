@@ -2436,6 +2436,171 @@
         "parent_UUID": "00001000-1115-1000-4c44-5341524e4f4f"
     },
     {
+        "UUID": "50366e80-cf3a-11e1-9ab4-0002a5d5c51b",
+        "company": "Aidmed Sp. z o.o.",
+        "UUID_name": "Status",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.aidmed v2.0.42 (versionCode 212), in Java field `f15308z`, declared in Java package `i1` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.aidmed v2.0.42: used as a GATT Characteristic of service 44366e80-cf3a-11e1-9ab4-0002a5d5c51b. Field f15308z is matched by equality among aidlabService's characteristics and queued for notification setup without a Signal gate.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: APK: field f15308z is matched in the aidlabService loop and subscribed without a Signal gate (i1/b.java:951). The dispatcher i() has no branch for it, so its notifications only feed the byte-rate counter (i1/b.java:838-839). The 2021 AAR behaves the same: javap shows S.class offsets 778-791 adding it to the subscribe list unconditionally, with no didReceive* call. Aidlab's unobfuscated Android SDK (Maven Central com.aidlab:sdk 1.6.0 and 1.7.4 sources jars, DevicePeripheral.kt:472/483) names it statusCharacteristicUUID. collectLegacy always subscribes to it (:257-258), and onCharacteristicChanged ignores it in its else branch (:391-392). It is absent from the PyPI SDK, the pub.dev SDK and Kotlin 2.9.2. No source says what status it carries, and the GitHub search for its forms was blocked.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.aidmed",
+                "version_code": 212,
+                "version_name": "2.0.42",
+                "package_path": "AndroZoo/apks/2a/com.aidmed_2A3C0B52D2B28B699CD217E8B50BF6DF0863EB2B532D0DEB4503A81245F7042A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f15308z`."
+            }
+        ],
+        "parent_UUID": "44366e80-cf3a-11e1-9ab4-0002a5d5c51b"
+    },
+    {
+        "UUID": "51366e80-cf3a-11e1-9ab4-0002a5d5c51b",
+        "company": "Aidmed Sp. z o.o.",
+        "UUID_name": "Command",
+        "UUID_purpose": "Carries the Aidlab command channel: the SDK writes chunked commands (text commands, start-signal-collection requests and firmware-update chunks) and the device notifies its command responses back.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.aidmed v2.0.42 (versionCode 212), in Java field `f15307y`, declared in Java package `i1` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.aidmed v2.0.42: used as a GATT Characteristic of service 44366e80-cf3a-11e1-9ab4-0002a5d5c51b. Field f15307y is matched among aidlabService's characteristics, set to write type 2 (default) and kept as the command characteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: APK: field f15307y is matched in aidlabService, given setWriteType(2) (write with response) and kept as the command characteristic (i1/b.java:947-949). u() splits each message into zero-padded MTU-sized chunks and writes them with RxBleConnection.writeCharacteristic(f15307y, chunk) (i1/b.java:355-369, 732-754, 1003-1009). The callers are Aidlab.send(String) via prepareCommand, startCollect via prepareCollectCommand, sendBytes via prepareCommandBytes, and sendFirmwareChunk (Aidlab.java:922, 1265-1291, 1628-1644). Notifications go to didReceiveCMD and then processCommandPackage (i1/b.java:820-824; Aidlab.java:1012). Setting up its notifications triggers didConnectPeripheral (i1/b.java:465-468). Aidlab's SDKs call it cmdCharacteristicUUID (Swift 1.7.4:10; Kotlin 1.6.0:435), _COMMAND_CHARACTERISTIC (PyPI 2.9.2 device.py:234) and COMMAND_CHARACTERISTIC_UUID (Kotlin 2.9.2 Device.kt:1439-1440). In Aidlab's current SDKs, firmware 3.6.0 and later streams signals over this channel instead of the per-signal characteristics.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.aidmed",
+                "version_code": 212,
+                "version_name": "2.0.42",
+                "package_path": "AndroZoo/apks/2a/com.aidmed_2A3C0B52D2B28B699CD217E8B50BF6DF0863EB2B532D0DEB4503A81245F7042A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f15307y`."
+            }
+        ],
+        "parent_UUID": "44366e80-cf3a-11e1-9ab4-0002a5d5c51b"
+    },
+    {
+        "UUID": "52366e80-cf3a-11e1-9ab4-0002a5d5c51b",
+        "company": "Aidmed Sp. z o.o.",
+        "UUID_name": "Sound Volume",
+        "UUID_purpose": "Streams sound-volume level readings, which the SDK reports as time-stamped integer values.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.aidmed v2.0.42 (versionCode 212), in Java field `A`, declared in Java package `i1` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.aidmed v2.0.42: used as a GATT Characteristic of service 44366e80-cf3a-11e1-9ab4-0002a5d5c51b. Field A is matched by equality among aidlabService's characteristics, gated by Signal.soundVolume, and subscribed.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: APK: field A is matched with a Signal.soundVolume gate (i1/b.java:950). Notifications go to didReceiveSoundVolume (i1/b.java:825-829), then through Aidlab.l0 to processSoundVolume. The output is didReceiveSoundVolume(IAidlab, long timestamp, int value). Aidlab's SDKs call it soundVolumeCharacteristicUUID (Swift 1.7.4:37; Kotlin 1.6.0:473) and DataType.SOUND_VOLUME (PyPI 2.9.2 device.py:1488). aidmed.ai says the recorder has a built-in microphone for detecting coughing and snoring. That this characteristic carries that microphone's level is likely but not documented, and the units are unknown.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.aidmed",
+                "version_code": 212,
+                "version_name": "2.0.42",
+                "package_path": "AndroZoo/apks/2a/com.aidmed_2A3C0B52D2B28B699CD217E8B50BF6DF0863EB2B532D0DEB4503A81245F7042A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `A`."
+            }
+        ],
+        "parent_UUID": "44366e80-cf3a-11e1-9ab4-0002a5d5c51b"
+    },
+    {
+        "UUID": "53366e80-cf3a-11e1-9ab4-0002a5d5c51b",
+        "company": "Aidmed Sp. z o.o.",
+        "UUID_name": "Nasal Cannula Pressure",
+        "UUID_purpose": "Streams nasal-cannula pressure (nasal airflow) samples from the Aidmed One recorder, which are used to measure breathing rhythm and depth.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.aidmed v2.0.42 (versionCode 212), in Java field `C`, declared in Java package `i1` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.aidmed v2.0.42: used as a GATT Characteristic of service 44366e80-cf3a-11e1-9ab4-0002a5d5c51b. Field C is matched by equality among aidlabService's characteristics, gated by Signal.pressure, and subscribed.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: APK: field C is matched with a Signal.pressure gate (i1/b.java:952). Notifications go to didReceivePressure (i1/b.java:835-837), then through Aidlab.g0 to native processNasalCannulaPackage (Aidlab.java:416-429, 1457-1461). The outputs are time-stamped int[] pressure samples (JniSignalListener.didReceivePressure and didReceivePastPressure) plus pressureWearStateDidChange. Aidlab's SDKs call it nasalCannulaCharacteristicUUID (Swift 1.7.4:38), _legacyPressureCharacteristicUuid (Dart 2.9.2 lib/src/device.dart:41-42) and LEGACY_PRESSURE_CHARACTERISTIC_UUID (Kotlin 2.9.2). PyPI 2.9.2 data_type.py:27 reads 'PRESSURE ... Aidmed One only, since firmware 3.2.23', and device.py:447 maps it to lib.processNasalCannulaPackage. aidmed.ai says the Aidmed One's differential pressure sensor and intranasal cannula measure nasal air flow, from which breathing rhythm and depth are determined.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.aidmed",
+                "version_code": 212,
+                "version_name": "2.0.42",
+                "package_path": "AndroZoo/apks/2a/com.aidmed_2A3C0B52D2B28B699CD217E8B50BF6DF0863EB2B532D0DEB4503A81245F7042A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `C`."
+            }
+        ],
+        "parent_UUID": "44366e80-cf3a-11e1-9ab4-0002a5d5c51b"
+    },
+    {
+        "UUID": "54366e80-cf3a-11e1-9ab4-0002a5d5c51b",
+        "company": "Aidmed Sp. z o.o.",
+        "UUID_name": "Sound Features",
+        "UUID_purpose": "Streams sound-feature data from the device, which the SDK decodes into arrays of float feature values.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.aidmed v2.0.42 (versionCode 212), in Java field `B`, declared in Java package `i1` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.aidmed v2.0.42: used as a GATT Characteristic of service 44366e80-cf3a-11e1-9ab4-0002a5d5c51b. Field B is matched by equality among aidlabService's characteristics and subscribed.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: APK: field B is matched in the aidlabService loop and subscribed (i1/b.java:952). Notifications go to didReceiveSoundFeatures (i1/b.java:830-834), then through Aidlab.k0 to processSoundFeatures. The outputs are JniSignalListener.didReceiveSoundFeatures(float[]) and, for synchronized data, didReceivePastSoundFeatures(IAidlab, float[]). pub.dev aidlab_sdk 1.7.4 calls it soundFeaturesCharacteristicUUID (BluetoothUUIDs.swift:39), parsed by processSoundFeaturesPackage (Device+CBPeripheralDelegate.swift:137-140). PyPI 2.9.2 data_type.py:28 marks SOUND_FEATURES as no longer in use. Which acoustic features it carries is undocumented; aidmed.ai mentions microphone-based cough and snoring detection.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.aidmed",
+                "version_code": 212,
+                "version_name": "2.0.42",
+                "package_path": "AndroZoo/apks/2a/com.aidmed_2A3C0B52D2B28B699CD217E8B50BF6DF0863EB2B532D0DEB4503A81245F7042A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `B`."
+            }
+        ],
+        "parent_UUID": "44366e80-cf3a-11e1-9ab4-0002a5d5c51b"
+    },
+    {
         "UUID": "51d2aab6-f9de-4195-98ec-9e6efc07dfd3",
         "company": "Third-party SDK code (declared in Java package `com.bragi.sdk.android.ble.gatt` — distinct from host com.klipsch.connect; Phase-4 identification needed)",
         "UUID_name": "Unknown",

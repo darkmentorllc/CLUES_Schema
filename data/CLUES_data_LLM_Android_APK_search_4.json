@@ -7163,6 +7163,203 @@
         ]
     },
     {
+        "UUID": "44366e80-cf3a-11e1-9ab4-0002a5d5c51b",
+        "company": "Aidmed Sp. z o.o.",
+        "UUID_name": "Aidlab Service",
+        "UUID_purpose": "Primary Aidlab GATT service that holds the command channel and the streamed signal characteristics (ECG, respiration, skin temperature, battery, sound and nasal-cannula pressure) of Aidlab straps and the Aidmed One recorder; the SDK disconnects from a device that lacks it.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.aidmed v2.0.42 (versionCode 212), in Java field `f15302t`, declared in Java package `i1` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.aidmed v2.0.42: used as a GATT Service. Field f15302t, labelled \"aidlabServiceUUID\" in a Kotlin null check, is passed to helper i1.c.b.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: APK com.aidmed 2.0.42, i1/b.java:939-966. Field f15302t carries the Kotlin null-check label aidlabServiceUUID. The helper i1.c.b resolves it by matching getUuid() over the discovered services (i1/c.java). The 45/46/47/48/50/51/52/53/54366e80 characteristics are matched inside this service. If the service is missing, the SDK logs 'Aidlab service not found on device, disconnect' and disconnects. AidlabSDK.java:117-122 wraps only devices named 'Aidlab'. Aidlab's own published SDKs name it too. pub.dev aidlab_sdk 2.9.2 calls it aidlabServiceUuid, 'Aidlab primary GATT service UUID' (lib/src/reactive_ble_aidlab_transport.dart:14-16). aidlab_sdk 1.7.4 calls it userServiceUUID (ios/Classes/BluetoothUUIDs.swift:9). The Maven Central com.aidlab:sdk 1.6.0 sources jar calls it aidlabServiceUUID (DevicePeripheral.kt:434). The Android SDK 2.9.2 also uses it as a ScanFilter service UUID (RxBleAidlabScanner.kt:29-33), so devices advertise it. BLEScope records it in com.aidlab.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.aidmed",
+                "version_code": 212,
+                "version_name": "2.0.42",
+                "package_path": "AndroZoo/apks/2a/com.aidmed_2A3C0B52D2B28B699CD217E8B50BF6DF0863EB2B532D0DEB4503A81245F7042A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f15302t`."
+            }
+        ]
+    },
+    {
+        "UUID": "45366e80-cf3a-11e1-9ab4-0002a5d5c51b",
+        "company": "Aidmed Sp. z o.o.",
+        "UUID_name": "Skin Temperature",
+        "UUID_purpose": "Streams skin-temperature readings from the device's contact temperature sensor, which the SDK decodes into time-stamped temperature values.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.aidmed v2.0.42 (versionCode 212), in Java field `f15304v`, declared in Java package `i1` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.aidmed v2.0.42: used as a GATT Characteristic of service 44366e80-cf3a-11e1-9ab4-0002a5d5c51b. Field f15304v is matched by equality in the loop over aidlabService's getCharacteristics, gated by Signal.temperature, and queued for notification setup.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: APK: field f15304v is matched in the aidlabService loop with a Signal.temperature gate (i1/b.java:946) and subscribed. Notifications go to didReceiveSkinTemperature (i1/b.java:775-779), then through Aidlab.j0 to native processTemperaturePackage (Aidlab.java:608, 1476-1479). The decoded output is didReceiveSkinTemperature(IAidlab, long timestamp, float value). Aidlab's SDKs call it temperatureCharacteristicUUID (Swift 1.7.4 BluetoothUUIDs.swift:32; Kotlin com.aidlab:sdk 1.6.0 DevicePeripheral.kt:468) and DataType.SKIN_TEMPERATURE (PyPI aidlabsdk 2.9.2 aidlab/device.py:1485, parser processTemperaturePackage at :439). aidmed.ai describes a contact skin-temperature sensor in the Aidmed One.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.aidmed",
+                "version_code": 212,
+                "version_name": "2.0.42",
+                "package_path": "AndroZoo/apks/2a/com.aidmed_2A3C0B52D2B28B699CD217E8B50BF6DF0863EB2B532D0DEB4503A81245F7042A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f15304v`."
+            }
+        ],
+        "parent_UUID": "44366e80-cf3a-11e1-9ab4-0002a5d5c51b"
+    },
+    {
+        "UUID": "46366e80-cf3a-11e1-9ab4-0002a5d5c51b",
+        "company": "Aidmed Sp. z o.o.",
+        "UUID_name": "ECG",
+        "UUID_purpose": "Streams ECG samples from the chest-strap electrodes, which the SDK decodes into time-stamped arrays of ECG values.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.aidmed v2.0.42 (versionCode 212), in Java field `f15305w`, declared in Java package `i1` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.aidmed v2.0.42: used as a GATT Characteristic of service 44366e80-cf3a-11e1-9ab4-0002a5d5c51b. Field f15305w is matched by equality among aidlabService's characteristics, gated by Signal.ecg, and subscribed.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: APK: field f15305w is matched with a Signal.ecg gate (i1/b.java:946) and subscribed. Notifications go to didReceiveECG (i1/b.java:780-784), then to processECGPackage. The output is didReceiveECG(IAidlab, long timestamp, float[] values). Aidlab's SDKs call it ecgCharacteristicUUID (Swift 1.7.4:33; Kotlin 1.6.0:469) and DataType.ECG (PyPI 2.9.2 device.py:1483, parser processECGPackage at :437). aidmed.ai describes a single-channel ECG module with silicone electrodes on the chest strap.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.aidmed",
+                "version_code": 212,
+                "version_name": "2.0.42",
+                "package_path": "AndroZoo/apks/2a/com.aidmed_2A3C0B52D2B28B699CD217E8B50BF6DF0863EB2B532D0DEB4503A81245F7042A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f15305w`."
+            }
+        ],
+        "parent_UUID": "44366e80-cf3a-11e1-9ab4-0002a5d5c51b"
+    },
+    {
+        "UUID": "47366e80-cf3a-11e1-9ab4-0002a5d5c51b",
+        "company": "Aidmed Sp. z o.o.",
+        "UUID_name": "Legacy Battery",
+        "UUID_purpose": "Notifies the device's battery state of charge to the SDK on firmware before 3.6.0; later firmware uses the standard Battery Level characteristic 0x2A19.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.aidmed v2.0.42 (versionCode 212), in Java field `f15303u`, declared in Java package `i1` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.aidmed v2.0.42: used as a GATT Characteristic of service 44366e80-cf3a-11e1-9ab4-0002a5d5c51b. Field f15303u is matched by equality among aidlabService's characteristics, gated by Signal.battery, and subscribed.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: APK: field f15303u is matched with a Signal.battery gate (i1/b.java:945) and subscribed. Notifications go to didReceiveBatteryStatusOld (i1/b.java:765-769), then through Aidlab.t to processBatteryPackage (Aidlab.java:932, 1385-1388), and the SDK reports didReceiveBatteryLevel(int stateOfCharge). PyPI aidlabsdk 2.9.2 device.py:488-494 subscribes to this UUID for battery only when firmware is older than 3.6.0 and uses 2A19 otherwise. Both feed AidlabSDK_process_battery_package (:1124-1125). Aidlab's SDKs call it batteryCharacteristicUUID (Swift 1.7.4:34; Kotlin 1.6.0:467, always subscribed in collectLegacy at :238-243) and LEGACY_BATTERY_CHARACTERISTIC_UUID (Kotlin 2.9.2 Device.kt:1455-1456).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.aidmed",
+                "version_code": 212,
+                "version_name": "2.0.42",
+                "package_path": "AndroZoo/apks/2a/com.aidmed_2A3C0B52D2B28B699CD217E8B50BF6DF0863EB2B532D0DEB4503A81245F7042A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f15303u`."
+            }
+        ],
+        "parent_UUID": "44366e80-cf3a-11e1-9ab4-0002a5d5c51b"
+    },
+    {
+        "UUID": "48366e80-cf3a-11e1-9ab4-0002a5d5c51b",
+        "company": "Aidmed Sp. z o.o.",
+        "UUID_name": "Respiration",
+        "UUID_purpose": "Streams the breathing (respiration) signal, which the SDK decodes into respiration samples and a respiration rate.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.aidmed v2.0.42 (versionCode 212), in Java field `f15306x`, declared in Java package `i1` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.aidmed v2.0.42: used as a GATT Characteristic of service 44366e80-cf3a-11e1-9ab4-0002a5d5c51b. Field f15306x is matched by equality among aidlabService's characteristics, gated by Signal.respiration, and subscribed.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: APK: field f15306x is matched with a Signal.respiration gate (i1/b.java:946). Notifications go to didReceiveRespiration (i1/b.java:785-789), then through Aidlab.h0 to processRespirationPackage. The outputs are didReceiveRespiration(timestamp, float[]) and didReceiveRespirationRate(timestamp, int). PyPI 2.9.2 maps both RESPIRATION and RESPIRATION_RATE to this UUID (device.py:1484, 1498). Aidlab's SDKs call it respirationCharacteristicUUID (Swift 1.7.4:35; Kotlin 1.6.0:470). aidmed.ai says the recorder derives breathing rhythm from chest-impedance changes measured by its ECG module.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.aidmed",
+                "version_code": 212,
+                "version_name": "2.0.42",
+                "package_path": "AndroZoo/apks/2a/com.aidmed_2A3C0B52D2B28B699CD217E8B50BF6DF0863EB2B532D0DEB4503A81245F7042A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f15306x`."
+            }
+        ],
+        "parent_UUID": "44366e80-cf3a-11e1-9ab4-0002a5d5c51b"
+    },
+    {
+        "UUID": "49366e80-cf3a-11e1-9ab4-0002a5d5c51b",
+        "company": "Aidmed Sp. z o.o.",
+        "UUID_name": "Motion",
+        "UUID_purpose": "Streams raw inertial-sensor (IMU) motion data from the wearable to the SDK's motion parser for movement tracking.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.aidmed v2.0.42 (versionCode 212), in Java field `Q`, declared in Java package `i1` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.aidmed v2.0.42: used as a GATT Characteristic of service 60366e80-cf3a-11e1-9ab4-0002a5d5c51b. Field Q is matched only in the loop over motionService's (60366e80) getCharacteristics, gated by Signal.motion.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: APK: field Q is matched only in the motionService (60366e80) loop, with a Signal.motion gate (i1/b.java:915-922), and subscribed. Notifications go to didReceiveIMUValues (i1/b.java:790-794), then through Aidlab.d0 to processMotionPackage. Aidlab's SDKs call it motionCharacteristicUUID (Swift 1.7.4:36; Kotlin 1.6.0:471) and DataType.MOTION, whose storage signal name is 'accel' (PyPI 2.9.2 device.py:1093, 1492). The parent is context-specific. This APK and the 2021 AAR (pub.dev aidlab_sdk 0.0.1 android/libs/aidlabsdk.aar, S.class bytecode offset 395 inside the motionService block) bind it under 60366e80. That fits the handle table in PyPI AidlabSDK 1.3.x (activity 49, steps 52, orientation 55, motion 58, consecutive). However, Aidlab's Kotlin SDK 1.6.0/1.7.4 collectLegacy looks for it in 44366e80 (DevicePeripheral.kt:253), and Swift 1.7.4 lists it in a comment under 'User Service Characteristics'. Kotlin 2.9.2 indexes characteristics without regard to service. Treat 60366e80 as this app's binding.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.aidmed",
+                "version_code": 212,
+                "version_name": "2.0.42",
+                "package_path": "AndroZoo/apks/2a/com.aidmed_2A3C0B52D2B28B699CD217E8B50BF6DF0863EB2B532D0DEB4503A81245F7042A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `Q`."
+            }
+        ],
+        "parent_UUID": "60366e80-cf3a-11e1-9ab4-0002a5d5c51b"
+    },
+    {
         "UUID": "49535343-fe7d-4be5-8fa9-9fafd205e455",
         "company": "Aigostar (inferred from package id)",
         "UUID_name": "UUID",
