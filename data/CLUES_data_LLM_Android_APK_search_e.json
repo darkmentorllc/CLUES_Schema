@@ -1186,6 +1186,14 @@
             {
                 "description": "Source review of com.linzi.sport v4.15.01: used as a GATT Service. ZHJ BleManager.onServicesDiscovered compares discovered service UUIDs with SERVICE_ECG, then passes it as the service to enableNotification, which leads to enableNotificationQueue's getService(uuid).",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.enence.translation.app v2.4.0 (versionCode 339), declared in Java package `x9` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.enence.translation.app v2.4.0: used as a GATT Service. Passed directly to BluetoothGatt.getService in onServicesDiscovered of the app's only BluetoothGattCallback, after the app scans for and connects to a peripheral named \"2827674_BLE\".",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -1244,6 +1252,13 @@
                 "version_name": "4.15.01",
                 "package_path": "AndroZoo/apks/29/com.linzi.sport_29AD9618E188B923E43E6BE068C13C308730A0529DEDE1FC30A3BA3F4DE0F7E2.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_ECG`."
+            },
+            {
+                "package_id": "com.enence.translation.app",
+                "version_code": 339,
+                "version_name": "2.4.0",
+                "package_path": "AndroZoo/apks/2a/com.enence.translation.app_2A921C41877BAAF08CC52FD252565095A954DD43299F3D6E3C092696B0496EFD.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
             }
         ]
     },
@@ -1939,6 +1954,14 @@
             {
                 "description": "Source review of com.yc.glorymefit v1.0.15: used as a GATT Service. Service-discovery match: BluzDeviceBle loops over bluetoothGatt.getServices and selects the service whose UUID equals SERVICE.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.sharetronic.sharefitpro v1.3.1 (versionCode 131), in Java field `BLE_UUID_SERVICE`, declared in Java package `com.actions.ibluz.device.bluzdevice` (third-party SDK). Classification source: cross-file usage:getService(utenswitch).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.sharetronic.sharefitpro v1.3.1: used as a GATT Service. BluzDeviceBle.findServiceAndCharacteristic matches discovered service UUIDs against SERVICE, which setUUID fills from ActsOtaUtil's BLE_UUID_SERVICE via connectServiceAndCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -2088,6 +2111,13 @@
                 "version_name": "1.0.15",
                 "package_path": "AndroZoo/apks/29/com.yc.glorymefit_29FD23A3AE3CDDE74EB849D4AEFFCBDD27ADE44896B4F5A7330648F1CC2593B5.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BLE_UUID_SERVICE`."
+            },
+            {
+                "package_id": "com.sharetronic.sharefitpro",
+                "version_code": 131,
+                "version_name": "1.3.1",
+                "package_path": "AndroZoo/apks/2a/com.sharetronic.sharefitpro_2AD78BD0E9A6E94F87C8E194FF7E97EDA5AAB4B2D9476421B3FD10FA467D8167.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BLE_UUID_SERVICE`."
             }
         ]
     },
@@ -2225,6 +2255,14 @@
             },
             {
                 "description": "Source review of com.yc.glorymefit v1.0.15: used as a GATT Characteristic of service e49a25f8-f69a-11e8-8eb2-f2801f1b9fd1. BluzDeviceBle.findServiceAndCharacteristic matches CHARACTERISTIC_WRITE_FIFO among the characteristics of the service equal to SERVICE (e49a25f8) and writes to it with writeCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.sharetronic.sharefitpro v1.3.1 (versionCode 131), in Java field `BLE_UUID_SERVICE_WRITE / CHARACTERISTIC_WRITE_FIFO`, declared in Java package `com.actions.ibluz.device.bluzdevice` (third-party SDK). Classification source: cross-file usage:getCharacteristic(utenthrows).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.sharetronic.sharefitpro v1.3.1: used as a GATT Characteristic of service e49a25f8-f69a-11e8-8eb2-f2801f1b9fd1. Actions iBluz BluzDeviceBle finds it inside service e49a25f8 during discovery and writes OTA data to it; the host's ActsOtaUtil passes the same UUID as keyWriteCharacteristicUUID.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -2389,6 +2427,13 @@
                 "version_name": "1.0.15",
                 "package_path": "AndroZoo/apks/29/com.yc.glorymefit_29FD23A3AE3CDDE74EB849D4AEFFCBDD27ADE44896B4F5A7330648F1CC2593B5.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BLE_UUID_SERVICE_WRITE / CHARACTERISTIC_WRITE_FIFO`."
+            },
+            {
+                "package_id": "com.sharetronic.sharefitpro",
+                "version_code": 131,
+                "version_name": "1.3.1",
+                "package_path": "AndroZoo/apks/2a/com.sharetronic.sharefitpro_2AD78BD0E9A6E94F87C8E194FF7E97EDA5AAB4B2D9476421B3FD10FA467D8167.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BLE_UUID_SERVICE_WRITE / CHARACTERISTIC_WRITE_FIFO`."
             }
         ],
         "parent_UUID": "e49a25f8-f69a-11e8-8eb2-f2801f1b9fd1"
@@ -2531,6 +2576,14 @@
             },
             {
                 "description": "Source review of com.yc.glorymefit v1.0.15: used as a GATT Characteristic of service e49a25f8-f69a-11e8-8eb2-f2801f1b9fd1. Matched among the characteristics of SERVICE (e49a25f8) in BluzDeviceBle and passed to enableCCC, which calls setCharacteristicNotification and writes the CCCD.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.sharetronic.sharefitpro v1.3.1 (versionCode 131), in Java field `BLE_UUID_SERVICE_READ / CHARACTERISTIC_READ_FIFO`, declared in Java package `com.actions.ibluz.device.bluzdevice` (third-party SDK). Classification source: cross-file usage:getCharacteristic(utenboolean).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.sharetronic.sharefitpro v1.3.1: used as a GATT Characteristic of service e49a25f8-f69a-11e8-8eb2-f2801f1b9fd1. It is matched inside service e49a25f8 and subscribed via enableCCC (setCharacteristicNotification plus CCCD), and its notifications go to BluzConnector.readIndicator.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -2701,6 +2754,13 @@
                 "version_code": 15,
                 "version_name": "1.0.15",
                 "package_path": "AndroZoo/apks/29/com.yc.glorymefit_29FD23A3AE3CDDE74EB849D4AEFFCBDD27ADE44896B4F5A7330648F1CC2593B5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BLE_UUID_SERVICE_READ / CHARACTERISTIC_READ_FIFO`."
+            },
+            {
+                "package_id": "com.sharetronic.sharefitpro",
+                "version_code": 131,
+                "version_name": "1.3.1",
+                "package_path": "AndroZoo/apks/2a/com.sharetronic.sharefitpro_2AD78BD0E9A6E94F87C8E194FF7E97EDA5AAB4B2D9476421B3FD10FA467D8167.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BLE_UUID_SERVICE_READ / CHARACTERISTIC_READ_FIFO`."
             }
         ],
@@ -30083,138 +30143,6 @@
         ]
     },
     {
-        "UUID": "ead0",
-        "company": "G. Zhang",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.g_zhang.mywificam. No Java field-name hint available (likely an obfuscated identifier).",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.g_zhang.mywificam v2.3.24 (versionCode 54). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of cn.ailaika.ulooka v1.2.24 A (versionCode 44). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of cn.ailaika.ulooka v1.2.24 A (versionCode 44). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
-            },
-            {
-                "URL": "None",
-                "submitter": "Claude (Opus 4.7)",
-                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (iWFCam developer) — Wi-Fi camera mobile app (com.g_zhang.mywificam) with Bluetooth config support"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.g_zhang.mywificam",
-                "version_code": 54,
-                "version_name": "2.3.24",
-                "package_path": "BLUUID_APKS/0053/05df2b797da89b86f25432abe4312341b73b4d4d1f6b9278f43598e2fef55a06/05df2b797da89b86f25432abe4312341b73b4d4d1f6b9278f43598e2fef55a06.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
-            },
-            {
-                "package_id": "cn.ailaika.ulooka",
-                "version_code": 44,
-                "version_name": "1.2.24 A",
-                "package_path": "BLUUID_APKS/0243/224d9ebacc5ac89b4d701b43fed1985889aaa92a6859a47934b3c1e4a3c8a95f/224d9ebacc5ac89b4d701b43fed1985889aaa92a6859a47934b3c1e4a3c8a95f.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
-            }
-        ]
-    },
-    {
-        "UUID": "ead1",
-        "company": "G. Zhang",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.g_zhang.mywificam. No Java field-name hint available (likely an obfuscated identifier).",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.g_zhang.mywificam v2.3.24 (versionCode 54). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of cn.ailaika.ulooka v1.2.24 A (versionCode 44). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of cn.ailaika.ulooka v1.2.24 A (versionCode 44). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
-            },
-            {
-                "URL": "None",
-                "submitter": "Claude (Opus 4.7)",
-                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (iWFCam developer) — Wi-Fi camera mobile app (com.g_zhang.mywificam) with Bluetooth config support"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.g_zhang.mywificam",
-                "version_code": 54,
-                "version_name": "2.3.24",
-                "package_path": "BLUUID_APKS/0053/05df2b797da89b86f25432abe4312341b73b4d4d1f6b9278f43598e2fef55a06/05df2b797da89b86f25432abe4312341b73b4d4d1f6b9278f43598e2fef55a06.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
-            },
-            {
-                "package_id": "cn.ailaika.ulooka",
-                "version_code": 44,
-                "version_name": "1.2.24 A",
-                "package_path": "BLUUID_APKS/0243/224d9ebacc5ac89b4d701b43fed1985889aaa92a6859a47934b3c1e4a3c8a95f/224d9ebacc5ac89b4d701b43fed1985889aaa92a6859a47934b3c1e4a3c8a95f.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
-            }
-        ]
-    },
-    {
-        "UUID": "ead2",
-        "company": "G. Zhang",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.g_zhang.mywificam. No Java field-name hint available (likely an obfuscated identifier).",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.g_zhang.mywificam v2.3.24 (versionCode 54). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of cn.ailaika.ulooka v1.2.24 A (versionCode 44). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of cn.ailaika.ulooka v1.2.24 A (versionCode 44). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
-            },
-            {
-                "URL": "None",
-                "submitter": "Claude (Opus 4.7)",
-                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (iWFCam developer) — Wi-Fi camera mobile app (com.g_zhang.mywificam) with Bluetooth config support"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.g_zhang.mywificam",
-                "version_code": 54,
-                "version_name": "2.3.24",
-                "package_path": "BLUUID_APKS/0053/05df2b797da89b86f25432abe4312341b73b4d4d1f6b9278f43598e2fef55a06/05df2b797da89b86f25432abe4312341b73b4d4d1f6b9278f43598e2fef55a06.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
-            },
-            {
-                "package_id": "cn.ailaika.ulooka",
-                "version_code": 44,
-                "version_name": "1.2.24 A",
-                "package_path": "BLUUID_APKS/0243/224d9ebacc5ac89b4d701b43fed1985889aaa92a6859a47934b3c1e4a3c8a95f/224d9ebacc5ac89b4d701b43fed1985889aaa92a6859a47934b3c1e4a3c8a95f.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
-            }
-        ]
-    },
-    {
         "UUID": "edde",
         "company": "G. Zhang",
         "UUID_name": "Unknown",
@@ -30239,6 +30167,14 @@
                 "URL": "None",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (iWFCam developer) — Wi-Fi camera mobile app (com.g_zhang.mywificam) with Bluetooth config support"
+            },
+            {
+                "description": "Found in decompiled DEX of com.g_zhang.mywificam v2.6.2 (versionCode 85), in Java field `f11628a`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.g_zhang.mywificam v2.6.2: used as a GATT Service. edde is always the first (service) argument from h.A, h.B and h.G into the wrapper calls I0.a.w and I0.a.B; J0.b.k then j calls BluetoothGatt.getService(edde), and ead0, ead1 and ead2 are fetched from that service.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -30255,8 +30191,198 @@
                 "version_name": "1.2.24 A",
                 "package_path": "BLUUID_APKS/0243/224d9ebacc5ac89b4d701b43fed1985889aaa92a6859a47934b3c1e4a3c8a95f/224d9ebacc5ac89b4d701b43fed1985889aaa92a6859a47934b3c1e4a3c8a95f.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            },
+            {
+                "package_id": "com.g_zhang.mywificam",
+                "version_code": 85,
+                "version_name": "2.6.2",
+                "package_path": "AndroZoo/apks/2a/com.g_zhang.mywificam_2A6191A782390D02E445EF57F07FCF1476EBB7BF707EA63D42D490C99EED79C5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f11628a`."
             }
         ]
+    },
+    {
+        "UUID": "ead0",
+        "company": "G. Zhang",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Custom GATT Service observed in Android app com.g_zhang.mywificam. No Java field-name hint available (likely an obfuscated identifier).",
+        "UUID_usage_array": [
+            "GATT Service",
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.g_zhang.mywificam v2.3.24 (versionCode 54). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of cn.ailaika.ulooka v1.2.24 A (versionCode 44). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of cn.ailaika.ulooka v1.2.24 A (versionCode 44). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
+            },
+            {
+                "URL": "None",
+                "submitter": "Claude (Opus 4.7)",
+                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (iWFCam developer) — Wi-Fi camera mobile app (com.g_zhang.mywificam) with Bluetooth config support"
+            },
+            {
+                "description": "Found in decompiled DEX of com.g_zhang.mywificam v2.6.2 (versionCode 85), in Java field `f11629b`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.g_zhang.mywificam v2.6.2: used as a GATT Characteristic of service edde. h.G(ssid,pwd) sends a '#WF:<ssid>;<pwd>...' payload through F to I0.a.B(dev, edde, ead0...), and J0.b.k(service, char).l turns that into getService(edde).getCharacteristic(ead0) and then writeCharacteristic; the split…",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.g_zhang.mywificam",
+                "version_code": 54,
+                "version_name": "2.3.24",
+                "package_path": "BLUUID_APKS/0053/05df2b797da89b86f25432abe4312341b73b4d4d1f6b9278f43598e2fef55a06/05df2b797da89b86f25432abe4312341b73b4d4d1f6b9278f43598e2fef55a06.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            },
+            {
+                "package_id": "cn.ailaika.ulooka",
+                "version_code": 44,
+                "version_name": "1.2.24 A",
+                "package_path": "BLUUID_APKS/0243/224d9ebacc5ac89b4d701b43fed1985889aaa92a6859a47934b3c1e4a3c8a95f/224d9ebacc5ac89b4d701b43fed1985889aaa92a6859a47934b3c1e4a3c8a95f.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            },
+            {
+                "package_id": "com.g_zhang.mywificam",
+                "version_code": 85,
+                "version_name": "2.6.2",
+                "package_path": "AndroZoo/apks/2a/com.g_zhang.mywificam_2A6191A782390D02E445EF57F07FCF1476EBB7BF707EA63D42D490C99EED79C5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f11629b`."
+            }
+        ],
+        "parent_UUID": "edde"
+    },
+    {
+        "UUID": "ead1",
+        "company": "G. Zhang",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Custom GATT Service observed in Android app com.g_zhang.mywificam. No Java field-name hint available (likely an obfuscated identifier).",
+        "UUID_usage_array": [
+            "GATT Service",
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.g_zhang.mywificam v2.3.24 (versionCode 54). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of cn.ailaika.ulooka v1.2.24 A (versionCode 44). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of cn.ailaika.ulooka v1.2.24 A (versionCode 44). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
+            },
+            {
+                "URL": "None",
+                "submitter": "Claude (Opus 4.7)",
+                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (iWFCam developer) — Wi-Fi camera mobile app (com.g_zhang.mywificam) with Bluetooth config support"
+            },
+            {
+                "description": "Found in decompiled DEX of com.g_zhang.mywificam v2.6.2 (versionCode 85), in Java field `f11630c`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.g_zhang.mywificam v2.6.2: used as a GATT Characteristic of service edde. h.B logs 'BLE Read Wifi Status...' and then calls o(edde, ead1), which goes through I0.a.w to J0.b.k(service, char).g; that resolves getService(edde).getCharacteristic(ead1) and calls readCharacteristic, and the value…",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.g_zhang.mywificam",
+                "version_code": 54,
+                "version_name": "2.3.24",
+                "package_path": "BLUUID_APKS/0053/05df2b797da89b86f25432abe4312341b73b4d4d1f6b9278f43598e2fef55a06/05df2b797da89b86f25432abe4312341b73b4d4d1f6b9278f43598e2fef55a06.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            },
+            {
+                "package_id": "cn.ailaika.ulooka",
+                "version_code": 44,
+                "version_name": "1.2.24 A",
+                "package_path": "BLUUID_APKS/0243/224d9ebacc5ac89b4d701b43fed1985889aaa92a6859a47934b3c1e4a3c8a95f/224d9ebacc5ac89b4d701b43fed1985889aaa92a6859a47934b3c1e4a3c8a95f.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            },
+            {
+                "package_id": "com.g_zhang.mywificam",
+                "version_code": 85,
+                "version_name": "2.6.2",
+                "package_path": "AndroZoo/apks/2a/com.g_zhang.mywificam_2A6191A782390D02E445EF57F07FCF1476EBB7BF707EA63D42D490C99EED79C5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f11630c`."
+            }
+        ],
+        "parent_UUID": "edde"
+    },
+    {
+        "UUID": "ead2",
+        "company": "G. Zhang",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Custom GATT Service observed in Android app com.g_zhang.mywificam. No Java field-name hint available (likely an obfuscated identifier).",
+        "UUID_usage_array": [
+            "GATT Service",
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.g_zhang.mywificam v2.3.24 (versionCode 54). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of cn.ailaika.ulooka v1.2.24 A (versionCode 44). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of cn.ailaika.ulooka v1.2.24 A (versionCode 44). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7), reprocessed by GPT 5.5 via --search-unknown"
+            },
+            {
+                "URL": "None",
+                "submitter": "Claude (Opus 4.7)",
+                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (iWFCam developer) — Wi-Fi camera mobile app (com.g_zhang.mywificam) with Bluetooth config support"
+            },
+            {
+                "description": "Found in decompiled DEX of com.g_zhang.mywificam v2.6.2 (versionCode 85), in Java field `f11631d`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.g_zhang.mywificam v2.6.2: used as a GATT Characteristic of service edde. h.A sets read mode 1 and calls o(edde, ead2), which goes through I0.a.w to J0.b.k.g; that resolves getService(edde).getCharacteristic(ead2) and reads it, and the result is logged as 'BLE Get Dev UID' and used as the…",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.g_zhang.mywificam",
+                "version_code": 54,
+                "version_name": "2.3.24",
+                "package_path": "BLUUID_APKS/0053/05df2b797da89b86f25432abe4312341b73b4d4d1f6b9278f43598e2fef55a06/05df2b797da89b86f25432abe4312341b73b4d4d1f6b9278f43598e2fef55a06.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            },
+            {
+                "package_id": "cn.ailaika.ulooka",
+                "version_code": 44,
+                "version_name": "1.2.24 A",
+                "package_path": "BLUUID_APKS/0243/224d9ebacc5ac89b4d701b43fed1985889aaa92a6859a47934b3c1e4a3c8a95f/224d9ebacc5ac89b4d701b43fed1985889aaa92a6859a47934b3c1e4a3c8a95f.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            },
+            {
+                "package_id": "com.g_zhang.mywificam",
+                "version_code": 85,
+                "version_name": "2.6.2",
+                "package_path": "AndroZoo/apks/2a/com.g_zhang.mywificam_2A6191A782390D02E445EF57F07FCF1476EBB7BF707EA63D42D490C99EED79C5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f11631d`."
+            }
+        ],
+        "parent_UUID": "edde"
     },
     {
         "UUID": "ec4cff6d-81fc-4e5b-91e0-8103885c9ae3",
@@ -39314,6 +39440,14 @@
             {
                 "description": "Source review of it.monte.rosa v1.81.0: used as a GATT Characteristic of service 41fb60a1-d4d0-4ae9-8cbb-b62b5ae81810. mGattService.getCharacteristic(PKOC_CHARACTERISTIC_READ_UUID), followed by setCharacteristicNotification, a CCCD write and readCharacteristic.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.risesoftware.fivehc v24.08.100 (versionCode 600956), in Java field `PKOC_CHARACTERISTIC_READ_UUID`, declared in Java package `com.kastle.kastlesdk.ble.util.constant` (third-party SDK). Classification source: field-name:PKOC_CHARACTERISTIC_READ_UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.risesoftware.fivehc v24.08.100: used as a GATT Characteristic of service 41fb60a1-d4d0-4ae9-8cbb-b62b5ae81810. KSKastlePKOCReaderObfuscationGattCallback is built with the service from getService(41fb60a1...).",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -40974,6 +41108,13 @@
                 "version_code": 191,
                 "version_name": "1.81.0",
                 "package_path": "AndroZoo/apks/29/it.monte.rosa_2942414CD74699709B82F4DBBBEC8D45A4DA0B905A016D1A961ECEC6596720BC.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PKOC_CHARACTERISTIC_READ_UUID`."
+            },
+            {
+                "package_id": "com.risesoftware.fivehc",
+                "version_code": 600956,
+                "version_name": "24.08.100",
+                "package_path": "AndroZoo/apks/2a/com.risesoftware.fivehc_2A09A4CAE642EA997AAD6C9576B626AE17B374FCDEB4E7AEF356368C182B0528.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PKOC_CHARACTERISTIC_READ_UUID`."
             }
         ],
@@ -42655,6 +42796,14 @@
             {
                 "description": "Source review of it.monte.rosa v1.81.0: used as a GATT Service. bluetoothGatt.getService(UUID.fromString(GATT_SERVICE_UUID)) is the legacy-reader fallback when the PKOC service is absent, and the service is passed to KSKastleLegacyReaderGattCallback.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.risesoftware.fivehc v24.08.100 (versionCode 600956), in Java field `GATT_SERVICE_UUID`, declared in Java package `com.kastle.kastlesdk.ble.util.constant` (third-party SDK). Classification source: cross-file usage:getService(GATT_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.risesoftware.fivehc v24.08.100: used as a GATT Service. When the PKOC service is absent, onServicesDiscovered calls getService(GATT_SERVICE_UUID) and passes the result to KSKastleLegacyReaderGattCallback, which gets the credentials characteristic from it.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -44295,6 +44444,13 @@
                 "version_name": "1.81.0",
                 "package_path": "AndroZoo/apks/29/it.monte.rosa_2942414CD74699709B82F4DBBBEC8D45A4DA0B905A016D1A961ECEC6596720BC.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GATT_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.risesoftware.fivehc",
+                "version_code": 600956,
+                "version_name": "24.08.100",
+                "package_path": "AndroZoo/apks/2a/com.risesoftware.fivehc_2A09A4CAE642EA997AAD6C9576B626AE17B374FCDEB4E7AEF356368C182B0528.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GATT_SERVICE_UUID`."
             }
         ]
     },
@@ -45205,6 +45361,22 @@
             {
                 "description": "Source review of de.effexx.mobile v3.5.1: used as a GATT Service. getLightSensorCharacteristic looks up LIGHT_SENSOR_PERCENTAGE (e04a8f71) under getService(KONTAKT_SENSORS_SERVICE), and readLightSensor enables notifications on it through GattController (setCharacteristicNotification…",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.Tobit.android.Slitte6494911528 v7.221 (versionCode 7221), in Java field `KONTAKT_SENSORS_SERVICE`, declared in Java package `com.kontakt.sdk.android.ble.spec` (third-party SDK). Classification source: field-name:KONTAKT_SENSORS_SERVICE.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.Tobit.android.Slitte6494911528 v7.221: used as a GATT Service. This is the getService parent for the light-sensor and sensors-data characteristics.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.f24.ensplus v3.28.1 (versionCode 6607), in Java field `KONTAKT_SENSORS_SERVICE`, declared in Java package `com.kontakt.sdk.android.ble.spec` (third-party SDK). Classification source: field-name:KONTAKT_SENSORS_SERVICE.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.f24.ensplus v3.28.1: used as a GATT Service. getService(KONTAKT_SENSORS_SERVICE) is the parent lookup for SENSORS_DATA, which image streaming subscribes to and writes, and for LIGHT_SENSOR_PERCENTAGE, which readLightSensor subscribes to.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -45914,6 +46086,20 @@
                 "version_name": "3.5.1",
                 "package_path": "AndroZoo/apks/29/de.effexx.mobile_291CB01E4921F45EA30FC87F3CDDC12609A0C2F224B1D6A70BED5FC2E1853838.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `KONTAKT_SENSORS_SERVICE`."
+            },
+            {
+                "package_id": "com.Tobit.android.Slitte6494911528",
+                "version_code": 7221,
+                "version_name": "7.221",
+                "package_path": "AndroZoo/apks/2a/com.Tobit.android.Slitte6494911528_2ADFF7110E44FB08E9CCF384BA7E69FE1E9EB98DDE902FFABC68A833DA6E36A1.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `KONTAKT_SENSORS_SERVICE`."
+            },
+            {
+                "package_id": "com.f24.ensplus",
+                "version_code": 6607,
+                "version_name": "3.28.1",
+                "package_path": "AndroZoo/apks/2a/com.f24.ensplus_2A8319C0A2519089A287C0B7C721B34471E3E15EE6FA7CE9A36B97B8AE1B2D7B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `KONTAKT_SENSORS_SERVICE`."
             }
         ]
     },
@@ -46329,6 +46515,22 @@
             {
                 "description": "The Kontakt.io SDK in the Redia app associates this characteristic with the listed service.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of com.Tobit.android.Slitte6494911528 v7.221 (versionCode 7221), in Java field `SENSORS_DATA`, declared in Java package `com.kontakt.sdk.android.ble.spec` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.Tobit.android.Slitte6494911528 v7.221: used as a GATT Characteristic of service e04a8f70-d020-fc8e-4f45-c2e225fcaf89. getSensorsDataCharacteristic, under KONTAKT_SENSORS_SERVICE, has notifications enabled and receives commands through writeCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.f24.ensplus v3.28.1 (versionCode 6607), in Java field `SENSORS_DATA`, declared in Java package `com.kontakt.sdk.android.ble.spec` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.f24.ensplus v3.28.1: used as a GATT Characteristic of service e04a8f70-d020-fc8e-4f45-c2e225fcaf89. getSensorsDataCharacteristic returns getCharacteristic(getService(KONTAKT_SENSORS_SERVICE), SENSORS_DATA).",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -46869,6 +47071,20 @@
                 "version_code": 3000896,
                 "version_name": "4.3.0",
                 "package_path": "AndroZoo/apks/16/app.redia.dk.biblioteket_16D33EAD2DFC52E59B922F833279FA2FA08EDF9D7A516720A6D7659F4171B41C.apk"
+            },
+            {
+                "package_id": "com.Tobit.android.Slitte6494911528",
+                "version_code": 7221,
+                "version_name": "7.221",
+                "package_path": "AndroZoo/apks/2a/com.Tobit.android.Slitte6494911528_2ADFF7110E44FB08E9CCF384BA7E69FE1E9EB98DDE902FFABC68A833DA6E36A1.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SENSORS_DATA`."
+            },
+            {
+                "package_id": "com.f24.ensplus",
+                "version_code": 6607,
+                "version_name": "3.28.1",
+                "package_path": "AndroZoo/apks/2a/com.f24.ensplus_2A8319C0A2519089A287C0B7C721B34471E3E15EE6FA7CE9A36B97B8AE1B2D7B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SENSORS_DATA`."
             }
         ],
         "parent_UUID": "e04a8f70-d020-fc8e-4f45-c2e225fcaf89"
@@ -69640,6 +69856,142 @@
             },
             {
                 "description": "Source review of jp.co.toiware.yokohamafcOfficial v2.19.2: used as a GATT Service. f35026h (0000E001-…) is passed to BluetoothGatt.getService in onServicesDiscovered.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.april2019.ugc v1.16.1.6 (versionCode 78), in Java field `f51228h`, declared in Java package `mt` (third-party SDK). Classification source: cross-file usage:getService(f51228h).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.diy4.ztzlj v1.4.67.5 (versionCode 34), in Java field `f27111h`, declared in Java package `eq` (third-party SDK). Classification source: cross-file usage:getService(f27111h).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.diy.jvojg v1.6.1.3 (versionCode 21), in Java field `f42083h`, declared in Java package `mv` (third-party SDK). Classification source: cross-file usage:getService(f42083h).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.april2019.ugc v1.16.1.6: used as a GATT Service. Field f51228h is passed directly to BluetoothGatt.getService; the result, f51243w, is the service on which the E101–E10A characteristics are looked up.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.diy4.ztzlj v1.4.67.5: used as a GATT Service. Field f27111h is passed to bluetoothGatt.getService in onServicesDiscovered and the result is stored in f27126w.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.diy.jvojg v1.6.1.3: used as a GATT Service. onServicesDiscovered calls getService(f42083h) and stores the result in f42098w; the code requires it to be non-null and uses it as the parent for the E101–E10A getCharacteristic calls.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.jones.qquac v1.6.2.1 (versionCode 23), in Java field `f33721h`, declared in Java package `gv` (third-party SDK). Classification source: cross-file usage:getService(f33721h).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.jones.qquac v1.6.2.1: used as a GATT Service. f33721h (0000E001) is passed to bluetoothGatt.getService in onServicesDiscovered; the returned service f33736w is the parent for the E101–E10A getCharacteristic lookups.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.ajnext.courses v3.22.1 (versionCode 406), in Java field `f85788h`, declared in Java package `zg` (third-party SDK). Classification source: cross-file usage:getService(f85788h).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.white.jwfoo v1.9.1.3 (versionCode 26), in Java field `f48823h`, declared in Java package `pv` (third-party SDK). Classification source: cross-file usage:getService(f48823h).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.ajnext.courses v3.22.1: used as a GATT Service. onServicesDiscovered calls bluetoothGatt.getService(f85788h) and stores it in f85803w, the parent of six getCharacteristic calls (E101–E10A); the connection is dropped if this service is missing.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.white.jwfoo v1.9.1.3: used as a GATT Service. f48823h (0000E001-…) is passed to bluetoothGatt.getService in onServicesDiscovered and stored as f48838w.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.app.testseries.sstudyhifi v01.01.144 (versionCode 144), in Java field `f22327h`, declared in Java package `f.x.a` (third-party SDK). Classification source: cross-file usage:getService(f22327h).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.app.testseries.sstudyhifi v01.01.144: used as a GATT Service. onServicesDiscovered sets v = BluetoothGatt.getService(f22327h) and disconnects if that service is missing; v is then the parent of the E101-E10A getCharacteristic lookups.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.engagingcolt.connect v1.1.6.46 (versionCode 11646), in Java field `KUBI_SERVICE_UUID`, declared in Java package `com.revolverobotics.kubisdk` (third-party SDK). Classification source: cross-file usage:getService(KUBI_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.engagingcolt.connect v1.1.6.46: used as a GATT Service. onServicesDiscovered passes KUBI_SERVICE_UUID to BluetoothGatt.getService and stores the result as kubiService.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.icbi.courses v3.28.0 (versionCode 406), in Java field `f56273h`, declared in Java package `tf` (third-party SDK). Classification source: cross-file usage:getService(f56273h).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.icbi.courses v3.28.0: used as a GATT Service. f56273h (0000E001-…) is passed to bluetoothGatt.getService in onServicesDiscovered, and the result f56288w hosts the E101–E10A lookups.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.kasranker.learners v3.21.6 (versionCode 412), in Java field `f85871h`, declared in Java package `zg` (third-party SDK). Classification source: cross-file usage:getService(f85871h).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.kasranker.learners v3.21.6: used as a GATT Service. Passed directly to bluetoothGatt.getService(f85871h).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.proctur.caddtc102022 v2.1 (versionCode 21), in Java field `f42665h`, declared in Java package `ni` (third-party SDK). Classification source: cross-file usage:getService(f42665h).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.pravinsonavane.learners v3.31.1 (versionCode 438), in Java field `f53362h`, declared in Java package `sf` (third-party SDK). Classification source: cross-file usage:getService(f53362h).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.proctur.caddtc102022 v2.1: used as a GATT Service. f42665h is passed to BluetoothGatt.getService in onServicesDiscovered.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.pravinsonavane.learners v3.31.1: used as a GATT Service. Field f53362h (0000E001-...) is passed to gatt.getService in onServicesDiscovered.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.seimedia.standard v1.2.5 (versionCode 23), in Java field `KUBI_SERVICE_UUID`, declared in Java package `com.revolverobotics.kubisdk` (third-party SDK). Classification source: cross-file usage:getService(KUBI_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.sameershaikh.learners v3.29.1 (versionCode 419), in Java field `f56269h`, declared in Java package `uf` (third-party SDK). Classification source: cross-file usage:getService(f56269h).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.seimedia.standard v1.2.5: used as a GATT Service. KUBI_SERVICE_UUID (0000E001-...) is passed to bluetoothGatt.getService.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.sameershaikh.learners v3.29.1: used as a GATT Service. Field f56269h is passed to BluetoothGatt.getService in onServicesDiscovered, and the returned service is used for the E101-E10A getCharacteristic lookups.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.stucare.st_thomas v5.2.0 (versionCode 42), in Java field `KUBI_SERVICE_UUID`, declared in Java package `com.revolverobotics.kubisdk` (third-party SDK). Classification source: cross-file usage:getService(KUBI_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.stucare.st_thomas v5.2.0: used as a GATT Service. onServicesDiscovered calls bluetoothGatt.getService(KUBI_SERVICE_UUID) and stores the result as kubiService; the code then gets the E101-E10A characteristics from it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.xylem.learning v1.0.1 (versionCode 4), in Java field `f3814h`, declared in Java package `ce` (third-party SDK). Classification source: cross-file usage:getService(f3814h).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.xylem.learning v1.0.1: used as a GATT Service. f3814h (0000E001-…) is passed to BluetoothGatt.getService in onServicesDiscovered and stored as f3827v, which is used for the E101–E10A getCharacteristic lookups.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of eduapplet.konale.classes v25.08.30.1130 (versionCode 150), in Java field `KUBI_SERVICE_UUID`, declared in Java package `com.revolverobotics.kubisdk` (third-party SDK). Classification source: cross-file usage:getService(KUBI_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of eduapplet.konale.classes v25.08.30.1130: used as a GATT Service. KUBI_SERVICE_UUID (0000E001-0000-1000-8000-00805F9B34FB) is passed to bluetoothGatt.getService and stored in kubiService, which is the parent of the E101–E10A characteristics; the SDK disconnects if the service is…",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -96789,6 +97141,125 @@
                 "version_name": "2.19.2",
                 "package_path": "AndroZoo/apks/29/jp.co.toiware.yokohamafcOfficial_29FED81BAF7584FBD07724F058B69789D0910531952A897F24FF85E144C1930B.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f35026h`."
+            },
+            {
+                "package_id": "co.april2019.ugc",
+                "version_code": 78,
+                "version_name": "1.16.1.6",
+                "package_path": "AndroZoo/apks/2a/co.april2019.ugc_2A50FD4ACB17655322E2AC806C861EF5919C35C011703F93F962A86EA5F2573A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f51228h`."
+            },
+            {
+                "package_id": "co.diy4.ztzlj",
+                "version_code": 34,
+                "version_name": "1.4.67.5",
+                "package_path": "AndroZoo/apks/2a/co.diy4.ztzlj_2AF6A2A1EF9FEC674CA0C2A85C251F4CD188C1BFE12DDA3F72FAD080EF01B2A7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f27111h`."
+            },
+            {
+                "package_id": "co.diy.jvojg",
+                "version_code": 21,
+                "version_name": "1.6.1.3",
+                "package_path": "AndroZoo/apks/2a/co.diy.jvojg_2AB3CEC0422874461972183E497512923507D0432A5AD17D2BE6F929F7B15531.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f42083h`."
+            },
+            {
+                "package_id": "co.jones.qquac",
+                "version_code": 23,
+                "version_name": "1.6.2.1",
+                "package_path": "AndroZoo/apks/2a/co.jones.qquac_2A338E7FC8C096DED3B7F53D7FC60BF44F5FF69DC8D2196352DF33A71D87205D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f33721h`."
+            },
+            {
+                "package_id": "com.ajnext.courses",
+                "version_code": 406,
+                "version_name": "3.22.1",
+                "package_path": "AndroZoo/apks/2a/com.ajnext.courses_2A26781BA48EAEEFD3774EBE94FC66286CE0705F643039F4F76A9E47DD70E6EC.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f85788h`."
+            },
+            {
+                "package_id": "co.white.jwfoo",
+                "version_code": 26,
+                "version_name": "1.9.1.3",
+                "package_path": "AndroZoo/apks/2a/co.white.jwfoo_2AB5122FDA4065981182EFC931574C0657BDBA0DCD94861F1CC4A4A61271383F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f48823h`."
+            },
+            {
+                "package_id": "com.app.testseries.sstudyhifi",
+                "version_code": 144,
+                "version_name": "01.01.144",
+                "package_path": "AndroZoo/apks/2a/com.app.testseries.sstudyhifi_2A0847F9B9ED4BBB699AA07301AA77F26BB027E9C1F41E4970A4613589BF5F69.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f22327h`."
+            },
+            {
+                "package_id": "com.engagingcolt.connect",
+                "version_code": 11646,
+                "version_name": "1.1.6.46",
+                "package_path": "AndroZoo/apks/2a/com.engagingcolt.connect_2A00D39A345C1CC62AA99A761D024CF04878A59229B2D6BFF0E19F83585876F0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `KUBI_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.icbi.courses",
+                "version_code": 406,
+                "version_name": "3.28.0",
+                "package_path": "AndroZoo/apks/2a/com.icbi.courses_2A0C4FC9AA3778AF28526664DD0868AD30970CAF1F4C1ACB33668E0A22D1BB5C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f56273h`."
+            },
+            {
+                "package_id": "com.kasranker.learners",
+                "version_code": 412,
+                "version_name": "3.21.6",
+                "package_path": "AndroZoo/apks/2a/com.kasranker.learners_2AFBD610CF7475C15F00553A5EB86359677091D6FD65E5F65DF1C3D45F352CDB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f85871h`."
+            },
+            {
+                "package_id": "com.proctur.caddtc102022",
+                "version_code": 21,
+                "version_name": "2.1",
+                "package_path": "AndroZoo/apks/2a/com.proctur.caddtc102022_2AFA5DC2C9A46B09B7F46DB4B1C1D36390F736D8D72124CC158DAC027C517CF9.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f42665h`."
+            },
+            {
+                "package_id": "com.pravinsonavane.learners",
+                "version_code": 438,
+                "version_name": "3.31.1",
+                "package_path": "AndroZoo/apks/2a/com.pravinsonavane.learners_2AD337DA21D33AE251641C1CADBA93A0F7489FC3FD7A9CA3055590B892C3DA3C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f53362h`."
+            },
+            {
+                "package_id": "com.seimedia.standard",
+                "version_code": 23,
+                "version_name": "1.2.5",
+                "package_path": "AndroZoo/apks/2a/com.seimedia.standard_2AC49739024C17D0A3FE221AE827A4CD6A3BECC8427E83209A68F7F9880AC74D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `KUBI_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.sameershaikh.learners",
+                "version_code": 419,
+                "version_name": "3.29.1",
+                "package_path": "AndroZoo/apks/2a/com.sameershaikh.learners_2A79490FD1E469444743D7E506622D79DFC7787B5641175CBF67C94F5E62CFED.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f56269h`."
+            },
+            {
+                "package_id": "com.stucare.st_thomas",
+                "version_code": 42,
+                "version_name": "5.2.0",
+                "package_path": "AndroZoo/apks/2a/com.stucare.st_thomas_2A72DB1627BFD5EAB99422A5380C59B06299299BD349FC4A212BC05F72D7A490.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `KUBI_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.xylem.learning",
+                "version_code": 4,
+                "version_name": "1.0.1",
+                "package_path": "AndroZoo/apks/2a/com.xylem.learning_2A080245F2AEE08DFD376C7C0F64E4E57A902DFEF9DF9C1BA536252571E18D6C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f3814h`."
+            },
+            {
+                "package_id": "eduapplet.konale.classes",
+                "version_code": 150,
+                "version_name": "25.08.30.1130",
+                "package_path": "AndroZoo/apks/2a/eduapplet.konale.classes_2A92C8546B9D418B70435E0CC7FD5D0586096A4434F07A1C52495F0854F2497B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `KUBI_SERVICE_UUID`."
             }
         ]
     },
@@ -113055,6 +113526,142 @@
             },
             {
                 "description": "Source review of jp.co.toiware.yokohamafcOfficial v2.19.2: used as a GATT Characteristic of service e001. f35031m is passed to f35041w.getCharacteristic, where f35041w = getService(0000E001-…).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.april2019.ugc v1.16.1.6 (versionCode 78), in Java field `f51233m`, declared in Java package `mt` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f51233m).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.diy4.ztzlj v1.4.67.5 (versionCode 34), in Java field `f27116m`, declared in Java package `eq` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f27116m).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.diy.jvojg v1.6.1.3 (versionCode 21), in Java field `f42088m`, declared in Java package `mv` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f42088m).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.april2019.ugc v1.16.1.6: used as a GATT Characteristic of service e001. f51243w (from getService(E001)).getCharacteristic(f51233m) is stored in field C; there is no later read, write or notify.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.diy4.ztzlj v1.4.67.5: used as a GATT Characteristic of service e001. f27126w.getCharacteristic(f27116m), where f27126w = getService(0000E001-...).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.diy.jvojg v1.6.1.3: used as a GATT Characteristic of service e001. f42098w = getService(0000E001…), and f42098w.getCharacteristic(f42088m) goes into field C; field C is not used again in this APK.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.jones.qquac v1.6.2.1 (versionCode 23), in Java field `f33726m`, declared in Java package `gv` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f33726m).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.jones.qquac v1.6.2.1: used as a GATT Characteristic of service e001. f33726m is looked up with f33736w.getCharacteristic, where f33736w is getService(f33721h = E001); the result field C is never used afterwards in this APK.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.ajnext.courses v3.22.1 (versionCode 406), in Java field `f85793m`, declared in Java package `zg` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f85793m).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.white.jwfoo v1.9.1.3 (versionCode 26), in Java field `f48828m`, declared in Java package `pv` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f48828m).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.ajnext.courses v3.22.1: used as a GATT Characteristic of service e001. f85803w (getService(0000E001…)).getCharacteristic(f85793m) is stored in field C, which is not used again in this build.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.white.jwfoo v1.9.1.3: used as a GATT Characteristic of service e001. f48828m is looked up with f48838w.getCharacteristic, where f48838w = getService(E001).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.app.testseries.sstudyhifi v01.01.144 (versionCode 144), in Java field `f22332m`, declared in Java package `f.x.a` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f22332m).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.app.testseries.sstudyhifi v01.01.144: used as a GATT Characteristic of service e001. v.getCharacteristic(f22332m) is called, where v = getService(0000E001-...); the result is thrown away, with no read, write or notify in this APK.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.engagingcolt.connect v1.1.6.46 (versionCode 11646), in Java field `BATTERY_UUID`, declared in Java package `com.revolverobotics.kubisdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(BATTERY_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.engagingcolt.connect v1.1.6.46: used as a GATT Characteristic of service e001. The code gets BATTERY_UUID with kubiService.getCharacteristic, where kubiService is getService(KUBI_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.icbi.courses v3.28.0 (versionCode 406), in Java field `f56278m`, declared in Java package `tf` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f56278m).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.icbi.courses v3.28.0: used as a GATT Characteristic of service e001. f56288w.getCharacteristic(f56278m) gives field C, where f56288w is getService(E001).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.kasranker.learners v3.21.6 (versionCode 412), in Java field `f85876m`, declared in Java package `zg` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f85876m).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.kasranker.learners v3.21.6: used as a GATT Characteristic of service e001. Obtained with f85886w.getCharacteristic(f85876m), where f85886w = getService(0000E001-…).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.proctur.caddtc102022 v2.1 (versionCode 21), in Java field `f42670m`, declared in Java package `ni` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f42670m).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.pravinsonavane.learners v3.31.1 (versionCode 438), in Java field `f53367m`, declared in Java package `sf` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f53367m).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.proctur.caddtc102022 v2.1: used as a GATT Characteristic of service e001. f42670m is looked up with getCharacteristic on f42680w, which is getService(E001), and stored in field C.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.pravinsonavane.learners v3.31.1: used as a GATT Characteristic of service e001. Field f53367m is passed to f53377w.getCharacteristic, where f53377w = gatt.getService(0000E001-...).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.seimedia.standard v1.2.5 (versionCode 23), in Java field `BATTERY_UUID`, declared in Java package `com.revolverobotics.kubisdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(BATTERY_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.sameershaikh.learners v3.29.1 (versionCode 419), in Java field `f56274m`, declared in Java package `uf` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f56274m).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.seimedia.standard v1.2.5: used as a GATT Characteristic of service e001. The code calls this.kubiService.getCharacteristic(BATTERY_UUID), where kubiService = getService(KUBI_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.sameershaikh.learners v3.29.1: used as a GATT Characteristic of service e001. getCharacteristic(0xE101) is called on the service returned by getService(0xE001); the result (field C) is never read, written or subscribed in this APK.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.stucare.st_thomas v5.2.0 (versionCode 42), in Java field `BATTERY_UUID`, declared in Java package `com.revolverobotics.kubisdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(BATTERY_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.stucare.st_thomas v5.2.0: used as a GATT Characteristic of service e001. battery = kubiService.getCharacteristic(BATTERY_UUID), where kubiService = getService(KUBI_SERVICE_UUID); the code never reads, writes or subscribes to it after the lookup.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.xylem.learning v1.0.1 (versionCode 4), in Java field `f3819m`, declared in Java package `ce` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f3819m).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.xylem.learning v1.0.1: used as a GATT Characteristic of service e001. f3827v.getCharacteristic(f3819m = 0000E101-…), where f3827v = getService(f3814h = E001); the result is discarded.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of eduapplet.konale.classes v25.08.30.1130 (versionCode 150), in Java field `BATTERY_UUID`, declared in Java package `com.revolverobotics.kubisdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(BATTERY_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of eduapplet.konale.classes v25.08.30.1130: used as a GATT Characteristic of service e001. kubiService (= getService(KUBI_SERVICE_UUID)).getCharacteristic(BATTERY_UUID); the handle is stored but never read, written or subscribed to in this build.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -140211,6 +140818,125 @@
                 "version_name": "2.19.2",
                 "package_path": "AndroZoo/apks/29/jp.co.toiware.yokohamafcOfficial_29FED81BAF7584FBD07724F058B69789D0910531952A897F24FF85E144C1930B.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f35031m`."
+            },
+            {
+                "package_id": "co.april2019.ugc",
+                "version_code": 78,
+                "version_name": "1.16.1.6",
+                "package_path": "AndroZoo/apks/2a/co.april2019.ugc_2A50FD4ACB17655322E2AC806C861EF5919C35C011703F93F962A86EA5F2573A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f51233m`."
+            },
+            {
+                "package_id": "co.diy4.ztzlj",
+                "version_code": 34,
+                "version_name": "1.4.67.5",
+                "package_path": "AndroZoo/apks/2a/co.diy4.ztzlj_2AF6A2A1EF9FEC674CA0C2A85C251F4CD188C1BFE12DDA3F72FAD080EF01B2A7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f27116m`."
+            },
+            {
+                "package_id": "co.diy.jvojg",
+                "version_code": 21,
+                "version_name": "1.6.1.3",
+                "package_path": "AndroZoo/apks/2a/co.diy.jvojg_2AB3CEC0422874461972183E497512923507D0432A5AD17D2BE6F929F7B15531.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f42088m`."
+            },
+            {
+                "package_id": "co.jones.qquac",
+                "version_code": 23,
+                "version_name": "1.6.2.1",
+                "package_path": "AndroZoo/apks/2a/co.jones.qquac_2A338E7FC8C096DED3B7F53D7FC60BF44F5FF69DC8D2196352DF33A71D87205D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f33726m`."
+            },
+            {
+                "package_id": "com.ajnext.courses",
+                "version_code": 406,
+                "version_name": "3.22.1",
+                "package_path": "AndroZoo/apks/2a/com.ajnext.courses_2A26781BA48EAEEFD3774EBE94FC66286CE0705F643039F4F76A9E47DD70E6EC.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f85793m`."
+            },
+            {
+                "package_id": "co.white.jwfoo",
+                "version_code": 26,
+                "version_name": "1.9.1.3",
+                "package_path": "AndroZoo/apks/2a/co.white.jwfoo_2AB5122FDA4065981182EFC931574C0657BDBA0DCD94861F1CC4A4A61271383F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f48828m`."
+            },
+            {
+                "package_id": "com.app.testseries.sstudyhifi",
+                "version_code": 144,
+                "version_name": "01.01.144",
+                "package_path": "AndroZoo/apks/2a/com.app.testseries.sstudyhifi_2A0847F9B9ED4BBB699AA07301AA77F26BB027E9C1F41E4970A4613589BF5F69.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f22332m`."
+            },
+            {
+                "package_id": "com.engagingcolt.connect",
+                "version_code": 11646,
+                "version_name": "1.1.6.46",
+                "package_path": "AndroZoo/apks/2a/com.engagingcolt.connect_2A00D39A345C1CC62AA99A761D024CF04878A59229B2D6BFF0E19F83585876F0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BATTERY_UUID`."
+            },
+            {
+                "package_id": "com.icbi.courses",
+                "version_code": 406,
+                "version_name": "3.28.0",
+                "package_path": "AndroZoo/apks/2a/com.icbi.courses_2A0C4FC9AA3778AF28526664DD0868AD30970CAF1F4C1ACB33668E0A22D1BB5C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f56278m`."
+            },
+            {
+                "package_id": "com.kasranker.learners",
+                "version_code": 412,
+                "version_name": "3.21.6",
+                "package_path": "AndroZoo/apks/2a/com.kasranker.learners_2AFBD610CF7475C15F00553A5EB86359677091D6FD65E5F65DF1C3D45F352CDB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f85876m`."
+            },
+            {
+                "package_id": "com.proctur.caddtc102022",
+                "version_code": 21,
+                "version_name": "2.1",
+                "package_path": "AndroZoo/apks/2a/com.proctur.caddtc102022_2AFA5DC2C9A46B09B7F46DB4B1C1D36390F736D8D72124CC158DAC027C517CF9.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f42670m`."
+            },
+            {
+                "package_id": "com.pravinsonavane.learners",
+                "version_code": 438,
+                "version_name": "3.31.1",
+                "package_path": "AndroZoo/apks/2a/com.pravinsonavane.learners_2AD337DA21D33AE251641C1CADBA93A0F7489FC3FD7A9CA3055590B892C3DA3C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f53367m`."
+            },
+            {
+                "package_id": "com.seimedia.standard",
+                "version_code": 23,
+                "version_name": "1.2.5",
+                "package_path": "AndroZoo/apks/2a/com.seimedia.standard_2AC49739024C17D0A3FE221AE827A4CD6A3BECC8427E83209A68F7F9880AC74D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BATTERY_UUID`."
+            },
+            {
+                "package_id": "com.sameershaikh.learners",
+                "version_code": 419,
+                "version_name": "3.29.1",
+                "package_path": "AndroZoo/apks/2a/com.sameershaikh.learners_2A79490FD1E469444743D7E506622D79DFC7787B5641175CBF67C94F5E62CFED.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f56274m`."
+            },
+            {
+                "package_id": "com.stucare.st_thomas",
+                "version_code": 42,
+                "version_name": "5.2.0",
+                "package_path": "AndroZoo/apks/2a/com.stucare.st_thomas_2A72DB1627BFD5EAB99422A5380C59B06299299BD349FC4A212BC05F72D7A490.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BATTERY_UUID`."
+            },
+            {
+                "package_id": "com.xylem.learning",
+                "version_code": 4,
+                "version_name": "1.0.1",
+                "package_path": "AndroZoo/apks/2a/com.xylem.learning_2A080245F2AEE08DFD376C7C0F64E4E57A902DFEF9DF9C1BA536252571E18D6C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f3819m`."
+            },
+            {
+                "package_id": "eduapplet.konale.classes",
+                "version_code": 150,
+                "version_name": "25.08.30.1130",
+                "package_path": "AndroZoo/apks/2a/eduapplet.konale.classes_2A92C8546B9D418B70435E0CC7FD5D0586096A4434F07A1C52495F0854F2497B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BATTERY_UUID`."
             }
         ],
         "parent_UUID": "e001"
@@ -156474,6 +157200,142 @@
             },
             {
                 "description": "Source review of jp.co.toiware.yokohamafcOfficial v2.19.2: used as a GATT Characteristic of service e001. f35032n is passed to f35041w.getCharacteristic, where f35041w = getService(0000E001-…).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.april2019.ugc v1.16.1.6 (versionCode 78), in Java field `f51234n`, declared in Java package `mt` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f51234n).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.diy4.ztzlj v1.4.67.5 (versionCode 34), in Java field `f27117n`, declared in Java package `eq` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f27117n).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.diy.jvojg v1.6.1.3 (versionCode 21), in Java field `f42089n`, declared in Java package `mv` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f42089n).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.april2019.ugc v1.16.1.6: used as a GATT Characteristic of service e001. f51243w (from getService(E001)).getCharacteristic(f51234n) is stored in field D; there is no later read, write or notify.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.diy4.ztzlj v1.4.67.5: used as a GATT Characteristic of service e001. f27126w.getCharacteristic(f27117n), where f27126w = getService(0000E001-...).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.diy.jvojg v1.6.1.3: used as a GATT Characteristic of service e001. f42098w = getService(0000E001…), and f42098w.getCharacteristic(f42089n) goes into field D; field D is not used again in this APK.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.jones.qquac v1.6.2.1 (versionCode 23), in Java field `f33727n`, declared in Java package `gv` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f33727n).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.jones.qquac v1.6.2.1: used as a GATT Characteristic of service e001. f33727n is looked up with f33736w.getCharacteristic, where f33736w is getService(E001); the result field D is never used afterwards.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.ajnext.courses v3.22.1 (versionCode 406), in Java field `f85794n`, declared in Java package `zg` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f85794n).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.white.jwfoo v1.9.1.3 (versionCode 26), in Java field `f48829n`, declared in Java package `pv` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f48829n).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.ajnext.courses v3.22.1: used as a GATT Characteristic of service e001. f85803w (getService(0000E001…)).getCharacteristic(f85794n) is stored in field D, which is not used again in this build.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.white.jwfoo v1.9.1.3: used as a GATT Characteristic of service e001. f48829n is looked up with f48838w.getCharacteristic, where f48838w = getService(E001).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.app.testseries.sstudyhifi v01.01.144 (versionCode 144), in Java field `f22333n`, declared in Java package `f.x.a` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f22333n).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.app.testseries.sstudyhifi v01.01.144: used as a GATT Characteristic of service e001. v.getCharacteristic(f22333n) is called, where v = getService(0000E001-...); the result is thrown away, with no read, write or notify in this APK.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.engagingcolt.connect v1.1.6.46 (versionCode 11646), in Java field `SERVO_ERROR_UUID`, declared in Java package `com.revolverobotics.kubisdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(SERVO_ERROR_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.engagingcolt.connect v1.1.6.46: used as a GATT Characteristic of service e001. The code gets SERVO_ERROR_UUID with kubiService.getCharacteristic, where kubiService is getService(KUBI_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.icbi.courses v3.28.0 (versionCode 406), in Java field `f56279n`, declared in Java package `tf` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f56279n).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.icbi.courses v3.28.0: used as a GATT Characteristic of service e001. f56288w.getCharacteristic(f56279n) gives field D, where f56288w is getService(E001).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.kasranker.learners v3.21.6 (versionCode 412), in Java field `f85877n`, declared in Java package `zg` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f85877n).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.kasranker.learners v3.21.6: used as a GATT Characteristic of service e001. Obtained with f85886w.getCharacteristic(f85877n), where f85886w = getService(0000E001-…).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.proctur.caddtc102022 v2.1 (versionCode 21), in Java field `f42671n`, declared in Java package `ni` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f42671n).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.pravinsonavane.learners v3.31.1 (versionCode 438), in Java field `f53368n`, declared in Java package `sf` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f53368n).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.proctur.caddtc102022 v2.1: used as a GATT Characteristic of service e001. f42671n is looked up with getCharacteristic on f42680w, which is getService(E001), and stored in field D.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.pravinsonavane.learners v3.31.1: used as a GATT Characteristic of service e001. Field f53368n is passed to f53377w.getCharacteristic, where f53377w = gatt.getService(0000E001-...).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.seimedia.standard v1.2.5 (versionCode 23), in Java field `SERVO_ERROR_UUID`, declared in Java package `com.revolverobotics.kubisdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(SERVO_ERROR_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.sameershaikh.learners v3.29.1 (versionCode 419), in Java field `f56275n`, declared in Java package `uf` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f56275n).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.seimedia.standard v1.2.5: used as a GATT Characteristic of service e001. The code calls this.kubiService.getCharacteristic(SERVO_ERROR_UUID), where kubiService = getService(KUBI_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.sameershaikh.learners v3.29.1: used as a GATT Characteristic of service e001. getCharacteristic(0xE102) is called on the service returned by getService(0xE001); the result (field D) is never read, written or subscribed in this APK.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.stucare.st_thomas v5.2.0 (versionCode 42), in Java field `SERVO_ERROR_UUID`, declared in Java package `com.revolverobotics.kubisdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(SERVO_ERROR_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.stucare.st_thomas v5.2.0: used as a GATT Characteristic of service e001. servoError = kubiService.getCharacteristic(SERVO_ERROR_UUID), where kubiService = getService(KUBI_SERVICE_UUID); the code does nothing with it after the lookup.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.xylem.learning v1.0.1 (versionCode 4), in Java field `f3820n`, declared in Java package `ce` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f3820n).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.xylem.learning v1.0.1: used as a GATT Characteristic of service e001. f3827v.getCharacteristic(f3820n = 0000E102-…), where f3827v = getService(f3814h = E001); the result is discarded.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of eduapplet.konale.classes v25.08.30.1130 (versionCode 150), in Java field `SERVO_ERROR_UUID`, declared in Java package `com.revolverobotics.kubisdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(SERVO_ERROR_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of eduapplet.konale.classes v25.08.30.1130: used as a GATT Characteristic of service e001. kubiService (= getService(KUBI_SERVICE_UUID)).getCharacteristic(SERVO_ERROR_UUID); the handle is stored but never used further.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -183623,6 +184485,125 @@
                 "version_name": "2.19.2",
                 "package_path": "AndroZoo/apks/29/jp.co.toiware.yokohamafcOfficial_29FED81BAF7584FBD07724F058B69789D0910531952A897F24FF85E144C1930B.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f35032n`."
+            },
+            {
+                "package_id": "co.april2019.ugc",
+                "version_code": 78,
+                "version_name": "1.16.1.6",
+                "package_path": "AndroZoo/apks/2a/co.april2019.ugc_2A50FD4ACB17655322E2AC806C861EF5919C35C011703F93F962A86EA5F2573A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f51234n`."
+            },
+            {
+                "package_id": "co.diy4.ztzlj",
+                "version_code": 34,
+                "version_name": "1.4.67.5",
+                "package_path": "AndroZoo/apks/2a/co.diy4.ztzlj_2AF6A2A1EF9FEC674CA0C2A85C251F4CD188C1BFE12DDA3F72FAD080EF01B2A7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f27117n`."
+            },
+            {
+                "package_id": "co.diy.jvojg",
+                "version_code": 21,
+                "version_name": "1.6.1.3",
+                "package_path": "AndroZoo/apks/2a/co.diy.jvojg_2AB3CEC0422874461972183E497512923507D0432A5AD17D2BE6F929F7B15531.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f42089n`."
+            },
+            {
+                "package_id": "co.jones.qquac",
+                "version_code": 23,
+                "version_name": "1.6.2.1",
+                "package_path": "AndroZoo/apks/2a/co.jones.qquac_2A338E7FC8C096DED3B7F53D7FC60BF44F5FF69DC8D2196352DF33A71D87205D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f33727n`."
+            },
+            {
+                "package_id": "com.ajnext.courses",
+                "version_code": 406,
+                "version_name": "3.22.1",
+                "package_path": "AndroZoo/apks/2a/com.ajnext.courses_2A26781BA48EAEEFD3774EBE94FC66286CE0705F643039F4F76A9E47DD70E6EC.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f85794n`."
+            },
+            {
+                "package_id": "co.white.jwfoo",
+                "version_code": 26,
+                "version_name": "1.9.1.3",
+                "package_path": "AndroZoo/apks/2a/co.white.jwfoo_2AB5122FDA4065981182EFC931574C0657BDBA0DCD94861F1CC4A4A61271383F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f48829n`."
+            },
+            {
+                "package_id": "com.app.testseries.sstudyhifi",
+                "version_code": 144,
+                "version_name": "01.01.144",
+                "package_path": "AndroZoo/apks/2a/com.app.testseries.sstudyhifi_2A0847F9B9ED4BBB699AA07301AA77F26BB027E9C1F41E4970A4613589BF5F69.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f22333n`."
+            },
+            {
+                "package_id": "com.engagingcolt.connect",
+                "version_code": 11646,
+                "version_name": "1.1.6.46",
+                "package_path": "AndroZoo/apks/2a/com.engagingcolt.connect_2A00D39A345C1CC62AA99A761D024CF04878A59229B2D6BFF0E19F83585876F0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SERVO_ERROR_UUID`."
+            },
+            {
+                "package_id": "com.icbi.courses",
+                "version_code": 406,
+                "version_name": "3.28.0",
+                "package_path": "AndroZoo/apks/2a/com.icbi.courses_2A0C4FC9AA3778AF28526664DD0868AD30970CAF1F4C1ACB33668E0A22D1BB5C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f56279n`."
+            },
+            {
+                "package_id": "com.kasranker.learners",
+                "version_code": 412,
+                "version_name": "3.21.6",
+                "package_path": "AndroZoo/apks/2a/com.kasranker.learners_2AFBD610CF7475C15F00553A5EB86359677091D6FD65E5F65DF1C3D45F352CDB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f85877n`."
+            },
+            {
+                "package_id": "com.proctur.caddtc102022",
+                "version_code": 21,
+                "version_name": "2.1",
+                "package_path": "AndroZoo/apks/2a/com.proctur.caddtc102022_2AFA5DC2C9A46B09B7F46DB4B1C1D36390F736D8D72124CC158DAC027C517CF9.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f42671n`."
+            },
+            {
+                "package_id": "com.pravinsonavane.learners",
+                "version_code": 438,
+                "version_name": "3.31.1",
+                "package_path": "AndroZoo/apks/2a/com.pravinsonavane.learners_2AD337DA21D33AE251641C1CADBA93A0F7489FC3FD7A9CA3055590B892C3DA3C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f53368n`."
+            },
+            {
+                "package_id": "com.seimedia.standard",
+                "version_code": 23,
+                "version_name": "1.2.5",
+                "package_path": "AndroZoo/apks/2a/com.seimedia.standard_2AC49739024C17D0A3FE221AE827A4CD6A3BECC8427E83209A68F7F9880AC74D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SERVO_ERROR_UUID`."
+            },
+            {
+                "package_id": "com.sameershaikh.learners",
+                "version_code": 419,
+                "version_name": "3.29.1",
+                "package_path": "AndroZoo/apks/2a/com.sameershaikh.learners_2A79490FD1E469444743D7E506622D79DFC7787B5641175CBF67C94F5E62CFED.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f56275n`."
+            },
+            {
+                "package_id": "com.stucare.st_thomas",
+                "version_code": 42,
+                "version_name": "5.2.0",
+                "package_path": "AndroZoo/apks/2a/com.stucare.st_thomas_2A72DB1627BFD5EAB99422A5380C59B06299299BD349FC4A212BC05F72D7A490.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SERVO_ERROR_UUID`."
+            },
+            {
+                "package_id": "com.xylem.learning",
+                "version_code": 4,
+                "version_name": "1.0.1",
+                "package_path": "AndroZoo/apks/2a/com.xylem.learning_2A080245F2AEE08DFD376C7C0F64E4E57A902DFEF9DF9C1BA536252571E18D6C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f3820n`."
+            },
+            {
+                "package_id": "eduapplet.konale.classes",
+                "version_code": 150,
+                "version_name": "25.08.30.1130",
+                "package_path": "AndroZoo/apks/2a/eduapplet.konale.classes_2A92C8546B9D418B70435E0CC7FD5D0586096A4434F07A1C52495F0854F2497B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SERVO_ERROR_UUID`."
             }
         ],
         "parent_UUID": "e001"
@@ -199877,6 +200858,142 @@
             },
             {
                 "description": "Source review of jp.co.toiware.yokohamafcOfficial v2.19.2: used as a GATT Characteristic of service e001. f35033o is passed to f35041w.getCharacteristic, where f35041w = getService(0000E001-…).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.april2019.ugc v1.16.1.6 (versionCode 78), in Java field `f51235o`, declared in Java package `mt` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f51235o).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.diy4.ztzlj v1.4.67.5 (versionCode 34), in Java field `f27118o`, declared in Java package `eq` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f27118o).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.diy.jvojg v1.6.1.3 (versionCode 21), in Java field `f42090o`, declared in Java package `mv` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f42090o).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.april2019.ugc v1.16.1.6: used as a GATT Characteristic of service e001. f51243w (from getService(E001)).getCharacteristic(f51235o) is stored in field E; there is no later read, write or notify.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.diy4.ztzlj v1.4.67.5: used as a GATT Characteristic of service e001. f27126w.getCharacteristic(f27118o), where f27126w = getService(0000E001-...).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.diy.jvojg v1.6.1.3: used as a GATT Characteristic of service e001. f42098w = getService(0000E001…), and f42098w.getCharacteristic(f42090o) goes into field E; field E is not used again in this APK.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.jones.qquac v1.6.2.1 (versionCode 23), in Java field `f33728o`, declared in Java package `gv` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f33728o).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.jones.qquac v1.6.2.1: used as a GATT Characteristic of service e001. f33728o is looked up with f33736w.getCharacteristic, where f33736w is getService(E001); the result field E is never used afterwards.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.ajnext.courses v3.22.1 (versionCode 406), in Java field `f85795o`, declared in Java package `zg` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f85795o).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.white.jwfoo v1.9.1.3 (versionCode 26), in Java field `f48830o`, declared in Java package `pv` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f48830o).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.ajnext.courses v3.22.1: used as a GATT Characteristic of service e001. f85803w (getService(0000E001…)).getCharacteristic(f85795o) is stored in field E, which is not used again in this build.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.white.jwfoo v1.9.1.3: used as a GATT Characteristic of service e001. f48830o is looked up with f48838w.getCharacteristic, where f48838w = getService(E001).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.app.testseries.sstudyhifi v01.01.144 (versionCode 144), in Java field `f22334o`, declared in Java package `f.x.a` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f22334o).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.app.testseries.sstudyhifi v01.01.144: used as a GATT Characteristic of service e001. v.getCharacteristic(f22334o) is called, where v = getService(0000E001-...); the result is thrown away, with no read, write or notify in this APK.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.engagingcolt.connect v1.1.6.46 (versionCode 11646), in Java field `SERVO_ERROR_ID_UUID`, declared in Java package `com.revolverobotics.kubisdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(SERVO_ERROR_ID_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.engagingcolt.connect v1.1.6.46: used as a GATT Characteristic of service e001. The code gets SERVO_ERROR_ID_UUID with kubiService.getCharacteristic, where kubiService is getService(KUBI_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.icbi.courses v3.28.0 (versionCode 406), in Java field `f56280o`, declared in Java package `tf` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f56280o).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.icbi.courses v3.28.0: used as a GATT Characteristic of service e001. f56288w.getCharacteristic(f56280o) gives field E, where f56288w is getService(E001).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.kasranker.learners v3.21.6 (versionCode 412), in Java field `f85878o`, declared in Java package `zg` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f85878o).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.kasranker.learners v3.21.6: used as a GATT Characteristic of service e001. Obtained with f85886w.getCharacteristic(f85878o), where f85886w = getService(0000E001-…).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.proctur.caddtc102022 v2.1 (versionCode 21), in Java field `f42672o`, declared in Java package `ni` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f42672o).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.pravinsonavane.learners v3.31.1 (versionCode 438), in Java field `f53369o`, declared in Java package `sf` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f53369o).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.proctur.caddtc102022 v2.1: used as a GATT Characteristic of service e001. f42672o is looked up with getCharacteristic on f42680w, which is getService(E001), and stored in field E.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.pravinsonavane.learners v3.31.1: used as a GATT Characteristic of service e001. Field f53369o is passed to f53377w.getCharacteristic, where f53377w = gatt.getService(0000E001-...).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.seimedia.standard v1.2.5 (versionCode 23), in Java field `SERVO_ERROR_ID_UUID`, declared in Java package `com.revolverobotics.kubisdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(SERVO_ERROR_ID_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.sameershaikh.learners v3.29.1 (versionCode 419), in Java field `f56276o`, declared in Java package `uf` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f56276o).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.seimedia.standard v1.2.5: used as a GATT Characteristic of service e001. The code calls this.kubiService.getCharacteristic(SERVO_ERROR_ID_UUID), where kubiService = getService(KUBI_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.sameershaikh.learners v3.29.1: used as a GATT Characteristic of service e001. getCharacteristic(0xE103) is called on the service returned by getService(0xE001); the result (field E) is never read, written or subscribed in this APK.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.stucare.st_thomas v5.2.0 (versionCode 42), in Java field `SERVO_ERROR_ID_UUID`, declared in Java package `com.revolverobotics.kubisdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(SERVO_ERROR_ID_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.stucare.st_thomas v5.2.0: used as a GATT Characteristic of service e001. servoErrorID = kubiService.getCharacteristic(SERVO_ERROR_ID_UUID), where kubiService = getService(KUBI_SERVICE_UUID); the code does nothing with it after the lookup.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.xylem.learning v1.0.1 (versionCode 4), in Java field `f3821o`, declared in Java package `ce` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f3821o).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.xylem.learning v1.0.1: used as a GATT Characteristic of service e001. f3827v.getCharacteristic(f3821o = 0000E103-…), where f3827v = getService(f3814h = E001); the result is discarded.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of eduapplet.konale.classes v25.08.30.1130 (versionCode 150), in Java field `SERVO_ERROR_ID_UUID`, declared in Java package `com.revolverobotics.kubisdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(SERVO_ERROR_ID_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of eduapplet.konale.classes v25.08.30.1130: used as a GATT Characteristic of service e001. kubiService (= getService(KUBI_SERVICE_UUID)).getCharacteristic(SERVO_ERROR_ID_UUID); the handle is stored but never used further.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -227019,6 +228136,125 @@
                 "version_name": "2.19.2",
                 "package_path": "AndroZoo/apks/29/jp.co.toiware.yokohamafcOfficial_29FED81BAF7584FBD07724F058B69789D0910531952A897F24FF85E144C1930B.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f35033o`."
+            },
+            {
+                "package_id": "co.april2019.ugc",
+                "version_code": 78,
+                "version_name": "1.16.1.6",
+                "package_path": "AndroZoo/apks/2a/co.april2019.ugc_2A50FD4ACB17655322E2AC806C861EF5919C35C011703F93F962A86EA5F2573A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f51235o`."
+            },
+            {
+                "package_id": "co.diy4.ztzlj",
+                "version_code": 34,
+                "version_name": "1.4.67.5",
+                "package_path": "AndroZoo/apks/2a/co.diy4.ztzlj_2AF6A2A1EF9FEC674CA0C2A85C251F4CD188C1BFE12DDA3F72FAD080EF01B2A7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f27118o`."
+            },
+            {
+                "package_id": "co.diy.jvojg",
+                "version_code": 21,
+                "version_name": "1.6.1.3",
+                "package_path": "AndroZoo/apks/2a/co.diy.jvojg_2AB3CEC0422874461972183E497512923507D0432A5AD17D2BE6F929F7B15531.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f42090o`."
+            },
+            {
+                "package_id": "co.jones.qquac",
+                "version_code": 23,
+                "version_name": "1.6.2.1",
+                "package_path": "AndroZoo/apks/2a/co.jones.qquac_2A338E7FC8C096DED3B7F53D7FC60BF44F5FF69DC8D2196352DF33A71D87205D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f33728o`."
+            },
+            {
+                "package_id": "com.ajnext.courses",
+                "version_code": 406,
+                "version_name": "3.22.1",
+                "package_path": "AndroZoo/apks/2a/com.ajnext.courses_2A26781BA48EAEEFD3774EBE94FC66286CE0705F643039F4F76A9E47DD70E6EC.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f85795o`."
+            },
+            {
+                "package_id": "co.white.jwfoo",
+                "version_code": 26,
+                "version_name": "1.9.1.3",
+                "package_path": "AndroZoo/apks/2a/co.white.jwfoo_2AB5122FDA4065981182EFC931574C0657BDBA0DCD94861F1CC4A4A61271383F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f48830o`."
+            },
+            {
+                "package_id": "com.app.testseries.sstudyhifi",
+                "version_code": 144,
+                "version_name": "01.01.144",
+                "package_path": "AndroZoo/apks/2a/com.app.testseries.sstudyhifi_2A0847F9B9ED4BBB699AA07301AA77F26BB027E9C1F41E4970A4613589BF5F69.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f22334o`."
+            },
+            {
+                "package_id": "com.engagingcolt.connect",
+                "version_code": 11646,
+                "version_name": "1.1.6.46",
+                "package_path": "AndroZoo/apks/2a/com.engagingcolt.connect_2A00D39A345C1CC62AA99A761D024CF04878A59229B2D6BFF0E19F83585876F0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SERVO_ERROR_ID_UUID`."
+            },
+            {
+                "package_id": "com.icbi.courses",
+                "version_code": 406,
+                "version_name": "3.28.0",
+                "package_path": "AndroZoo/apks/2a/com.icbi.courses_2A0C4FC9AA3778AF28526664DD0868AD30970CAF1F4C1ACB33668E0A22D1BB5C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f56280o`."
+            },
+            {
+                "package_id": "com.kasranker.learners",
+                "version_code": 412,
+                "version_name": "3.21.6",
+                "package_path": "AndroZoo/apks/2a/com.kasranker.learners_2AFBD610CF7475C15F00553A5EB86359677091D6FD65E5F65DF1C3D45F352CDB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f85878o`."
+            },
+            {
+                "package_id": "com.proctur.caddtc102022",
+                "version_code": 21,
+                "version_name": "2.1",
+                "package_path": "AndroZoo/apks/2a/com.proctur.caddtc102022_2AFA5DC2C9A46B09B7F46DB4B1C1D36390F736D8D72124CC158DAC027C517CF9.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f42672o`."
+            },
+            {
+                "package_id": "com.pravinsonavane.learners",
+                "version_code": 438,
+                "version_name": "3.31.1",
+                "package_path": "AndroZoo/apks/2a/com.pravinsonavane.learners_2AD337DA21D33AE251641C1CADBA93A0F7489FC3FD7A9CA3055590B892C3DA3C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f53369o`."
+            },
+            {
+                "package_id": "com.seimedia.standard",
+                "version_code": 23,
+                "version_name": "1.2.5",
+                "package_path": "AndroZoo/apks/2a/com.seimedia.standard_2AC49739024C17D0A3FE221AE827A4CD6A3BECC8427E83209A68F7F9880AC74D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SERVO_ERROR_ID_UUID`."
+            },
+            {
+                "package_id": "com.sameershaikh.learners",
+                "version_code": 419,
+                "version_name": "3.29.1",
+                "package_path": "AndroZoo/apks/2a/com.sameershaikh.learners_2A79490FD1E469444743D7E506622D79DFC7787B5641175CBF67C94F5E62CFED.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f56276o`."
+            },
+            {
+                "package_id": "com.stucare.st_thomas",
+                "version_code": 42,
+                "version_name": "5.2.0",
+                "package_path": "AndroZoo/apks/2a/com.stucare.st_thomas_2A72DB1627BFD5EAB99422A5380C59B06299299BD349FC4A212BC05F72D7A490.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SERVO_ERROR_ID_UUID`."
+            },
+            {
+                "package_id": "com.xylem.learning",
+                "version_code": 4,
+                "version_name": "1.0.1",
+                "package_path": "AndroZoo/apks/2a/com.xylem.learning_2A080245F2AEE08DFD376C7C0F64E4E57A902DFEF9DF9C1BA536252571E18D6C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f3821o`."
+            },
+            {
+                "package_id": "eduapplet.konale.classes",
+                "version_code": 150,
+                "version_name": "25.08.30.1130",
+                "package_path": "AndroZoo/apks/2a/eduapplet.konale.classes_2A92C8546B9D418B70435E0CC7FD5D0586096A4434F07A1C52495F0854F2497B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SERVO_ERROR_ID_UUID`."
             }
         ],
         "parent_UUID": "e001"
@@ -243282,6 +244518,142 @@
             },
             {
                 "description": "Source review of jp.co.toiware.yokohamafcOfficial v2.19.2: used as a GATT Characteristic of service e001. f35034p is passed to f35041w.getCharacteristic, where f35041w = getService(0000E001-…).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.april2019.ugc v1.16.1.6 (versionCode 78), in Java field `f51236p`, declared in Java package `mt` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f51236p).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.diy4.ztzlj v1.4.67.5 (versionCode 34), in Java field `f27119p`, declared in Java package `eq` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f27119p).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.diy.jvojg v1.6.1.3 (versionCode 21), in Java field `f42091p`, declared in Java package `mv` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f42091p).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.april2019.ugc v1.16.1.6: used as a GATT Characteristic of service e001. f51243w (from getService(E001)).getCharacteristic(f51236p) is stored in field F; there is no later read, write or notify.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.diy4.ztzlj v1.4.67.5: used as a GATT Characteristic of service e001. f27126w.getCharacteristic(f27119p), where f27126w = getService(0000E001-...).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.diy.jvojg v1.6.1.3: used as a GATT Characteristic of service e001. f42098w = getService(0000E001…), and f42098w.getCharacteristic(f42091p) goes into field F; field F is not used again in this APK.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.jones.qquac v1.6.2.1 (versionCode 23), in Java field `f33729p`, declared in Java package `gv` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f33729p).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.jones.qquac v1.6.2.1: used as a GATT Characteristic of service e001. f33729p is looked up with f33736w.getCharacteristic, where f33736w is getService(E001); the result field F is never used afterwards.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.ajnext.courses v3.22.1 (versionCode 406), in Java field `f85796p`, declared in Java package `zg` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f85796p).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.white.jwfoo v1.9.1.3 (versionCode 26), in Java field `f48831p`, declared in Java package `pv` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f48831p).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.ajnext.courses v3.22.1: used as a GATT Characteristic of service e001. f85803w (getService(0000E001…)).getCharacteristic(f85796p) is stored in field F, which is not used again in this build.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.white.jwfoo v1.9.1.3: used as a GATT Characteristic of service e001. f48831p is looked up with f48838w.getCharacteristic, where f48838w = getService(E001).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.app.testseries.sstudyhifi v01.01.144 (versionCode 144), in Java field `f22335p`, declared in Java package `f.x.a` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f22335p).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.app.testseries.sstudyhifi v01.01.144: used as a GATT Characteristic of service e001. v.getCharacteristic(f22335p) is called, where v = getService(0000E001-...); the result is thrown away, with no read, write or notify in this APK.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.engagingcolt.connect v1.1.6.46 (versionCode 11646), in Java field `LED_COLOR_UUID`, declared in Java package `com.revolverobotics.kubisdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(LED_COLOR_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.engagingcolt.connect v1.1.6.46: used as a GATT Characteristic of service e001. The code gets LED_COLOR_UUID with kubiService.getCharacteristic, where kubiService is getService(KUBI_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.icbi.courses v3.28.0 (versionCode 406), in Java field `f56281p`, declared in Java package `tf` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f56281p).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.icbi.courses v3.28.0: used as a GATT Characteristic of service e001. f56288w.getCharacteristic(f56281p) gives field F, where f56288w is getService(E001).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.kasranker.learners v3.21.6 (versionCode 412), in Java field `f85879p`, declared in Java package `zg` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f85879p).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.kasranker.learners v3.21.6: used as a GATT Characteristic of service e001. Obtained with f85886w.getCharacteristic(f85879p), where f85886w = getService(0000E001-…).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.proctur.caddtc102022 v2.1 (versionCode 21), in Java field `f42673p`, declared in Java package `ni` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f42673p).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.pravinsonavane.learners v3.31.1 (versionCode 438), in Java field `f53370p`, declared in Java package `sf` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f53370p).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.proctur.caddtc102022 v2.1: used as a GATT Characteristic of service e001. f42673p is looked up with getCharacteristic on f42680w, which is getService(E001), and stored in field F.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.pravinsonavane.learners v3.31.1: used as a GATT Characteristic of service e001. Field f53370p is passed to f53377w.getCharacteristic, where f53377w = gatt.getService(0000E001-...).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.seimedia.standard v1.2.5 (versionCode 23), in Java field `LED_COLOR_UUID`, declared in Java package `com.revolverobotics.kubisdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(LED_COLOR_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.sameershaikh.learners v3.29.1 (versionCode 419), in Java field `f56277p`, declared in Java package `uf` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f56277p).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.seimedia.standard v1.2.5: used as a GATT Characteristic of service e001. The code calls this.kubiService.getCharacteristic(LED_COLOR_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.sameershaikh.learners v3.29.1: used as a GATT Characteristic of service e001. getCharacteristic(0xE104) is called on the service returned by getService(0xE001); the result (field F) is never read, written or subscribed in this APK.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.stucare.st_thomas v5.2.0 (versionCode 42), in Java field `LED_COLOR_UUID`, declared in Java package `com.revolverobotics.kubisdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(LED_COLOR_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.stucare.st_thomas v5.2.0: used as a GATT Characteristic of service e001. ledColor = kubiService.getCharacteristic(LED_COLOR_UUID); setIndicatorColor writes RGB bytes to it through enqueueWrite, which calls writeCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.xylem.learning v1.0.1 (versionCode 4), in Java field `f3822p`, declared in Java package `ce` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f3822p).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.xylem.learning v1.0.1: used as a GATT Characteristic of service e001. f3827v.getCharacteristic(f3822p = 0000E104-…), where f3827v = getService(f3814h = E001); the result is discarded.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of eduapplet.konale.classes v25.08.30.1130 (versionCode 150), in Java field `LED_COLOR_UUID`, declared in Java package `com.revolverobotics.kubisdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(LED_COLOR_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of eduapplet.konale.classes v25.08.30.1130: used as a GATT Characteristic of service e001. kubiService (= getService(KUBI_SERVICE_UUID)).getCharacteristic(LED_COLOR_UUID); setIndicatorColor writes 3 color bytes through enqueueWrite, which calls writeCharacteristic.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -270431,6 +271803,125 @@
                 "version_name": "2.19.2",
                 "package_path": "AndroZoo/apks/29/jp.co.toiware.yokohamafcOfficial_29FED81BAF7584FBD07724F058B69789D0910531952A897F24FF85E144C1930B.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f35034p`."
+            },
+            {
+                "package_id": "co.april2019.ugc",
+                "version_code": 78,
+                "version_name": "1.16.1.6",
+                "package_path": "AndroZoo/apks/2a/co.april2019.ugc_2A50FD4ACB17655322E2AC806C861EF5919C35C011703F93F962A86EA5F2573A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f51236p`."
+            },
+            {
+                "package_id": "co.diy4.ztzlj",
+                "version_code": 34,
+                "version_name": "1.4.67.5",
+                "package_path": "AndroZoo/apks/2a/co.diy4.ztzlj_2AF6A2A1EF9FEC674CA0C2A85C251F4CD188C1BFE12DDA3F72FAD080EF01B2A7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f27119p`."
+            },
+            {
+                "package_id": "co.diy.jvojg",
+                "version_code": 21,
+                "version_name": "1.6.1.3",
+                "package_path": "AndroZoo/apks/2a/co.diy.jvojg_2AB3CEC0422874461972183E497512923507D0432A5AD17D2BE6F929F7B15531.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f42091p`."
+            },
+            {
+                "package_id": "co.jones.qquac",
+                "version_code": 23,
+                "version_name": "1.6.2.1",
+                "package_path": "AndroZoo/apks/2a/co.jones.qquac_2A338E7FC8C096DED3B7F53D7FC60BF44F5FF69DC8D2196352DF33A71D87205D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f33729p`."
+            },
+            {
+                "package_id": "com.ajnext.courses",
+                "version_code": 406,
+                "version_name": "3.22.1",
+                "package_path": "AndroZoo/apks/2a/com.ajnext.courses_2A26781BA48EAEEFD3774EBE94FC66286CE0705F643039F4F76A9E47DD70E6EC.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f85796p`."
+            },
+            {
+                "package_id": "co.white.jwfoo",
+                "version_code": 26,
+                "version_name": "1.9.1.3",
+                "package_path": "AndroZoo/apks/2a/co.white.jwfoo_2AB5122FDA4065981182EFC931574C0657BDBA0DCD94861F1CC4A4A61271383F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f48831p`."
+            },
+            {
+                "package_id": "com.app.testseries.sstudyhifi",
+                "version_code": 144,
+                "version_name": "01.01.144",
+                "package_path": "AndroZoo/apks/2a/com.app.testseries.sstudyhifi_2A0847F9B9ED4BBB699AA07301AA77F26BB027E9C1F41E4970A4613589BF5F69.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f22335p`."
+            },
+            {
+                "package_id": "com.engagingcolt.connect",
+                "version_code": 11646,
+                "version_name": "1.1.6.46",
+                "package_path": "AndroZoo/apks/2a/com.engagingcolt.connect_2A00D39A345C1CC62AA99A761D024CF04878A59229B2D6BFF0E19F83585876F0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `LED_COLOR_UUID`."
+            },
+            {
+                "package_id": "com.icbi.courses",
+                "version_code": 406,
+                "version_name": "3.28.0",
+                "package_path": "AndroZoo/apks/2a/com.icbi.courses_2A0C4FC9AA3778AF28526664DD0868AD30970CAF1F4C1ACB33668E0A22D1BB5C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f56281p`."
+            },
+            {
+                "package_id": "com.kasranker.learners",
+                "version_code": 412,
+                "version_name": "3.21.6",
+                "package_path": "AndroZoo/apks/2a/com.kasranker.learners_2AFBD610CF7475C15F00553A5EB86359677091D6FD65E5F65DF1C3D45F352CDB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f85879p`."
+            },
+            {
+                "package_id": "com.proctur.caddtc102022",
+                "version_code": 21,
+                "version_name": "2.1",
+                "package_path": "AndroZoo/apks/2a/com.proctur.caddtc102022_2AFA5DC2C9A46B09B7F46DB4B1C1D36390F736D8D72124CC158DAC027C517CF9.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f42673p`."
+            },
+            {
+                "package_id": "com.pravinsonavane.learners",
+                "version_code": 438,
+                "version_name": "3.31.1",
+                "package_path": "AndroZoo/apks/2a/com.pravinsonavane.learners_2AD337DA21D33AE251641C1CADBA93A0F7489FC3FD7A9CA3055590B892C3DA3C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f53370p`."
+            },
+            {
+                "package_id": "com.seimedia.standard",
+                "version_code": 23,
+                "version_name": "1.2.5",
+                "package_path": "AndroZoo/apks/2a/com.seimedia.standard_2AC49739024C17D0A3FE221AE827A4CD6A3BECC8427E83209A68F7F9880AC74D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `LED_COLOR_UUID`."
+            },
+            {
+                "package_id": "com.sameershaikh.learners",
+                "version_code": 419,
+                "version_name": "3.29.1",
+                "package_path": "AndroZoo/apks/2a/com.sameershaikh.learners_2A79490FD1E469444743D7E506622D79DFC7787B5641175CBF67C94F5E62CFED.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f56277p`."
+            },
+            {
+                "package_id": "com.stucare.st_thomas",
+                "version_code": 42,
+                "version_name": "5.2.0",
+                "package_path": "AndroZoo/apks/2a/com.stucare.st_thomas_2A72DB1627BFD5EAB99422A5380C59B06299299BD349FC4A212BC05F72D7A490.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `LED_COLOR_UUID`."
+            },
+            {
+                "package_id": "com.xylem.learning",
+                "version_code": 4,
+                "version_name": "1.0.1",
+                "package_path": "AndroZoo/apks/2a/com.xylem.learning_2A080245F2AEE08DFD376C7C0F64E4E57A902DFEF9DF9C1BA536252571E18D6C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f3822p`."
+            },
+            {
+                "package_id": "eduapplet.konale.classes",
+                "version_code": 150,
+                "version_name": "25.08.30.1130",
+                "package_path": "AndroZoo/apks/2a/eduapplet.konale.classes_2A92C8546B9D418B70435E0CC7FD5D0586096A4434F07A1C52495F0854F2497B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `LED_COLOR_UUID`."
             }
         ],
         "parent_UUID": "e001"
@@ -286694,6 +288185,142 @@
             },
             {
                 "description": "Source review of jp.co.toiware.yokohamafcOfficial v2.19.2: used as a GATT Characteristic of service e001. f35035q is passed to f35041w.getCharacteristic, where f35041w = getService(0000E001-…).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.april2019.ugc v1.16.1.6 (versionCode 78), in Java field `f51237q`, declared in Java package `mt` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f51237q).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.diy4.ztzlj v1.4.67.5 (versionCode 34), in Java field `f27120q`, declared in Java package `eq` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f27120q).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.diy.jvojg v1.6.1.3 (versionCode 21), in Java field `f42092q`, declared in Java package `mv` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f42092q).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.april2019.ugc v1.16.1.6: used as a GATT Characteristic of service e001. f51243w (from getService(E001)).getCharacteristic(f51237q) is stored in field G; there is no later read, write or notify.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.diy4.ztzlj v1.4.67.5: used as a GATT Characteristic of service e001. f27126w.getCharacteristic(f27120q), where f27126w = getService(0000E001-...).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.diy.jvojg v1.6.1.3: used as a GATT Characteristic of service e001. f42098w = getService(0000E001…), and f42098w.getCharacteristic(f42092q) goes into field G; field G is not used again in this APK.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.jones.qquac v1.6.2.1 (versionCode 23), in Java field `f33730q`, declared in Java package `gv` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f33730q).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.jones.qquac v1.6.2.1: used as a GATT Characteristic of service e001. f33730q is looked up with f33736w.getCharacteristic, where f33736w is getService(E001); the result field G is never used afterwards.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.ajnext.courses v3.22.1 (versionCode 406), in Java field `f85797q`, declared in Java package `zg` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f85797q).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.white.jwfoo v1.9.1.3 (versionCode 26), in Java field `f48832q`, declared in Java package `pv` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f48832q).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.ajnext.courses v3.22.1: used as a GATT Characteristic of service e001. f85803w (getService(0000E001…)).getCharacteristic(f85797q) is stored in field G, which is not used again in this build.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.white.jwfoo v1.9.1.3: used as a GATT Characteristic of service e001. f48832q is looked up with f48838w.getCharacteristic, where f48838w = getService(E001).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.app.testseries.sstudyhifi v01.01.144 (versionCode 144), in Java field `f22336q`, declared in Java package `f.x.a` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f22336q).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.app.testseries.sstudyhifi v01.01.144: used as a GATT Characteristic of service e001. v.getCharacteristic(f22336q) is called, where v = getService(0000E001-...); the result is thrown away, with no read, write or notify in this APK.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.engagingcolt.connect v1.1.6.46 (versionCode 11646), in Java field `BATTERY_STATUS_UUID`, declared in Java package `com.revolverobotics.kubisdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(BATTERY_STATUS_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.engagingcolt.connect v1.1.6.46: used as a GATT Characteristic of service e001. The code gets BATTERY_STATUS_UUID with kubiService.getCharacteristic, where kubiService is getService(KUBI_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.icbi.courses v3.28.0 (versionCode 406), in Java field `f56282q`, declared in Java package `tf` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f56282q).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.icbi.courses v3.28.0: used as a GATT Characteristic of service e001. f56288w.getCharacteristic(f56282q) gives field G, where f56288w is getService(E001).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.kasranker.learners v3.21.6 (versionCode 412), in Java field `f85880q`, declared in Java package `zg` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f85880q).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.kasranker.learners v3.21.6: used as a GATT Characteristic of service e001. Obtained with f85886w.getCharacteristic(f85880q), where f85886w = getService(0000E001-…).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.proctur.caddtc102022 v2.1 (versionCode 21), in Java field `f42674q`, declared in Java package `ni` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f42674q).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.pravinsonavane.learners v3.31.1 (versionCode 438), in Java field `f53371q`, declared in Java package `sf` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f53371q).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.proctur.caddtc102022 v2.1: used as a GATT Characteristic of service e001. f42674q is looked up with getCharacteristic on f42680w, which is getService(E001), and stored in field G.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.pravinsonavane.learners v3.31.1: used as a GATT Characteristic of service e001. Field f53371q is passed to f53377w.getCharacteristic, where f53377w = gatt.getService(0000E001-...).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.seimedia.standard v1.2.5 (versionCode 23), in Java field `BATTERY_STATUS_UUID`, declared in Java package `com.revolverobotics.kubisdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(BATTERY_STATUS_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.sameershaikh.learners v3.29.1 (versionCode 419), in Java field `f56278q`, declared in Java package `uf` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f56278q).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.seimedia.standard v1.2.5: used as a GATT Characteristic of service e001. The code calls this.kubiService.getCharacteristic(BATTERY_STATUS_UUID), where kubiService = getService(KUBI_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.sameershaikh.learners v3.29.1: used as a GATT Characteristic of service e001. getCharacteristic(0xE105) is called on the service returned by getService(0xE001); the result (field G) is never read, written or subscribed in this APK.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.stucare.st_thomas v5.2.0 (versionCode 42), in Java field `BATTERY_STATUS_UUID`, declared in Java package `com.revolverobotics.kubisdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(BATTERY_STATUS_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.stucare.st_thomas v5.2.0: used as a GATT Characteristic of service e001. batteryStatus = kubiService.getCharacteristic(BATTERY_STATUS_UUID), where kubiService = getService(KUBI_SERVICE_UUID); the code does nothing with it after the lookup.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.xylem.learning v1.0.1 (versionCode 4), in Java field `q`, declared in Java package `ce` (third-party SDK). Classification source: cross-file usage:getCharacteristic(q).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.xylem.learning v1.0.1: used as a GATT Characteristic of service e001. f3827v.getCharacteristic(q = 0000E105-…), where f3827v = getService(f3814h = E001); the result is discarded.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of eduapplet.konale.classes v25.08.30.1130 (versionCode 150), in Java field `BATTERY_STATUS_UUID`, declared in Java package `com.revolverobotics.kubisdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(BATTERY_STATUS_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of eduapplet.konale.classes v25.08.30.1130: used as a GATT Characteristic of service e001. kubiService (= getService(KUBI_SERVICE_UUID)).getCharacteristic(BATTERY_STATUS_UUID); the handle is stored but never used further.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -313843,6 +315470,125 @@
                 "version_name": "2.19.2",
                 "package_path": "AndroZoo/apks/29/jp.co.toiware.yokohamafcOfficial_29FED81BAF7584FBD07724F058B69789D0910531952A897F24FF85E144C1930B.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f35035q`."
+            },
+            {
+                "package_id": "co.april2019.ugc",
+                "version_code": 78,
+                "version_name": "1.16.1.6",
+                "package_path": "AndroZoo/apks/2a/co.april2019.ugc_2A50FD4ACB17655322E2AC806C861EF5919C35C011703F93F962A86EA5F2573A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f51237q`."
+            },
+            {
+                "package_id": "co.diy4.ztzlj",
+                "version_code": 34,
+                "version_name": "1.4.67.5",
+                "package_path": "AndroZoo/apks/2a/co.diy4.ztzlj_2AF6A2A1EF9FEC674CA0C2A85C251F4CD188C1BFE12DDA3F72FAD080EF01B2A7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f27120q`."
+            },
+            {
+                "package_id": "co.diy.jvojg",
+                "version_code": 21,
+                "version_name": "1.6.1.3",
+                "package_path": "AndroZoo/apks/2a/co.diy.jvojg_2AB3CEC0422874461972183E497512923507D0432A5AD17D2BE6F929F7B15531.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f42092q`."
+            },
+            {
+                "package_id": "co.jones.qquac",
+                "version_code": 23,
+                "version_name": "1.6.2.1",
+                "package_path": "AndroZoo/apks/2a/co.jones.qquac_2A338E7FC8C096DED3B7F53D7FC60BF44F5FF69DC8D2196352DF33A71D87205D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f33730q`."
+            },
+            {
+                "package_id": "com.ajnext.courses",
+                "version_code": 406,
+                "version_name": "3.22.1",
+                "package_path": "AndroZoo/apks/2a/com.ajnext.courses_2A26781BA48EAEEFD3774EBE94FC66286CE0705F643039F4F76A9E47DD70E6EC.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f85797q`."
+            },
+            {
+                "package_id": "co.white.jwfoo",
+                "version_code": 26,
+                "version_name": "1.9.1.3",
+                "package_path": "AndroZoo/apks/2a/co.white.jwfoo_2AB5122FDA4065981182EFC931574C0657BDBA0DCD94861F1CC4A4A61271383F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f48832q`."
+            },
+            {
+                "package_id": "com.app.testseries.sstudyhifi",
+                "version_code": 144,
+                "version_name": "01.01.144",
+                "package_path": "AndroZoo/apks/2a/com.app.testseries.sstudyhifi_2A0847F9B9ED4BBB699AA07301AA77F26BB027E9C1F41E4970A4613589BF5F69.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f22336q`."
+            },
+            {
+                "package_id": "com.engagingcolt.connect",
+                "version_code": 11646,
+                "version_name": "1.1.6.46",
+                "package_path": "AndroZoo/apks/2a/com.engagingcolt.connect_2A00D39A345C1CC62AA99A761D024CF04878A59229B2D6BFF0E19F83585876F0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BATTERY_STATUS_UUID`."
+            },
+            {
+                "package_id": "com.icbi.courses",
+                "version_code": 406,
+                "version_name": "3.28.0",
+                "package_path": "AndroZoo/apks/2a/com.icbi.courses_2A0C4FC9AA3778AF28526664DD0868AD30970CAF1F4C1ACB33668E0A22D1BB5C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f56282q`."
+            },
+            {
+                "package_id": "com.kasranker.learners",
+                "version_code": 412,
+                "version_name": "3.21.6",
+                "package_path": "AndroZoo/apks/2a/com.kasranker.learners_2AFBD610CF7475C15F00553A5EB86359677091D6FD65E5F65DF1C3D45F352CDB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f85880q`."
+            },
+            {
+                "package_id": "com.proctur.caddtc102022",
+                "version_code": 21,
+                "version_name": "2.1",
+                "package_path": "AndroZoo/apks/2a/com.proctur.caddtc102022_2AFA5DC2C9A46B09B7F46DB4B1C1D36390F736D8D72124CC158DAC027C517CF9.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f42674q`."
+            },
+            {
+                "package_id": "com.pravinsonavane.learners",
+                "version_code": 438,
+                "version_name": "3.31.1",
+                "package_path": "AndroZoo/apks/2a/com.pravinsonavane.learners_2AD337DA21D33AE251641C1CADBA93A0F7489FC3FD7A9CA3055590B892C3DA3C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f53371q`."
+            },
+            {
+                "package_id": "com.seimedia.standard",
+                "version_code": 23,
+                "version_name": "1.2.5",
+                "package_path": "AndroZoo/apks/2a/com.seimedia.standard_2AC49739024C17D0A3FE221AE827A4CD6A3BECC8427E83209A68F7F9880AC74D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BATTERY_STATUS_UUID`."
+            },
+            {
+                "package_id": "com.sameershaikh.learners",
+                "version_code": 419,
+                "version_name": "3.29.1",
+                "package_path": "AndroZoo/apks/2a/com.sameershaikh.learners_2A79490FD1E469444743D7E506622D79DFC7787B5641175CBF67C94F5E62CFED.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f56278q`."
+            },
+            {
+                "package_id": "com.stucare.st_thomas",
+                "version_code": 42,
+                "version_name": "5.2.0",
+                "package_path": "AndroZoo/apks/2a/com.stucare.st_thomas_2A72DB1627BFD5EAB99422A5380C59B06299299BD349FC4A212BC05F72D7A490.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BATTERY_STATUS_UUID`."
+            },
+            {
+                "package_id": "com.xylem.learning",
+                "version_code": 4,
+                "version_name": "1.0.1",
+                "package_path": "AndroZoo/apks/2a/com.xylem.learning_2A080245F2AEE08DFD376C7C0F64E4E57A902DFEF9DF9C1BA536252571E18D6C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `q`."
+            },
+            {
+                "package_id": "eduapplet.konale.classes",
+                "version_code": 150,
+                "version_name": "25.08.30.1130",
+                "package_path": "AndroZoo/apks/2a/eduapplet.konale.classes_2A92C8546B9D418B70435E0CC7FD5D0586096A4434F07A1C52495F0854F2497B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BATTERY_STATUS_UUID`."
             }
         ],
         "parent_UUID": "e001"
@@ -330106,6 +331852,142 @@
             },
             {
                 "description": "Source review of jp.co.toiware.yokohamafcOfficial v2.19.2: used as a GATT Characteristic of service e001. f35036r is passed to f35041w.getCharacteristic, where f35041w = getService(0000E001-…).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.april2019.ugc v1.16.1.6 (versionCode 78), in Java field `f51238r`, declared in Java package `mt` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f51238r).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.diy4.ztzlj v1.4.67.5 (versionCode 34), in Java field `f27121r`, declared in Java package `eq` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f27121r).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.diy.jvojg v1.6.1.3 (versionCode 21), in Java field `f42093r`, declared in Java package `mv` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f42093r).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.april2019.ugc v1.16.1.6: used as a GATT Characteristic of service e001. f51243w (from getService(E001)).getCharacteristic(f51238r) is stored in field H; there is no later read, write or notify.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.diy4.ztzlj v1.4.67.5: used as a GATT Characteristic of service e001. f27126w.getCharacteristic(f27121r), where f27126w = getService(0000E001-...).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.diy.jvojg v1.6.1.3: used as a GATT Characteristic of service e001. f42098w = getService(0000E001…), and f42098w.getCharacteristic(f42093r) goes into field H; field H is not used again in this APK.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.jones.qquac v1.6.2.1 (versionCode 23), in Java field `f33731r`, declared in Java package `gv` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f33731r).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.jones.qquac v1.6.2.1: used as a GATT Characteristic of service e001. f33731r is looked up with f33736w.getCharacteristic, where f33736w is getService(E001); the result field H is never used afterwards.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.ajnext.courses v3.22.1 (versionCode 406), in Java field `f85798r`, declared in Java package `zg` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f85798r).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of co.white.jwfoo v1.9.1.3 (versionCode 26), in Java field `f48833r`, declared in Java package `pv` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f48833r).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.ajnext.courses v3.22.1: used as a GATT Characteristic of service e001. f85803w (getService(0000E001…)).getCharacteristic(f85798r) is stored in field H, which is not used again in this build.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.white.jwfoo v1.9.1.3: used as a GATT Characteristic of service e001. f48833r is looked up with f48838w.getCharacteristic, where f48838w = getService(E001).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.app.testseries.sstudyhifi v01.01.144 (versionCode 144), in Java field `f22337r`, declared in Java package `f.x.a` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f22337r).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.app.testseries.sstudyhifi v01.01.144: used as a GATT Characteristic of service e001. v.getCharacteristic(f22337r) is called, where v = getService(0000E001-...); the result is thrown away, with no read, write or notify in this APK.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.engagingcolt.connect v1.1.6.46 (versionCode 11646), in Java field `BUTTON_UUID`, declared in Java package `com.revolverobotics.kubisdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(BUTTON_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.engagingcolt.connect v1.1.6.46: used as a GATT Characteristic of service e001. The code gets BUTTON_UUID with kubiService.getCharacteristic, where kubiService is getService(KUBI_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.icbi.courses v3.28.0 (versionCode 406), in Java field `f56283r`, declared in Java package `tf` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f56283r).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.icbi.courses v3.28.0: used as a GATT Characteristic of service e001. f56288w.getCharacteristic(f56283r) gives field H, where f56288w is getService(E001).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.kasranker.learners v3.21.6 (versionCode 412), in Java field `f85881r`, declared in Java package `zg` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f85881r).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.kasranker.learners v3.21.6: used as a GATT Characteristic of service e001. Obtained with f85886w.getCharacteristic(f85881r), where f85886w = getService(0000E001-…).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.proctur.caddtc102022 v2.1 (versionCode 21), in Java field `f42675r`, declared in Java package `ni` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f42675r).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.pravinsonavane.learners v3.31.1 (versionCode 438), in Java field `f53372r`, declared in Java package `sf` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f53372r).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.proctur.caddtc102022 v2.1: used as a GATT Characteristic of service e001. f42675r is looked up with getCharacteristic on f42680w, which is getService(E001), and stored in field H.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.pravinsonavane.learners v3.31.1: used as a GATT Characteristic of service e001. Field f53372r is passed to f53377w.getCharacteristic, where f53377w = gatt.getService(0000E001-...).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.seimedia.standard v1.2.5 (versionCode 23), in Java field `BUTTON_UUID`, declared in Java package `com.revolverobotics.kubisdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(BUTTON_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.sameershaikh.learners v3.29.1 (versionCode 419), in Java field `f56279r`, declared in Java package `uf` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f56279r).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.seimedia.standard v1.2.5: used as a GATT Characteristic of service e001. The code calls this.kubiService.getCharacteristic(BUTTON_UUID), where kubiService = getService(KUBI_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.sameershaikh.learners v3.29.1: used as a GATT Characteristic of service e001. getCharacteristic(0xE10A) is called on the service returned by getService(0xE001); the result (field H) is never read, written or subscribed in this APK.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.stucare.st_thomas v5.2.0 (versionCode 42), in Java field `BUTTON_UUID`, declared in Java package `com.revolverobotics.kubisdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(BUTTON_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.stucare.st_thomas v5.2.0: used as a GATT Characteristic of service e001. button = kubiService.getCharacteristic(BUTTON_UUID), where kubiService = getService(KUBI_SERVICE_UUID); the code does nothing with it after the lookup.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.xylem.learning v1.0.1 (versionCode 4), in Java field `f3823r`, declared in Java package `ce` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f3823r).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.xylem.learning v1.0.1: used as a GATT Characteristic of service e001. f3827v.getCharacteristic(f3823r = 0000E10A-…), where f3827v = getService(f3814h = E001); the result is discarded.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of eduapplet.konale.classes v25.08.30.1130 (versionCode 150), in Java field `BUTTON_UUID`, declared in Java package `com.revolverobotics.kubisdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(BUTTON_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of eduapplet.konale.classes v25.08.30.1130: used as a GATT Characteristic of service e001. kubiService (= getService(KUBI_SERVICE_UUID)).getCharacteristic(BUTTON_UUID); the handle is stored but never used further.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -357255,6 +359137,125 @@
                 "version_name": "2.19.2",
                 "package_path": "AndroZoo/apks/29/jp.co.toiware.yokohamafcOfficial_29FED81BAF7584FBD07724F058B69789D0910531952A897F24FF85E144C1930B.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f35036r`."
+            },
+            {
+                "package_id": "co.april2019.ugc",
+                "version_code": 78,
+                "version_name": "1.16.1.6",
+                "package_path": "AndroZoo/apks/2a/co.april2019.ugc_2A50FD4ACB17655322E2AC806C861EF5919C35C011703F93F962A86EA5F2573A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f51238r`."
+            },
+            {
+                "package_id": "co.diy4.ztzlj",
+                "version_code": 34,
+                "version_name": "1.4.67.5",
+                "package_path": "AndroZoo/apks/2a/co.diy4.ztzlj_2AF6A2A1EF9FEC674CA0C2A85C251F4CD188C1BFE12DDA3F72FAD080EF01B2A7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f27121r`."
+            },
+            {
+                "package_id": "co.diy.jvojg",
+                "version_code": 21,
+                "version_name": "1.6.1.3",
+                "package_path": "AndroZoo/apks/2a/co.diy.jvojg_2AB3CEC0422874461972183E497512923507D0432A5AD17D2BE6F929F7B15531.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f42093r`."
+            },
+            {
+                "package_id": "co.jones.qquac",
+                "version_code": 23,
+                "version_name": "1.6.2.1",
+                "package_path": "AndroZoo/apks/2a/co.jones.qquac_2A338E7FC8C096DED3B7F53D7FC60BF44F5FF69DC8D2196352DF33A71D87205D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f33731r`."
+            },
+            {
+                "package_id": "com.ajnext.courses",
+                "version_code": 406,
+                "version_name": "3.22.1",
+                "package_path": "AndroZoo/apks/2a/com.ajnext.courses_2A26781BA48EAEEFD3774EBE94FC66286CE0705F643039F4F76A9E47DD70E6EC.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f85798r`."
+            },
+            {
+                "package_id": "co.white.jwfoo",
+                "version_code": 26,
+                "version_name": "1.9.1.3",
+                "package_path": "AndroZoo/apks/2a/co.white.jwfoo_2AB5122FDA4065981182EFC931574C0657BDBA0DCD94861F1CC4A4A61271383F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f48833r`."
+            },
+            {
+                "package_id": "com.app.testseries.sstudyhifi",
+                "version_code": 144,
+                "version_name": "01.01.144",
+                "package_path": "AndroZoo/apks/2a/com.app.testseries.sstudyhifi_2A0847F9B9ED4BBB699AA07301AA77F26BB027E9C1F41E4970A4613589BF5F69.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f22337r`."
+            },
+            {
+                "package_id": "com.engagingcolt.connect",
+                "version_code": 11646,
+                "version_name": "1.1.6.46",
+                "package_path": "AndroZoo/apks/2a/com.engagingcolt.connect_2A00D39A345C1CC62AA99A761D024CF04878A59229B2D6BFF0E19F83585876F0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BUTTON_UUID`."
+            },
+            {
+                "package_id": "com.icbi.courses",
+                "version_code": 406,
+                "version_name": "3.28.0",
+                "package_path": "AndroZoo/apks/2a/com.icbi.courses_2A0C4FC9AA3778AF28526664DD0868AD30970CAF1F4C1ACB33668E0A22D1BB5C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f56283r`."
+            },
+            {
+                "package_id": "com.kasranker.learners",
+                "version_code": 412,
+                "version_name": "3.21.6",
+                "package_path": "AndroZoo/apks/2a/com.kasranker.learners_2AFBD610CF7475C15F00553A5EB86359677091D6FD65E5F65DF1C3D45F352CDB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f85881r`."
+            },
+            {
+                "package_id": "com.proctur.caddtc102022",
+                "version_code": 21,
+                "version_name": "2.1",
+                "package_path": "AndroZoo/apks/2a/com.proctur.caddtc102022_2AFA5DC2C9A46B09B7F46DB4B1C1D36390F736D8D72124CC158DAC027C517CF9.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f42675r`."
+            },
+            {
+                "package_id": "com.pravinsonavane.learners",
+                "version_code": 438,
+                "version_name": "3.31.1",
+                "package_path": "AndroZoo/apks/2a/com.pravinsonavane.learners_2AD337DA21D33AE251641C1CADBA93A0F7489FC3FD7A9CA3055590B892C3DA3C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f53372r`."
+            },
+            {
+                "package_id": "com.seimedia.standard",
+                "version_code": 23,
+                "version_name": "1.2.5",
+                "package_path": "AndroZoo/apks/2a/com.seimedia.standard_2AC49739024C17D0A3FE221AE827A4CD6A3BECC8427E83209A68F7F9880AC74D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BUTTON_UUID`."
+            },
+            {
+                "package_id": "com.sameershaikh.learners",
+                "version_code": 419,
+                "version_name": "3.29.1",
+                "package_path": "AndroZoo/apks/2a/com.sameershaikh.learners_2A79490FD1E469444743D7E506622D79DFC7787B5641175CBF67C94F5E62CFED.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f56279r`."
+            },
+            {
+                "package_id": "com.stucare.st_thomas",
+                "version_code": 42,
+                "version_name": "5.2.0",
+                "package_path": "AndroZoo/apks/2a/com.stucare.st_thomas_2A72DB1627BFD5EAB99422A5380C59B06299299BD349FC4A212BC05F72D7A490.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BUTTON_UUID`."
+            },
+            {
+                "package_id": "com.xylem.learning",
+                "version_code": 4,
+                "version_name": "1.0.1",
+                "package_path": "AndroZoo/apks/2a/com.xylem.learning_2A080245F2AEE08DFD376C7C0F64E4E57A902DFEF9DF9C1BA536252571E18D6C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f3823r`."
+            },
+            {
+                "package_id": "eduapplet.konale.classes",
+                "version_code": 150,
+                "version_name": "25.08.30.1130",
+                "package_path": "AndroZoo/apks/2a/eduapplet.konale.classes_2A92C8546B9D418B70435E0CC7FD5D0586096A4434F07A1C52495F0854F2497B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BUTTON_UUID`."
             }
         ],
         "parent_UUID": "e001"
@@ -361398,6 +363399,54 @@
             {
                 "description": "Source review of technoprepay.strike.pos v7.0.0: used as a GATT Service. t7.c.f22234z is in PIN+ list E passed to getService, and t7.c.F compares the discovered service UUID with it to select the D1F4C2D0/D329A8CB/4E6EFAB4 set; n7.a.q and n7.a.r give the model label \"pin+\" with the PinCSR…",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.resetarorsi v2.74618.0 (versionCode 74618000), in Java field `GMX_PINCSR_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getService(GMX_PINCSR_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.in.farmhamper v2.84985.6 (versionCode 84985006), in Java field `GMX_PINCSR_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getService(GMX_PINCSR_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.m59f3abe1f3364664a7fdb48954f8888b.mrbur v2.84985.1 (versionCode 84985001), in Java field `GMX_PINCSR_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getService(GMX_PINCSR_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.m9fd3ee4a266944dda9bcc4226d7f2ba1.supea v2.83110.0 (versionCode 83110000), in Java field `GMX_PINCSR_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getService(GMX_PINCSR_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.shop.lanacomplex v2.71022.0 (versionCode 71022000), in Java field `GMX_PINCSR_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getService(GMX_PINCSR_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of branded.com.resetarorsi v2.74618.0: used as a GATT Service. It is in PINPLUS_SERVICE_UUIDS, which is iterated into getGatt.getService(uuid).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of branded.in.farmhamper v2.84985.6: used as a GATT Service. It is in PINPLUS_SERVICE_UUIDS, which is passed entry by entry to BluetoothGatt.getService(uuid).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of branded.m59f3abe1f3364664a7fdb48954f8888b.mrbur v2.84985.1: used as a GATT Service. It is in PINPLUS_SERVICE_UUIDS, which getCardReaderServiceUUUIDs returns to the BluetoothGatt.getService(uuid) discovery loop.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of branded.m9fd3ee4a266944dda9bcc4226d7f2ba1.supea v2.83110.0: used as a GATT Service. GMX_PINCSR_SERVICE_UUID is in PINPLUS_SERVICE_UUIDS, which goes to getService(uuid).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of branded.shop.lanacomplex v2.71022.0: used as a GATT Service. In PINPLUS_SERVICE_UUIDS, which is passed to BluetoothGatt.getService.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.nrecollection v2.104512.17 (versionCode 104512017), in Java field `GMX_PINCSR_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.util` (third-party SDK). Classification source: cross-file usage:getService(GMX_PINCSR_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.nrecollection v2.104512.17: used as a GATT Service. This UUID is in PINPLUS_SERVICE_UUIDS, which goes to BluetoothGatt.getService(uuid) in handleServicesDiscovered, and it is matched against the discovered service's UUID.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -362709,6 +364758,48 @@
                 "version_name": "7.0.0",
                 "package_path": "AndroZoo/apks/29/technoprepay.strike.pos_2971F15762C7EFDCD90E37DA05B105B35145EFDD7A00D1E81189C8300601A033.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f22234z`."
+            },
+            {
+                "package_id": "branded.com.resetarorsi",
+                "version_code": 74618000,
+                "version_name": "2.74618.0",
+                "package_path": "AndroZoo/apks/2a/branded.com.resetarorsi_2A0FC072609CEDC986D382B8A39FBD96A637CF14238164827F24177CB5280CEF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PINCSR_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.in.farmhamper",
+                "version_code": 84985006,
+                "version_name": "2.84985.6",
+                "package_path": "AndroZoo/apks/2a/branded.in.farmhamper_2A0F3FF87F9CC10E8CAC8C2FEC2D00FAF1D44500E1F0D89E956581B65F6C686C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PINCSR_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.m59f3abe1f3364664a7fdb48954f8888b.mrbur",
+                "version_code": 84985001,
+                "version_name": "2.84985.1",
+                "package_path": "AndroZoo/apks/2a/branded.m59f3abe1f3364664a7fdb48954f8888b.mrbur_2A1E214C42937B414B5504723459A40470F53989B73C673D95FDEE17549F65B4.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PINCSR_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.m9fd3ee4a266944dda9bcc4226d7f2ba1.supea",
+                "version_code": 83110000,
+                "version_name": "2.83110.0",
+                "package_path": "AndroZoo/apks/2a/branded.m9fd3ee4a266944dda9bcc4226d7f2ba1.supea_2ADD5ADC3698490B5DEF697A1DC018C4F0F0EAA305595805F2A989D4716DC28E.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PINCSR_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.shop.lanacomplex",
+                "version_code": 71022000,
+                "version_name": "2.71022.0",
+                "package_path": "AndroZoo/apks/2a/branded.shop.lanacomplex_2AB1C904A937ABE46E9A3044A6F16BB1E6593C8CC4947BA25FBDF9410A862AFB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PINCSR_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.nrecollection",
+                "version_code": 104512017,
+                "version_name": "2.104512.17",
+                "package_path": "AndroZoo/apks/2a/com.nrecollection_2ADB0500B110A0919C1D17D1A7D130C538F959374C506A3B03192E8AC7986876.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PINCSR_SERVICE_UUID`."
             }
         ]
     },
@@ -363573,6 +365664,54 @@
             },
             {
                 "description": "Source review of technoprepay.strike.pos v7.0.0: used as a GATT Service. t7.c.A is in PIN+ list E passed to getService, and t7.c.F compares the discovered service UUID with it to select the D1F4C2D0/D329A8CB/4E6EFAB4 set; n7.a.q and n7.a.r give the model label \"pin+\" with the PinCSR flag.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.resetarorsi v2.74618.0 (versionCode 74618000), in Java field `GMX_PINCSR_WAKE_FIX_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getService(GMX_PINCSR_WAKE_FIX_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.in.farmhamper v2.84985.6 (versionCode 84985006), in Java field `GMX_PINCSR_WAKE_FIX_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getService(GMX_PINCSR_WAKE_FIX_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.m59f3abe1f3364664a7fdb48954f8888b.mrbur v2.84985.1 (versionCode 84985001), in Java field `GMX_PINCSR_WAKE_FIX_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getService(GMX_PINCSR_WAKE_FIX_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.m9fd3ee4a266944dda9bcc4226d7f2ba1.supea v2.83110.0 (versionCode 83110000), in Java field `GMX_PINCSR_WAKE_FIX_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getService(GMX_PINCSR_WAKE_FIX_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.shop.lanacomplex v2.71022.0 (versionCode 71022000), in Java field `GMX_PINCSR_WAKE_FIX_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getService(GMX_PINCSR_WAKE_FIX_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of branded.com.resetarorsi v2.74618.0: used as a GATT Service. It is in PINPLUS_SERVICE_UUIDS, which is iterated into getGatt.getService(uuid).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of branded.in.farmhamper v2.84985.6: used as a GATT Service. It is in PINPLUS_SERVICE_UUIDS, which is passed entry by entry to BluetoothGatt.getService(uuid).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of branded.m59f3abe1f3364664a7fdb48954f8888b.mrbur v2.84985.1: used as a GATT Service. It is in PINPLUS_SERVICE_UUIDS, which getCardReaderServiceUUUIDs returns to the BluetoothGatt.getService(uuid) discovery loop.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of branded.m9fd3ee4a266944dda9bcc4226d7f2ba1.supea v2.83110.0: used as a GATT Service. GMX_PINCSR_WAKE_FIX_SERVICE_UUID is in PINPLUS_SERVICE_UUIDS, which is iterated into BluetoothGatt.getService(uuid).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of branded.shop.lanacomplex v2.71022.0: used as a GATT Service. In PINPLUS_SERVICE_UUIDS, which is passed to BluetoothGatt.getService.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.nrecollection v2.104512.17 (versionCode 104512017), in Java field `GMX_PINCSR_WAKE_FIX_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.util` (third-party SDK). Classification source: cross-file usage:getService(GMX_PINCSR_WAKE_FIX_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.nrecollection v2.104512.17: used as a GATT Service. This UUID is in PINPLUS_SERVICE_UUIDS, which goes to BluetoothGatt.getService(uuid) in handleServicesDiscovered, and it is matched against the discovered service's UUID.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -364885,6 +367024,48 @@
                 "version_name": "7.0.0",
                 "package_path": "AndroZoo/apks/29/technoprepay.strike.pos_2971F15762C7EFDCD90E37DA05B105B35145EFDD7A00D1E81189C8300601A033.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `A`."
+            },
+            {
+                "package_id": "branded.com.resetarorsi",
+                "version_code": 74618000,
+                "version_name": "2.74618.0",
+                "package_path": "AndroZoo/apks/2a/branded.com.resetarorsi_2A0FC072609CEDC986D382B8A39FBD96A637CF14238164827F24177CB5280CEF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PINCSR_WAKE_FIX_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.in.farmhamper",
+                "version_code": 84985006,
+                "version_name": "2.84985.6",
+                "package_path": "AndroZoo/apks/2a/branded.in.farmhamper_2A0F3FF87F9CC10E8CAC8C2FEC2D00FAF1D44500E1F0D89E956581B65F6C686C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PINCSR_WAKE_FIX_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.m59f3abe1f3364664a7fdb48954f8888b.mrbur",
+                "version_code": 84985001,
+                "version_name": "2.84985.1",
+                "package_path": "AndroZoo/apks/2a/branded.m59f3abe1f3364664a7fdb48954f8888b.mrbur_2A1E214C42937B414B5504723459A40470F53989B73C673D95FDEE17549F65B4.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PINCSR_WAKE_FIX_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.m9fd3ee4a266944dda9bcc4226d7f2ba1.supea",
+                "version_code": 83110000,
+                "version_name": "2.83110.0",
+                "package_path": "AndroZoo/apks/2a/branded.m9fd3ee4a266944dda9bcc4226d7f2ba1.supea_2ADD5ADC3698490B5DEF697A1DC018C4F0F0EAA305595805F2A989D4716DC28E.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PINCSR_WAKE_FIX_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.shop.lanacomplex",
+                "version_code": 71022000,
+                "version_name": "2.71022.0",
+                "package_path": "AndroZoo/apks/2a/branded.shop.lanacomplex_2AB1C904A937ABE46E9A3044A6F16BB1E6593C8CC4947BA25FBDF9410A862AFB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PINCSR_WAKE_FIX_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.nrecollection",
+                "version_code": 104512017,
+                "version_name": "2.104512.17",
+                "package_path": "AndroZoo/apks/2a/com.nrecollection_2ADB0500B110A0919C1D17D1A7D130C538F959374C506A3B03192E8AC7986876.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PINCSR_WAKE_FIX_SERVICE_UUID`."
             }
         ]
     },

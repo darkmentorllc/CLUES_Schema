@@ -9193,6 +9193,14 @@
             {
                 "description": "Phase-5 UUID-name resolution: Used as both the service and the characteristic UUID by ecm/processors/eld4u/ELD4UGattBluetooth.java:25-26 (notify, buffered at :72, parsed in processECMCharacteristic :165); BluetoothConnectionManager.java:506 picks this driver for BLE names starting 'ELD4U'. The app's own product image res/drawable/eld4u.png is labelled 'B-ELECTRONICS LLC / ELD4U / CANBus Controller Module / WWW.BELECTRONICS.COM'; www.belectronics.com redirects to https://b-electronics.com/, a CAN-bus J1939/J1708 telemetry maker whose units can add Bluetooth. Dormant drivers UCGattBluetooth (as a characteristic under ffe0) and BTGattBluetooth also declare it but are never called. No public code or doc gives the value (grep.app and WebSearch: 0 hits). Medium confidence.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of fl.HoursOfService v253.1 (versionCode 254), in Java field `SERVICE_UUID / ECM_UUID`, declared in Java package `ecm.processors.eld4u` (third-party SDK). Classification source: ambiguous-usage.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of fl.HoursOfService v253.1: used as a GATT Service and Characteristic. The reachable ELD4UGattBluetooth declares this value as both SERVICE_UUID and ECM_UUID, calls getService(SERVICE_UUID).getCharacteristic(ECM_UUID) and then enables notifications.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -9271,6 +9279,13 @@
                 "version_code": 205,
                 "version_name": "1.205",
                 "package_path": "AndroZoo/apks/29/ge.HoursOfServiceVT7_29CB7A1CA619E54DC091F4038BF1C5409729ED9C7C40A91E38CC078F0969EAE9.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID / ECM_UUID`."
+            },
+            {
+                "package_id": "fl.HoursOfService",
+                "version_code": 254,
+                "version_name": "253.1",
+                "package_path": "AndroZoo/apks/2a/fl.HoursOfService_2A2E2AC027A617529632FB5A9F1482349135452442325E1E23A034097226D7D0.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID / ECM_UUID`."
             }
         ]
@@ -11769,6 +11784,14 @@
             {
                 "description": "Phase-5 UUID-name resolution: ecm/processors/vna/VNAGattBluetoothDriver.java:25, EnableCharacteristic (:33-55) writes C00006010000F00405, C00006010000FEE01B and C00006010000FEC13A in turn. Simma VNA attribution as for 4439c0c0-bd26-11e4-aaa3-0002a5d5c51b (SIMMA_SERVICE_UUID naming in three other ELD apps, 'VNA'/'RNBT' BLE names, VNA framing). grep.app/WebSearch 0 hits. Medium-high confidence.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of fl.HoursOfService v253.1 (versionCode 254), in Java field `VNA2_UUID`, declared in Java package `ecm.processors.vna` (third-party SDK). Classification source: cross-file usage:getCharacteristic(VNA2_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of fl.HoursOfService v253.1: used as a GATT Characteristic of service 4439c0c0-bd26-11e4-aaa3-0002a5d5c51b. VNAGattBluetoothDriver.EnableCharacteristic calls getService(SERVICE_UUID=4439C0C0-...).getCharacteristic(VNA2_UUID), enables notifications and writes SLIP-framed J1939 PGN request commands to it.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -11875,6 +11898,13 @@
                 "version_code": 205,
                 "version_name": "1.205",
                 "package_path": "AndroZoo/apks/29/ge.HoursOfServiceVT7_29CB7A1CA619E54DC091F4038BF1C5409729ED9C7C40A91E38CC078F0969EAE9.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `VNA2_UUID`."
+            },
+            {
+                "package_id": "fl.HoursOfService",
+                "version_code": 254,
+                "version_name": "253.1",
+                "package_path": "AndroZoo/apks/2a/fl.HoursOfService_2A2E2AC027A617529632FB5A9F1482349135452442325E1E23A034097226D7D0.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `VNA2_UUID`."
             }
         ],
@@ -41810,6 +41840,14 @@
             {
                 "description": "Source review of it.monte.rosa v1.81.0: used as a GATT Characteristic of service ee1c7c8d-53fe-423d-a711-02cc30e089b1. The legacy reader callback calls mGattService.getCharacteristic(GATT_CREDENTIALS_CHARACTERISTIC_UUID) and later writes it.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.risesoftware.fivehc v24.08.100 (versionCode 600956), in Java field `GATT_CREDENTIALS_CHARACTERISTIC_UUID`, declared in Java package `com.kastle.kastlesdk.ble.util.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(GATT_CREDENTIALS_CHARACTERISTIC_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.risesoftware.fivehc v24.08.100: used as a GATT Characteristic of service ee1c7c8d-53fe-423d-a711-02cc30e089b1. The service from getService(GATT_SERVICE_UUID) is passed to KSKastleLegacyReaderGattCallback.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -43450,6 +43488,13 @@
                 "version_name": "1.81.0",
                 "package_path": "AndroZoo/apks/29/it.monte.rosa_2942414CD74699709B82F4DBBBEC8D45A4DA0B905A016D1A961ECEC6596720BC.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `GATT_CREDENTIALS_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "com.risesoftware.fivehc",
+                "version_code": 600956,
+                "version_name": "24.08.100",
+                "package_path": "AndroZoo/apks/2a/com.risesoftware.fivehc_2A09A4CAE642EA997AAD6C9576B626AE17B374FCDEB4E7AEF356368C182B0528.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `GATT_CREDENTIALS_CHARACTERISTIC_UUID`."
             }
         ],
         "parent_UUID": "ee1c7c8d-53fe-423d-a711-02cc30e089b1"
@@ -43831,6 +43876,14 @@
                 "URL": "https://support.latch.com/hc/en-us/articles/19238744501143-Managing-OpenKit-Partners-Access-to-Latch",
                 "description": "Latch describes OpenKit as an SDK for partner smart-access integrations.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of com.getflamingo.TheTriangle v7.3.10 (versionCode 1784574823), in Java field `f13812g`, declared in Java package `com.latch.android` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.getflamingo.TheTriangle v7.3.10: used as a GATT Characteristic. d4.g gets a notification subscription through RxBleConnection.c ('uplink-notification-setup', 'receive-data').",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -43847,6 +43900,13 @@
                 "version_name": "7.3.10",
                 "package_path": "AndroZoo/apks/12/com.getflamingo.RiverworksEasternWharf_122FD1B13ACBB03D3C294424CB6E331EABDB43A3720495F4F81E5057251503CD.apk",
                 "description": "Carries data from the lock and receives acknowledgments during synchronization."
+            },
+            {
+                "package_id": "com.getflamingo.TheTriangle",
+                "version_code": 1784574823,
+                "version_name": "7.3.10",
+                "package_path": "AndroZoo/apks/2a/com.getflamingo.TheTriangle_2A8519B5A1607289CDF818B4C20123500CD9156E5CFBC0791EE24654E4AAB82B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f13812g`."
             }
         ]
     },
@@ -43871,6 +43931,14 @@
                 "URL": "https://support.latch.com/hc/en-us/articles/19238744501143-Managing-OpenKit-Partners-Access-to-Latch",
                 "description": "Latch describes OpenKit as an SDK for partner smart-access integrations.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of com.getflamingo.TheTriangle v7.3.10 (versionCode 1784574823), in Java field `f`, declared in Java package `com.latch.android` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.getflamingo.TheTriangle v7.3.10: used as a GATT Characteristic. d4.f is stored in a local named 'characteristic' and passed to the jf constructor.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -43887,6 +43955,13 @@
                 "version_name": "7.3.10",
                 "package_path": "AndroZoo/apks/12/com.getflamingo.RiverworksEasternWharf_122FD1B13ACBB03D3C294424CB6E331EABDB43A3720495F4F81E5057251503CD.apk",
                 "description": "Carries synchronization packets and returns feedback to the app."
+            },
+            {
+                "package_id": "com.getflamingo.TheTriangle",
+                "version_code": 1784574823,
+                "version_name": "7.3.10",
+                "package_path": "AndroZoo/apks/2a/com.getflamingo.TheTriangle_2A8519B5A1607289CDF818B4C20123500CD9156E5CFBC0791EE24654E4AAB82B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f`."
             }
         ]
     },
@@ -43911,6 +43986,14 @@
                 "URL": "https://support.latch.com/hc/en-us/articles/19238744501143-Managing-OpenKit-Partners-Access-to-Latch",
                 "description": "Latch describes OpenKit as an SDK for partner smart-access integrations.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of com.getflamingo.TheTriangle v7.3.10 (versionCode 1784574823), in Java field `f13810b`, declared in Java package `com.latch.android` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.getflamingo.TheTriangle v7.3.10: used as a GATT Characteristic. Fields d4.b and its alias d4.l go to RxBleConnection.c (setupNotification, logged as 'latchNonceCharacteristicNotify') and RxBleConnection.f (setupIndication).",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -43927,6 +44010,13 @@
                 "version_name": "7.3.10",
                 "package_path": "AndroZoo/apks/12/com.getflamingo.RiverworksEasternWharf_122FD1B13ACBB03D3C294424CB6E331EABDB43A3720495F4F81E5057251503CD.apk",
                 "description": "Delivers nonce bytes to the app for signing during authentication."
+            },
+            {
+                "package_id": "com.getflamingo.TheTriangle",
+                "version_code": 1784574823,
+                "version_name": "7.3.10",
+                "package_path": "AndroZoo/apks/2a/com.getflamingo.TheTriangle_2A8519B5A1607289CDF818B4C20123500CD9156E5CFBC0791EE24654E4AAB82B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f13810b`."
             }
         ]
     },
@@ -43951,6 +44041,14 @@
                 "URL": "https://support.latch.com/hc/en-us/articles/19238744501143-Managing-OpenKit-Partners-Access-to-Latch",
                 "description": "Latch describes OpenKit as an SDK for partner smart-access integrations.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of com.getflamingo.TheTriangle v7.3.10 (versionCode 1784574823), in Java field `j`, declared in Java package `com.latch.android` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.getflamingo.TheTriangle v7.3.10: used as a GATT Characteristic. In performUnlock, d4.j gets a notification subscription through RxBleConnection.b(uuid, QUICK_SETUP), which resolves to getCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -43967,6 +44065,13 @@
                 "version_name": "7.3.10",
                 "package_path": "AndroZoo/apks/12/com.getflamingo.RiverworksEasternWharf_122FD1B13ACBB03D3C294424CB6E331EABDB43A3720495F4F81E5057251503CD.apk",
                 "description": "Notifies the app of the lock’s nonce challenge during unlock."
+            },
+            {
+                "package_id": "com.getflamingo.TheTriangle",
+                "version_code": 1784574823,
+                "version_name": "7.3.10",
+                "package_path": "AndroZoo/apks/2a/com.getflamingo.TheTriangle_2A8519B5A1607289CDF818B4C20123500CD9156E5CFBC0791EE24654E4AAB82B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `j`."
             }
         ]
     },
@@ -43991,6 +44096,14 @@
                 "URL": "https://support.latch.com/hc/en-us/articles/19238744501143-Managing-OpenKit-Partners-Access-to-Latch",
                 "description": "Latch describes OpenKit as an SDK for partner smart-access integrations.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of com.getflamingo.TheTriangle v7.3.10 (versionCode 1784574823), in Java field `f13811c`, declared in Java package `com.latch.android` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.getflamingo.TheTriangle v7.3.10: used as a GATT Characteristic. d4.c and its alias d4.m are set as the long-write characteristic through LongWriteOperationBuilder.a, which resolves to getCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -44007,6 +44120,13 @@
                 "version_name": "7.3.10",
                 "package_path": "AndroZoo/apks/12/com.getflamingo.RiverworksEasternWharf_122FD1B13ACBB03D3C294424CB6E331EABDB43A3720495F4F81E5057251503CD.apk",
                 "description": "Receives the app’s signature for the lock’s nonce challenge."
+            },
+            {
+                "package_id": "com.getflamingo.TheTriangle",
+                "version_code": 1784574823,
+                "version_name": "7.3.10",
+                "package_path": "AndroZoo/apks/2a/com.getflamingo.TheTriangle_2A8519B5A1607289CDF818B4C20123500CD9156E5CFBC0791EE24654E4AAB82B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f13811c`."
             }
         ]
     },
@@ -44031,6 +44151,14 @@
                 "URL": "https://support.latch.com/hc/en-us/articles/19238744501143-Managing-OpenKit-Partners-Access-to-Latch",
                 "description": "Latch describes OpenKit as an SDK for partner smart-access integrations.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of com.getflamingo.TheTriangle v7.3.10 (versionCode 1784574823), in Java field `i`, declared in Java package `com.latch.android` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.getflamingo.TheTriangle v7.3.10: used as a GATT Characteristic. In performUnlock, d4.i is passed to RxBleConnection.g.a(uuid), the long-write setCharacteristicUuid call, which resolves to getCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -44047,6 +44175,13 @@
                 "version_name": "7.3.10",
                 "package_path": "AndroZoo/apks/12/com.getflamingo.RiverworksEasternWharf_122FD1B13ACBB03D3C294424CB6E331EABDB43A3720495F4F81E5057251503CD.apk",
                 "description": "Receives the signed access request and BLE authorization code during unlock."
+            },
+            {
+                "package_id": "com.getflamingo.TheTriangle",
+                "version_code": 1784574823,
+                "version_name": "7.3.10",
+                "package_path": "AndroZoo/apks/2a/com.getflamingo.TheTriangle_2A8519B5A1607289CDF818B4C20123500CD9156E5CFBC0791EE24654E4AAB82B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `i`."
             }
         ]
     },
@@ -44071,6 +44206,14 @@
                 "URL": "https://support.latch.com/hc/en-us/articles/19238744501143-Managing-OpenKit-Partners-Access-to-Latch",
                 "description": "Latch describes OpenKit as an SDK for partner smart-access integrations.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of com.getflamingo.TheTriangle v7.3.10 (versionCode 1784574823), in Java field `f13809a`, declared in Java package `com.latch.android` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.getflamingo.TheTriangle v7.3.10: used as a GATT Characteristic. Four aliases (d4.a, e, h and k) get notification subscriptions through RxBleConnection.c, which resolves to getCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -44087,6 +44230,13 @@
                 "version_name": "7.3.10",
                 "package_path": "AndroZoo/apks/12/com.getflamingo.RiverworksEasternWharf_122FD1B13ACBB03D3C294424CB6E331EABDB43A3720495F4F81E5057251503CD.apk",
                 "description": "Returns status messages for authentication and synchronization operations."
+            },
+            {
+                "package_id": "com.getflamingo.TheTriangle",
+                "version_code": 1784574823,
+                "version_name": "7.3.10",
+                "package_path": "AndroZoo/apks/2a/com.getflamingo.TheTriangle_2A8519B5A1607289CDF818B4C20123500CD9156E5CFBC0791EE24654E4AAB82B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f13809a`."
             }
         ]
     },
@@ -49796,6 +49946,22 @@
             {
                 "description": "Source review of com.softguard.android.samboseguro v22.10.31: used as a GATT Characteristic. Flic 1 SDK field h is matched among discovered characteristics with the label 'config' (JADX shows this as Constants.KEY_CONFIG).",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of br.com.segware.mysecurity.adsumus24h v3.38.6 (versionCode 4194319), in Java field `h`, declared in Java package `io.flic.poiclib` (third-party SDK). Classification source: cross-file usage:getCharacteristic(h).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of br.com.segware.mysecurity.adsumus24h v3.38.6: used as a GATT Characteristic. Flic 1 field `h` is matched in onServicesDiscovered's characteristic loop (label \"config\") and stored as FlicButton.e.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.softguard.android.smartpanicsNG v26.05.06 (versionCode 999), in Java field `f11896u`, declared in Java package `X9` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f11896u).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.softguard.android.smartpanicsNG v26.05.06: used as a GATT Characteristic. The Flic 1 SDK matches discovered characteristics against f11896u (label 'config'), sets its write type, enables notifications through 0x2902, and reads and writes it through its GATT queue.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -51029,6 +51195,20 @@
                 "version_name": "22.10.31",
                 "package_path": "AndroZoo/apks/29/com.softguard.android.samboseguro_29519D8C3F143B528A78CD8F7E1460B430539EFCD1E4F678BCBB2965C1547A34.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `h`."
+            },
+            {
+                "package_id": "br.com.segware.mysecurity.adsumus24h",
+                "version_code": 4194319,
+                "version_name": "3.38.6",
+                "package_path": "AndroZoo/apks/2a/br.com.segware.mysecurity.adsumus24h_2AA3CA18F3C07922C488DD2CA1CD3BFAD6D6BF2FEC693F926BD95B22F07CD8FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `h`."
+            },
+            {
+                "package_id": "com.softguard.android.smartpanicsNG",
+                "version_code": 999,
+                "version_name": "26.05.06",
+                "package_path": "AndroZoo/apks/2a/com.softguard.android.smartpanicsNG_2AD205C09A31C7F35B550E6D35812F6F5E1CDA94DFBEF40DEE3D04E9D44FE923.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f11896u`."
             }
         ]
     },
@@ -53329,6 +53509,22 @@
             {
                 "description": "Phase-5 UUID-name resolution: Established from source in com.technogym.wellnessstudio 6.7.3 (versionCode 28, APK SHA-256 274223BDCF417F5D367FF2BD45CB731CD0FB6DD9FF4350BDC8123FCFF0B97CF9). com/technogym/sdk/btlelogin/a.java (TGEquipmentConnection) looks this characteristic up in every discovered service and writes the 13-byte TGLoginUserData payload built in ou/c.java. Bytes 0-8 are the hex-decoded UserProfile.getBtleAdvertiseId(), byte 9 is the age with bit 7 set for male, byte 10 is the weight, and bytes 11-12 are 0x01. The app then reads the characteristic back, and nu/c.java decodes the value to an integer. A value of 0 logs 'equipment is offline, disconnect'. Any other value is reported as 'attr', and RowerScanActivity.r2() matches it to EquipmentItemRealm.nAttr to open that equipment's screen. The code binds no parent service. Ownership rests on Technogym's own com.technogym.sdk.btlelogin package and on Technogym SpA as Play publisher. No GitHub search was run because Claude in Chrome was unavailable, so public reuse of this UUID was not checked.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.mywellness.healthspaceonline v6.6.0 (versionCode 7), in Java field `f26551t`. Classification source: cross-file usage:getCharacteristic(f26551t).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.mywellness.kinculture v6.5.17 (versionCode 4), in Java field `f26380r`. Classification source: cross-file usage:getCharacteristic(f26380r).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.mywellness.healthspaceonline v6.6.0: used as a GATT Characteristic. The code tries getCharacteristic(f26551t) on every discovered service.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.mywellness.kinculture v6.5.17: used as a GATT Characteristic. TGEquipmentConnection gets it with getCharacteristic on every discovered service, then calls readCharacteristic and writeCharacteristic with the login payload.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -54395,6 +54591,20 @@
                 "version_name": "6.5.14",
                 "package_path": "AndroZoo/apks/28/com.technogym.medisportsettenleur_283BB16FA591D6A7ACC469D8D41DFF729DD0D1807E93218B25C5CDBD05B63968.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26268r`."
+            },
+            {
+                "package_id": "com.technogym.mywellness.healthspaceonline",
+                "version_code": 7,
+                "version_name": "6.6.0",
+                "package_path": "AndroZoo/apks/2a/com.technogym.mywellness.healthspaceonline_2A66C6CB0F5DDCB1AFA2EA6617B900482AFC8D144CED56A1C5EDF01D00F2707F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26551t`."
+            },
+            {
+                "package_id": "com.technogym.mywellness.kinculture",
+                "version_code": 4,
+                "version_name": "6.5.17",
+                "package_path": "AndroZoo/apks/2a/com.technogym.mywellness.kinculture_2A5E03C55DE63D4A0FC27847F3424FCF8798CCD5D83EB5C9261C7313730584C2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26380r`."
             }
         ]
     },

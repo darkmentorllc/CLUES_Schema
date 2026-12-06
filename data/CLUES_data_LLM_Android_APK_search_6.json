@@ -18278,6 +18278,14 @@
             {
                 "description": "Source review of com.wearsnova.zd v1.3.9: used as a GATT Characteristic. Crrepa code scans discovered services' characteristics and matches this UUID to a stored characteristic.",
                 "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.crrepa.band.advansw vv2.8.6-5 (versionCode 17275), in Java field `f16195e`, declared in Java package `w8` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.crrepa.band.advansw vv2.8.6-5: used as a GATT Characteristic. Compared with each discovered characteristic UUID in HS-DFU discovery and stored in field f456c, which nothing reads afterwards.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -18770,6 +18778,13 @@
                 "version_name": "1.3.9",
                 "package_path": "AndroZoo/apks/27/com.wearsnova.zd_27168D6C11A0461EA33B0919EF7C9ACDB5CB3ED29C562B73CC88F8521DA6D46D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f5859y`."
+            },
+            {
+                "package_id": "com.crrepa.band.advansw",
+                "version_code": 17275,
+                "version_name": "v2.8.6-5",
+                "package_path": "AndroZoo/apks/2a/com.crrepa.band.advansw_2ABC4B1583422E8DEEADB053168B0573CE9B11F86F5D335171920B66E56CAED4.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f16195e`."
             }
         ],
         "parent_UUID": "00000000-0000-0000-0099-aabbccddeeff"
@@ -21899,6 +21914,14 @@
             {
                 "description": "Source review of com.wearsnova.zd v1.3.9: used as a GATT Characteristic. Crrepa code scans discovered services' characteristics and matches this UUID to a stored characteristic.",
                 "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.crrepa.band.advansw vv2.8.6-5 (versionCode 17275), in Java field `f16194d`, declared in Java package `w8` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.crrepa.band.advansw vv2.8.6-5: used as a GATT Characteristic. Compared with each discovered characteristic UUID in CRP's HS-DFU discovery and stored in field f459f, but that characteristic is never read, written or subscribed afterwards.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -22391,6 +22414,13 @@
                 "version_name": "1.3.9",
                 "package_path": "AndroZoo/apks/27/com.wearsnova.zd_27168D6C11A0461EA33B0919EF7C9ACDB5CB3ED29C562B73CC88F8521DA6D46D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f5856x`."
+            },
+            {
+                "package_id": "com.crrepa.band.advansw",
+                "version_code": 17275,
+                "version_name": "v2.8.6-5",
+                "package_path": "AndroZoo/apks/2a/com.crrepa.band.advansw_2ABC4B1583422E8DEEADB053168B0573CE9B11F86F5D335171920B66E56CAED4.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f16194d`."
             }
         ],
         "parent_UUID": "00000000-0000-0000-6473-5f696c666973"
@@ -24740,6 +24770,38 @@
             {
                 "description": "Phase-5 UUID-name resolution: Source: Pacific Track ELD SDK (com.pt.*) in org.optimaeld 3.26.3 (vc 610). The host calls it through its Flutter plugin com.example.pacific_track_plugin: FirmwareUpdateManager.java:28-33 calls TrackerManager.update(), which calls TrackerUpdater.init() (TrackerManager.java:564/575).\n(1) TrackerManager.java:194-198 calls getService(Uart.RX_SERVICE_UUID 6e400001), then getCharacteristic(Uart.RX_BIN_CHAR_UUID).\n(2) TrackerUpdater.push() (TrackerUpdater.java:389) sends FileTransferStart(type, name, length) as a request over NUS RX 6e400002.\n(3) On the tracker's FT_START response (TrackerManager.java:313-319), pushContent() writes the file to this characteristic through a DataSplitter (TrackerUpdater.java:393-453). The header is 0x80 if last | (seq%4)<<5 | len, with len ≤ 19 (getFrameHdr, :332). mUseLongWrite is only ever set false, so frames are always split.\n(4) The tracker returns FT_END with a file status, and the app replies CompleteFileTransfer (TrackerManager.java:272-287).\nFirmware comes from Pacific Track's FirmwareMgt. Trackers whose BLE name starts with 'HOS' get it from CHFirmwareMgt (reports.connected-holdings.com) instead (TrackerUpdater.java:315). A local file chosen in the app also works. The Phase-1 review of ge.HoursOfServiceVT7 1.205 found the same use.\nThis is a Nordic-UART-base extension that other vendors reuse; the existing CLUES record names Adrien Lastic and PSYONIC. So company is null, and this purpose covers only the Pacific Track context.\nSearches: WebSearch '\"RX_BIN_CHAR_UUID\" OR \"TX_BIN_CHAR_UUID\" 6e400004 6e400005' and '\"com.pt.sdk\" TrackerManager Pacific Track Android SDK' found nothing relevant. I could not search GitHub in Chrome: the Claude in Chrome tools are not available in this session, and gh is not installed. The source code alone establishes the purpose.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.eld.eldbooks v5.5 (versionCode 32), in Java field `RX_BIN_CHAR_UUID`, declared in Java package `com.pt.sdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(RX_BIN_CHAR_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.eld.eldbooks v5.5: used as a GATT Characteristic of service 6e400001-b5a3-f393-e0a9-e50e24dcca9e. TrackerManager stores bluetoothGatt.getService(Uart.RX_SERVICE_UUID).getCharacteristic(Uart.RX_BIN_CHAR_UUID) in mRXBinCharacteristic, and TrackerUpdater writes firmware-update file data to it with writeCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.itraveltech.m1app v9.0.1 (versionCode 901), in Java field `UUID_BLE_CHAR_MYWATCH_0004`. Classification source: cross-file usage:getCharacteristic(UUID_BLE_CHAR_MYWATCH_0004).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.itraveltech.m1app v9.0.1: used as a GATT Characteristic of service 6e400001-b5a3-f393-e0a9-e50e24dcca9e. In onServicesDiscovered, the app calls bluetoothGatt.getService(UUID_BLE_SERVICE_MYWATCH = 6e400001), walks service.getCharacteristics, and stores the characteristic whose UUID exactly equals UUID_BLE_CHAR_MYWATCH_0004…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of fl.HoursOfService v253.1 (versionCode 254), in Java field `RX_BIN_CHAR_UUID`, declared in Java package `com.pt.sdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(RX_BIN_CHAR_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of fl.HoursOfService v253.1: used as a GATT Characteristic of service 6e400001-b5a3-f393-e0a9-e50e24dcca9e. isRequiredServiceSupported calls getService(Uart.RX_SERVICE_UUID).getCharacteristic(RX_BIN_CHAR_UUID), and binary payloads are then written to it with writeCharacteristic; it is Pacific Track's extension on the Nordic…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of v4.app.sketchon.b2b v4.18.2 (versionCode 30000375), in Java field `f19415d`, declared in Java package `wa` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of v4.app.sketchon.b2b v4.18.2: used as a GATT Characteristic of service 6e400001-b5a3-f393-e0a9-e50e24dcca9e. wa.g.f19415d is exact-matched (Intrinsics.areEqual on UUID.toString) against the characteristics returned by getCharacteristics on the service matched to 6E400001, and stored in f19391p.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -25183,6 +25245,34 @@
                 "version_name": "3.26.3",
                 "package_path": "AndroZoo/apks/29/org.optimaeld_29028D91A60A426DE21B111943C9CE3F82FC54036A0F5127EDB0E55D4502271B.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `RX_BIN_CHAR_UUID`."
+            },
+            {
+                "package_id": "com.eld.eldbooks",
+                "version_code": 32,
+                "version_name": "5.5",
+                "package_path": "AndroZoo/apks/2a/com.eld.eldbooks_2A5A3E95D3CB1B6D1078A5E6A965B2A05006212113D10912ACC531F63A3EC727.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `RX_BIN_CHAR_UUID`."
+            },
+            {
+                "package_id": "com.itraveltech.m1app",
+                "version_code": 901,
+                "version_name": "9.0.1",
+                "package_path": "AndroZoo/apks/2a/com.itraveltech.m1app_2AF3E7184E46300BDC34EA0FF386CD2EE5A5AF99F852C608F322E16F0A0736E5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_BLE_CHAR_MYWATCH_0004`."
+            },
+            {
+                "package_id": "fl.HoursOfService",
+                "version_code": 254,
+                "version_name": "253.1",
+                "package_path": "AndroZoo/apks/2a/fl.HoursOfService_2A2E2AC027A617529632FB5A9F1482349135452442325E1E23A034097226D7D0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `RX_BIN_CHAR_UUID`."
+            },
+            {
+                "package_id": "v4.app.sketchon.b2b",
+                "version_code": 30000375,
+                "version_name": "4.18.2",
+                "package_path": "AndroZoo/apks/2a/v4.app.sketchon.b2b_2A419E3F8A2E695913732C5C9BEAB6FAD63C0A8649070468DC328CFB9DD9EB3E.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f19415d`."
             }
         ],
         "parent_UUID": "6e400001-b5a3-f393-e0a9-e50e24dcca9e"
@@ -25500,6 +25590,30 @@
             },
             {
                 "description": "Phase-5 UUID-name resolution: Source: Pacific Track ELD SDK, com/pt/sdk/Uart.java:23. TrackerManager.java:199 stores getCharacteristic(Uart.TX_BIN_CHAR_UUID) from the 6e400001 service in mTXBinCharacteristic. That field is never read, written or subscribed to; it is only set to null at :222. The decompiled code therefore does not show what the characteristic does. The Phase-1 review of ge.HoursOfServiceVT7 1.205 found the same.\nThis is a Nordic-UART-base UUID that other vendors reuse; the existing record names Saint Sual Virgite A1. So company is null.\nWebSearch forms tried, none with relevant hits:\n- canonical dashed: '6e400005-b5a3-f393-e0a9-e50e24dcca9e'\n- undashed: '6E400005B5A3F393E0A9E50E24DCCA9E'\n- fully byte-reversed undashed: '9ECADC240EE5A9E093F3A3B50500406E'\n- fully reversed C array with spaces: '0x9E, 0xCA, 0xDC, 0x24, 0x0E, 0xE5, 0xA9, 0xE0, 0x93, 0xF3, 0xA3, 0xB5, 0x05, 0x00, 0x40, 0x6E'\n- the same array without spaces\nNot applicable: a Bluetooth-base UUID16 short form, because this is a 128-bit NUS-base UUID.\nBlocked: all searches in Chrome (Claude in Chrome tools unavailable; gh not installed).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.eld.eldbooks v5.5 (versionCode 32), in Java field `TX_BIN_CHAR_UUID`, declared in Java package `com.pt.sdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(TX_BIN_CHAR_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.eld.eldbooks v5.5: used as a GATT Characteristic of service 6e400001-b5a3-f393-e0a9-e50e24dcca9e. The same lookup stores getService(Uart.RX_SERVICE_UUID).getCharacteristic(Uart.TX_BIN_CHAR_UUID) in mTXBinCharacteristic, which is only assigned and cleared on disconnect and is never read, written or subscribed.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of fl.HoursOfService v253.1 (versionCode 254), in Java field `TX_BIN_CHAR_UUID`, declared in Java package `com.pt.sdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(TX_BIN_CHAR_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of fl.HoursOfService v253.1: used as a GATT Characteristic of service 6e400001-b5a3-f393-e0a9-e50e24dcca9e. The PacificTrack SDK (com.pt.sdk; PtClient HOST is api.pacifictrack.com) calls getService(Uart.RX_SERVICE_UUID=6e400001...).getCharacteristic(Uart.TX_BIN_CHAR_UUID) during service discovery.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of v4.app.sketchon.b2b v4.18.2 (versionCode 30000375), in Java field `f19416e`, declared in Java package `wa` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of v4.app.sketchon.b2b v4.18.2: used as a GATT Characteristic of service 6e400001-b5a3-f393-e0a9-e50e24dcca9e. wa.g.f19416e is exact-matched against the characteristics of the 6E400001 service and stored in f19392q, whose Kotlin name is objCharacter according to a null-check string.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -25916,6 +26030,100 @@
                 "version_name": "3.26.3",
                 "package_path": "AndroZoo/apks/29/org.optimaeld_29028D91A60A426DE21B111943C9CE3F82FC54036A0F5127EDB0E55D4502271B.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `TX_BIN_CHAR_UUID`."
+            },
+            {
+                "package_id": "com.eld.eldbooks",
+                "version_code": 32,
+                "version_name": "5.5",
+                "package_path": "AndroZoo/apks/2a/com.eld.eldbooks_2A5A3E95D3CB1B6D1078A5E6A965B2A05006212113D10912ACC531F63A3EC727.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `TX_BIN_CHAR_UUID`."
+            },
+            {
+                "package_id": "fl.HoursOfService",
+                "version_code": 254,
+                "version_name": "253.1",
+                "package_path": "AndroZoo/apks/2a/fl.HoursOfService_2A2E2AC027A617529632FB5A9F1482349135452442325E1E23A034097226D7D0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `TX_BIN_CHAR_UUID`."
+            },
+            {
+                "package_id": "v4.app.sketchon.b2b",
+                "version_code": 30000375,
+                "version_name": "4.18.2",
+                "package_path": "AndroZoo/apks/2a/v4.app.sketchon.b2b_2A419E3F8A2E695913732C5C9BEAB6FAD63C0A8649070468DC328CFB9DD9EB3E.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f19416e`."
+            }
+        ],
+        "parent_UUID": "6e400001-b5a3-f393-e0a9-e50e24dcca9e"
+    },
+    {
+        "UUID": "6e400006-b5a3-f393-e0a9-e50e24dcca9e",
+        "company": "WPS Software Pte. Ltd. (WPS Office app context)",
+        "UUID_name": "WPS recording-file transfer / UUID_WRITE_FOOT",
+        "UUID_purpose": "Delivers a selected recording file to WPS Office during Bluetooth download; other devices may use the UUID differently.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.njj.mactivepro v1.5.7 (versionCode 15701), in Java field `n`, declared in Java package `a.a.a.a` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.witer.bluetoothlight v2.2 (versionCode 13), in Java field `UUID_WRITE_FOOT`. Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of dk.meew.curve v1.1.8 (versionCode 62), declared in Java package `b` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "WPS Office receives recording-file data through this characteristic under service 6e400001-b5a3-f393-e0a9-e50e24dcca9e. The app context does not establish the peripheral manufacturer.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of v4.app.sketchon.b2b v4.18.2 (versionCode 30000375), in Java field `f19417f`, declared in Java package `wa` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of v4.app.sketchon.b2b v4.18.2: used as a GATT Characteristic of service 6e400001-b5a3-f393-e0a9-e50e24dcca9e. wa.g.f19417f is exact-matched against the characteristics of the 6E400001 service and stored in f19393r, whose Kotlin name is objInfoCharacter according to a null-check string.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.njj.mactivepro",
+                "version_code": 15701,
+                "version_name": "1.5.7",
+                "package_path": "BLUUID_APKS/0534/9ff1724935a8837b28e326c39558cc8e99c210184d4b5cf08bb87d3444541d1f/9ff1724935a8837b28e326c39558cc8e99c210184d4b5cf08bb87d3444541d1f.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `n`."
+            },
+            {
+                "package_id": "com.witer.bluetoothlight",
+                "version_code": 13,
+                "version_name": "2.2",
+                "package_path": "BLUUID_APKS/0550/2692b77883d5ca51ae69195ac7d34c9d06da592c92b989dd3530834fbf45d16b/2692b77883d5ca51ae69195ac7d34c9d06da592c92b989dd3530834fbf45d16b.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_WRITE_FOOT`."
+            },
+            {
+                "package_id": "dk.meew.curve",
+                "version_code": 62,
+                "version_name": "1.1.8",
+                "package_path": "BLUUID_APKS/0888/16bcc927d84abff5b10380e7a4297f15b8a9eb4e634fd9140ca8a1c46f400b0f/16bcc927d84abff5b10380e7a4297f15b8a9eb4e634fd9140ca8a1c46f400b0f.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "cn.wps.moffice_i18n",
+                "version_code": 1632,
+                "version_name": "26.9.0",
+                "package_path": "AndroZoo/apks/12/cn.wps.moffice_i18n_127EAFAF5D75D44BD5CCAE12FBB7FADCC06DC67F9809ACCB2C0C23E7926C5341.apk",
+                "description": "WPS Office receives recording-file data through this characteristic under service 6e400001-b5a3-f393-e0a9-e50e24dcca9e."
+            },
+            {
+                "package_id": "v4.app.sketchon.b2b",
+                "version_code": 30000375,
+                "version_name": "4.18.2",
+                "package_path": "AndroZoo/apks/2a/v4.app.sketchon.b2b_2A419E3F8A2E695913732C5C9BEAB6FAD63C0A8649070468DC328CFB9DD9EB3E.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f19417f`."
             }
         ],
         "parent_UUID": "6e400001-b5a3-f393-e0a9-e50e24dcca9e"
@@ -59141,6 +59349,14 @@
             {
                 "description": "Source review of ai.resilient.mobile.stoa v6.2.0: used as a GATT Characteristic of service 6a4e2401-667b-11e3-949a-0800200c9a66. For configured service vb.e, go supplies vb.i as readChar, and r70 opens it through the notification-backed input wrapper.",
                 "submitter": "GPT-6.1 Sol (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of tk.glucodata v11.1.0-phone-li3-si-x-g (versionCode 909), in Java field `j0`, declared in Java package `defpackage` (third-party SDK). Classification source: cross-file usage:getCharacteristic(j0).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of tk.glucodata v11.1.0-phone-li3-si-x-g: used as a GATT Characteristic of service 6a4e8022-667b-11e3-949a-0800200c9a66. The code calls getService(po.h0).getCharacteristic(po.j0), then setCharacteristicNotification and a CCCD write, so this is the notify characteristic.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -59276,6 +59492,13 @@
                 "version_name": "6.2.0",
                 "package_path": "AndroZoo/apks/27/ai.resilient.mobile.stoa_2734BEBD1AE732CCA3128F0DBFCAB3518E959117492A7C1CD3A1589C39174423.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `i`."
+            },
+            {
+                "package_id": "tk.glucodata",
+                "version_code": 909,
+                "version_name": "11.1.0-phone-li3-si-x-g",
+                "package_path": "AndroZoo/apks/2a/tk.glucodata_2ABD51C353789CF3BADD89A72ED0118A3158B34902B9B31678C5403609296855.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `j0`."
             }
         ],
         "parent_UUID": "00001001-7791-11e2-9452-f23c91aec05e"
@@ -61813,6 +62036,14 @@
             {
                 "description": "Source review of ai.resilient.mobile.stoa v6.2.0: used as a GATT Characteristic of service 6a4e2401-667b-11e3-949a-0800200c9a66. For configured service vb.e, go supplies vb.h as writeChar, and r70's output stream ultimately invokes characteristic writes.",
                 "submitter": "GPT-6.1 Sol (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of tk.glucodata v11.1.0-phone-li3-si-x-g (versionCode 909), in Java field `i0`, declared in Java package `defpackage` (third-party SDK). Classification source: cross-file usage:getCharacteristic(i0).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of tk.glucodata v11.1.0-phone-li3-si-x-g: used as a GATT Characteristic of service 6a4e8022-667b-11e3-949a-0800200c9a66. The app's own direct-to-Garmin-watch code calls getService(po.h0).getCharacteristic(po.i0) and uses it as the write characteristic.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -61948,6 +62179,13 @@
                 "version_name": "6.2.0",
                 "package_path": "AndroZoo/apks/27/ai.resilient.mobile.stoa_2734BEBD1AE732CCA3128F0DBFCAB3518E959117492A7C1CD3A1589C39174423.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `h`."
+            },
+            {
+                "package_id": "tk.glucodata",
+                "version_code": 909,
+                "version_name": "11.1.0-phone-li3-si-x-g",
+                "package_path": "AndroZoo/apks/2a/tk.glucodata_2ABD51C353789CF3BADD89A72ED0118A3158B34902B9B31678C5403609296855.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `i0`."
             }
         ],
         "parent_UUID": "6a4e2401-667b-11e3-949a-0800200c9a66"
@@ -62039,6 +62277,14 @@
             {
                 "description": "Found in decompiled DEX of de.qurasoft.saniq v1.12.3 (versionCode 2022052386), in Java field `f34720q`, declared in Java package `com.garmin.le` (third-party SDK). Classification source: naming-convention.",
                 "submitter": "GPT-6 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of tk.glucodata v11.1.0-phone-li3-si-x-g (versionCode 909), in Java field `h0`, declared in Java package `defpackage` (third-party SDK). Classification source: cross-file usage:getService(h0).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of tk.glucodata v11.1.0-phone-li3-si-x-g: used as a GATT Service. The direct-Garmin code calls getService(po.h0) on the watch connection, and logs 'Garmin legacy 6a4e8022 service missing' when it is absent.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -62153,6 +62399,13 @@
                 "version_name": "1.12.3",
                 "package_path": "AndroZoo/apks/c0/de.qurasoft.saniq_C052CBCCBE4B0E103EF49E9E7B040A526E76DBA82E015B6D74655B4AA7F21F39.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f34720q`."
+            },
+            {
+                "package_id": "tk.glucodata",
+                "version_code": 909,
+                "version_name": "11.1.0-phone-li3-si-x-g",
+                "package_path": "AndroZoo/apks/2a/tk.glucodata_2ABD51C353789CF3BADD89A72ED0118A3158B34902B9B31678C5403609296855.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `h0`."
             }
         ]
     },
@@ -68731,6 +68984,14 @@
             {
                 "description": "Source review of com.vts.activate.cqcconnect2 v5.232.0: used as a GATT Characteristic. LEGIC builds a WriteOnly BluetoothGattCharacteristic with this UUID in its GATT-server service and checks write requests against it; the service UUID is generated at runtime from a project/app ID…",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.guestu.themoleresort v7.1.0 (versionCode 1208), in Java field `bArr`, declared in Java package `of` (third-party SDK). Classification source: cross-file usage:getCharacteristic(bArr).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.guestu.themoleresort v7.1.0: used as a GATT Characteristic. LEGIC Mobile SDK builds it as a WriteOnly server characteristic (new BluetoothGattCharacteristic with properties 0x08 and permissions 0x10) and adds it to a phone-hosted service whose UUID is formatted at runtime; that…",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -69195,6 +69456,13 @@
                 "version_name": "5.232.0",
                 "package_path": "AndroZoo/apks/29/com.vts.activate.cqcconnect2_29C4C20349C4EE8422359AA98934A5DDC5C42D5D574D301F5A5AE9C82B1012D2.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `context`."
+            },
+            {
+                "package_id": "com.guestu.themoleresort",
+                "version_code": 1208,
+                "version_name": "7.1.0",
+                "package_path": "AndroZoo/apks/2a/com.guestu.themoleresort_2AD0BCF06CD32E2447FA93469D13F34222F5376D93B719B674BFF3EA1ADBA569.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `bArr`."
             }
         ]
     },
@@ -70754,6 +71022,14 @@
                 "URL": "https://play.google.com/store/apps/details?id=ai.runeasi.physio",
                 "description": "Verified current Google Play listing for ai.runeasi.physio. This listing does not establish that archived APK version 1.9.29 is available to download.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of de.selfyfitness v2.23.29.0 (versionCode 332232900), in Java field `NG_SERVICE_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:NG_SERVICE_UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of de.selfyfitness v2.23.29.0: used as a GATT Service. It is a GATT_SERVICES_MAP key compared against each BluetoothGattService UUID returned by RxAndroidBle discoverServices; on a match, getCharacteristic is called on that service for the NG write and notify…",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -70938,321 +71214,13 @@
                 "version_code": 312232801,
                 "package_path": "AndroZoo/apks/13/nl.proathletics_131C2D00E5472EB896A9ACD2EEA28CFC595110696C429EEB10E668C11A29658A.apk",
                 "description": "Movesense MDS NG profile service used by the app's wearable sensor discovery and data-transport SDK."
-            }
-        ]
-    },
-    {
-        "UUID": "6b200002-ff4e-4979-8186-fb7ba486fcd7",
-        "company": "Movesense Ltd",
-        "UUID_name": "Movesense protocol responses",
-        "UUID_purpose": "Receives framed protocol messages from a Movesense wearable sensor.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of de.sportpark v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "Claude (Opus 4.7)"
             },
             {
-                "description": "Found in decompiled DEX of de.speedfactory v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of de.donnasfitness v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of de.charisma v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of de.flexfitwaltrop v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of de.dieturnhalle v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of de.easyfitnessehm v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of de.funsportzentrum v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of de.outfit v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of de.sportparkstdw v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.stt.android.suunto v4.81.2 (versionCode 4081002), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of de.sportcenter v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of de.sporticus v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of de.privategym v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of de.gym80 v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of de.templegym v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of de.maxsport v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of de.friesenfit v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of de.centerfit24 v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of de.fitnesspur v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of de.alansportclub v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.completecoherence.complete.devtest v5.02 (versionCode 502), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of de.bodyundsoul v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of de.flexxgym v2.23.25.0 (versionCode 312232500), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of ai.runeasi.physio v1.9.29 (versionCode 1493), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=ai.runeasi.physio",
-                "description": "Verified current Google Play listing for ai.runeasi.physio. This listing does not establish that archived APK version 1.9.29 is available to download.",
-                "submitter": "GPT-6 Luna"
-            },
-            {
-                "URL": "https://www.movesense.com/about-us/",
-                "description": "Movesense describes its wearable sensors and company.",
-                "submitter": "GPT-6 Luna and GPT-6.1 Codex"
-            },
-            {
-                "description": "In the AlphaTeam app’s Movesense SDK, this characteristic belongs to service FDF3.",
-                "submitter": "GPT-6 Luna and GPT-6.1 Codex"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "de.sportpark",
-                "version_code": 312232801,
-                "version_name": "2.23.28.1",
-                "package_path": "BLUUID_APKS/0031/75191128f1e5310436da7dbad7097073b798cf9b98d64d9c0806b5a7a42cb46d/75191128f1e5310436da7dbad7097073b798cf9b98d64d9c0806b5a7a42cb46d.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
-            },
-            {
-                "package_id": "de.speedfactory",
-                "version_code": 312232801,
-                "version_name": "2.23.28.1",
-                "package_path": "BLUUID_APKS/0168/b771635df30ffea30fd5028630a6489b034c9117425c3c5eab3b91991ebb1359/b771635df30ffea30fd5028630a6489b034c9117425c3c5eab3b91991ebb1359.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
-            },
-            {
-                "package_id": "de.donnasfitness",
-                "version_code": 312232801,
-                "version_name": "2.23.28.1",
-                "package_path": "BLUUID_APKS/0191/3c56061cf25f8098aedfee93dc7b14b880a80665877d14378d43001967df7e8a/3c56061cf25f8098aedfee93dc7b14b880a80665877d14378d43001967df7e8a.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
-            },
-            {
-                "package_id": "de.charisma",
-                "version_code": 312232801,
-                "version_name": "2.23.28.1",
-                "package_path": "BLUUID_APKS/0197/57789501f3847e7e6fe4ac0b6f14423f3e81b17b773169c09b9e1e1dd3ca5421/57789501f3847e7e6fe4ac0b6f14423f3e81b17b773169c09b9e1e1dd3ca5421.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
-            },
-            {
-                "package_id": "de.flexfitwaltrop",
-                "version_code": 312232801,
-                "version_name": "2.23.28.1",
-                "package_path": "BLUUID_APKS/0239/788912c61903f767be07577aa454660462c82ddc17bbacfea4b7c8b0397111d5/788912c61903f767be07577aa454660462c82ddc17bbacfea4b7c8b0397111d5.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
-            },
-            {
-                "package_id": "de.dieturnhalle",
-                "version_code": 312232801,
-                "version_name": "2.23.28.1",
-                "package_path": "BLUUID_APKS/0303/2e23efc7eae841e0b38b0bb71ad6984f476493dc174a883b9b24568a2b736c1a/2e23efc7eae841e0b38b0bb71ad6984f476493dc174a883b9b24568a2b736c1a.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
-            },
-            {
-                "package_id": "de.easyfitnessehm",
-                "version_code": 312232801,
-                "version_name": "2.23.28.1",
-                "package_path": "BLUUID_APKS/0308/141a5536df91b8dc566fc610b8ac213e9007fd46e3288f8669a9db8cc05c0543/141a5536df91b8dc566fc610b8ac213e9007fd46e3288f8669a9db8cc05c0543.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
-            },
-            {
-                "package_id": "de.funsportzentrum",
-                "version_code": 312232801,
-                "version_name": "2.23.28.1",
-                "package_path": "BLUUID_APKS/0440/4c0f892e328e740f3d1f6b94e7d8188f1d44e050b0e3383ec2a9505496c3f8fe/4c0f892e328e740f3d1f6b94e7d8188f1d44e050b0e3383ec2a9505496c3f8fe.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
-            },
-            {
-                "package_id": "de.outfit",
-                "version_code": 312232801,
-                "version_name": "2.23.28.1",
-                "package_path": "BLUUID_APKS/0458/f8293bc471513e371ddd79080dc780ca16c09678c8b5edcff81ff9a3513f63fc/f8293bc471513e371ddd79080dc780ca16c09678c8b5edcff81ff9a3513f63fc.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
-            },
-            {
-                "package_id": "de.sportparkstdw",
-                "version_code": 312232801,
-                "version_name": "2.23.28.1",
-                "package_path": "BLUUID_APKS/0484/4b2a4aba07513eea49cb4c6f187c482154e111f1d5a6ff7dda74909b12dbf1bb/4b2a4aba07513eea49cb4c6f187c482154e111f1d5a6ff7dda74909b12dbf1bb.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
-            },
-            {
-                "package_id": "com.stt.android.suunto",
-                "version_code": 4081002,
-                "version_name": "4.81.2",
-                "package_path": "BLUUID_APKS/0499/d25f25db7cd80252d71e5d1917143a7531969316ca0899adbe22834e8b6038ee/d25f25db7cd80252d71e5d1917143a7531969316ca0899adbe22834e8b6038ee.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
-            },
-            {
-                "package_id": "de.sportcenter",
-                "version_code": 312232801,
-                "version_name": "2.23.28.1",
-                "package_path": "BLUUID_APKS/0507/8064b0f6bf77261fea3b0b96dbf9ee6a9e5000ef9e8625dce746374809263ccf/8064b0f6bf77261fea3b0b96dbf9ee6a9e5000ef9e8625dce746374809263ccf.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
-            },
-            {
-                "package_id": "de.sporticus",
-                "version_code": 312232801,
-                "version_name": "2.23.28.1",
-                "package_path": "BLUUID_APKS/0549/2f8f971cf26b9fb9f73eec16c5d83a0c9101146c5420cc34ac1698894387c083/2f8f971cf26b9fb9f73eec16c5d83a0c9101146c5420cc34ac1698894387c083.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
-            },
-            {
-                "package_id": "de.privategym",
-                "version_code": 312232801,
-                "version_name": "2.23.28.1",
-                "package_path": "BLUUID_APKS/0639/fd22c344cfb7893c3eb5ffb685b123752b880b0a51445afe3843f7cb63018a29/fd22c344cfb7893c3eb5ffb685b123752b880b0a51445afe3843f7cb63018a29.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
-            },
-            {
-                "package_id": "de.gym80",
-                "version_code": 312232801,
-                "version_name": "2.23.28.1",
-                "package_path": "BLUUID_APKS/0659/b1eb7ed9d20a838bad84b4063c1a323d6e2d18ff7b88a1ad86fe0a76889fb91b/b1eb7ed9d20a838bad84b4063c1a323d6e2d18ff7b88a1ad86fe0a76889fb91b.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
-            },
-            {
-                "package_id": "de.templegym",
-                "version_code": 312232801,
-                "version_name": "2.23.28.1",
-                "package_path": "BLUUID_APKS/0665/9ce8155f6bd2cff2d50797901cfeceb5df49a54e883319161507b54713dcb966/9ce8155f6bd2cff2d50797901cfeceb5df49a54e883319161507b54713dcb966.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
-            },
-            {
-                "package_id": "de.maxsport",
-                "version_code": 312232801,
-                "version_name": "2.23.28.1",
-                "package_path": "BLUUID_APKS/0811/98d59024fd6ca418ec9d94335a4b16352be246adc04909f9155e14eaf02bb4c8/98d59024fd6ca418ec9d94335a4b16352be246adc04909f9155e14eaf02bb4c8.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
-            },
-            {
-                "package_id": "de.friesenfit",
-                "version_code": 312232801,
-                "version_name": "2.23.28.1",
-                "package_path": "BLUUID_APKS/0814/c255c2d205128a320ed9fdb2e3730965639061ee7e89a5dc5f745d210477c019/c255c2d205128a320ed9fdb2e3730965639061ee7e89a5dc5f745d210477c019.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
-            },
-            {
-                "package_id": "de.centerfit24",
-                "version_code": 312232801,
-                "version_name": "2.23.28.1",
-                "package_path": "BLUUID_APKS/0931/306ac8cc8c963c051e248b6131c143cef5d5f5d0130c3894aa54b7d4399b0b4f/306ac8cc8c963c051e248b6131c143cef5d5f5d0130c3894aa54b7d4399b0b4f.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
-            },
-            {
-                "package_id": "de.fitnesspur",
-                "version_code": 312232801,
-                "version_name": "2.23.28.1",
-                "package_path": "BLUUID_APKS/0950/a81e65e80ba9d4eb9c1274b7e514d11ffe25356232cf847a403a58d43784d0a2/a81e65e80ba9d4eb9c1274b7e514d11ffe25356232cf847a403a58d43784d0a2.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
-            },
-            {
-                "package_id": "de.alansportclub",
-                "version_code": 312232801,
-                "version_name": "2.23.28.1",
-                "package_path": "BLUUID_APKS/0955/9884248387edf401ce56b8b1b9d23d943d82063576be06459a74756e71eddbdb/9884248387edf401ce56b8b1b9d23d943d82063576be06459a74756e71eddbdb.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
-            },
-            {
-                "package_id": "com.completecoherence.complete.devtest",
-                "version_code": 502,
-                "version_name": "5.02",
-                "package_path": "BLUUID_APKS/0965/8a4ddd5d0f8acf31cf565a228e110bb75513294f64fd20b50b5fa432d6bffe23/8a4ddd5d0f8acf31cf565a228e110bb75513294f64fd20b50b5fa432d6bffe23.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
-            },
-            {
-                "package_id": "de.bodyundsoul",
-                "version_code": 312232801,
-                "version_name": "2.23.28.1",
-                "package_path": "BLUUID_APKS/0997/b2d641f9c3fc765097881c453eef5505c0959878eb54b4ae5401c179c0c56e4c/b2d641f9c3fc765097881c453eef5505c0959878eb54b4ae5401c179c0c56e4c.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
-            },
-            {
-                "package_id": "de.flexxgym",
-                "version_code": 312232500,
-                "version_name": "2.23.25.0",
-                "package_path": "BLUUID_APKS/0997/cb30cef40f8d1bb27f64d3c766d51a74bc56950039bb2a235ffdddf5e949d979/cb30cef40f8d1bb27f64d3c766d51a74bc56950039bb2a235ffdddf5e949d979.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
-            },
-            {
-                "package_id": "ai.runeasi.physio",
-                "version_code": 1493,
-                "version_name": "1.9.29",
-                "package_path": "AndroZoo/apks/dd/ai.runeasi.physio_DD28404957D099FF0AFE813F65B153ADF6553EE1D01CD24F6D6E4E07E441A3C4.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
-            },
-            {
-                "package_id": "de.alphateam",
-                "version_code": 353254900,
-                "version_name": "3.25.49.0",
-                "package_path": "AndroZoo/apks/11/de.alphateam_11DCBEECBFDC4D94F052132BEB2C587245D173ED66175BB0BAA6C80882B9095C.apk"
-            },
-            {
-                "package_id": "nl.proathletics",
-                "version_name": "2.23.28.1",
-                "version_code": 312232801,
-                "package_path": "AndroZoo/apks/13/nl.proathletics_131C2D00E5472EB896A9ACD2EEA28CFC595110696C429EEB10E668C11A29658A.apk",
-                "description": "Movesense protocol response/notification characteristic for the FDF3 sensor service. In this profile the parent service is 0000fdf3-0000-1000-8000-00805f9b34fb."
+                "package_id": "de.selfyfitness",
+                "version_code": 332232900,
+                "version_name": "2.23.29.0",
+                "package_path": "AndroZoo/apks/2a/de.selfyfitness_2A4E5745BF6DD03CE9AAB5F34859F0DF9244B46781C48799D88C7AE95CF006FB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `NG_SERVICE_UUID`."
             }
         ]
     },
@@ -71378,6 +71346,14 @@
             {
                 "description": "In the AlphaTeam app’s Movesense SDK, this characteristic belongs to service FDF3.",
                 "submitter": "GPT-6 Luna and GPT-6.1 Codex"
+            },
+            {
+                "description": "Found in decompiled DEX of de.selfyfitness v2.23.29.0 (versionCode 332232900), in Java field `MOVESENSE_WRITE_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_WRITE_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of de.selfyfitness v2.23.29.0: used as a GATT Characteristic of service fdf3. It is the first (write) WbBleGattService argument under the MOVESENSE_SERVICE key (0000FDF3-0000-1000-8000-00805F9B34FB); after the service match, next.getCharacteristic(getWriteCharacteristicUuid) returns the…",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -71568,8 +71544,347 @@
                 "version_code": 312232801,
                 "package_path": "AndroZoo/apks/13/nl.proathletics_131C2D00E5472EB896A9ACD2EEA28CFC595110696C429EEB10E668C11A29658A.apk",
                 "description": "Movesense protocol request/write characteristic for the FDF3 sensor service. In this profile the parent service is 0000fdf3-0000-1000-8000-00805f9b34fb."
+            },
+            {
+                "package_id": "de.selfyfitness",
+                "version_code": 332232900,
+                "version_name": "2.23.29.0",
+                "package_path": "AndroZoo/apks/2a/de.selfyfitness_2A4E5745BF6DD03CE9AAB5F34859F0DF9244B46781C48799D88C7AE95CF006FB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_WRITE_CHARACTERISTIC_UUID`."
             }
-        ]
+        ],
+        "parent_UUID": "fdf3"
+    },
+    {
+        "UUID": "6b200002-ff4e-4979-8186-fb7ba486fcd7",
+        "company": "Movesense Ltd",
+        "UUID_name": "Movesense protocol responses",
+        "UUID_purpose": "Receives framed protocol messages from a Movesense wearable sensor.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of de.sportpark v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.speedfactory v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.donnasfitness v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.charisma v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.flexfitwaltrop v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.dieturnhalle v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.easyfitnessehm v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.funsportzentrum v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.outfit v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.sportparkstdw v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.stt.android.suunto v4.81.2 (versionCode 4081002), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.sportcenter v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.sporticus v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.privategym v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.gym80 v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.templegym v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.maxsport v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.friesenfit v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.centerfit24 v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.fitnesspur v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.alansportclub v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.completecoherence.complete.devtest v5.02 (versionCode 502), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.bodyundsoul v2.23.28.1 (versionCode 312232801), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.flexxgym v2.23.25.0 (versionCode 312232500), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of ai.runeasi.physio v1.9.29 (versionCode 1493), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=ai.runeasi.physio",
+                "description": "Verified current Google Play listing for ai.runeasi.physio. This listing does not establish that archived APK version 1.9.29 is available to download.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://www.movesense.com/about-us/",
+                "description": "Movesense describes its wearable sensors and company.",
+                "submitter": "GPT-6 Luna and GPT-6.1 Codex"
+            },
+            {
+                "description": "In the AlphaTeam app’s Movesense SDK, this characteristic belongs to service FDF3.",
+                "submitter": "GPT-6 Luna and GPT-6.1 Codex"
+            },
+            {
+                "description": "Found in decompiled DEX of de.selfyfitness v2.23.29.0 (versionCode 332232900), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of de.selfyfitness v2.23.29.0: used as a GATT Characteristic of service fdf3. It is the second (notify) WbBleGattService argument under the MOVESENSE_SERVICE (0xFDF3) key; it is fetched with getCharacteristic(getNotifyCharacteristicUuid) on the matched service and passed to…",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "de.sportpark",
+                "version_code": 312232801,
+                "version_name": "2.23.28.1",
+                "package_path": "BLUUID_APKS/0031/75191128f1e5310436da7dbad7097073b798cf9b98d64d9c0806b5a7a42cb46d/75191128f1e5310436da7dbad7097073b798cf9b98d64d9c0806b5a7a42cb46d.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "de.speedfactory",
+                "version_code": 312232801,
+                "version_name": "2.23.28.1",
+                "package_path": "BLUUID_APKS/0168/b771635df30ffea30fd5028630a6489b034c9117425c3c5eab3b91991ebb1359/b771635df30ffea30fd5028630a6489b034c9117425c3c5eab3b91991ebb1359.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "de.donnasfitness",
+                "version_code": 312232801,
+                "version_name": "2.23.28.1",
+                "package_path": "BLUUID_APKS/0191/3c56061cf25f8098aedfee93dc7b14b880a80665877d14378d43001967df7e8a/3c56061cf25f8098aedfee93dc7b14b880a80665877d14378d43001967df7e8a.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "de.charisma",
+                "version_code": 312232801,
+                "version_name": "2.23.28.1",
+                "package_path": "BLUUID_APKS/0197/57789501f3847e7e6fe4ac0b6f14423f3e81b17b773169c09b9e1e1dd3ca5421/57789501f3847e7e6fe4ac0b6f14423f3e81b17b773169c09b9e1e1dd3ca5421.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "de.flexfitwaltrop",
+                "version_code": 312232801,
+                "version_name": "2.23.28.1",
+                "package_path": "BLUUID_APKS/0239/788912c61903f767be07577aa454660462c82ddc17bbacfea4b7c8b0397111d5/788912c61903f767be07577aa454660462c82ddc17bbacfea4b7c8b0397111d5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "de.dieturnhalle",
+                "version_code": 312232801,
+                "version_name": "2.23.28.1",
+                "package_path": "BLUUID_APKS/0303/2e23efc7eae841e0b38b0bb71ad6984f476493dc174a883b9b24568a2b736c1a/2e23efc7eae841e0b38b0bb71ad6984f476493dc174a883b9b24568a2b736c1a.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "de.easyfitnessehm",
+                "version_code": 312232801,
+                "version_name": "2.23.28.1",
+                "package_path": "BLUUID_APKS/0308/141a5536df91b8dc566fc610b8ac213e9007fd46e3288f8669a9db8cc05c0543/141a5536df91b8dc566fc610b8ac213e9007fd46e3288f8669a9db8cc05c0543.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "de.funsportzentrum",
+                "version_code": 312232801,
+                "version_name": "2.23.28.1",
+                "package_path": "BLUUID_APKS/0440/4c0f892e328e740f3d1f6b94e7d8188f1d44e050b0e3383ec2a9505496c3f8fe/4c0f892e328e740f3d1f6b94e7d8188f1d44e050b0e3383ec2a9505496c3f8fe.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "de.outfit",
+                "version_code": 312232801,
+                "version_name": "2.23.28.1",
+                "package_path": "BLUUID_APKS/0458/f8293bc471513e371ddd79080dc780ca16c09678c8b5edcff81ff9a3513f63fc/f8293bc471513e371ddd79080dc780ca16c09678c8b5edcff81ff9a3513f63fc.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "de.sportparkstdw",
+                "version_code": 312232801,
+                "version_name": "2.23.28.1",
+                "package_path": "BLUUID_APKS/0484/4b2a4aba07513eea49cb4c6f187c482154e111f1d5a6ff7dda74909b12dbf1bb/4b2a4aba07513eea49cb4c6f187c482154e111f1d5a6ff7dda74909b12dbf1bb.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "com.stt.android.suunto",
+                "version_code": 4081002,
+                "version_name": "4.81.2",
+                "package_path": "BLUUID_APKS/0499/d25f25db7cd80252d71e5d1917143a7531969316ca0899adbe22834e8b6038ee/d25f25db7cd80252d71e5d1917143a7531969316ca0899adbe22834e8b6038ee.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "de.sportcenter",
+                "version_code": 312232801,
+                "version_name": "2.23.28.1",
+                "package_path": "BLUUID_APKS/0507/8064b0f6bf77261fea3b0b96dbf9ee6a9e5000ef9e8625dce746374809263ccf/8064b0f6bf77261fea3b0b96dbf9ee6a9e5000ef9e8625dce746374809263ccf.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "de.sporticus",
+                "version_code": 312232801,
+                "version_name": "2.23.28.1",
+                "package_path": "BLUUID_APKS/0549/2f8f971cf26b9fb9f73eec16c5d83a0c9101146c5420cc34ac1698894387c083/2f8f971cf26b9fb9f73eec16c5d83a0c9101146c5420cc34ac1698894387c083.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "de.privategym",
+                "version_code": 312232801,
+                "version_name": "2.23.28.1",
+                "package_path": "BLUUID_APKS/0639/fd22c344cfb7893c3eb5ffb685b123752b880b0a51445afe3843f7cb63018a29/fd22c344cfb7893c3eb5ffb685b123752b880b0a51445afe3843f7cb63018a29.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "de.gym80",
+                "version_code": 312232801,
+                "version_name": "2.23.28.1",
+                "package_path": "BLUUID_APKS/0659/b1eb7ed9d20a838bad84b4063c1a323d6e2d18ff7b88a1ad86fe0a76889fb91b/b1eb7ed9d20a838bad84b4063c1a323d6e2d18ff7b88a1ad86fe0a76889fb91b.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "de.templegym",
+                "version_code": 312232801,
+                "version_name": "2.23.28.1",
+                "package_path": "BLUUID_APKS/0665/9ce8155f6bd2cff2d50797901cfeceb5df49a54e883319161507b54713dcb966/9ce8155f6bd2cff2d50797901cfeceb5df49a54e883319161507b54713dcb966.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "de.maxsport",
+                "version_code": 312232801,
+                "version_name": "2.23.28.1",
+                "package_path": "BLUUID_APKS/0811/98d59024fd6ca418ec9d94335a4b16352be246adc04909f9155e14eaf02bb4c8/98d59024fd6ca418ec9d94335a4b16352be246adc04909f9155e14eaf02bb4c8.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "de.friesenfit",
+                "version_code": 312232801,
+                "version_name": "2.23.28.1",
+                "package_path": "BLUUID_APKS/0814/c255c2d205128a320ed9fdb2e3730965639061ee7e89a5dc5f745d210477c019/c255c2d205128a320ed9fdb2e3730965639061ee7e89a5dc5f745d210477c019.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "de.centerfit24",
+                "version_code": 312232801,
+                "version_name": "2.23.28.1",
+                "package_path": "BLUUID_APKS/0931/306ac8cc8c963c051e248b6131c143cef5d5f5d0130c3894aa54b7d4399b0b4f/306ac8cc8c963c051e248b6131c143cef5d5f5d0130c3894aa54b7d4399b0b4f.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "de.fitnesspur",
+                "version_code": 312232801,
+                "version_name": "2.23.28.1",
+                "package_path": "BLUUID_APKS/0950/a81e65e80ba9d4eb9c1274b7e514d11ffe25356232cf847a403a58d43784d0a2/a81e65e80ba9d4eb9c1274b7e514d11ffe25356232cf847a403a58d43784d0a2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "de.alansportclub",
+                "version_code": 312232801,
+                "version_name": "2.23.28.1",
+                "package_path": "BLUUID_APKS/0955/9884248387edf401ce56b8b1b9d23d943d82063576be06459a74756e71eddbdb/9884248387edf401ce56b8b1b9d23d943d82063576be06459a74756e71eddbdb.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "com.completecoherence.complete.devtest",
+                "version_code": 502,
+                "version_name": "5.02",
+                "package_path": "BLUUID_APKS/0965/8a4ddd5d0f8acf31cf565a228e110bb75513294f64fd20b50b5fa432d6bffe23/8a4ddd5d0f8acf31cf565a228e110bb75513294f64fd20b50b5fa432d6bffe23.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "de.bodyundsoul",
+                "version_code": 312232801,
+                "version_name": "2.23.28.1",
+                "package_path": "BLUUID_APKS/0997/b2d641f9c3fc765097881c453eef5505c0959878eb54b4ae5401c179c0c56e4c/b2d641f9c3fc765097881c453eef5505c0959878eb54b4ae5401c179c0c56e4c.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "de.flexxgym",
+                "version_code": 312232500,
+                "version_name": "2.23.25.0",
+                "package_path": "BLUUID_APKS/0997/cb30cef40f8d1bb27f64d3c766d51a74bc56950039bb2a235ffdddf5e949d979/cb30cef40f8d1bb27f64d3c766d51a74bc56950039bb2a235ffdddf5e949d979.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "ai.runeasi.physio",
+                "version_code": 1493,
+                "version_name": "1.9.29",
+                "package_path": "AndroZoo/apks/dd/ai.runeasi.physio_DD28404957D099FF0AFE813F65B153ADF6553EE1D01CD24F6D6E4E07E441A3C4.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "de.alphateam",
+                "version_code": 353254900,
+                "version_name": "3.25.49.0",
+                "package_path": "AndroZoo/apks/11/de.alphateam_11DCBEECBFDC4D94F052132BEB2C587245D173ED66175BB0BAA6C80882B9095C.apk"
+            },
+            {
+                "package_id": "nl.proathletics",
+                "version_name": "2.23.28.1",
+                "version_code": 312232801,
+                "package_path": "AndroZoo/apks/13/nl.proathletics_131C2D00E5472EB896A9ACD2EEA28CFC595110696C429EEB10E668C11A29658A.apk",
+                "description": "Movesense protocol response/notification characteristic for the FDF3 sensor service. In this profile the parent service is 0000fdf3-0000-1000-8000-00805f9b34fb."
+            },
+            {
+                "package_id": "de.selfyfitness",
+                "version_code": 332232900,
+                "version_name": "2.23.29.0",
+                "package_path": "AndroZoo/apks/2a/de.selfyfitness_2A4E5745BF6DD03CE9AAB5F34859F0DF9244B46781C48799D88C7AE95CF006FB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
+            }
+        ],
+        "parent_UUID": "fdf3"
     },
     {
         "UUID": "69d18e71-5e78-4a50-a495-48fd590fc73c",
@@ -72415,6 +72730,22 @@
             },
             {
                 "description": "Phase-5 UUID-name resolution: The owner is Garmin, not Technogym. Garmin's own SDK package com.garmin.device.realtime.util declares this UUID as REAL_TIME_SERVICE_UUID. Existing CLUES evidence shows it in tacx.android 4.51.5, com.bostonscientific.nightfall 1.8.2, de.qurasoft.saniq 1.12.3 and com.garmin.android.apps.switcher. The same UUID appears in obfuscated Garmin SDK code in Garmin Connect, Golf, Dive, Xero and other Garmin apps. Its sibling REAL_TIME_* characteristics 6a4e2502-6a4e250e are already attributed to Garmin Ltd, and Gadgetbridge documents the 6a4e****-667b-11e3-949a-0800200c9a66 base on Garmin watches (https://gadgetbridge.org/internals/specifics/garmin-protocol/). Technogym's own technogym-btle-heartrate2 library in this APK (hu/a.java, compiled from HeartRateUtils.kt) names it SERVICE_HEART_RATE_GARMIN_UUID. In com/technogym/sdk/btleheartrate/BleHeartRateService.java, the scan callbacks pick heart-rate devices that advertise 180d, this UUID or 6a4e3e10. Service discovery then accepts this UUID as a heart-rate service and subscribes to 6a4e2501 (or 2a37) inside it. Exact-UUID web searches found no pages. GitHub code search was not run because Claude in Chrome was unavailable, and grep.app was blocked by a Vercel checkpoint.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.mywellness.healthspaceonline v6.6.0 (versionCode 7), in Java field `f36889c`, declared in Java package `kv` (third-party SDK). Classification source: cross-file usage:getService(f36889c).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.mywellness.kinculture v6.5.17 (versionCode 4), in Java field `f45708c`, declared in Java package `wu` (third-party SDK). Classification source: cross-file usage:getService(f45708c).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.mywellness.healthspaceonline v6.6.0: used as a GATT Service. onServicesDiscovered treats a BluetoothGattService whose UUID equals 6a4e2500 (or 0x180D) as the heart-rate service.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.mywellness.kinculture v6.5.17: used as a GATT Service. It is compared with BluetoothGattService.getUuid as an alternative to 0x180D before heart-rate notifications are enabled, in both HeartRateDevice and BleHeartRateService.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -73587,6 +73918,20 @@
                 "version_name": "6.5.14",
                 "package_path": "AndroZoo/apks/28/com.technogym.medisportsettenleur_283BB16FA591D6A7ACC469D8D41DFF729DD0D1807E93218B25C5CDBD05B63968.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f45568c`."
+            },
+            {
+                "package_id": "com.technogym.mywellness.healthspaceonline",
+                "version_code": 7,
+                "version_name": "6.6.0",
+                "package_path": "AndroZoo/apks/2a/com.technogym.mywellness.healthspaceonline_2A66C6CB0F5DDCB1AFA2EA6617B900482AFC8D144CED56A1C5EDF01D00F2707F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f36889c`."
+            },
+            {
+                "package_id": "com.technogym.mywellness.kinculture",
+                "version_code": 4,
+                "version_name": "6.5.17",
+                "package_path": "AndroZoo/apks/2a/com.technogym.mywellness.kinculture_2A5E03C55DE63D4A0FC27847F3424FCF8798CCD5D83EB5C9261C7313730584C2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f45708c`."
             }
         ]
     },
@@ -73596,7 +73941,8 @@
         "UUID_name": "REAL_TIME_HEART_RATE_CHARACTERISTIC / CHARACTERISTIC_HEART_RATE_MEASUREMENT_GARMIN",
         "UUID_purpose": "Reports heart-rate measurements to compatible fitness apps.",
         "UUID_usage_array": [
-            "GATT Characteristic"
+            "GATT Characteristic",
+            "GATT Service"
         ],
         "evidence_array": [
             {
@@ -74323,6 +74669,22 @@
             },
             {
                 "description": "Phase-5 UUID-name resolution: Garmin's com.garmin.device.realtime.util SDK names it REAL_TIME_HEART_RATE_CHARACTERISTIC_UUID, in the same existing CLUES hosts as 6a4e2500. Technogym's hu/a.java names it CHARACTERISTIC_HEART_RATE_MEASUREMENT_GARMIN_UUID. In this APK, BleHeartRateService enables notifications on it (CCCD 0x2902) inside service 180d or 6a4e2500. It reads the value at offset 1, the same way it parses standard 2a37, and broadcasts it once a second as DEVICE_HEART_RATE_MEASURE/HR_VALUE ('Received heart rate'). The helper accepts either service with either characteristic, so this APK alone does not prove the 6a4e2500 parent. Garmin's real-time SDK grouping supports that parent. Exact-UUID web searches found no pages, and no GitHub search was run.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.mywellness.healthspaceonline v6.6.0 (versionCode 7), in Java field `f36891e`, declared in Java package `kv` (third-party SDK). Classification source: ambiguous-usage.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.mywellness.kinculture v6.5.17 (versionCode 4), in Java field `f45710e`, declared in Java package `wu` (third-party SDK). Classification source: ambiguous-usage.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.mywellness.healthspaceonline v6.6.0: used as a GATT Characteristic. The code accepts this alongside 0x2A37 as the heart-rate measurement characteristic inside a 0x180D or 6a4e2500 service.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.mywellness.kinculture v6.5.17: used as a GATT Characteristic. It is matched as an alternative to 0x2A37 inside services that match either 0x180D or 6a4e2500, then subscribed with setCharacteristicNotification plus a CCCD write.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -75509,6 +75871,20 @@
                 "version_name": "6.5.14",
                 "package_path": "AndroZoo/apks/28/com.technogym.medisportsettenleur_283BB16FA591D6A7ACC469D8D41DFF729DD0D1807E93218B25C5CDBD05B63968.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f45570e`."
+            },
+            {
+                "package_id": "com.technogym.mywellness.healthspaceonline",
+                "version_code": 7,
+                "version_name": "6.6.0",
+                "package_path": "AndroZoo/apks/2a/com.technogym.mywellness.healthspaceonline_2A66C6CB0F5DDCB1AFA2EA6617B900482AFC8D144CED56A1C5EDF01D00F2707F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f36891e`."
+            },
+            {
+                "package_id": "com.technogym.mywellness.kinculture",
+                "version_code": 4,
+                "version_name": "6.5.17",
+                "package_path": "AndroZoo/apks/2a/com.technogym.mywellness.kinculture_2A5E03C55DE63D4A0FC27847F3424FCF8798CCD5D83EB5C9261C7313730584C2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f45710e`."
             }
         ],
         "parent_UUID": "6a4e2500-667b-11e3-949a-0800200c9a66"
@@ -76332,6 +76708,14 @@
             },
             {
                 "description": "Source review of at.intros.dubaiairshow v10.16.14.4283091129: used as a GATT Service. Field ConnectSDK$d.C is passed to bluetoothGatt.getService(C) in onServicesDiscovered for the SmartBadge that connectGatt connected to, and characteristics D and E are then read from that service object.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of at.intros.virtuoso v10.0.20 (versionCode 506), in Java field `BT_GATT_SERVICE_UUID`, declared in Java package `com.networkr.click2connect` (third-party SDK). Classification source: cross-file usage:getService(BT_GATT_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of at.intros.virtuoso v10.0.20: used as a GATT Service. The field BT_GATT_SERVICE_UUID in ConnectSDK.smartBadgeConnector is passed to bluetoothGatt.getService in onServicesDiscovered, and the RX/TX characteristics are looked up on the returned service.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -77399,6 +77783,13 @@
                 "version_name": "10.16.14.4283091129",
                 "package_path": "AndroZoo/apks/2a/at.intros.dubaiairshow_2A7FDC7F6ADD155FE506A8E9C0F458CBE191AD0209EB6FE1938DAC6EE25B481F.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `C`."
+            },
+            {
+                "package_id": "at.intros.virtuoso",
+                "version_code": 506,
+                "version_name": "10.0.20",
+                "package_path": "AndroZoo/apks/2a/at.intros.virtuoso_2AF84526CC2D7C3AEC07683947653CB6D7DF8ABE54F7B24019A8C82D00B355F8.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BT_GATT_SERVICE_UUID`."
             }
         ]
     },
@@ -78037,6 +78428,14 @@
             },
             {
                 "description": "Source review of at.intros.dubaiairshow v10.16.14.4283091129: used as a GATT Characteristic of service 66060001-c4d7-4c29-8f6b-60da20052147. service.getCharacteristic(D), called on the getService(C) result, is stored in field Z, which the app writes commands to with writeCharacteristic: {1,0,2} in downloadConnections and {1,0,3} in state 9.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of at.intros.virtuoso v10.0.20 (versionCode 506), in Java field `BT_RX_CHARACTERISTIC_UUID`, declared in Java package `com.networkr.click2connect` (third-party SDK). Classification source: cross-file usage:getCharacteristic(BT_RX_CHARACTERISTIC_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of at.intros.virtuoso v10.0.20: used as a GATT Characteristic of service 66060001-c4d7-4c29-8f6b-60da20052147. BT_RX_CHARACTERISTIC_UUID is passed to service.getCharacteristic on the service returned by getService(BT_GATT_SERVICE_UUID) and stored in _rxCharacteristic.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -79083,6 +79482,13 @@
                 "version_name": "10.16.14.4283091129",
                 "package_path": "AndroZoo/apks/2a/at.intros.dubaiairshow_2A7FDC7F6ADD155FE506A8E9C0F458CBE191AD0209EB6FE1938DAC6EE25B481F.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `D`."
+            },
+            {
+                "package_id": "at.intros.virtuoso",
+                "version_code": 506,
+                "version_name": "10.0.20",
+                "package_path": "AndroZoo/apks/2a/at.intros.virtuoso_2AF84526CC2D7C3AEC07683947653CB6D7DF8ABE54F7B24019A8C82D00B355F8.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BT_RX_CHARACTERISTIC_UUID`."
             }
         ],
         "parent_UUID": "66060001-c4d7-4c29-8f6b-60da20052147"
@@ -79722,6 +80128,14 @@
             },
             {
                 "description": "Source review of at.intros.dubaiairshow v10.16.14.4283091129: used as a GATT Characteristic of service 66060001-c4d7-4c29-8f6b-60da20052147. service.getCharacteristic(E), called on the getService(C) result, is stored in f13342a0; the app enables notifications on it (setCharacteristicNotification plus the 0x2902 descriptor), reads it after each write, and…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of at.intros.virtuoso v10.0.20 (versionCode 506), in Java field `BT_TX_CHARACTERISTIC_UUID`, declared in Java package `com.networkr.click2connect` (third-party SDK). Classification source: cross-file usage:getCharacteristic(BT_TX_CHARACTERISTIC_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of at.intros.virtuoso v10.0.20: used as a GATT Characteristic of service 66060001-c4d7-4c29-8f6b-60da20052147. BT_TX_CHARACTERISTIC_UUID is passed to service.getCharacteristic on the same getService(BT_GATT_SERVICE_UUID) result and stored in _txCharacteristic.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -80768,6 +81182,13 @@
                 "version_name": "10.16.14.4283091129",
                 "package_path": "AndroZoo/apks/2a/at.intros.dubaiairshow_2A7FDC7F6ADD155FE506A8E9C0F458CBE191AD0209EB6FE1938DAC6EE25B481F.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `E`."
+            },
+            {
+                "package_id": "at.intros.virtuoso",
+                "version_code": 506,
+                "version_name": "10.0.20",
+                "package_path": "AndroZoo/apks/2a/at.intros.virtuoso_2AF84526CC2D7C3AEC07683947653CB6D7DF8ABE54F7B24019A8C82D00B355F8.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BT_TX_CHARACTERISTIC_UUID`."
             }
         ],
         "parent_UUID": "66060001-c4d7-4c29-8f6b-60da20052147"
@@ -115935,6 +116356,14 @@
             {
                 "description": "Phase-5 UUID-name resolution: Established from source in both hosts. 7.35.1 (kinezis): cf/o.java is compiled from OTAEndpoint.kt. Its endpoint class cf/n carries the Kotlin metadata com.technogym.android.sdk.tgbtlekit.endpoints.OTAEndpoint, so package `cf` is Technogym's own tgbtlekit BLE code moved there by R8, not a third-party SDK. OTAEndpoint.f() returns 6e40a8d5 as its service, and e() lists 6e4011e8 (data) and 6e40cb8f (command). After service discovery it writes 0x25 to the command characteristic and starts a 15 s watchdog. Each 0x35 notification releases the next 2000-byte block (jadx shows the constant as CredentialsApi.CREDENTIAL_PICKER_REQUEST_CODE = 2000). The block goes to the data characteristic in 20-byte writes spaced at least 5 ms apart. After the last block it writes 0x28 and broadcasts otaFirmwareUpdateSuccess on the next 0x35. Any other byte, or a watchdog timeout, broadcasts otaFirmwareUpdateFailed. BtleDartPlugin (mf/x, mf/f0) maps the service to \"otaUpdate\" (BtleService.OTA_UPDATE) and gets the firmware file from Flutter. 6.5.14 (medisportsettenleur): the UUID is field g of ConstantsFitnessMachine (hv/c). FitnessMachineGattController (hv/d) logs \"Found OTA_SERVICE!\" next to ROWER_CURVE_SERVICE 6e40244a, ROWER_STATE_SERVICE 6e407121 and DUMBBELLS_SERVICE 9660ab73. It enables notifications on \"Ota Command\" 6e40cb8f, whose parser OtaCommandCharacteristic treats 0x35 as success and 0x46 ('F') as failure. No Java code in that build writes firmware. The UUID uses Nordic's UART Service base (6e40xxxx-b5a3-f393-e0a9-e50e24dcca9e) but is neither NUS (6e400001-0003) nor Nordic DFU. The owner is Technogym, not Nordic and not the white-label gym publishers (Kinezis and Medisport Etten-Leur here; the existing placeholder row adds com.technogym.myo and com.optilifeeastwichita). Device: the only firmware-update UI text in 7.35.1's assets/locale/en.json is dumbbells.firmware_update.* (\"Your Technogym Connected Dumbbells are up to date\"), so the Connected Dumbbells are the likely target. That link is unverified, because libapp.so is missing from the AndroZoo base APK and the Dart call path cannot be checked. Searches: Claude in Chrome tools were not available in this session. WebSearch exact-phrase queries for the dashed, undashed, fully byte-reversed undashed (9ECADC240EE5A9E093F3A3B5D5A8406E), and fully byte-reversed C-array forms with and without spaces found no page containing the UUID. The UUID is not on the Bluetooth base, so the UUID16 form is only the varying field; \"0xA8D5\" Bluetooth UUID Technogym found nothing relevant. \"tgbtlekit\"/\"OTAEndpoint\" Technogym found only Technogym S.p.A.'s internal BLE test app BtleKit (https://apps.apple.com/us/app/btlekit/id1621057318), which matches the package name. GitHub code search was blocked, so its result is unknown rather than negative: Sourcegraph's stream API returned a Cloudflare challenge, grep.app returned HTTP 429 (Vercel checkpoint), and gh is not installed.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.mywellness.kinculture v6.5.17 (versionCode 4), in Java field `f31091g`, declared in Java package `hv` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.mywellness.kinculture v6.5.17: used as a GATT Service. It is compared with BluetoothGattService.getUuid during service discovery and logged as 'Found OTA_SERVICE!'.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -115965,6 +116394,13 @@
                 "version_name": "6.5.14",
                 "package_path": "AndroZoo/apks/28/com.technogym.medisportsettenleur_283BB16FA591D6A7ACC469D8D41DFF729DD0D1807E93218B25C5CDBD05B63968.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f30970g`."
+            },
+            {
+                "package_id": "com.technogym.mywellness.kinculture",
+                "version_code": 4,
+                "version_name": "6.5.17",
+                "package_path": "AndroZoo/apks/2a/com.technogym.mywellness.kinculture_2A5E03C55DE63D4A0FC27847F3424FCF8798CCD5D83EB5C9261C7313730584C2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f31091g`."
             }
         ]
     },
@@ -115997,6 +116433,14 @@
             {
                 "description": "Phase-5 UUID-name resolution: GATT Characteristic. The registry wraps it in CurveDataCharacteristic (hv/b.java:83; hv/a.java:68-69). The controller enables notifications ('Write Descriptor notification Curve data', hv/d.java:86-90, via a CCCD write in vv/b.java:36-42). The parser (iv/c.java:39-62) reads byte 0 as the packet index; index 0 saves the previous curve and starts a new one. Each following uint8 times 0.66 is appended as point X = index*10 + i and logged under tag 'Curva_di_vogata' (Italian for 'rowing curve'). The sample unit is not stated; force is plausible but unconfirmed. The parent is probably 6e40244a, unproven. The existing CLUES row (Skillrow host) wrongly records it as a GATT Service.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.mywellness.kinculture v6.5.17 (versionCode 4), in Java field `f31075q`, declared in Java package `hv` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.mywellness.kinculture v6.5.17: used as a GATT Characteristic. The code wraps it as CurveDataCharacteristic and enables notifications ('Curve data').",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -116020,6 +116464,13 @@
                 "version_name": "6.5.14",
                 "package_path": "AndroZoo/apks/28/com.technogym.medisportsettenleur_283BB16FA591D6A7ACC469D8D41DFF729DD0D1807E93218B25C5CDBD05B63968.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f30954q`."
+            },
+            {
+                "package_id": "com.technogym.mywellness.kinculture",
+                "version_code": 4,
+                "version_name": "6.5.17",
+                "package_path": "AndroZoo/apks/2a/com.technogym.mywellness.kinculture_2A5E03C55DE63D4A0FC27847F3424FCF8798CCD5D83EB5C9261C7313730584C2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f31075q`."
             }
         ]
     },
@@ -116052,6 +116503,14 @@
             {
                 "description": "Phase-5 UUID-name resolution: GATT Characteristic. The registry wraps it in TotalLengthDataCharacteristic (hv/b.java:86; hv/a.java:70-71). Notifications are enabled ('Write Descriptor notification total length data', hv/d.java:91-95). The parser reads one uint8 and logs 'Total length: N cm' (iv/t.java:19-22). The code does not say which length this is; stroke length on the rower is plausible but unconfirmed. The value is only logged. The existing CLUES row wrongly records it as a GATT Service.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.mywellness.kinculture v6.5.17 (versionCode 4), in Java field `f31076r`, declared in Java package `hv` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.mywellness.kinculture v6.5.17: used as a GATT Characteristic. The code wraps it as TotalLengthDataCharacteristic and enables notifications ('total length data').",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -116075,6 +116534,13 @@
                 "version_name": "6.5.14",
                 "package_path": "AndroZoo/apks/28/com.technogym.medisportsettenleur_283BB16FA591D6A7ACC469D8D41DFF729DD0D1807E93218B25C5CDBD05B63968.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f30955r`."
+            },
+            {
+                "package_id": "com.technogym.mywellness.kinculture",
+                "version_code": 4,
+                "version_name": "6.5.17",
+                "package_path": "AndroZoo/apks/2a/com.technogym.mywellness.kinculture_2A5E03C55DE63D4A0FC27847F3424FCF8798CCD5D83EB5C9261C7313730584C2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f31076r`."
             }
         ]
     },
@@ -116107,6 +116573,14 @@
             {
                 "description": "Phase-5 UUID-name resolution: GATT Characteristic. The registry wraps it in RowerStateDataCharacteristic (hv/b.java:95; hv/a.java:72-73). The parser layout (iv/n.java:18-76) is: byte0>>2 exercise type and byte0&3 exercise phase; uint32 goal at offset 1; average and maximum stroke rate as uint8 at 5 and 6, divided by 2; a 24-bit total distance at 7-9; average and maximum pace as uint16 at 10 and 12; average and maximum power as sint16 at 14 and 16; average and maximum heart rate as uint8 at 18 and 19; energy as uint16 at 20; METs as uint8 at 22, divided by 10; repetitions at 23; elapsed time as uint16 at 24; a 'unitySelfStatus' byte at 26; and remaining goal as uint32 at 27. This build neither subscribes to nor reads it (it is not in hv/d.java m()), so the parser runs only if the device sends it. The parent is probably 6e407121, unproven. The existing CLUES row wrongly records it as a GATT Service.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.mywellness.kinculture v6.5.17 (versionCode 4), in Java field `f31079u`, declared in Java package `hv` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.mywellness.kinculture v6.5.17: used as a GATT Characteristic. It is matched among discovered characteristics into RowerStateDataCharacteristic, which parses rower-state fields with getIntValue in read and notify callbacks.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -116130,6 +116604,13 @@
                 "version_name": "6.5.14",
                 "package_path": "AndroZoo/apks/28/com.technogym.medisportsettenleur_283BB16FA591D6A7ACC469D8D41DFF729DD0D1807E93218B25C5CDBD05B63968.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f30958u`."
+            },
+            {
+                "package_id": "com.technogym.mywellness.kinculture",
+                "version_code": 4,
+                "version_name": "6.5.17",
+                "package_path": "AndroZoo/apks/2a/com.technogym.mywellness.kinculture_2A5E03C55DE63D4A0FC27847F3424FCF8798CCD5D83EB5C9261C7313730584C2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f31079u`."
             }
         ]
     },
@@ -116162,6 +116643,14 @@
             {
                 "description": "Phase-5 UUID-name resolution: GATT Characteristic (SDK wrapper flow). The registry wraps it in the generic StringUtf8Characteristic, together with Device Name and Device Information strings (2A00, 2A25-2A29) (hv/b.java:98; hv/a.java:50-51). That wrapper decodes the value as UTF-8 and then discards it (iv/s.java:14-20). The APK never reads or subscribes to this characteristic, so what the string means is not established. No source name survives, so UUID_name is left out. apply_uuid_name_resolution.py skips entries that have no UUID_name, so this company and note must be applied by hand. The existing CLUES row wrongly records it as a GATT Service.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.mywellness.kinculture v6.5.17 (versionCode 4), in Java field `f31080v`, declared in Java package `hv` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.mywellness.kinculture v6.5.17: used as a GATT Characteristic. It is matched among discovered characteristics together with the Device Information string UUIDs and put into the generic StringUtf8Characteristic, which decodes UTF-8 in callbacks.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -116185,6 +116674,13 @@
                 "version_name": "6.5.14",
                 "package_path": "AndroZoo/apks/28/com.technogym.medisportsettenleur_283BB16FA591D6A7ACC469D8D41DFF729DD0D1807E93218B25C5CDBD05B63968.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f30959v`."
+            },
+            {
+                "package_id": "com.technogym.mywellness.kinculture",
+                "version_code": 4,
+                "version_name": "6.5.17",
+                "package_path": "AndroZoo/apks/2a/com.technogym.mywellness.kinculture_2A5E03C55DE63D4A0FC27847F3424FCF8798CCD5D83EB5C9261C7313730584C2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f31080v`."
             }
         ]
     },
@@ -116216,6 +116712,14 @@
             {
                 "description": "Phase-5 UUID-name resolution: GATT Service (direct use). Service discovery compares each BluetoothGattService UUID with this one and logs 'Found ROWER_CURVE_SERVICE!' (hv/c.java:22; hv/d.java:299-300). Its characteristics are then registered without being bound to it. The label and the separately parsed CurveDataCharacteristic (6e408f0b) suggest it carries the rowing-curve stream, but no code binds any characteristic to it. It is a custom value on the Nordic UART Service base (6E40xxxx-B5A3-F393-E0A9-E50E24DCCA9E) with a non-NUS 16-bit field, defined by Technogym's SDK rather than by Nordic. The same declaration appears in com.technogym.skillrow 2.2.0 and com.optilifeeastwichita 6.5.4; it is absent from Technogym App 7.36.2.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.mywellness.kinculture v6.5.17 (versionCode 4), in Java field `f31089e`, declared in Java package `hv` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.mywellness.kinculture v6.5.17: used as a GATT Service. It is compared with BluetoothGattService.getUuid during service discovery and logged as 'Found ROWER_CURVE_SERVICE!'.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -116239,6 +116743,13 @@
                 "version_name": "6.5.14",
                 "package_path": "AndroZoo/apks/28/com.technogym.medisportsettenleur_283BB16FA591D6A7ACC469D8D41DFF729DD0D1807E93218B25C5CDBD05B63968.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f30968e`."
+            },
+            {
+                "package_id": "com.technogym.mywellness.kinculture",
+                "version_code": 4,
+                "version_name": "6.5.17",
+                "package_path": "AndroZoo/apks/2a/com.technogym.mywellness.kinculture_2A5E03C55DE63D4A0FC27847F3424FCF8798CCD5D83EB5C9261C7313730584C2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f31089e`."
             }
         ]
     },
@@ -116270,6 +116781,14 @@
             {
                 "description": "Phase-5 UUID-name resolution: GATT Service (direct use). Service discovery logs 'Found ROWER_STATE_SERVICE!' when this UUID is found (hv/c.java:25; hv/d.java:301-302). No characteristic is bound to it. RowerStateDataCharacteristic (6e40cfea) is the likely child, unproven. It is a Technogym custom value on the Nordic UART Service base.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.mywellness.kinculture v6.5.17 (versionCode 4), in Java field `f31090f`, declared in Java package `hv` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.mywellness.kinculture v6.5.17: used as a GATT Service. It is compared with BluetoothGattService.getUuid during service discovery and logged as 'Found ROWER_STATE_SERVICE!'.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -116293,6 +116812,13 @@
                 "version_name": "6.5.14",
                 "package_path": "AndroZoo/apks/28/com.technogym.medisportsettenleur_283BB16FA591D6A7ACC469D8D41DFF729DD0D1807E93218B25C5CDBD05B63968.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f30969f`."
+            },
+            {
+                "package_id": "com.technogym.mywellness.kinculture",
+                "version_code": 4,
+                "version_name": "6.5.17",
+                "package_path": "AndroZoo/apks/2a/com.technogym.mywellness.kinculture_2A5E03C55DE63D4A0FC27847F3424FCF8798CCD5D83EB5C9261C7313730584C2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f31090f`."
             }
         ]
     },
@@ -116338,6 +116864,14 @@
             {
                 "description": "Source review of com.technogym.medisportsettenleur v6.5.14: used as a GATT Characteristic. The registry maps this UUID to a UART RX wrapper and the controller enables notifications for it.",
                 "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.mywellness.kinculture v6.5.17 (versionCode 4), declared in Java package `gv` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.mywellness.kinculture v6.5.17: used as a GATT Characteristic. The UART RX constant in BLEUartConstants.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -116374,6 +116908,13 @@
                 "version_code": 17,
                 "version_name": "6.5.14",
                 "package_path": "AndroZoo/apks/28/com.technogym.medisportsettenleur_283BB16FA591D6A7ACC469D8D41DFF729DD0D1807E93218B25C5CDBD05B63968.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            },
+            {
+                "package_id": "com.technogym.mywellness.kinculture",
+                "version_code": 4,
+                "version_name": "6.5.17",
+                "package_path": "AndroZoo/apks/2a/com.technogym.mywellness.kinculture_2A5E03C55DE63D4A0FC27847F3424FCF8798CCD5D83EB5C9261C7313730584C2.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
             }
         ]
@@ -116415,6 +116956,14 @@
             {
                 "description": "Phase-5 UUID-name resolution: SOURCE (1), com.technogym.mywellness.kinezis 7.35.1 (SHA-256 2749A528...): cf/o.java and cf/n.java are compiled from OTAEndpoint.kt. Their coroutine metadata names com.technogym.android.sdk.tgbtlekit.endpoints.OTAEndpoint, so package cf is Technogym's own TGBtleKit SDK that R8 moved there, not a third-party SDK. Getter o.a.C0123a.b() returns this UUID, and service getter o.b.a() returns 6e40a8d5 (BtleService.OTA_UPDATE 'otaUpdate'). When BtlePeripheralProxy (bf.d) discovers services, OTAEndpoint.a() binds this UUID as the command characteristic and 6e4011e8 as the data characteristic. It then writes 0x25 here as a WRITE_CHARACTERISTIC operation and starts a 15 s watchdog. The proxy enables the CCCD if the characteristic notifies or indicates. OTAEndpoint.j() returns false, so the characteristic is never read. OTAEndpoint.c() parses only this UUID, from onCharacteristicChanged. If byte 0 is 0x35, it cancels the watchdog and sends the next 2000-byte block (jadx shows the folded constant CredentialsApi.CREDENTIAL_PICKER_REQUEST_CODE = 2000). Each block goes to 6e4011e8 as writes of up to 20 bytes, spaced by Flutter's chunkDelay (at least 5 ms), with otaFirmwareUpdateProgress broadcasts. After the last block it waits max(100 ms, 2 x chunkDelay) and writes 0x28 here. The next 0x35 broadcasts otaFirmwareUpdateSuccess. An empty value, any other byte, or a watchdog expiry broadcasts otaFirmwareUpdateFailed. BtleDartPlugin (mf.x) handles otaUpdateStart(path, chunkDelay) by reading the firmware file and registering the endpoint, and handles otaUpdateAbort by unregistering it. SOURCE (2), com.technogym.medisportsettenleur 6.5.14 (SHA-256 283BB16F...), older SDK com.technogym.sdk.fitnessmachineservice: this UUID is field hv.b.y in ConstantsFitnessMachine.java. The hv.a factory wraps it in iv.k, compiled from OtaCommandCharacteristic.kt. That parser maps byte 0 = 0x35 to OtaResult(true) and 0x46 to OtaResult(false). FitnessMachineGattController (hv.d) logs 'Write Descriptor notification Ota Command' and writes ENABLE_NOTIFICATION_VALUE through WriteDescriptorThread. For 6e40a8d5 (hv.c.g) it logs 'Found OTA_SERVICE!'. OtaCommand.kt defines Start=0x25 and End=0x28, but nothing calls it in that build, so 6.5.14 subscribes but never runs an update. ROLE: GATT Characteristic, from typed BluetoothGattCharacteristic UUID matching, writes and notification parsing. Parent is 6e40a8d5; the sibling 6e4011e8 is the OTA data characteristic. The existing rows in CLUES_data_LLM_Android_APK_search_6.json (com.technogym.myo 7.36.2, com.optilifeeastwichita 6.5.4) record this UUID as a 'GATT Service' with the Phase-4 placeholder company. Both fields are wrong and need correcting. OWNER: the UUID uses Nordic's UART base 6e40xxxx-b5a3-f393-e0a9-e50e24dcca9e with a Technogym-chosen 0xCB8F. Nordic defines only 0001-0003 on that base, and this protocol is neither NUS nor Nordic DFU. Technogym uses the same base for its rower services (6e40244a ROWER_CURVE_SERVICE, 6e407121 ROWER_STATE_SERVICE). Both hosts are Technogym white-label MyWellness gym apps, and their Play publishers do not own the UUID. Technogym's internal BLE test app is called BtleKit (https://apps.apple.com/us/app/btlekit/id1621057318), which matches the tgbtlekit package name. DEVICE: the only firmware-update strings in 7.35.1's assets/flutter_assets/assets/locale/en.json are dumbbells.firmware_update.* (for example 'Your Technogym Connected Dumbbells are up to date') and the settings action 'Firmware update'. So the update most likely targets the Technogym Connected Dumbbells. That link is unverified: the base APK has no lib/ directory (libapp.so sits in an ABI split missing from the corpus), so the Dart call path cannot be traced. In 6.5.14 OTA_SERVICE appears next to the rower services, so other Technogym equipment may share the profile. SEARCHES (UUID_Search_Permutations.py forms): exact-phrase WebSearch found no relevant page for the dashed 6e40cb8f-b5a3-f393-e0a9-e50e24dcca9e, undashed 6E40CB8FB5A3F393E0A9E50E24DCCA9E, fully byte-reversed undashed 9ECADC240EE5A9E093F3A3B58FCB406E, or the fully byte-reversed C arrays with and without spaces. The UUID is not on the Bluetooth base, so no UUID16 form applies; the short value 6e40cb8f was searched with Technogym, OTA and Skillrow context instead. Those context searches found only other vendors' generic OTA documentation and the BtleKit listing. grep.app (a GitHub subset; positive control 6e400001-b5a3-f393-e0a9-e50e24dcca9e returned 685 hits) returned 0 for the dashed, undashed, reversed undashed and unspaced C-array forms. The spaced C-array form returned 20 fuzzy hits, all Nordic UART base arrays with different bytes 12-13. A regexp on the distinguishing tail 0x8F,0xCB,0x40,0x6E and a search for the short value 6e40cb8f both returned 0. BLOCKED OR INCOMPLETE: GitHub code search in Chrome was not run, because Claude in Chrome tools were unavailable (ToolSearch found none) and gh is not installed. The Sourcegraph stream API returned 429 with a Cloudflare challenge for the dashed, undashed and reversed forms. These gaps are unknown results, not negatives. COVERAGE: both jadx caches are partial (84 and 68 errors), but every class cited here decompiled. Neither base APK contains native libraries (scan_native_uuid_literals.py scanned 0).",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.mywellness.kinculture v6.5.17 (versionCode 4), in Java field `f31083y`, declared in Java package `hv` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.mywellness.kinculture v6.5.17: used as a GATT Characteristic. The code wraps it as OtaCommandCharacteristic and enables notifications ('Ota Command').",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -116445,6 +116994,13 @@
                 "version_name": "6.5.14",
                 "package_path": "AndroZoo/apks/28/com.technogym.medisportsettenleur_283BB16FA591D6A7ACC469D8D41DFF729DD0D1807E93218B25C5CDBD05B63968.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f30962y`."
+            },
+            {
+                "package_id": "com.technogym.mywellness.kinculture",
+                "version_code": 4,
+                "version_name": "6.5.17",
+                "package_path": "AndroZoo/apks/2a/com.technogym.mywellness.kinculture_2A5E03C55DE63D4A0FC27847F3424FCF8798CCD5D83EB5C9261C7313730584C2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f31083y`."
             }
         ]
     },
@@ -116485,6 +117041,14 @@
             {
                 "description": "Phase-5 UUID-name resolution: SOURCE, 7.35.1 (com.technogym.mywellness.kinezis, SHA-256 2749A528...). cf/o.java and cf/n.java are compiled from OTAEndpoint.kt. The coroutine metadata names com.technogym.android.sdk.tgbtlekit.endpoints.OTAEndpoint, which is Technogym's own TGBtleKit SDK. The Phase-5 label 'Third-party SDK code (package cf)' only reflects R8 moving the class. The outer class holds service 6e40a8d5, exposed as BtleService.OTA_UPDATE 'otaUpdate'. Inner getter a() is 6e4011e8 and b() is 6e40cb8f. Flutter's otaUpdateStart sends OtaUpdateRequest(path, chunkDelay). BtleDartPlugin (mf.x, case 6) reads that firmware file and registers OTAEndpoint. On service discovery, BtlePeripheralProxy (bf.d) passes the matching characteristics to OTAEndpoint.a(), which stores 6e40cb8f as the command and 6e4011e8 as the data characteristic. It then writes Start 0x25 to 6e40cb8f and arms a 15 s watchdog. Each 0x35 notification on 6e40cb8f triggers the next 2000-byte block (the folded CredentialsApi constant). That block goes to 6e4011e8 as WRITE_CHARACTERISTIC operations of up to 20 bytes, spaced by chunkDelay (at least 5 ms), and progress is broadcast as otaFirmwareUpdateProgress. After the last block it writes End 0x28. A final 0x35 broadcasts otaFirmwareUpdateSuccess; any other reply or a watchdog expiry broadcasts otaFirmwareUpdateFailed. OTAEndpoint.c() parses only 6e40cb8f. The data characteristic is never read or parsed.\n\nSOURCE, 6.5.14 (com.technogym.medisportsettenleur, SHA-256 283BB16F...). ConstantsFitnessMachine.java hv.b.x = 6e4011e8 maps to iv.l, compiled from OtaDataCharacteristic.kt, a wrapper with no parser. It sits under hv.c OTA_SERVICE 6e40a8d5 ('Found OTA_SERVICE!'). In the same build, OtaCommand defines Start=37 and End=40, and OtaCommandCharacteristic (6e40cb8f) maps 0x35 to success and 0x46 to failure. That build only enables notifications on 'Ota Command' and never writes 6e4011e8.\n\nPARENT: 6e40a8d5. Role: GATT Characteristic, confirmed by typed BluetoothGattCharacteristic matching and writes.\n\nDEVICE: in 7.35.1, the only firmware-update strings in assets/flutter_assets/assets/locale/en.json are dumbbells.firmware_update.*, for example 'Your Technogym Connected Dumbbells are up to date'. So the OTA most likely targets the Technogym Connected Dumbbells. The Dart call path is unverified because libapp.so is not in the archived base APK. In 6.5.14, OTA_SERVICE is listed beside the 6e40-family ROWER_CURVE and ROWER_STATE services, so other Technogym equipment may share it.\n\nOWNER: the UUID reuses the Nordic UART base 6e40xxxx-b5a3-f393-e0a9-e50e24dcca9e with a Technogym-chosen 16-bit value, 0x11E8. Nordic defines only 0001-0003 on that base, and this protocol is not Nordic DFU. It is defined only in Technogym's SDK, and both hosts are Technogym white-label MyWellness apps.\n\nEXISTING CLUES: CLUES_data_LLM_Android_APK_search_6.json (com.technogym.myo 7.36.2, com.optilifeeastwichita 6.5.4) records 6e4011e8 and 6e40cb8f as 'GATT Service' with a Phase-4 placeholder company. Both are characteristics owned by Technogym SpA, so those rows need correcting.\n\nSEARCHES (UUID_Search_Permutations.py forms): WebSearch for dashed 6e4011e8-b5a3-f393-e0a9-e50e24dcca9e, undashed 6e4011e8b5a3f393e0a9e50e24dcca9e, byte-reversed 9ECADC240EE5A9E093F3A3B5E811406E, and both full byte-reversed C arrays (spaced '0x9E, 0xCA, ... 0x40, 0x6E' and unspaced '0x9E,0xCA,...,0x40,0x6E') returned 0 relevant hits. The UUID is not on the Bluetooth base, so the UUID16 search used its vendor-base short value: 'Technogym Connected Dumbbells BLE OTA firmware update 0x11E8 6e40a8d5' returned 0 relevant hits. Sibling dashed 6e40cb8f and 6e40a8d5 also returned 0 relevant hits.\n\nBLOCKED: GitHub code search was not performed. Claude in Chrome tools were unavailable (ToolSearch found none), gh is not installed, and the shared GitHub gate was in cooldown. grep.app returned 429 with a Vercel challenge. The Sourcegraph stream API returned 429 with a Cloudflare challenge on all five forms. These gaps are not negative results.\n\nCOVERAGE: both jadx caches are partial (84 and 68 errors), but every class cited here decompiled.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.mywellness.kinculture v6.5.17 (versionCode 4), in Java field `f31082x`, declared in Java package `hv` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.mywellness.kinculture v6.5.17: used as a GATT Characteristic. It is only matched among discovered characteristics and wrapped in OtaDataCharacteristic, which does nothing.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -116515,6 +117079,13 @@
                 "version_name": "6.5.14",
                 "package_path": "AndroZoo/apks/28/com.technogym.medisportsettenleur_283BB16FA591D6A7ACC469D8D41DFF729DD0D1807E93218B25C5CDBD05B63968.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f30961x`."
+            },
+            {
+                "package_id": "com.technogym.mywellness.kinculture",
+                "version_code": 4,
+                "version_name": "6.5.17",
+                "package_path": "AndroZoo/apks/2a/com.technogym.mywellness.kinculture_2A5E03C55DE63D4A0FC27847F3424FCF8798CCD5D83EB5C9261C7313730584C2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f31082x`."
             }
         ]
     },
@@ -117089,6 +117660,14 @@
                 "URL": "None",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (Germany; chayns® lifestyle/access app — uses Bluetooth for Tobit chayns location-based and unlock-sharing services)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.sharetronic.sharefitpro v1.3.1 (versionCode 131), in Java field `utennew`, declared in Java package `utenif` (third-party SDK). Classification source: cross-file usage:getCharacteristic(utennew).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.sharetronic.sharefitpro v1.3.1: used as a GATT Characteristic. UTE utesdk passes utencase.utennew to a write-by-UUID helper that scans every service and calls writeCharacteristic; the write callback maps it to onSuloseWrite(60).",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -117245,6 +117824,13 @@
                 "version_name": "6.790",
                 "package_path": "BLUUID_APKS/0921/8a3ff16d91bd92a97ca79ef4620a5676b819bce8ecbae732cb7729498caec530/8a3ff16d91bd92a97ca79ef4620a5676b819bce8ecbae732cb7729498caec530.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.sharetronic.sharefitpro",
+                "version_code": 131,
+                "version_name": "1.3.1",
+                "package_path": "AndroZoo/apks/2a/com.sharetronic.sharefitpro_2AD78BD0E9A6E94F87C8E194FF7E97EDA5AAB4B2D9476421B3FD10FA467D8167.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `utennew`."
             }
         ],
         "parent_UUID": "00006587-3c17-d293-8e48-14fe2e4da212"
@@ -151097,63 +151683,6 @@
             }
         ],
         "parent_UUID": "1608635f-35c7-42e0-9218-dd18c9347a3c"
-    },
-    {
-        "UUID": "6e400006-b5a3-f393-e0a9-e50e24dcca9e",
-        "company": "WPS Software Pte. Ltd. (WPS Office app context)",
-        "UUID_name": "WPS recording-file transfer / UUID_WRITE_FOOT",
-        "UUID_purpose": "Delivers a selected recording file to WPS Office during Bluetooth download; other devices may use the UUID differently.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.njj.mactivepro v1.5.7 (versionCode 15701), in Java field `n`, declared in Java package `a.a.a.a` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.witer.bluetoothlight v2.2 (versionCode 13), in Java field `UUID_WRITE_FOOT`. Classification source: naming-convention.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of dk.meew.curve v1.1.8 (versionCode 62), declared in Java package `b` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "WPS Office receives recording-file data through this characteristic under service 6e400001-b5a3-f393-e0a9-e50e24dcca9e. The app context does not establish the peripheral manufacturer.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.njj.mactivepro",
-                "version_code": 15701,
-                "version_name": "1.5.7",
-                "package_path": "BLUUID_APKS/0534/9ff1724935a8837b28e326c39558cc8e99c210184d4b5cf08bb87d3444541d1f/9ff1724935a8837b28e326c39558cc8e99c210184d4b5cf08bb87d3444541d1f.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `n`."
-            },
-            {
-                "package_id": "com.witer.bluetoothlight",
-                "version_code": 13,
-                "version_name": "2.2",
-                "package_path": "BLUUID_APKS/0550/2692b77883d5ca51ae69195ac7d34c9d06da592c92b989dd3530834fbf45d16b/2692b77883d5ca51ae69195ac7d34c9d06da592c92b989dd3530834fbf45d16b.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_WRITE_FOOT`."
-            },
-            {
-                "package_id": "dk.meew.curve",
-                "version_code": 62,
-                "version_name": "1.1.8",
-                "package_path": "BLUUID_APKS/0888/16bcc927d84abff5b10380e7a4297f15b8a9eb4e634fd9140ca8a1c46f400b0f/16bcc927d84abff5b10380e7a4297f15b8a9eb4e634fd9140ca8a1c46f400b0f.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
-            },
-            {
-                "package_id": "cn.wps.moffice_i18n",
-                "version_code": 1632,
-                "version_name": "26.9.0",
-                "package_path": "AndroZoo/apks/12/cn.wps.moffice_i18n_127EAFAF5D75D44BD5CCAE12FBB7FADCC06DC67F9809ACCB2C0C23E7926C5341.apk",
-                "description": "WPS Office receives recording-file data through this characteristic under service 6e400001-b5a3-f393-e0a9-e50e24dcca9e."
-            }
-        ]
     },
     {
         "UUID": "61d1154a-2103-4370-94d9-1ac79b6db979",
