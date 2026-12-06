@@ -5108,6 +5108,97 @@
         ]
     },
     {
+        "UUID": "baa7cad1-9b5b-48a9-ac06-7955632dcd9a",
+        "company": "Bedfont Scientific Ltd",
+        "UUID_name": "DIGITHERA_CONSOLE_WRITE_CHARACTERISTIC",
+        "UUID_purpose": "GATT Characteristic observed in Android app co.digithera.v2.quitgenius but declared in third-party SDK package `q` as Java field `N`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: usage:getCharacteristic.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of co.digithera.v2.quitgenius v24.4 (versionCode 6694), in Java field `N`, declared in Java package `q` (third-party SDK). Classification source: usage:getCharacteristic.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Deep Phase-5 UUID-name resolution: Deep Phase-5 RE recovered name from UUID-field dataflow, GATT alias usage, and nearby UI/log strings: a0.java:413 write path; b.java:172 write path; c.java:387 getCharacteristic(N); c.java:449 write path; c.java:592 getCharacteristic(N); f.java:72 write path; f.java:735 write path; o.java:180 write path",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.bedfont.iCOquit v2.0.2 (versionCode 2009), in Java field `ON_OFF_CHARACTERISTIC`. Classification source: field-name:ON_OFF_CHARACTERISTIC.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bedfont.iCOquit v2.0.2: used as a GATT Characteristic. Writing 0x01 or 0x00 to it turns the sensor on or off, through SmokerlyzerBle.write and RxBleConnection.writeCharacteristic(uuid, bytes); RxAndroidBle searches every discovered service for it, so no parent service is…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: iCOquit 2.0.2: enableSensor, disableSensorDirect, handleZeroing and stopBreathTest write ENABLE {1} or DISABLE {0} through SmokerlyzerBle.write, which calls RxBleConnection.writeCharacteristic (SmokerlyzerBluetoothLeManager.java:201, 219, 341, 856). The Insight v1 SDK names it COSENSOR_STATE_CHAR and writes 1 or 0 in setSensorState ('Enabling Sensor...' / 'Disabling Sensor...', v1 lines 427-437). Bedfont's iOS SDK changelog 1.0.0 lists a 'CoEnable' characteristic. The current CLUES name DIGITHERA_CONSOLE_WRITE_CHARACTERISTIC comes from the Quit Genius host package (co.digithera), not from code.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "co.digithera.v2.quitgenius",
+                "version_code": 6694,
+                "version_name": "24.4",
+                "package_path": "BLUUID_APKS/0992/78b1661579cb0459014222cd86d32f4048256038136db9cac4ef47c6440094c4/78b1661579cb0459014222cd86d32f4048256038136db9cac4ef47c6440094c4.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `N`."
+            },
+            {
+                "package_id": "com.bedfont.iCOquit",
+                "version_code": 2009,
+                "version_name": "2.0.2",
+                "package_path": "AndroZoo/apks/29/com.bedfont.iCOquit_29313C43A79543CBC394831BE8FB5ED344BECE6100BE298C46AF865CF8F3C615.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `ON_OFF_CHARACTERISTIC`."
+            }
+        ],
+        "parent_UUID": "1960c00d-be78-4af4-9aa3-a0944b368ea0"
+    },
+    {
+        "UUID": "b25e7d5f-932a-4042-a4ce-7558763eb339",
+        "company": "Bedfont Scientific Ltd",
+        "UUID_name": "ZEROING_CHARACTERISTIC",
+        "UUID_purpose": "Possible GATT Characteristic; the role remains an extractor inference.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The extractor suggests a gatt characteristic in com.mhealth.insight; the role is unverified.",
+                "submitter": "OpenAI Codex (GPT-6)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.bedfont.iCOquit v2.0.2 (versionCode 2009), in Java field `ZEROING_CHARACTERISTIC`. Classification source: field-name:ZEROING_CHARACTERISTIC.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bedfont.iCOquit v2.0.2: used as a GATT Characteristic. On firmware newer than 110, it is read after the sensor is enabled to check whether zeroing is needed, through SmokerlyzerBle.read and RxBleConnection.readCharacteristic(uuid); RxAndroidBle searches every discovered…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: iCOquit 2.0.2: after writing ON_OFF=0x01, if fwVersion > 110 the app reads this characteristic. In the connect path, a nonzero byte reports ZEROING and waits for a PPM notification ('Finished zeroing') (SmokerlyzerBluetoothLeManager.java:590-669). In enableSensor, a nonzero byte returns ERROR_ZEROING_REQUIRED and disconnects (lines 423-450). Bedfont's Android SDK changelog 2.0.0.13 adds 'New error codes ERROR_ZEROING_REQUIRED and ERROR_DEVICE_NOT_READY' for when 'the sensor needs to zero or is currently zeroing'. The code binds no parent service (RxAndroidBle looks it up by UUID only).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.mhealth.insight",
+                "version_code": 110,
+                "version_name": "Insight 9.0",
+                "package_path": "AndroZoo/apks/95/com.mhealth.insight_9540CBD5CB588AA3C84C4FD0F59AC3396792ED1F84906AAB1D7FDF9E2B74580D.apk",
+                "description": "The extractor suggests a gatt characteristic in com.mhealth.insight; the role is unverified."
+            },
+            {
+                "package_id": "com.bedfont.iCOquit",
+                "version_code": 2009,
+                "version_name": "2.0.2",
+                "package_path": "AndroZoo/apks/29/com.bedfont.iCOquit_29313C43A79543CBC394831BE8FB5ED344BECE6100BE298C46AF865CF8F3C615.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `ZEROING_CHARACTERISTIC`."
+            }
+        ]
+    },
+    {
         "UUID": "b5e00092-ffd9-4be4-8846-f60b4f0c21f6",
         "company": "Beech Lane",
         "UUID_name": "Device name service",
@@ -8382,6 +8473,30 @@
             {
                 "description": "Found in decompiled DEX of academy.noteone v2.65048.0 (versionCode 65048000), in Java field `GMX_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: naming-convention. APK obtained from the AndroZoo dataset.",
                 "submitter": "Claude (Opus 5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.leafmentalhealthandwellness v2.76083.0 (versionCode 76083000), in Java field `GMX_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_SERVICE_UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.m92cef5562c354309af82908f5269cba7.europeanleagues v2.68159.0 (versionCode 68159000), in Java field `GMX_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_SERVICE_UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.it.centromedicinsieme v2.100155.0 (versionCode 100155000), in Java field `GMX_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_SERVICE_UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of branded.com.leafmentalhealthandwellness v2.76083.0: used as a GATT Service. It is the first entry of PINPLUS_SERVICE_UUIDS, which BtSmartPinPlusTransport.getCardReaderServiceUUUIDs returns and handleServicesDiscovered passes to gatt.getService(uuid).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of branded.m92cef5562c354309af82908f5269cba7.europeanleagues v2.68159.0: used as a GATT Service. It is in PINPLUS_SERVICE_UUIDS, which is iterated into gatt.getService(uuid); its branch looks up DATA_CHARACTERISTIC.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of branded.it.centromedicinsieme v2.100155.0: used as a GATT Service. It is in PINPLUS_SERVICE_UUIDS, which handleServicesDiscovered iterates into gatt.getService(uuid).",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -9430,6 +9545,27 @@
                 "version_name": "2.65048.0",
                 "package_path": "AndroZoo/apks/c2/academy.noteone_C24F67B8A6A3B1428078A702D8ABB2F3601B57AF084C0CF822A6CC93972F330D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `GMX_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.com.leafmentalhealthandwellness",
+                "version_code": 76083000,
+                "version_name": "2.76083.0",
+                "package_path": "AndroZoo/apks/29/branded.com.leafmentalhealthandwellness_29AC4FFD779D10CD5572801F8C1D92B23C63A46AFA75078E90A846C202C37D6E.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.m92cef5562c354309af82908f5269cba7.europeanleagues",
+                "version_code": 68159000,
+                "version_name": "2.68159.0",
+                "package_path": "AndroZoo/apks/29/branded.m92cef5562c354309af82908f5269cba7.europeanleagues_29F9EC95AA53E8FA3349A8DDD7C75435D47F292934F547341D7E77F0F96AECA8.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.it.centromedicinsieme",
+                "version_code": 100155000,
+                "version_name": "2.100155.0",
+                "package_path": "AndroZoo/apks/29/branded.it.centromedicinsieme_29433B7CAEB3378DFF82624A901128730A71F7AD98E3DA4FE73FFCF16CBE1623.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_SERVICE_UUID`."
             }
         ]
     },
@@ -112840,31 +112976,6 @@
         ]
     },
     {
-        "UUID": "b41f3dc8-3fdf-411c-8e8a-b2a8607f7199",
-        "company": "Third-party SDK code (declared in Java package `com.securesmart.util` — distinct from host com.emcsecurity.android; Phase-4 identification needed)",
-        "UUID_name": "DEMO_CAMERA_1_ID",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.emcsecurity.android but declared in third-party SDK package `com.securesmart.util` as Java field `DEMO_CAMERA_1_ID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:DEMO_CAMERA_1_ID.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.emcsecurity.android v4.2.258 (versionCode 258), in Java field `DEMO_CAMERA_1_ID`, declared in Java package `com.securesmart.util` (third-party SDK). Classification source: field-name:DEMO_CAMERA_1_ID.",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.emcsecurity.android",
-                "version_code": 258,
-                "version_name": "4.2.258",
-                "package_path": "BLUUID_APKS/0975/ab819984f080513b0ce5b81c76722308ae20359ed041b667d61446e6a595184d/ab819984f080513b0ce5b81c76722308ae20359ed041b667d61446e6a595184d.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `DEMO_CAMERA_1_ID`."
-            }
-        ],
-        "parent_UUID": "ff01"
-    },
-    {
         "UUID": "b1651550-9379-cf1b-b299-58593a6a721d",
         "company": "Cosmoconnected (inferred from package id)",
         "UUID_name": "Unknown",
@@ -197282,6 +197393,14 @@
                 "URL": "https://play.google.com/store/apps/details?id=com.risebybikeid.android",
                 "description": "The Bicelo app listing describes shared e-bike rental and access.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of com.evrentals.android v1.0 (versionCode 1), in Java field `RSDK_CHARACTERISTIC_UUID`, declared in Java package `com.joyride.common.ui.ble` (third-party SDK). Classification source: field-name:RSDK_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.evrentals.android v1.0: used as a GATT Characteristic of service c051f05a-d56d-4bb8-a37e-4a6313538e09. rsdkAuthenticate writes the queued eKey frames (A5B60100/A5B60101 + key) with BleManager.write(device, first(SERVICE_UUIDS)=c051f05a, RSDK_CHARACTERISTIC_UUID, data).",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -197298,6 +197417,13 @@
                 "version_code": 45,
                 "package_path": "AndroZoo/apks/15/com.risebybikeid.android_15C922C595C761387B4EB361472B132EE83FF913C7D2543EEBB91AD8BB11C90A.apk",
                 "description": "Bicelo uses this UUID in a shared-bike lock profile."
+            },
+            {
+                "package_id": "com.evrentals.android",
+                "version_code": 1,
+                "version_name": "1.0",
+                "package_path": "AndroZoo/apks/29/com.evrentals.android_29DCEA2E35CDED1181A0071A3B914DE2F60D15983303244E53E41CC5D861F793.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `RSDK_CHARACTERISTIC_UUID`."
             }
         ],
         "parent_UUID": "c051f05a-d56d-4bb8-a37e-4a6313538e09"
@@ -247828,6 +247954,30 @@
             {
                 "description": "Found in decompiled DEX of academy.noteone v2.65048.0 (versionCode 65048000), in Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:WRITE_TO_PERIPHERAL_CHARACTERISTIC. APK obtained from the AndroZoo dataset.",
                 "submitter": "Claude (Opus 5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.leafmentalhealthandwellness v2.76083.0 (versionCode 76083000), in Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(WRITE_TO_PERIPHERAL_CHARACTERISTIC).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.m92cef5562c354309af82908f5269cba7.europeanleagues v2.68159.0 (versionCode 68159000), in Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:WRITE_TO_PERIPHERAL_CHARACTERISTIC.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.it.centromedicinsieme v2.100155.0 (versionCode 100155000), in Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(WRITE_TO_PERIPHERAL_CHARACTERISTIC).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of branded.com.leafmentalhealthandwellness v2.76083.0: used as a GATT Characteristic. The code stores getCharacteristic(WRITE_TO_PERIPHERAL_CHARACTERISTIC) in mWriteCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of branded.m92cef5562c354309af82908f5269cba7.europeanleagues v2.68159.0: used as a GATT Characteristic. The Air override getWriteToPeripheralCharacteristicUUID feeds service.getCharacteristic to set mWriteCharacteristic; the parent varies across the 5 AIR_SERVICE_UUIDS.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of branded.it.centromedicinsieme v2.100155.0: used as a GATT Characteristic. The code calls getCharacteristic(WRITE_TO_PERIPHERAL_CHARACTERISTIC) and stores it as mWriteCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -249041,6 +249191,27 @@
                 "version_name": "2.65048.0",
                 "package_path": "AndroZoo/apks/c2/academy.noteone_C24F67B8A6A3B1428078A702D8ABB2F3601B57AF084C0CF822A6CC93972F330D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "branded.com.leafmentalhealthandwellness",
+                "version_code": 76083000,
+                "version_name": "2.76083.0",
+                "package_path": "AndroZoo/apks/29/branded.com.leafmentalhealthandwellness_29AC4FFD779D10CD5572801F8C1D92B23C63A46AFA75078E90A846C202C37D6E.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "branded.m92cef5562c354309af82908f5269cba7.europeanleagues",
+                "version_code": 68159000,
+                "version_name": "2.68159.0",
+                "package_path": "AndroZoo/apks/29/branded.m92cef5562c354309af82908f5269cba7.europeanleagues_29F9EC95AA53E8FA3349A8DDD7C75435D47F292934F547341D7E77F0F96AECA8.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "branded.it.centromedicinsieme",
+                "version_code": 100155000,
+                "version_name": "2.100155.0",
+                "package_path": "AndroZoo/apks/29/branded.it.centromedicinsieme_29433B7CAEB3378DFF82624A901128730A71F7AD98E3DA4FE73FFCF16CBE1623.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`."
             }
         ]
     },
@@ -249758,6 +249929,30 @@
             {
                 "description": "Found in decompiled DEX of academy.noteone v2.65048.0 (versionCode 65048000), in Java field `GMX_WUBLE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: naming-convention. APK obtained from the AndroZoo dataset.",
                 "submitter": "Claude (Opus 5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.leafmentalhealthandwellness v2.76083.0 (versionCode 76083000), in Java field `GMX_WUBLE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_WUBLE_SERVICE_UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.m92cef5562c354309af82908f5269cba7.europeanleagues v2.68159.0 (versionCode 68159000), in Java field `GMX_WUBLE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_WUBLE_SERVICE_UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.it.centromedicinsieme v2.100155.0 (versionCode 100155000), in Java field `GMX_WUBLE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:GMX_WUBLE_SERVICE_UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of branded.com.leafmentalhealthandwellness v2.76083.0: used as a GATT Service. It is in PINPLUS_SERVICE_UUIDS, which BtSmartPinPlusTransport.getCardReaderServiceUUUIDs returns and handleServicesDiscovered passes to gatt.getService(uuid).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of branded.m92cef5562c354309af82908f5269cba7.europeanleagues v2.68159.0: used as a GATT Service. It is in PINPLUS_SERVICE_UUIDS, which is iterated into gatt.getService(uuid); its branch looks up DATA_CHARACTERISTIC.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of branded.it.centromedicinsieme v2.100155.0: used as a GATT Service. It is in PINPLUS_SERVICE_UUIDS, which handleServicesDiscovered iterates into gatt.getService(uuid).",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -250935,6 +251130,27 @@
                 "version_code": 65048000,
                 "version_name": "2.65048.0",
                 "package_path": "AndroZoo/apks/c2/academy.noteone_C24F67B8A6A3B1428078A702D8ABB2F3601B57AF084C0CF822A6CC93972F330D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_WUBLE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.com.leafmentalhealthandwellness",
+                "version_code": 76083000,
+                "version_name": "2.76083.0",
+                "package_path": "AndroZoo/apks/29/branded.com.leafmentalhealthandwellness_29AC4FFD779D10CD5572801F8C1D92B23C63A46AFA75078E90A846C202C37D6E.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_WUBLE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.m92cef5562c354309af82908f5269cba7.europeanleagues",
+                "version_code": 68159000,
+                "version_name": "2.68159.0",
+                "package_path": "AndroZoo/apks/29/branded.m92cef5562c354309af82908f5269cba7.europeanleagues_29F9EC95AA53E8FA3349A8DDD7C75435D47F292934F547341D7E77F0F96AECA8.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_WUBLE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.it.centromedicinsieme",
+                "version_code": 100155000,
+                "version_name": "2.100155.0",
+                "package_path": "AndroZoo/apks/29/branded.it.centromedicinsieme_29433B7CAEB3378DFF82624A901128730A71F7AD98E3DA4FE73FFCF16CBE1623.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_WUBLE_SERVICE_UUID`."
             }
         ]
@@ -254402,6 +254618,31 @@
             }
         ],
         "parent_UUID": "00000000-cb73-437d-8fad-842c16c7aa6f"
+    },
+    {
+        "UUID": "b41f3dc8-3fdf-411c-8e8a-b2a8607f7199",
+        "company": "Third-party SDK code (declared in Java package `com.securesmart.util` — distinct from host com.emcsecurity.android; Phase-4 identification needed)",
+        "UUID_name": "DEMO_CAMERA_1_ID",
+        "UUID_purpose": "GATT Characteristic observed in Android app com.emcsecurity.android but declared in third-party SDK package `com.securesmart.util` as Java field `DEMO_CAMERA_1_ID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:DEMO_CAMERA_1_ID.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.emcsecurity.android v4.2.258 (versionCode 258), in Java field `DEMO_CAMERA_1_ID`, declared in Java package `com.securesmart.util` (third-party SDK). Classification source: field-name:DEMO_CAMERA_1_ID.",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.emcsecurity.android",
+                "version_code": 258,
+                "version_name": "4.2.258",
+                "package_path": "BLUUID_APKS/0975/ab819984f080513b0ce5b81c76722308ae20359ed041b667d61446e6a595184d/ab819984f080513b0ce5b81c76722308ae20359ed041b667d61446e6a595184d.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `DEMO_CAMERA_1_ID`."
+            }
+        ],
+        "parent_UUID": "ff01"
     },
     {
         "UUID": "be26bb70-06fb-4b1a-a4e6-2c3d3d27ea84",
@@ -259356,35 +259597,6 @@
         "parent_UUID": "bda40001-ad27-457d-a78c-38be43f28085"
     },
     {
-        "UUID": "baa7cad1-9b5b-48a9-ac06-7955632dcd9a",
-        "company": "Third-party SDK code (declared in Java package `q` — distinct from host co.digithera.v2.quitgenius; Phase-4 identification needed)",
-        "UUID_name": "DIGITHERA_CONSOLE_WRITE_CHARACTERISTIC",
-        "UUID_purpose": "GATT Characteristic observed in Android app co.digithera.v2.quitgenius but declared in third-party SDK package `q` as Java field `N`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: usage:getCharacteristic.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of co.digithera.v2.quitgenius v24.4 (versionCode 6694), in Java field `N`, declared in Java package `q` (third-party SDK). Classification source: usage:getCharacteristic.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Deep Phase-5 UUID-name resolution: Deep Phase-5 RE recovered name from UUID-field dataflow, GATT alias usage, and nearby UI/log strings: a0.java:413 write path; b.java:172 write path; c.java:387 getCharacteristic(N); c.java:449 write path; c.java:592 getCharacteristic(N); f.java:72 write path; f.java:735 write path; o.java:180 write path",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "co.digithera.v2.quitgenius",
-                "version_code": 6694,
-                "version_name": "24.4",
-                "package_path": "BLUUID_APKS/0992/78b1661579cb0459014222cd86d32f4048256038136db9cac4ef47c6440094c4/78b1661579cb0459014222cd86d32f4048256038136db9cac4ef47c6440094c4.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `N`."
-            }
-        ],
-        "parent_UUID": "1960c00d-be78-4af4-9aa3-a0944b368ea0"
-    },
-    {
         "UUID": "b1b76f75-41e2-40b1-a56f-7d0a029cd1c5",
         "company": "Third-party SDK code (declared in Java package `qf` — distinct from host eu.gatee.gatecontrolstation; Phase-4 identification needed)",
         "UUID_name": "Unknown",
@@ -261441,30 +261653,6 @@
                 "version_name": "1.4.2",
                 "package_path": "AndroZoo/apks/dd/org.ultradigi.hearingassist_DD243F6D8239DEE7131ABCF173A599191BA960EB0710711D10861621E54BE0DA.apk",
                 "description": "Automated extraction found this UUID in the app; its Bluetooth role needs review."
-            }
-        ]
-    },
-    {
-        "UUID": "b25e7d5f-932a-4042-a4ce-7558763eb339",
-        "company": "Unknown",
-        "UUID_name": "ZEROING_CHARACTERISTIC",
-        "UUID_purpose": "Possible GATT Characteristic; the role remains an extractor inference.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "The extractor suggests a gatt characteristic in com.mhealth.insight; the role is unverified.",
-                "submitter": "OpenAI Codex (GPT-6)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.mhealth.insight",
-                "version_code": 110,
-                "version_name": "Insight 9.0",
-                "package_path": "AndroZoo/apks/95/com.mhealth.insight_9540CBD5CB588AA3C84C4FD0F59AC3396792ED1F84906AAB1D7FDF9E2B74580D.apk",
-                "description": "The extractor suggests a gatt characteristic in com.mhealth.insight; the role is unverified."
             }
         ]
     },

@@ -14477,7 +14477,7 @@
     },
     {
         "UUID": "86f4e91d-07ac-47cc-916b-69c8789635d3",
-        "company": "Third-party SDK code (declared in Java package `uk.co.etiltd.thermalib` — distinct from host com.tdr3.hs.android.cfa; Phase-4 identification needed)",
+        "company": "Electronic Temperature Instruments Ltd",
         "UUID_name": "Status",
         "UUID_purpose": "GATT Characteristic observed in Android app com.tdr3.hs.android.cfa but declared in third-party SDK package `uk.co.etiltd.thermalib`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
         "UUID_usage_array": [
@@ -14499,6 +14499,14 @@
             {
                 "description": "Found in decompiled DEX of com.virtualmgr.vm_player v1.8.5 (versionCode 10702328), declared in Java package `uk.co.etiltd.thermalib` (third-party SDK). Classification source: file-level-default.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.eti.haccpleeti v3.1.0 (versionCode 11), in Java field `DATA_CHAR`. Classification source: field-name:DATA_CHAR.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.eti.haccpleeti v3.1.0: used as a GATT Characteristic of service 71712a7e-bc95-4e65-a522-ea125ba4ac47. DATA_CHAR (alias UUIDDish.UUID_TEMP) is matched exactly against the dish service's characteristics and passed to setCharacteristicIndication, which calls setCharacteristicNotification and writes the CCCD.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -14529,6 +14537,13 @@
                 "version_name": "1.8.5",
                 "package_path": "BLUUID_APKS/0971/b5413415777011de2dde055e8f3a6c26c5806c7919b0165777b78810196f29c9/b5413415777011de2dde055e8f3a6c26c5806c7919b0165777b78810196f29c9.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.eti.haccpleeti",
+                "version_code": 11,
+                "version_name": "3.1.0",
+                "package_path": "AndroZoo/apks/29/com.eti.haccpleeti_299C96D477666E276240E9526920E2F8D747619B49B78541257C87A23E5A174D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `DATA_CHAR`."
             }
         ],
         "parent_UUID": "28ef0770-3640-4565-a99b-d07cf6a9103f"
@@ -100497,6 +100512,14 @@
                 "URL": "None",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (RFD/CS scanner LE Serial Service; com.zebra.scannercontrol Android SDK)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.augmentir.app v1.4.35 (versionCode 1435143), in Java field `UUID_CREDIT_OUTPUT`, declared in Java package `com.zebra.scannercontrol` (third-party SDK). Classification source: cross-file usage:getCharacteristic(UUID_CREDIT_OUTPUT).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.augmentir.app v1.4.35: used as a GATT Characteristic of service a2f0037b-4e26-4981-8a2d-eda9e1689868. Exact-matched in the LE_SERIAL_SERVICE characteristic loop as btGCCreditOutput, passed to BluetoothLEScanner.setOutCharacteristicCredit, then written by sendConnectionCredits through writeCharacteristic, which calls…",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -100582,6 +100605,13 @@
                 "version_code": 231382004,
                 "version_name": "15.0.23138.2004",
                 "package_path": "BLUUID_APKS/0901/2ceedd44f44fcea2b5e0355add7108c3a586b3f70a371ba12f835434cfbef521/2ceedd44f44fcea2b5e0355add7108c3a586b3f70a371ba12f835434cfbef521.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_CREDIT_OUTPUT`."
+            },
+            {
+                "package_id": "com.augmentir.app",
+                "version_code": 1435143,
+                "version_name": "1.4.35",
+                "package_path": "AndroZoo/apks/29/com.augmentir.app_2980B45A27B125096AC5BAAFD27AE070E50DAC3E55076B1CD465BBA1D13B403C.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_CREDIT_OUTPUT`."
             }
         ],

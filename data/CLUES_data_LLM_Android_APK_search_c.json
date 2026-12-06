@@ -8829,6 +8829,49 @@
         "parent_UUID": "713d0100-503e-4c75-ba94-3148f18d941e"
     },
     {
+        "UUID": "ce3c4e2a-0ac7-4f7f-9487-2655eed599f2",
+        "company": "Bedfont Scientific Ltd",
+        "UUID_name": "COSENSOR_DEVICE_SN_CHAR",
+        "UUID_purpose": "Possible GATT Characteristic; the role remains an extractor inference.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The extractor suggests a gatt characteristic in com.mhealth.insight; the role is unverified.",
+                "submitter": "OpenAI Codex (GPT-6)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.bedfont.iCOquit v2.0.2 (versionCode 2009), in Java field `SERIAL_CHARACTERISTIC`. Classification source: field-name:SERIAL_CHARACTERISTIC.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bedfont.iCOquit v2.0.2: used as a GATT Characteristic. getSerialNumber reads it through SmokerlyzerBle.read and RxBleConnection.readCharacteristic(uuid), then decodes the bytes as a string; RxAndroidBle searches every discovered service for it, so no parent service is bound.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: iCOquit 2.0.2: getSerialNumber() reads it and returns new String(bytes) (SmokerlyzerBluetoothLeManager.java:392-399). The Insight v1 SDK reads it from COSENSOR_SERVICE in readSerialNumber and parses it with getStringValue(0) as 'SerialNumber' (v1 lines 66-72, 251-255). Bedfont's Android SDK changelog 1.1.0.0 says: 'Addition of obtaining device serial number functionality.' Do not confuse it with SERIALNUMBER_CHARACTERISTIC, which the same class defines as SIG 0x2A23 (System ID) and which is unused.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.mhealth.insight",
+                "version_code": 110,
+                "version_name": "Insight 9.0",
+                "package_path": "AndroZoo/apks/95/com.mhealth.insight_9540CBD5CB588AA3C84C4FD0F59AC3396792ED1F84906AAB1D7FDF9E2B74580D.apk",
+                "description": "The extractor suggests a gatt characteristic in com.mhealth.insight; the role is unverified."
+            },
+            {
+                "package_id": "com.bedfont.iCOquit",
+                "version_code": 2009,
+                "version_name": "2.0.2",
+                "package_path": "AndroZoo/apks/29/com.bedfont.iCOquit_29313C43A79543CBC394831BE8FB5ED344BECE6100BE298C46AF865CF8F3C615.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SERIAL_CHARACTERISTIC`."
+            }
+        ]
+    },
+    {
         "UUID": "c003c564-6026-4014-b5ca-9e2bd2ed9917",
         "company": "Beech Lane",
         "UUID_name": "Leveling controller profile",
@@ -29815,6 +29858,35 @@
         "parent_UUID": "00010203-0405-0607-0809-0a0b0c0d1912"
     },
     {
+        "UUID": "c7a7d705-f876-47f9-9ebc-ee6d0f28f18d",
+        "company": "Electronic Temperature Instruments Ltd",
+        "UUID_name": "OTA_CHAR",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.eti.haccpleeti v3.1.0 (versionCode 11), in Java field `OTA_CHAR`. Classification source: field-name:OTA_CHAR.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.eti.haccpleeti v3.1.0: used as a GATT Characteristic of service 71712a7e-bc95-4e65-a522-ea125ba4ac47. UUIDDish.UUID_OTA is matched exactly against the dish service's characteristics and stored as mOTACharacteristic for the DTBKeys.OTA writeCharacteristic branch.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.eti.haccpleeti",
+                "version_code": 11,
+                "version_name": "3.1.0",
+                "package_path": "AndroZoo/apks/29/com.eti.haccpleeti_299C96D477666E276240E9526920E2F8D747619B49B78541257C87A23E5A174D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `OTA_CHAR`."
+            }
+        ],
+        "parent_UUID": "71712a7e-bc95-4e65-a522-ea125ba4ac47"
+    },
+    {
         "UUID": "c837801f-8329-4658-b611-9f537f73e820",
         "company": "The Access Group",
         "UUID_name": "MEMO",
@@ -43394,6 +43466,14 @@
                 "URL": "https://play.google.com/store/apps/details?id=com.risebybikeid.android",
                 "description": "The Bicelo app listing describes shared e-bike rental and access.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of com.evrentals.android v1.0 (versionCode 1), in Java field `SERVICE_UUIDS`, declared in Java package `com.joyride.common.ui.ble` (third-party SDK). Classification source: field-name:SERVICE_UUIDS.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.evrentals.android v1.0: used as a GATT Service. first(SERVICE_UUIDS) is the service argument in rsdkAuthenticate's BleManager.write of RSDK characteristic b0e137bb.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -43410,6 +43490,13 @@
                 "version_code": 45,
                 "package_path": "AndroZoo/apks/15/com.risebybikeid.android_15C922C595C761387B4EB361472B132EE83FF913C7D2543EEBB91AD8BB11C90A.apk",
                 "description": "Bicelo uses this UUID in a shared-bike lock profile."
+            },
+            {
+                "package_id": "com.evrentals.android",
+                "version_code": 1,
+                "version_name": "1.0",
+                "package_path": "AndroZoo/apks/29/com.evrentals.android_29DCEA2E35CDED1181A0071A3B914DE2F60D15983303244E53E41CC5D861F793.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUIDS`."
             }
         ]
     },
@@ -63275,30 +63362,6 @@
         "UUID": "c85d4212-83c1-411b-aeae-f490a316bcbb",
         "company": "Unknown",
         "UUID_name": "DISABLE_TIMEOUT_CHARACTERISTIC",
-        "UUID_purpose": "Possible GATT Characteristic; the role remains an extractor inference.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "The extractor suggests a gatt characteristic in com.mhealth.insight; the role is unverified.",
-                "submitter": "OpenAI Codex (GPT-6)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.mhealth.insight",
-                "version_code": 110,
-                "version_name": "Insight 9.0",
-                "package_path": "AndroZoo/apks/95/com.mhealth.insight_9540CBD5CB588AA3C84C4FD0F59AC3396792ED1F84906AAB1D7FDF9E2B74580D.apk",
-                "description": "The extractor suggests a gatt characteristic in com.mhealth.insight; the role is unverified."
-            }
-        ]
-    },
-    {
-        "UUID": "ce3c4e2a-0ac7-4f7f-9487-2655eed599f2",
-        "company": "Unknown",
-        "UUID_name": "COSENSOR_DEVICE_SN_CHAR",
         "UUID_purpose": "Possible GATT Characteristic; the role remains an extractor inference.",
         "UUID_usage_array": [
             "GATT Characteristic"

@@ -25321,7 +25321,7 @@
     },
     {
         "UUID": "6699a41c-fc5b-4277-aa1b-9dbdb7347013",
-        "company": "Third-party SDK code (declared in Java package `uk.co.etiltd.thermalib` — distinct from host com.tdr3.hs.android.cfa; Phase-4 identification needed)",
+        "company": "Electronic Temperature Instruments Ltd",
         "UUID_name": "Clear Max Temp",
         "UUID_purpose": "GATT Characteristic observed in Android app com.tdr3.hs.android.cfa but declared in third-party SDK package `uk.co.etiltd.thermalib`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
         "UUID_usage_array": [
@@ -25343,6 +25343,14 @@
             {
                 "description": "Found in decompiled DEX of com.virtualmgr.vm_player v1.8.5 (versionCode 10702328), declared in Java package `uk.co.etiltd.thermalib` (third-party SDK). Classification source: file-level-default.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.eti.haccpleeti v3.1.0 (versionCode 11), in Java field `CLEAR_MM_CHAR`. Classification source: field-name:CLEAR_MM_CHAR.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.eti.haccpleeti v3.1.0: used as a GATT Characteristic of service 71712a7e-bc95-4e65-a522-ea125ba4ac47. UUIDDish.UUID_ClEAR_MM is matched exactly against the dish service's characteristics and stored as mClearCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -25373,6 +25381,13 @@
                 "version_name": "1.8.5",
                 "package_path": "BLUUID_APKS/0971/b5413415777011de2dde055e8f3a6c26c5806c7919b0165777b78810196f29c9/b5413415777011de2dde055e8f3a6c26c5806c7919b0165777b78810196f29c9.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.eti.haccpleeti",
+                "version_code": 11,
+                "version_name": "3.1.0",
+                "package_path": "AndroZoo/apks/29/com.eti.haccpleeti_299C96D477666E276240E9526920E2F8D747619B49B78541257C87A23E5A174D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CLEAR_MM_CHAR`."
             }
         ],
         "parent_UUID": "28ef0770-3640-4565-a99b-d07cf6a9103f"
@@ -149254,6 +149269,104 @@
                 "package_path": "AndroZoo/apks/10/com.beyerdynamic.android_107611F773F603C0428E4C0EBAD9C52DE2C8C63A319D1E9B9CD0DBDA93B73786.apk"
             }
         ]
+    },
+    {
+        "UUID": "656c4261-6261-6b61-6d72-6f440100646b",
+        "company": "dormakaba",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Provides the JSON-RPC command interface through which the app commissions and maintains a dormakaba EntriWorX unit, for example reading device information and status, setting network, hostname and clock, sending safety parameters, checking CAN bus status and claiming device ownership.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.dormakaba.entriworx v1.1.0 (versionCode 23102703), declared in Java package `m6` (third-party SDK). Classification source: ambiguous-role-conflict.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.dormakaba.entriworx v1.1.0: used as a GATT Service. The Porthos SDK class BLERepositoryImp (m6.b) checks each service returned by BluetoothGatt.getServices and picks the one whose getUuid equals this UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: From APK source (com.dormakaba.entriworx 1.1.0, SHA-256 2927A029...): Porthos SDK class m6.b ('BLERepositoryImp') picks the service with this UUID from BluetoothGatt.getServices() and otherwise throws 'service not found, you should call discoverServices' (m6/b.java:248-270). It then looks up the 0200 write and 0300 notify characteristics inside it. Reached from the app's DeviceRepositoryImp.enableNotificationCharacteristic (f4/g.java:961-989). The command list in the purpose comes from the app's DeviceRepositoryImp calls (f4/g.java:721-1821) that travel this channel; see the 0200 note. No source constant name survives for the service, so no UUID_name is proposed. 'EntriWorX unit' comes from store text, not code.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.dormakaba.entriworx",
+                "version_code": 23102703,
+                "version_name": "1.1.0",
+                "package_path": "AndroZoo/apks/29/com.dormakaba.entriworx_2927A0290A1BEEEA0CD3AE6BDC45386CFB47266CC73CEEC616DF5DFEC46E9CEC.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            }
+        ]
+    },
+    {
+        "UUID": "656c4261-6261-6b61-6d72-6f440200646b",
+        "company": "dormakaba",
+        "UUID_name": "writeCharacteristic",
+        "UUID_purpose": "Receives the app's JSON-RPC 2.0 commands to the EntriWorX unit, sent as MTU-sized writes: device information, status and certificate queries, CAN bus status checks, IPv4 and hostname settings, safety parameter and passcode transfers, clock setting, and device-ownership requests and claims.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.dormakaba.entriworx v1.1.0 (versionCode 23102703), in Java field `uuidFromString`, declared in Java package `m6` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.dormakaba.entriworx v1.1.0: used as a GATT Characteristic of service 656c4261-6261-6b61-6d72-6f440100646b. UUID.fromString(writeCharacteristic) is looked up in the 0100 service through the in-class helper j(service, uuid), which matches service.getCharacteristics by getUuid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source constant name 'writeCharacteristic' is recovered from the Kotlin null-check message 'fromString(writeCharacteristic)' (m6/b.java:273-274). Found in the 0100 service via helper m6.b.j() (m6/b.java:170-188). Must have WRITE (0x08) or WRITE_NO_RESPONSE (0x04) (m6/b.java:278, 374), is stored per device (m6/b.java:279-282, 375-378), and is written by m6.b.m() (m6/b.java:654-666). Data path: DeviceRepositoryImp -> commandManager().getLatest() (BLECommandManager_v1_7_0_Imp extends BaseBleCommandManager) -> BaseBleCommandManager.sendAux, which builds JSON-RPC 2.0 {jsonrpc, method, params, id} with BLEDatagramPackageBuilder -> m6.b.send ('Sending datagram') -> y5.c plaintext transport, which splits the message into chunks of (min(203, negotiated MTU) - 3) bytes (y5/c.java:31-39; m6/a.java:345-349; m6/b.java:514) -> queued writes, the next sent on each onCharacteristicWrite success (m6/b.java:190-202; m6/a.java:142-151). JSON-RPC methods the app reaches (f4/g.java:721-1821): system.checkBusStatus, system.checkConnection, system.getBleInterfaceVersion, system.getHostConnectionType; commissioning.getDeviceInformation, getDeviceStatus, getDeviceCertificate, getAllDevices, scanDevices, reqDeviceIdentification, reqDeviceOwnership, setDeviceOwnershipToClaimed, setTime; netconfig.get/set for IPv4 and system.hostname; safety.sendSafetyParameter, sendSafetyPasscode, confirmSafetyParameter.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.dormakaba.entriworx",
+                "version_code": 23102703,
+                "version_name": "1.1.0",
+                "package_path": "AndroZoo/apks/29/com.dormakaba.entriworx_2927A0290A1BEEEA0CD3AE6BDC45386CFB47266CC73CEEC616DF5DFEC46E9CEC.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `uuidFromString`."
+            }
+        ],
+        "parent_UUID": "656c4261-6261-6b61-6d72-6f440100646b"
+    },
+    {
+        "UUID": "656c4261-6261-6b61-6d72-6f440300646b",
+        "company": "dormakaba",
+        "UUID_name": "notifyCharacteristic",
+        "UUID_purpose": "Notifies the app of the EntriWorX unit's JSON-RPC 2.0 replies to those commands; the app joins the notification chunks until they parse as one complete JSON response and decodes it as the command's result.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.dormakaba.entriworx v1.1.0 (versionCode 23102703), in Java field `uuidFromString2`, declared in Java package `m6` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.dormakaba.entriworx v1.1.0: used as a GATT Characteristic of service 656c4261-6261-6b61-6d72-6f440100646b. UUID.fromString(notifyCharacteristic) is looked up in the same 0100 service through helper j and must have the NOTIFY (16) property.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source constant name 'notifyCharacteristic' is recovered from the Kotlin null-check message 'fromString(notifyCharacteristic)' (m6/b.java:283-284, 379-380). Found in the 0100 service and must have NOTIFY (0x10) (m6/b.java:296, 392). The app then calls setCharacteristicNotification(true) and writes ENABLE_NOTIFICATION_VALUE to the first descriptor, not looked up by UUID 2902 (m6/b.java:306-316, 402-412). m6.a.onCharacteristicChanged passes each value through y5.c.q to BLECommandManagerCallback.onMessageReceived (m6/a.java:89-112; y5/c.java:46-60). BaseBleCommandManager then appends it in JSONDatagramResponseValidator until the bytes parse as JSON, restarting a response timer while incomplete (BaseBleCommandManager.java:139-192). The callback does not check which characteristic changed. Tying these replies to 0300 rests on it being the only characteristic with notifications enabled.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.dormakaba.entriworx",
+                "version_code": 23102703,
+                "version_name": "1.1.0",
+                "package_path": "AndroZoo/apks/29/com.dormakaba.entriworx_2927A0290A1BEEEA0CD3AE6BDC45386CFB47266CC73CEEC616DF5DFEC46E9CEC.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `uuidFromString2`."
+            }
+        ],
+        "parent_UUID": "656c4261-6261-6b61-6d72-6f440100646b"
     },
     {
         "UUID": "6f99b79a-af83-47d4-849a-844fc61d4e17",
