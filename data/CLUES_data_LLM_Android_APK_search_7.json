@@ -36356,6 +36356,1681 @@
         "parent_UUID": "0000000d-abab-4499-b9d7-d0efc0d06477"
     },
     {
+        "UUID": "75000d1f-4000-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "appControl",
+        "UUID_purpose": "Carries the app's remote-control commands to the Quell through its virtual-button characteristic.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `appControl`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Service. This is the service half of appControlAppControlIdentifier, which VirtualButtonCommandWriter writes; Peripheral.findCharacteristic matches it against the discovered service getUuid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BluetoothCommon.appControl, display string 'App Control'. Its only characteristic is 75000d1f-4001.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `appControl`."
+            }
+        ]
+    },
+    {
+        "UUID": "75000d1f-4001-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "appControlAppControl",
+        "UUID_purpose": "Receives 32-bit virtual-button commands from the app. The commands are: start or stop treatment, raise or lower intensity, start or halt calibration, sensation felt, lights out, wake up, temporary high-dose or low-dose treatment, which leg the device is on (for sleep-position tracking), heartbeat, sensitivity pattern, and toggling motion-activated treatment.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `appControlAppControl`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-4000-40f7-8204-ee627068ec88. appControlAppControlIdentifier=(appControl, this UUID) receives virtual-button commands such as start/stop treatment through DeviceCharacteristicWriter, then QuellBluetoothManager.writeCharacteristic, then…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Command table in device/VirtualButtonCommandWriter.java (int values), for example START_TREATMENT 0x3801F66F, STOP_TREATMENT 0x9500AE5D, INCREASE_INTENSITY 0x2003288D, DECREASE_INTENSITY 0x98023E4E, LIGHTS_OUT 0xA0020202, WAKE_UP 0xA0030303 and TOGGLE_MAT 0xBB3856C2. AppControlTranslator, 4 bytes.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `appControlAppControl`."
+            }
+        ],
+        "parent_UUID": "75000d1f-4000-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-5000-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "deviceTrace",
+        "UUID_purpose": "Groups the Quell's diagnostic trace characteristics, which the app uploads to the Quell cloud at most once a day.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `deviceTrace`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Service. This is the service half of the TraceData and TraceData2 identifiers, which are read (e.g.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BluetoothCommon.deviceTrace, display string 'Device Trace'. See device/DeviceTraceSynchronizer.java.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `deviceTrace`."
+            }
+        ]
+    },
+    {
+        "UUID": "75000d1f-5001-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "deviceTraceTraceData",
+        "UUID_purpose": "Reports a diagnostic trace record, which the app uploads to the Quell cloud at most once a day. The record holds a timestamp, reset flags, battery charge, voltage and age, treatment session count, electrode trip count, the last sensation threshold and therapeutic intensity in mA, impedance, high voltage, habituation rate and settings.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `deviceTraceTraceData`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-5000-40f7-8204-ee627068ec88. deviceTraceTraceDataIdentifier = CharacteristicIdentifier.create(service=deviceTrace 5000, characteristic=5001) is read via CharacteristicsReader.read -> QuellBluetoothManager.readCharacteristic ->…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: DeviceTraceTranslator (20 bytes). DeviceTraceSynchronizer -> QuellWebService.uploadDeviceTraceEntry. Also read by ui/overlay/calibration/DeviceCalibrationSuccessViewModel.java after calibration.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `deviceTraceTraceData`."
+            }
+        ],
+        "parent_UUID": "75000d1f-5000-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-5002-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "deviceTraceTraceData2",
+        "UUID_purpose": "Reports electrical diagnostics from the end of treatment, uploaded with the daily trace record: second-phase out-of-compliance count, end-of-stimulation temperature, anode and cathode voltage, current setting, and percent of charge delivered.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `deviceTraceTraceData2`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-5000-40f7-8204-ee627068ec88. deviceTraceTraceData2Identifier = create(service=deviceTrace 5000, characteristic=5002) is in additionalReadableCharacteristics and additionalNotifiableServicesAndCharacteristics.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: DeviceTrace2Translator (2-6 bytes). Uploaded with 75000d1f-5001 when the EXTENDED_TRACE_DATA feature is present.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `deviceTraceTraceData2`."
+            }
+        ],
+        "parent_UUID": "75000d1f-5000-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-1000-40f7-8204-ee627068ec99",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "deviceReporting",
+        "UUID_purpose": "Groups the Quell's live status characteristics and its therapy, sleep and wear history characteristics. The app also scans for this advertised service UUID to find Quell devices.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `deviceReporting`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Service. This is the service half of every deviceReporting* CharacteristicIdentifier (e.g.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Quell Fibromyalgia 1.0.3 source: com/neurometrix/quell/bluetooth/BluetoothCommon.java deviceReporting, display string 'Device Reporting'. quellAdvertisedServiceUuid() is the only filter UUID passed to startLeScan (bluetooth/api/android/RealBluetoothAdapter.java:209). Its last group is ...ec99, while every other UUID in the family ends ...ec88. That is the literal value in the APK.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `deviceReporting`."
+            }
+        ]
+    },
+    {
+        "UUID": "75000d1f-1001-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "deviceReportingDeviceStatus",
+        "UUID_purpose": "Notifies the Quell's live status, which drives the app's dashboard: battery level, treatment sessions remaining, device state, calibration, on-skin and skin-alert flags, lying-down and walking detection, elapsed and next treatment minutes, sensation and stimulation intensities, the motion-activated-treatment flag and temperature.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `deviceReportingDeviceStatus`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1000-40f7-8204-ee627068ec99. deviceReportingDeviceStatusIdentifier=(deviceReporting, this UUID) is in the notifiable and required-loading lists passed to manageConnection, which enables notifications on it and reads it through…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: bluetooth/translators/DeviceStatusTranslator.java (13-20 bytes) -> bluetooth/updateHandlers/DeviceStatusUpdateHandler.java -> app state (deviceBatteryLevel, estimatedSessionsRemaining, deviceState, isDeviceOnSkin, treatmentElapsedMinutes, nextTreatmentMinutes, deviceMatEnabled). It is in the notifiable and required-loading lists.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `deviceReportingDeviceStatus`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1000-40f7-8204-ee627068ec99"
+    },
+    {
+        "UUID": "75000d1f-1002-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "deviceReportingDeviceUsage",
+        "UUID_purpose": "Reports how many treatment sessions were completed on each of the last 91 days. The app uses it to show today's and yesterday's session counts and the 7-day and 30-day averages.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `deviceReportingDeviceUsage`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1000-40f7-8204-ee627068ec99. deviceReportingDeviceUsageIdentifier=(deviceReporting, this UUID) is in the notifiable and required-loading lists passed to manageConnection (and the multi-packet re-read list), so it is notified and read through…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BytePerDayDataTranslator(91) -> DeviceHistoryDeviceUsageUpdateHandler -> DailyHistoryUpdateBuilder.updateDeviceUsage (treatmentSessionsCompletedToday/Yesterday/PastSevenDays/PastThirtyDays). History record 'Device Usage'. Read in multiple packets.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `deviceReportingDeviceUsage`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1000-40f7-8204-ee627068ec99"
+    },
+    {
+        "UUID": "75000d1f-1003-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "deviceReportingSleepBedtime",
+        "UUID_purpose": "Reports time in bed for each of the last 91 nights, in 6-minute units. The app uses it to show last night's minutes in bed.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `deviceReportingSleepBedtime`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1000-40f7-8204-ee627068ec99. deviceReportingSleepBedtimeIdentifier=(deviceReporting, this UUID) is in the notifiable and required-loading lists passed to manageConnection, so it is notified and read through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Display string 'Total Bed Time'. BytePerDayDataTranslator(91) -> DeviceHistorySleepHoursUpdateHandler -> DailyHistoryUpdateBuilder.updateSleepMinutes (value x 6 = minutesInBedLastNight). History record TIME_IN_BED. Newer devices (gattDefinitionC) drop it and use 75000d1f-120f instead.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `deviceReportingSleepBedtime`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1000-40f7-8204-ee627068ec99"
+    },
+    {
+        "UUID": "75000d1f-1004-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "deviceReportingSleepEfficiency",
+        "UUID_purpose": "Reports sleep efficiency for each of the last 91 nights. The app shows it as last night's sleep quality and as 7-night and 30-night medians.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `deviceReportingSleepEfficiency`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1000-40f7-8204-ee627068ec99. deviceReportingSleepEfficiencyIdentifier=(deviceReporting, this UUID) is in the notifiable and required-loading lists passed to manageConnection, so it is notified and read through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BytePerDayDataTranslator(91) -> DeviceHistorySleepEfficiencyUpdateHandler -> DailyHistoryUpdateBuilder.updateSleepEfficiency (sleepQualityLastNight, 7/30-night medians). History record SLEEP_EFFICIENCY. It also feeds the WASO fallback calculation in history/WakeAfterSleepMinutesCalculator.java.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `deviceReportingSleepEfficiency`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1000-40f7-8204-ee627068ec99"
+    },
+    {
+        "UUID": "75000d1f-1005-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "deviceReportingDaysSinceFirstUse",
+        "UUID_purpose": "Reports how many days have passed since the Quell was first used.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `deviceReportingDaysSinceFirstUse`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1000-40f7-8204-ee627068ec99. deviceReportingDaysSinceFirstUseIdentifier=(deviceReporting, this UUID) is in the additional notifiable and readable lists; PostConnectionHandler intersects those with the discovered pairs, then notifies and reads it…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: ShortCharacteristicTranslator (16-bit little-endian) -> bluetooth/updateHandlers/DaysSinceFirstUseUpdateHandler.java -> AppState.daysSinceFirstUse. Notified and read after connection when the device has it.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `deviceReportingDaysSinceFirstUse`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1000-40f7-8204-ee627068ec99"
+    },
+    {
+        "UUID": "75000d1f-1006-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "deviceReportingTotalTimeOnSkin",
+        "UUID_purpose": "Reports how long the Quell was worn on the skin on each of the last 15 days, in 6-minute units, for the app's activity history.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `deviceReportingTotalTimeOnSkin`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1000-40f7-8204-ee627068ec99. deviceReportingTotalTimeOnSkinIdentifier=(deviceReporting, this UUID) is in the additional notifiable and readable lists that PostConnectionHandler notifies and reads through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BytePerDayDataTranslator(15). History record TOTAL_TIME_ON_SKIN ('Time on Skin'). history/HistoryDataAnalyzer.java multiplies the median by 6 to get totalTimeOnSkinMinutes.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `deviceReportingTotalTimeOnSkin`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1000-40f7-8204-ee627068ec99"
+    },
+    {
+        "UUID": "75000d1f-1007-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "deviceReportingTotalTreatmentTime",
+        "UUID_purpose": "Reports the total therapy time delivered on each of the last 15 days, in 6-minute units. The app uses it for the treatment-minutes history and treatment-hours achievements.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `deviceReportingTotalTreatmentTime`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1000-40f7-8204-ee627068ec99. deviceReportingTotalTreatmentTimeIdentifier=(deviceReporting, this UUID) is in the additional notifiable and readable lists that PostConnectionHandler notifies and reads through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BytePerDayDataTranslator(15). History record TOTAL_TREATMENT_TIME. HistoryDataAnalyzer: mean x 6 = treatmentMinutes. Used by achievements/TreatmentHoursAchievementBusinessRule.java.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `deviceReportingTotalTreatmentTime`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1000-40f7-8204-ee627068ec99"
+    },
+    {
+        "UUID": "75000d1f-1008-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "deviceReportingDeviceStatus2",
+        "UUID_purpose": "Reports device diagnostics: electrode impedance, minimum and maximum temperature, three debug bytes, and the program-counter addresses of the last watchdog, application-fault and hard-fault resets.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `deviceReportingDeviceStatus2`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1000-40f7-8204-ee627068ec99. deviceReportingDeviceStatus2Identifier=(deviceReporting, this UUID) is in the additional notifiable and readable lists that PostConnectionHandler notifies and reads through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: DeviceStatus2Translator (5-20 bytes). Notified and read on gattDefinitionD devices. Shown only on the app's developer screen (ui/developer/DeviceStatusViewModel.java).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `deviceReportingDeviceStatus2`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1000-40f7-8204-ee627068ec99"
+    },
+    {
+        "UUID": "75000d1f-1300-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "activity",
+        "UUID_purpose": "Groups the Quell's per-day walking-activity characteristics that feed the app's activity history: steps, walk duration, stride duration, stride variability and minimum CoV.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `activity`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Service. This is the service half of the activity* identifiers that PostConnectionHandler reads and notifies; Peripheral.findCharacteristic matches it against the discovered service getUuid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BluetoothCommon.activity, display string 'Activity'. Aggregated in history/ActivityHistoryAggregationStrategy.java.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `activity`."
+            }
+        ]
+    },
+    {
+        "UUID": "75000d1f-1301-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "activityStepsBy64",
+        "UUID_purpose": "Reports the step count for each of the last 15 days, divided by 64. The app uses it for the step history and activity achievements.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `activityStepsBy64`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1300-40f7-8204-ee627068ec88. activityStepsBy64Identifier=(activity, this UUID) is in the additional notifiable and readable lists that PostConnectionHandler notifies and reads through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: history/StepsBy64Scribe.java multiplies each value by 64 and stores it as the STEPS record. Used by achievements/ActivityAchievementBusinessRule.java.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `activityStepsBy64`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1300-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-1302-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "activityWalkDuration",
+        "UUID_purpose": "Reports minutes spent walking on each of the last 15 days, for the app's activity history.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `activityWalkDuration`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1300-40f7-8204-ee627068ec88. activityWalkDurationIdentifier=(activity, this UUID) is in the additional notifiable and readable lists that PostConnectionHandler notifies and reads through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BytePerDayDataTranslator(15). History record WALK_DURATION. HistoryDataAnalyzer: median -> walkDurationMinutes.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `activityWalkDuration`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1300-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-1303-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "activityStrideDuration",
+        "UUID_purpose": "Reports stride duration, in hundredths of a second, for each of the last 15 days. The app calculates step cadence from it.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `activityStrideDuration`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1300-40f7-8204-ee627068ec88. activityStrideDurationIdentifier=(activity, this UUID) is in the additional notifiable and readable lists that PostConnectionHandler notifies and reads through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: History record STRIDE_DURATION. HistoryDataAnalyzer: stepCadence = 120 / (median / 100).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `activityStrideDuration`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1300-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-1304-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "activityStrideVariability",
+        "UUID_purpose": "Reports stride variability for each of the last 15 days.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `activityStrideVariability`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1300-40f7-8204-ee627068ec88. activityStrideVariabilityIdentifier=(activity, this UUID) is in the additional notifiable and readable lists that PostConnectionHandler notifies and reads through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: History record 'Stride Variability', marked not downloadable. Read when present (gattDefinitionC and later), but the stride variability the app displays is computed from 75000d1f-1305 instead.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `activityStrideVariability`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1300-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-1305-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "activityMinimumCOV",
+        "UUID_purpose": "Reports the minimum coefficient of variation of stride for each of the last 15 days. The app shows it as stride variability.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `activityMinimumCOV`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1300-40f7-8204-ee627068ec88. activityMinimumCOVIdentifier=(activity, this UUID) is in the additional notifiable and readable lists that PostConnectionHandler notifies and reads through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: History record MINIMUM_COV. HistoryDataAnalyzer: strideVariability = median / 10.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `activityMinimumCOV`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1300-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-1200-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "sleep",
+        "UUID_purpose": "Groups the Quell's per-night sleep history characteristics, which the app syncs into its sleep history: sleep and in-bed time, sleeping position, leg movements, out-of-bed events, sleep-period times and treatment while asleep.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `sleep`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Service. This is the service half of all sleep* identifiers, which are notified and read through Peripheral.findCharacteristic's service UUID match; FeatureSetVersionMonitor also checks the discovered pairs for this service.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BluetoothCommon.sleep, display string 'Sleep'. All of its characteristics use 15-night history translators in bluetooth/CharacteristicTranslatorRegistry.java.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `sleep`."
+            }
+        ]
+    },
+    {
+        "UUID": "75000d1f-1201-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "sleepTotalSleepTime",
+        "UUID_purpose": "Reports total sleep time for each of the last 15 nights, in 6-minute units. This is the main value in the app's sleep history.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `sleepTotalSleepTime`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1200-40f7-8204-ee627068ec88. sleepTotalSleepTimeIdentifier=(sleep, this UUID) is in the notifiable and required-loading lists passed to manageConnection, so it is notified and read through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BytePerDayDataTranslator(15). History record SLEEP_TIME. HistoryDataAnalyzer: median x 6 = sleepMinutes. It is in the initial-discovery, required-loading and notifiable lists.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `sleepTotalSleepTime`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1200-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-1202-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "sleepTimeOnFront",
+        "UUID_purpose": "Reports the share of each of the last 15 nights spent lying on the front, for the app's sleep-position history.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `sleepTimeOnFront`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1200-40f7-8204-ee627068ec88. sleepTimeOnFrontIdentifier=(sleep, this UUID) is in the additional notifiable and readable lists that PostConnectionHandler notifies and reads through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BytePerDayDataTranslator(15). History record TIME_ON_FRONT. HistoryDataAnalyzer strips the top bit and takes the median (timeOnFront). The sleep detail screen formats body-position values with formatOnPercentage. gattDefinitionC removes it.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `sleepTimeOnFront`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1200-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-1203-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "sleepTimeOnBack",
+        "UUID_purpose": "Reports the share of each of the last 15 nights spent lying on the back. The app's sleep history shows it as a percentage.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `sleepTimeOnBack`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1200-40f7-8204-ee627068ec88. sleepTimeOnBackIdentifier=(sleep, this UUID) is in the additional notifiable and readable lists that PostConnectionHandler notifies and reads through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BytePerDayDataTranslator(15). History record TIME_ON_BACK. HistoryDataAnalyzer strips the top bit and takes the median. Displayed through onBackPercentageTextSignal in ui/history/sleep/HistorySleepDetailViewModel.java.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `sleepTimeOnBack`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1200-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-1204-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "sleepPeriodicLegMovement1",
+        "UUID_purpose": "Reports the number of periodic leg movements on each of the last 15 nights, in the older format. The app uses it to show leg movements and movements per hour asleep and per hour in bed.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `sleepPeriodicLegMovement1`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1200-40f7-8204-ee627068ec88. sleepPeriodicLegMovement1Identifier=(sleep, this UUID) is in the additional notifiable and readable lists that PostConnectionHandler notifies and reads through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BytePerDayDataTranslator(15). History record PERIODIC_LEG_MOVEMENT, shared with 75000d1f-120a. HistoryDataAnalyzer computes periodicLegMovementCount and periodicLegMovementsPerHourAsleep/InBed. gattDefinitionC removes it.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `sleepPeriodicLegMovement1`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1200-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-1205-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "sleepOutOfBedCount1",
+        "UUID_purpose": "Reports how many times the user got out of bed and for how long on each of the last 15 nights, in the older format.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `sleepOutOfBedCount1`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1200-40f7-8204-ee627068ec88. sleepOutOfBedCountAndTime1Identifier=(sleep, this UUID) is in the additional notifiable and readable lists that PostConnectionHandler notifies and reads through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: OutOfBed1Translator: count in bits 0-1 and time in bits 2-7 of each byte. Stored as history records OUT_OF_BED_COUNT and OUT_OF_BED_MINUTES via history/OutOfBedCountAndTimeScribe.java. gattDefinitionC removes it.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `sleepOutOfBedCount1`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1200-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-1207-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "sleepPositionChanges",
+        "UUID_purpose": "Reports how many times the user changed sleeping position (body rolls) on each of the last 15 nights.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `sleepPositionChanges`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1200-40f7-8204-ee627068ec88. sleepPositionChangesIdentifier=(sleep, this UUID) is in the additional notifiable and readable lists that PostConnectionHandler notifies and reads through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BytePerDayDataTranslator(15). History record POSITION_CHANGES, named 'Body Roll Count'. HistoryDataAnalyzer bodyRollCount.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `sleepPositionChanges`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1200-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-1208-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "sleepTimeOnRight",
+        "UUID_purpose": "Reports the share of each of the last 15 nights spent lying on the right side. The app's sleep history shows it as a percentage.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `sleepTimeOnRight`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1200-40f7-8204-ee627068ec88. sleepTimeOnRightIdentifier=(sleep, this UUID) is in the additional notifiable and readable lists that PostConnectionHandler notifies and reads through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BytePerDayDataTranslator(15). History record TIME_ON_RIGHT. HistoryDataAnalyzer strips the top bit and takes the median. Displayed through onRightSidePercentageTextSignal in HistorySleepDetailViewModel.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `sleepTimeOnRight`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1200-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-1209-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "sleepTimeOnLeft",
+        "UUID_purpose": "Reports the share of each of the last 15 nights spent lying on the left side. The app's sleep history shows it as a percentage.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `sleepTimeOnLeft`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1200-40f7-8204-ee627068ec88. sleepTimeOnLeftIdentifier=(sleep, this UUID) is in the additional notifiable and readable lists that PostConnectionHandler notifies and reads through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BytePerDayDataTranslator(15). History record TIME_ON_LEFT. HistoryDataAnalyzer strips the top bit and takes the median. Displayed through onLeftSidePercentageTextSignal in HistorySleepDetailViewModel.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `sleepTimeOnLeft`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1200-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-120a-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "sleepPeriodicLegMovement2",
+        "UUID_purpose": "Reports periodic leg movements on each of the last 15 nights in units of two (newer format), for the app's leg-movement sleep metric.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `sleepPeriodicLegMovement2`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1200-40f7-8204-ee627068ec88. sleepPeriodicLegMovement2Identifier=(sleep, this UUID) is in the additional notifiable and readable lists that PostConnectionHandler notifies and reads through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: history/PeriodicLegMovement2Scribe.java multiplies each value by 2 before storing it as PERIODIC_LEG_MOVEMENT. Added in gattDefinitionC.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `sleepPeriodicLegMovement2`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1200-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-120b-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "sleepOutOfBedCount2",
+        "UUID_purpose": "Reports the out-of-bed count and out-of-bed time, in 6-minute units, for each of the last 15 nights (newer format).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `sleepOutOfBedCount2`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1200-40f7-8204-ee627068ec88. sleepOutOfBedCountAndTime2Identifier=(sleep, this UUID) is in the additional notifiable and readable lists that PostConnectionHandler notifies and reads through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: OutOfBed2Translator: a 3-bit count plus a 5-bit time in each byte. OutOfBedCountAndTimeScribe multiplies its time values by 6. Added in gattDefinitionC.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `sleepOutOfBedCount2`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1200-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-120c-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "sleepTotalSleepPeriodStart",
+        "UUID_purpose": "Reports when the total sleep period began on each of the last 15 nights. The value is a time of day, encoded as non-linear increments from noon.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `sleepTotalSleepPeriodStart`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1200-40f7-8204-ee627068ec88. sleepTotalSleepPeriodStartIdentifier=(sleep, this UUID) is in the additional notifiable and readable lists that PostConnectionHandler notifies and reads through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: History record TOTAL_SLEEP_PERIOD_START ('TSP Start'). history/HistoryDataUtils.java minutesFromSleepPeriodStart -> NonLinearTimeCodec.decodeIncrements(v, 19, 3), formatted as minutes after noon.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `sleepTotalSleepPeriodStart`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1200-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-120d-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "sleepTotalSleepPeriodEnd",
+        "UUID_purpose": "Reports when the total sleep period ended on each of the last 15 nights. The value is a time of day, encoded as non-linear increments from noon.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `sleepTotalSleepPeriodEnd`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1200-40f7-8204-ee627068ec88. sleepTotalSleepPeriodEndIdentifier=(sleep, this UUID) is in the additional notifiable and readable lists that PostConnectionHandler notifies and reads through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: History record TOTAL_SLEEP_PERIOD_END ('TSP End'). HistoryDataUtils.minutesFromSleepPeriodEnd -> NonLinearTimeCodec.decodeIncrements(v, 3, 11), formatted as minutes after noon.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `sleepTotalSleepPeriodEnd`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1200-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-120e-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "sleepTreatmentTime",
+        "UUID_purpose": "Reports how much therapy was delivered while the user slept on each of the last 15 nights, in 6-minute units. The app shows it as treatment while sleeping and uses it for sleep achievements.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `sleepTreatmentTime`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1200-40f7-8204-ee627068ec88. sleepTreatmentTimeIdentifier=(sleep, this UUID) is in the additional notifiable and readable lists that PostConnectionHandler notifies and reads through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: History record SLEEP_TREATMENT_TIME ('Treatment while Asleep'). HistoryDataAnalyzer: treatmentTimePercentage = treatment time / total sleep time. Used by achievements/SleepAchievementBusinessRule.java.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `sleepTreatmentTime`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1200-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-120f-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "sleepTimeInBed",
+        "UUID_purpose": "Reports time in bed for each of the last 15 nights, in 6-minute units. This is the newer-format source for the app's time-in-bed history.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `sleepTimeInBed`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1200-40f7-8204-ee627068ec88. sleepTimeInBedIdentifier=(sleep, this UUID) is in the additional notifiable and readable lists that PostConnectionHandler notifies and reads through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BytePerDayDataTranslator(15). History record TIME_IN_BED, together with 75000d1f-1003. gattDefinitionC drops 1003 and adds this characteristic. HistoryDataAnalyzer: median x 6 = inBedMinutes.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `sleepTimeInBed`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1200-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-1210-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "sleepTotalSleepTime2",
+        "UUID_purpose": "Reports a second total-sleep-time value for each of the last 15 nights.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `sleepTotalSleepTime2`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1200-40f7-8204-ee627068ec88. sleepTotalSleepTime2Identifier=(sleep, this UUID) is in the additional notifiable and readable lists that PostConnectionHandler notifies and reads through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BytePerDayDataTranslator(15). History record 'Total Sleep Time 2', marked not downloadable. Notified and read when present, but not shown in the app. The code does not explain how it differs from 75000d1f-1201.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `sleepTotalSleepTime2`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1200-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-1211-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "sleepWakeAfterSleepOnset",
+        "UUID_purpose": "Reports minutes awake after first falling asleep (WASO) for each of the last 15 nights.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `sleepWakeAfterSleepOnset`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1200-40f7-8204-ee627068ec88. sleepWakeAfterSleepOnsetIdentifier=(sleep, this UUID) is in the notifiable and required-loading lists passed to manageConnection, so it is notified and read through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: History record WAKE_AFTER_SLEEP_ONSET. history/WakeAfterSleepMinutesCalculator.java uses the device value; when it is missing, it computes minutes from sleep efficiency and sleep time. Its presence also sets the feature-set version (monitors/FeatureSetVersionMonitor.java).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `sleepWakeAfterSleepOnset`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1200-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-1212-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "sleepTimeInBedStart",
+        "UUID_purpose": "Reports when the user got into bed on each of the last 15 nights. The value is a time of day, encoded as non-linear increments from noon.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `sleepTimeInBedStart`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1200-40f7-8204-ee627068ec88. sleepTimeInBedStartIdentifier=(sleep, this UUID) is in the additional notifiable and readable lists that PostConnectionHandler notifies and reads through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: History record TIME_IN_BED_START ('TIB Start'). history/TimeInBedStartScribe.java and the developer screen decode it with the sleep-period-start codec.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `sleepTimeInBedStart`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1200-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-1213-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "sleepTimeInBedEnd",
+        "UUID_purpose": "Reports when the user got out of bed on each of the last 15 nights. The value is a time of day, encoded as non-linear increments from noon.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `sleepTimeInBedEnd`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1200-40f7-8204-ee627068ec88. sleepTimeInBedEndIdentifier=(sleep, this UUID) is in the additional notifiable and readable lists that PostConnectionHandler notifies and reads through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: History record TIME_IN_BED_END ('TIB End'). history/TimeInBedEndScribe.java and the developer screen decode it with the sleep-period-end codec.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `sleepTimeInBedEnd`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1200-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-1214-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "sleepStatus",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `sleepStatus`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1200-40f7-8204-ee627068ec88. sleepStatusIdentifier=(sleep, this UUID) is in the additional notifiable and readable lists that PostConnectionHandler notifies and reads through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: One byte per night for 15 nights (BytePerDayDataTranslator(15)). It is stored as the 'Sleep Status' history record and listed on the developer screen, but no code decodes the values. Its presence marks the newer feature set (monitors/FeatureSetVersionMonitor.java).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `sleepStatus`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1200-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-6000-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "otaService",
+        "UUID_purpose": "Groups the characteristics the app uses to update the Quell's firmware.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `otaService`. Classification source: field-name:otaService.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Service. otaService is the service half of the otaOtaControl, otaOtaData and otaChecksums identifiers.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BluetoothCommon.otaService, display string 'Ota Service'. See device/firmware/FirmwareUpgradeManager.java.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `otaService`."
+            }
+        ]
+    },
+    {
+        "UUID": "75000d1f-6001-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "otaOtaControl",
+        "UUID_purpose": "Receives firmware-update control commands from the app: 0x7F to start a full image transfer and 0xEE when the transfer is complete.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `otaOtaControl`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-6000-40f7-8204-ee627068ec88. FirmwareUpgradeManager writes OtaControlInformation to otaOtaControlIdentifier = create(service=otaService 6000, characteristic=6001).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: FirmwareUpgradeManager.indicateFullTransferStarting sends command 127, and finalizeFirmwareUpgrade sends OtaControlInformation.TRANSFER_COMPLETED = 238. OtaControlTranslator, 1 byte. Registered as notifiable.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `otaOtaControl`."
+            }
+        ],
+        "parent_UUID": "75000d1f-6000-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-6002-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "otaOtaData",
+        "UUID_purpose": "Receives the new firmware image in 16-byte chunks while the Quell is in firmware-update mode.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `otaOtaData`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-6000-40f7-8204-ee627068ec88. While the device is in OTA state, FirmwareDataWriter writes firmware image chunks to otaOtaDataIdentifier = create(service=otaService 6000, characteristic=6002).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: device/firmware/FirmwareDataWriter.java (FIRMWARE_OTA_CHUNK_SIZE = 16) writes only while deviceState == OTA. RawDataTranslator(16).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `otaOtaData`."
+            }
+        ],
+        "parent_UUID": "75000d1f-6000-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-6003-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "otaChecksums",
+        "UUID_purpose": "Reports a 2-byte checksum of the Quell's installed firmware image. The app uploads it to the Quell cloud with the device's serial number, model and firmware revision.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `otaChecksums`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-6000-40f7-8204-ee627068ec88. otaChecksumsIdentifier = create(service=otaService 6000, characteristic=6003) is in additionalReadableCharacteristics and additionalNotifiableServicesAndCharacteristics.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: OtaChecksumsTranslator. monitors/firmwareupgrade/DeviceReportingMonitor.java -> QuellWebService.uploadDevice(checksumValue). Read in multiple packets.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `otaChecksums`."
+            }
+        ],
+        "parent_UUID": "75000d1f-6000-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-2000-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "app",
+        "UUID_purpose": "Groups the characteristics the app writes to set up the Quell: the time reference and the therapy and device settings.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `app`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Service. This is the service half of the TimeSync, TimeSyncNano and Settings identifiers, which are written, read and notified; Peripheral.findCharacteristic matches it against the discovered service getUuid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BluetoothCommon.app, display string 'App'. Contains appServiceTimeSync (2001), appServiceSettings (2002) and appServiceTimeSyncNano (2003).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `app`."
+            }
+        ]
+    },
+    {
+        "UUID": "75000d1f-2001-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "appServiceTimeSync",
+        "UUID_purpose": "Receives the phone's time reference from the app: the seconds until the end of the current day and until the end of the night, plus a checksum.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `appServiceTimeSync`. Classification source: field-name:appServiceTimeSync.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-2000-40f7-8204-ee627068ec88. appTimeSyncIdentifier=(app, this UUID) is chosen by DeviceTimeSynchronizer when the Nano variant is absent (and as the fallback); it is written through DeviceCharacteristicWriter, then…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: TimeSyncTranslator (9 bytes, little-endian, additive checksum). device/DeviceTimeSynchronizer.java writes ReferenceTimeCalculator.referenceTime() here when 75000d1f-2003 is absent. It presumably lets the device align its daily and nightly records with local time, but the APK does not say so.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `appServiceTimeSync`."
+            }
+        ],
+        "parent_UUID": "75000d1f-2000-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-2002-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "appServiceSettings",
+        "UUID_purpose": "Holds the Quell's therapy and device settings, which the app reads, subscribes to and writes. The settings are auto restart, overnight treatment, stimulation pattern, device button lock, automatic sleep onset, dosage, normalized treatment, circadian compensation, temperature compensation, automatic on-skin start and sleep sensitivity.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `appServiceSettings`. Classification source: field-name:appServiceSettings.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-2000-40f7-8204-ee627068ec88. appSettingsIdentifier=(app, this UUID) is written by DeviceSettingsWriter and is also in the notifiable and required-loading lists passed to manageConnection, so it is written, read and notified through…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: DeviceSettingsTranslator (6 bytes with checksum; sleep sensitivity is a little-endian float when supported). Used by device/DeviceSettingsWriter.java, bluetooth/updateHandlers/DeviceSettingsUpdateHandler.java and the ui/settings screens.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `appServiceSettings`."
+            }
+        ],
+        "parent_UUID": "75000d1f-2000-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-2003-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "appServiceTimeSyncNano",
+        "UUID_purpose": "Receives the same time reference as 75000d1f-2001 plus the current Unix time, on Quell models that expose it.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `appServiceTimeSyncNano`. Classification source: field-name:appServiceTimeSyncNano.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-2000-40f7-8204-ee627068ec88. appTimeSyncNanoIdentifier=(app, this UUID) is chosen by DeviceTimeSynchronizer when discovered and written through DeviceCharacteristicWriter, then QuellBluetoothManager.writeCharacteristic, then CharacteristicWriter,…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: TimeSyncNanoTranslator (13 bytes with checksum). DeviceTimeSynchronizer uses it instead of 2001 when it is discovered. Part of gattDefinitionNano.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `appServiceTimeSyncNano`."
+            }
+        ],
+        "parent_UUID": "75000d1f-2000-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-1100-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "usage",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `usage`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Service. This is the service half of usageWear and usageUsage, which PostConnectionHandler notifies and reads; Peripheral.findCharacteristic matches it against the discovered service getUuid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Service of usageWear (1101), usageUsage (1102) and usageNightSessions (1103), display string 'Usage'. The app parses 1101 and 1102 on older devices but never uses their values. It never reads 1103.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `usage`."
+            }
+        ]
+    },
+    {
+        "UUID": "75000d1f-1101-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "usageWear",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `usageWear`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1100-40f7-8204-ee627068ec88. usageWearIdentifier=(usage, this UUID) is in the additional notifiable and readable lists that PostConnectionHandler notifies and reads through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Display string 'Wear'. On older (gattDefinitionB) devices the app subscribes to it and reads it, and UsageDataTranslator unpacks 24 four-bit values, but no code consumes them. gattDefinitionC removes it. The APK never says what the 24 values mean.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `usageWear`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1100-40f7-8204-ee627068ec88"
+    },
+    {
+        "UUID": "75000d1f-1102-40f7-8204-ee627068ec88",
+        "company": "NeuroMetrix, Inc.",
+        "UUID_name": "usageUsage",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.neurometrix.quell.fibromyalgia v1.0.3 (versionCode 38), in Java field `usageUsage`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.neurometrix.quell.fibromyalgia v1.0.3: used as a GATT Characteristic of service 75000d1f-1100-40f7-8204-ee627068ec88. usageUsageIdentifier=(usage, this UUID) is in the additional notifiable and readable lists that PostConnectionHandler notifies and reads through Peripheral.findCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Display string 'Usage'. Handled the same way as 75000d1f-1101: subscribed and read on gattDefinitionB devices and parsed by UsageDataTranslator into 24 four-bit values, but never consumed. gattDefinitionC removes it.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.neurometrix.quell.fibromyalgia",
+                "version_code": 38,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.neurometrix.quell.fibromyalgia_29F900BC25B40B9AAE37FBE75AF07E4AA519B7B22416CCB125DFC7C4039AE9FF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `usageUsage`."
+            }
+        ],
+        "parent_UUID": "75000d1f-1100-40f7-8204-ee627068ec88"
+    },
+    {
         "UUID": "7a240611-2a85-4a7a-9025-b5022a21b659",
         "company": "Third-party SDK code (declared in Java package `com.nianticproject.holoholo.libholoholo.beluga` — distinct from host com.nianticlabs.pokemongo; Phase-4 identification needed)",
         "UUID_name": "kTransferCharacteristic",
@@ -42508,6 +44183,78 @@
             {
                 "description": "Source review of digifit.android.virtuagym.pro.x366degreefitness v10.4.8: used as a GATT Service. HeightScaleBleManager's CP30A branch passes HeightScaleConstant.d directly to getService before resolving its two characteristics.",
                 "submitter": "GPT-6.1 Sol (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.healthresults.androidapp v2.5.3 (versionCode 77), in Java field `UUID_CP30A_HEIGHT_SCALE_SERVICES`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getService(UUID_CP30A_HEIGHT_SCALE_SERVICES).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.healthresults.androidapp v2.5.3: used as a GATT Service. In its isCp30A branch, HeightScaleBleManager calls bluetoothGatt.getService(UUID_CP30A_HEIGHT_SCALE_SERVICES) and binds 8a82 and 8a83 under it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.bodysports v10.4.9 (versionCode 4300593), in Java field `d`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getService(d).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.darobodyfit v11.6.10 (versionCode 4300815), in Java field `d`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getService(d).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.myfitspace v10.4.6 (versionCode 4300577), in Java field `d`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getService(d).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.maximal v12.0.4 (versionCode 4300851), in Java field `f26292d`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getService(f26292d).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.reaganhospitaldistrict v11.0.5 (versionCode 4300641), in Java field `d`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getService(d).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.thecoachingdepartment v10.4.8 (versionCode 4300581), in Java field `d`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getService(d).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.steelroom v11.8.3 (versionCode 4300833), in Java field `d`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getService(d).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.vmacademy v10.4.9 (versionCode 4300593), in Java field `d`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getService(d).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.bodysports v10.4.9: used as a GATT Service. HeightScaleConstant.d is passed to getService and used as the service for 0x8A82/0x8A83 in the CP30A branch, but the branch selector HeightScaleBleManager.p is never assigned in this APK.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.darobodyfit v11.6.10: used as a GATT Service. HeightScaleBleManager calls getService(HeightScaleConstant.d) in its CP30A branch (its flag is set from BleScale.isCP30A) and binds 8A82/8A83 under it; it is also matched as an advertised service UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.myfitspace v10.4.6: used as a GATT Service. In the CP30A height-scale branch, HeightScaleConstant.d goes to bluetoothGatt.getService and is the service argument of BleManager.g for 8a82 and 8a83; the host turns this branch on by setting HeightScaleBleManager.p =…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.maximal v12.0.4: used as a GATT Service. HeightScaleConstant.f26292d is passed to getService when HeightScaleBleManager.t is true.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.reaganhospitaldistrict v11.0.5: used as a GATT Service. HeightScaleConstant.d is passed to bluetoothGatt.getService in HeightScaleBleManager's CP30A branch, and is the service argument of BleManager.e for 0x8A82 and 0x8A83.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.thecoachingdepartment v10.4.8: used as a GATT Service. HeightScaleConstant.d is passed to bluetoothGatt.getService and is the service argument of BleManager.g for 8a82/8a83 in the CP30A branch, which is selected by HeightScaleBleManager.p = BleScale.n2.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.steelroom v11.8.3: used as a GATT Service. When the scale's b0 flag is set, HeightScaleBleManager calls getService(HeightScaleConstant.d) and takes 0x8A82 and 0x8A83 from it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.vmacademy v10.4.9: used as a GATT Service. HeightScaleConstant.d is passed to bluetoothGatt.getService and as the service argument of g in the CP30A height-scale branch.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -44967,6 +46714,69 @@
                 "version_name": "10.4.8",
                 "package_path": "AndroZoo/apks/28/digifit.android.virtuagym.pro.x366degreefitness_28B3E2E7EDCA3F5D669A969D2CCF4BBEE89DC8DD478B31A3798606069B548964.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `d`."
+            },
+            {
+                "package_id": "com.healthresults.androidapp",
+                "version_code": 77,
+                "version_name": "2.5.3",
+                "package_path": "AndroZoo/apks/29/com.healthresults.androidapp_298F56160966EE8A2DACECDC000253ACAE6D850562CC103A98A4D9A43B79E56D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_CP30A_HEIGHT_SCALE_SERVICES`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.bodysports",
+                "version_code": 4300593,
+                "version_name": "10.4.9",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.bodysports_29F1E7CE8D9173F2085645132E9A1F7E6D65F578A2CB581BB8C2D0948D03BE09.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.darobodyfit",
+                "version_code": 4300815,
+                "version_name": "11.6.10",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.darobodyfit_2927F5F92FA86A02BB754030882956EBAEF2AE09D273C11C36A8FF26D49FD502.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.myfitspace",
+                "version_code": 4300577,
+                "version_name": "10.4.6",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.myfitspace_29A92772350E12EB229665C6B8324C5CB43CB726D99A3A765A6371ADE253CFE8.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.maximal",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.maximal_299FF225BEF9885CE7CDFCC8582C7DE45B58E4E8B1095378CA9EA8251C8AED3C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f26292d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.reaganhospitaldistrict",
+                "version_code": 4300641,
+                "version_name": "11.0.5",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.reaganhospitaldistrict_298F2FA7198EB85EB5FB81655A9114C78E74B6726B26DCF22C3947B1655EE300.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.thecoachingdepartment",
+                "version_code": 4300581,
+                "version_name": "10.4.8",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.thecoachingdepartment_29027CE4E9184B847ECF6A5FE1A39A432B277CEAF9EEA5FE12769B223F59DFEB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.steelroom",
+                "version_code": 4300833,
+                "version_name": "11.8.3",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.steelroom_2960DA441D6C66EE3A4BD75ACE3607407EC3BCF78DA170DFD2DC1F293B021E45.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.vmacademy",
+                "version_code": 4300593,
+                "version_name": "10.4.9",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.vmacademy_29B8E94FDACDFEA6A9B0BD9CBEF1DE897020631E5B8DA384F0659B707E8F5687.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `d`."
             }
         ]
     },
@@ -46835,6 +48645,70 @@
                 "version_name": "2.2.0 (1942)",
                 "package_path": "BLUUID_APKS/0534/d2f861f2e365299047744ee94af2b5fdce2b73abd7f8d03ed6def82bb4cd16fc/d2f861f2e365299047744ee94af2b5fdce2b73abd7f8d03ed6def82bb4cd16fc.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE_WALL_SWITCH`."
+            }
+        ]
+    },
+    {
+        "UUID": "7eb994b1-b6fc-11ef-9cd2-0002a5d5c51b",
+        "company": "Shenzhen LingDong Intelligent Technologies Co., Ltd.",
+        "UUID_name": "write",
+        "UUID_purpose": "Carries the app's ASCII commands to the Tamobyke e-bike. These are the CODE=<6-digit password> login, the GETDEVID model query, the +VER?/+PM/+PA mutual-authentication exchange, and ride settings: lock (+LOCK), headlight (HLGT), assist gear (+MODE), km/h or mph (+UNIT), cruise control (+CRZE), zero-start (+ZSST), speed limit (+SPLT/+SPDLMT), brake force (+BRAKE), auto shut-off time (+STBY), and Bluetooth name or password changes (SN+/SC+).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.tamobykeapp.tamobyke v1.0.3 (versionCode 4), in Java field `writeUUID`. Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.tamobykeapp.tamobyke v1.0.3: used as a GATT Characteristic. Service discovery compares each discovered characteristic's UUID with writeUUID and stores the match as writeCharacteristic, which sendData passes to gatt.writeCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source code of com.tamobykeapp.tamobyke 1.0.3: com/tamobykeapp/tamobyke/bluetooth/LFBluetootService.java:70 declares writeUUID. Discovery binds it at :294; the loop checks every service, so the parent is not bound. sendString/sendData (:799-823) call writeCharacteristic. Commands come from BleMutualAuthentication.java:32-80, LFBluetootService.java:177/345, vehicle/VehicleFragment.java:2716-2751, SettingsActivity.java, CruiseSettingActivity.java, StartupActivity.java, BrakeForceActivity.java:152-227 and ChangeBleInfoActivity.java:69/96. The probable parent is 7eb994b0 (deviceService), based on naming and numbering only. Company: this is a Tamobyke family that LingDong assigned to this customer (see top-level notes). No web page shows this UUID in any searched form. I kept the current UUID_name 'write' because the code has no specific name.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.tamobykeapp.tamobyke",
+                "version_code": 4,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.tamobykeapp.tamobyke_294BB630ED24C565F11AE085A22E40297F627DA5EB4FBB7455631619FA1DF902.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `writeUUID`."
+            }
+        ]
+    },
+    {
+        "UUID": "7eb994b4-b6fc-11ef-9cd2-0002a5d5c51b",
+        "company": "Shenzhen LingDong Intelligent Technologies Co., Ltd.",
+        "UUID_name": "read",
+        "UUID_purpose": "Notifies the e-bike's replies and live ride data. Replies are login results (CODE_OK/CODE_NG), the imoogoo-tmbk01 to tmbk04 model ID, firmware version (+VER=), authentication answers, and setting states such as +LOCK=, HLGT=, +MODE= and +UNIT=. Binary status frames carry battery percentage, speed, and trip and total mileage.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.tamobykeapp.tamobyke v1.0.3 (versionCode 4), in Java field `readUUID`. Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.tamobykeapp.tamobyke v1.0.3: used as a GATT Characteristic. Service discovery matches readUUID and stores the match as readCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source code: LFBluetootService.java:71 declares readUUID. It is matched at :297, and notifications are enabled through its 2902 CCCD at :309-313. onCharacteristicChanged (:122-198) handles CODE_OK/CODE_NG and then sends GETDEVID; after three CODE_NG replies it deletes the stored password and disconnects. It rebroadcasts every value as ACTION_DATA_AVAILABLE. VehicleFragment.java:680-790 parses opcode 0xA1 frames (battery and speed), 0xA2 frames (trip and total mileage) and a 15-byte XOR-checked frame (battery, speed, mileages). parseStrData (:1789-1862) and getVehicleType (:1498-1510) handle the ASCII replies. This is the only characteristic with notifications enabled. I kept the current UUID_name 'read'.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.tamobykeapp.tamobyke",
+                "version_code": 4,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.tamobykeapp.tamobyke_294BB630ED24C565F11AE085A22E40297F627DA5EB4FBB7455631619FA1DF902.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `readUUID`."
             }
         ]
     },
@@ -51385,6 +53259,50 @@
             {
                 "description": "Source review of next_promaid.android v1.0.1: used as a GATT Service. The SDK assigns this UUID to the serviceUUID field in command profiles.",
                 "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.godox.ble.mesh v4.2.2 (versionCode 2026102111), in Java field `c`. Classification source: cross-file usage:getService(c).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.godox.ble.mesh v4.2.2: used as a GATT Service. t3.c is a Telink-private alternative to SIG 0x1827/0x1828 in service-discovery matching (provisioning service holding 2ADB; proxy service holding 2ADD when not proxy-only); the matched service UUID becomes…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.medion.medionlifeplus v1.4.6 (versionCode 87), in Java field `pbddddb`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.medion.medionlifeplus v1.4.6: used as a GATT Service. Service for Tuya's SIG-mesh fast provisioning: enableFastProvisionNotification calls notifyMesh(7fdd, 2ade), and ThingFastProxyCommandAction writes (7fdd, 2add) with writeNoRsp.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.stirling.smart v1.0.3 (versionCode 4), in Java field `pbddddb`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.stirling.smart v1.0.3: used as a GATT Service. Tuya 'fast' SIG-mesh proxy service, not a characteristic, and nothing in the source names it Telink.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.xtreme.monstersmartlighting v2.0.158 (versionCode 158), in Java field `pbddddb`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.zioncom.tsmartandroid v1.0.3 (versionCode 4), in Java field `pbddddb`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.xtreme.monstersmartlighting v2.0.158: used as a GATT Service. Tuya fast-provisioning service, not a Telink characteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.zioncom.tsmartandroid v1.0.3: used as a GATT Service. qdqqppb.pbddddb (0x7fdd) is the serviceUUID of the CommandBeans used for Tuya 'fast' SIG-mesh provisioning.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Telink's SIG Mesh SDK names it SERVICE_MESH_FLEX (https://unpkg.com/react-native-btsig-telink@5.1.13/android/src/main/java/com/telink/ble/mesh/core/ble/UUIDInfo.java), and its GattConnection.getProvisionService/getProxyService accept it. Tuya's UuidInfo copies it (qdqqppb.pbddddb). FastSigMeshConnectModule and SigMeshFastPreCtrlConnectModule log 'enableFastProvisionNotification', SigMeshNotificationAction subscribes to (7FDD, 2ADE), and ProxyCommandAction writes (7FDD, 2ADD) in that mode. Not in the SIG snapshot. Phase 1 called it TELINK_MESH_TEST_CHAR with role 'GATT Characteristic'; both are wrong. grep.app dashed and short-form searches: 0 hits.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -53339,6 +55257,41 @@
                 "version_code": 2,
                 "version_name": "1.0.1",
                 "package_path": "AndroZoo/apks/28/next_promaid.android_28CD197AD432750BA52A43515ADA10D93F60BF202628F34434FE1ABC6B37F3CE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `pbddddb`."
+            },
+            {
+                "package_id": "com.godox.ble.mesh",
+                "version_code": 2026102111,
+                "version_name": "4.2.2",
+                "package_path": "AndroZoo/apks/29/com.godox.ble.mesh_29C63650833D7486BE1E5C53AE153D53EAC4C4F867D8A28745922FBB8929AAC5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `c`."
+            },
+            {
+                "package_id": "com.medion.medionlifeplus",
+                "version_code": 87,
+                "version_name": "1.4.6",
+                "package_path": "AndroZoo/apks/29/com.medion.medionlifeplus_291D8795B6B3A72614C269FF85C6C3E1016B1F3C79EF2FB665A3EEAA7E7A8ADD.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `pbddddb`."
+            },
+            {
+                "package_id": "com.stirling.smart",
+                "version_code": 4,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.stirling.smart_298EC62A383CDE5581396A84D05AC4D1B25E3ECDB5B580C1290013807F735443.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `pbddddb`."
+            },
+            {
+                "package_id": "com.xtreme.monstersmartlighting",
+                "version_code": 158,
+                "version_name": "2.0.158",
+                "package_path": "AndroZoo/apks/29/com.xtreme.monstersmartlighting_2961A017F1F162C0B665CF848A42B80265494D2288C2B3E07A3D8B5E1D1708A3.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `pbddddb`."
+            },
+            {
+                "package_id": "com.zioncom.tsmartandroid",
+                "version_code": 4,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/com.zioncom.tsmartandroid_29482247E5A19301FED7DB0F8DDEA0A459863E3FD3180DB39CD8315FDF61014C.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `pbddddb`."
             }
         ]

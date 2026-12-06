@@ -2156,6 +2156,14 @@
             {
                 "description": "Source review of com.ebuynow.motowatchlite v1.1.1.40: used as a GATT Service. The profile helper calls getService with this UUID before retrieving characteristic 4a02.",
                 "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.yc.glorymefit v1.0.15 (versionCode 15), in Java field `WECHAT_PAY_AUTH_SERVICE_UUID`, declared in Java package `com.yc.pedometer.utils` (third-party SDK). Classification source: cross-file usage:getService(WECHAT_PAY_AUTH_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.yc.glorymefit v1.0.15: used as a GATT Service. getService(WECHAT_PAY_AUTH_SERVICE_UUID) is used to fetch characteristic 4a02 for notifications.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -2445,6 +2453,13 @@
                 "version_name": "1.1.1.40",
                 "package_path": "AndroZoo/apks/28/com.ebuynow.motowatchlite_28394B600399797F0EC44A9CEA945D04F10E9463A29BF92718B8F77984C3CFE3.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f13090k`."
+            },
+            {
+                "package_id": "com.yc.glorymefit",
+                "version_code": 15,
+                "version_name": "1.0.15",
+                "package_path": "AndroZoo/apks/29/com.yc.glorymefit_29FD23A3AE3CDDE74EB849D4AEFFCBDD27ADE44896B4F5A7330648F1CC2593B5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `WECHAT_PAY_AUTH_SERVICE_UUID`."
             }
         ],
         "parent_UUID": "000001ff-3c17-d293-8e48-14fe2e4da212"
@@ -4503,6 +4518,14 @@
             {
                 "description": "Phase-5 UUID-name resolution: UUIDUtils.ONLY_WRITE_ALIPAY_UUID. WriteCommandToBLE.sendAlipayData() and sendAlipayDataSegments() split AliAgentSdk output into chunks of (maximum communication length - 4) bytes and write them with writeCharaAlipay(). sendAlipayDataFD() writes the 00 01 FF FD end marker. The same 'Alipay' company caveat as 57ff applies.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.yc.glorymefit v1.0.15 (versionCode 15), in Java field `ONLY_WRITE_ALIPAY_UUID`, declared in Java package `com.yc.pedometer.utils` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.yc.glorymefit v1.0.15: used as a GATT Characteristic. writeCharaAlipay passes it to writeCharaBle5, which finds it among the characteristics of all discovered services and calls writeCharacteristic; it is never tied to ALIPAY_SERVICE by getService, so the parent is…",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -4546,6 +4569,13 @@
                 "version_code": 6,
                 "version_name": "1.0.6",
                 "package_path": "AndroZoo/apks/28/com.yc.imilabfit_28785B55AEE55B779E3153EC9449B6BC5C0B078A91054C6E7A78A98A4FFA433F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `ONLY_WRITE_ALIPAY_UUID`."
+            },
+            {
+                "package_id": "com.yc.glorymefit",
+                "version_code": 15,
+                "version_name": "1.0.15",
+                "package_path": "AndroZoo/apks/29/com.yc.glorymefit_29FD23A3AE3CDDE74EB849D4AEFFCBDD27ADE44896B4F5A7330648F1CC2593B5.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `ONLY_WRITE_ALIPAY_UUID`."
             }
         ],
@@ -4600,6 +4630,14 @@
             {
                 "description": "Phase-5 UUID-name resolution: UUIDUtils.ONLY_READ_ALIPAY_UUID. datePacketOperate35F2() calls dealAlipay35F2(). A 4-byte frame is an acknowledgement: 0001FFFD ends the transfer and fires AlipayListener.btDataCallback, and any other value requests the next segment. Longer frames are data segments, appended by index. AliAgentSdkUtil forwards the reassembled data to com.alibaba.aliagentsdk. The same 'Alipay' company caveat as 57ff applies.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.yc.glorymefit v1.0.15 (versionCode 15), in Java field `ONLY_READ_ALIPAY_UUID`, declared in Java package `com.yc.pedometer.utils` (third-party SDK). Classification source: cross-file usage:getCharacteristic(ONLY_READ_ALIPAY_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.yc.glorymefit v1.0.15: used as a GATT Characteristic of service 57ff. getService(ALIPAY_SERVICE 57ff).getCharacteristic(35f2) gets notifications enabled, and its data is parsed in onCharacteristicChanged.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -4643,6 +4681,13 @@
                 "version_code": 6,
                 "version_name": "1.0.6",
                 "package_path": "AndroZoo/apks/28/com.yc.imilabfit_28785B55AEE55B779E3153EC9449B6BC5C0B078A91054C6E7A78A98A4FFA433F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `ONLY_READ_ALIPAY_UUID`."
+            },
+            {
+                "package_id": "com.yc.glorymefit",
+                "version_code": 15,
+                "version_name": "1.0.15",
+                "package_path": "AndroZoo/apks/29/com.yc.glorymefit_29FD23A3AE3CDDE74EB849D4AEFFCBDD27ADE44896B4F5A7330648F1CC2593B5.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `ONLY_READ_ALIPAY_UUID`."
             }
         ],
@@ -5800,6 +5845,14 @@
                 "URL": "https://www.arrestosafe.com/offerings/universal-sensors-real-time-safety-monitoring",
                 "description": "Arresto describes its universal safety sensor system.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled DEX of app.com.Karam_Africa v1.0.6 (versionCode 7), in Java field `SETTING_SERVICE`, declared in Java package `app.com.arresto.arresto_connect.ui.modules.sensor.server` (third-party SDK). Classification source: cross-file usage:getService(SETTING_SERVICE).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of app.com.Karam_Africa v1.0.6: used as a GATT Service. SensorConstants.SETTING_SERVICE goes to BluetoothGatt.getService before the threshold, threshold-mode, reboot, clear-log and hook-mode characteristics are fetched from the result.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -5816,6 +5869,13 @@
                 "version_name": "1.1.4",
                 "package_path": "AndroZoo/apks/22/app.com.SteelPro_22740BEF9149A8CE5967DBA54F6FD9C952C8E3277CDA1A9B9C0CA6FD77404C01.apk",
                 "description": "Uses the Arresto safety sensor profile."
+            },
+            {
+                "package_id": "app.com.Karam_Africa",
+                "version_code": 7,
+                "version_name": "1.0.6",
+                "package_path": "AndroZoo/apks/2a/app.com.Karam_Africa_2ABE244E4318820C0CD6354BF85F0EF1E43C47CB744BD7272EEEF11729A55E54.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SETTING_SERVICE`."
             }
         ]
     },
@@ -5836,6 +5896,14 @@
                 "URL": "https://www.arrestosafe.com/offerings/universal-sensors-real-time-safety-monitoring",
                 "description": "Arresto describes its universal safety sensor system.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled DEX of app.com.Karam_Africa v1.0.6 (versionCode 7), in Java field `THRESHOLD_DATA_CHAR`, declared in Java package `app.com.arresto.arresto_connect.ui.modules.sensor.server` (third-party SDK). Classification source: cross-file usage:getCharacteristic(THRESHOLD_DATA_CHAR).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of app.com.Karam_Africa v1.0.6: used as a GATT Characteristic of service 36870000-16e1-4fc2-be6b-c7e3f7288527. getService(SETTING_SERVICE).getCharacteristic(THRESHOLD_DATA_CHAR) is read in readThresholdService and written in writeThreshold.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -5852,117 +5920,13 @@
                 "version_name": "1.1.4",
                 "package_path": "AndroZoo/apks/22/app.com.SteelPro_22740BEF9149A8CE5967DBA54F6FD9C952C8E3277CDA1A9B9C0CA6FD77404C01.apk",
                 "description": "Uses the Arresto safety sensor profile."
-            }
-        ],
-        "parent_UUID": "36870000-16e1-4fc2-be6b-c7e3f7288527"
-    },
-    {
-        "UUID": "36870005-16e1-4fc2-be6b-c7e3f7288527",
-        "company": "Arresto Solutions Private Limited",
-        "UUID_name": "Reset count",
-        "UUID_purpose": "Receives a command to reset the sensor count.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Source review identifies an Arresto safety sensor profile: AndroZoo/apks_jadx/22/app.com.SteelPro_22740BEF9149A8CE5967DBA54F6FD9C952C8E3277CDA1A9B9C0CA6FD77404C01.apk.jadx.tar.xz!/sources/app/com/arresto/arresto_connect/ui/modules/sensor/server/SensorConstants.java:8-22 and ConnectionClass.java.",
-                "submitter": "OpenAI Codex"
             },
             {
-                "URL": "https://www.arrestosafe.com/offerings/universal-sensors-real-time-safety-monitoring",
-                "description": "Arresto describes its universal safety sensor system.",
-                "submitter": "OpenAI Codex"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "app.com.Austlift",
-                "version_code": 11,
-                "version_name": "1.0.10",
-                "package_path": "AndroZoo/apks/a5/app.com.Austlift_A5D15BEA34709C3F615745D5108EAF3C8DC2C6B56AE340664C8247DAC4AE5F0C.apk",
-                "description": "Declares this UUID in the bundled Arresto sensor module."
-            },
-            {
-                "package_id": "app.com.SteelPro",
-                "version_code": 15,
-                "version_name": "1.1.4",
-                "package_path": "AndroZoo/apks/22/app.com.SteelPro_22740BEF9149A8CE5967DBA54F6FD9C952C8E3277CDA1A9B9C0CA6FD77404C01.apk",
-                "description": "Uses the Arresto safety sensor profile."
-            }
-        ],
-        "parent_UUID": "36870000-16e1-4fc2-be6b-c7e3f7288527"
-    },
-    {
-        "UUID": "36870006-16e1-4fc2-be6b-c7e3f7288527",
-        "company": "Arresto Solutions Private Limited",
-        "UUID_name": "Sensor reboot",
-        "UUID_purpose": "Receives a command to restart the sensor.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Source review identifies an Arresto safety sensor profile: AndroZoo/apks_jadx/22/app.com.SteelPro_22740BEF9149A8CE5967DBA54F6FD9C952C8E3277CDA1A9B9C0CA6FD77404C01.apk.jadx.tar.xz!/sources/app/com/arresto/arresto_connect/ui/modules/sensor/server/SensorConstants.java:8-22 and ConnectionClass.java.",
-                "submitter": "OpenAI Codex"
-            },
-            {
-                "URL": "https://www.arrestosafe.com/offerings/universal-sensors-real-time-safety-monitoring",
-                "description": "Arresto describes its universal safety sensor system.",
-                "submitter": "OpenAI Codex"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "app.com.Austlift",
-                "version_code": 11,
-                "version_name": "1.0.10",
-                "package_path": "AndroZoo/apks/a5/app.com.Austlift_A5D15BEA34709C3F615745D5108EAF3C8DC2C6B56AE340664C8247DAC4AE5F0C.apk",
-                "description": "Declares this UUID in the bundled Arresto sensor module."
-            },
-            {
-                "package_id": "app.com.SteelPro",
-                "version_code": 15,
-                "version_name": "1.1.4",
-                "package_path": "AndroZoo/apks/22/app.com.SteelPro_22740BEF9149A8CE5967DBA54F6FD9C952C8E3277CDA1A9B9C0CA6FD77404C01.apk",
-                "description": "Uses the Arresto safety sensor profile."
-            }
-        ],
-        "parent_UUID": "36870000-16e1-4fc2-be6b-c7e3f7288527"
-    },
-    {
-        "UUID": "36870008-16e1-4fc2-be6b-c7e3f7288527",
-        "company": "Arresto Solutions Private Limited",
-        "UUID_name": "Hook mode",
-        "UUID_purpose": "Sets the safety sensor’s hook mode.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Source review identifies an Arresto safety sensor profile: AndroZoo/apks_jadx/22/app.com.SteelPro_22740BEF9149A8CE5967DBA54F6FD9C952C8E3277CDA1A9B9C0CA6FD77404C01.apk.jadx.tar.xz!/sources/app/com/arresto/arresto_connect/ui/modules/sensor/server/SensorConstants.java:8-22 and ConnectionClass.java.",
-                "submitter": "OpenAI Codex"
-            },
-            {
-                "URL": "https://www.arrestosafe.com/offerings/universal-sensors-real-time-safety-monitoring",
-                "description": "Arresto describes its universal safety sensor system.",
-                "submitter": "OpenAI Codex"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "app.com.Austlift",
-                "version_code": 11,
-                "version_name": "1.0.10",
-                "package_path": "AndroZoo/apks/a5/app.com.Austlift_A5D15BEA34709C3F615745D5108EAF3C8DC2C6B56AE340664C8247DAC4AE5F0C.apk",
-                "description": "Declares this UUID in the bundled Arresto sensor module."
-            },
-            {
-                "package_id": "app.com.SteelPro",
-                "version_code": 15,
-                "version_name": "1.1.4",
-                "package_path": "AndroZoo/apks/22/app.com.SteelPro_22740BEF9149A8CE5967DBA54F6FD9C952C8E3277CDA1A9B9C0CA6FD77404C01.apk",
-                "description": "Uses the Arresto safety sensor profile."
+                "package_id": "app.com.Karam_Africa",
+                "version_code": 7,
+                "version_name": "1.0.6",
+                "package_path": "AndroZoo/apks/2a/app.com.Karam_Africa_2ABE244E4318820C0CD6354BF85F0EF1E43C47CB744BD7272EEEF11729A55E54.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `THRESHOLD_DATA_CHAR`."
             }
         ],
         "parent_UUID": "36870000-16e1-4fc2-be6b-c7e3f7288527"
@@ -5984,6 +5948,14 @@
                 "URL": "https://www.arrestosafe.com/offerings/universal-sensors-real-time-safety-monitoring",
                 "description": "Arresto describes its universal safety sensor system.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled DEX of app.com.Karam_Africa v1.0.6 (versionCode 7), in Java field `THRESHOLD_MODE_CHAR`, declared in Java package `app.com.arresto.arresto_connect.ui.modules.sensor.server` (third-party SDK). Classification source: cross-file usage:getCharacteristic(THRESHOLD_MODE_CHAR).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of app.com.Karam_Africa v1.0.6: used as a GATT Characteristic of service 36870000-16e1-4fc2-be6b-c7e3f7288527. writeClibrationService gets getService(SETTING_SERVICE).getCharacteristic(THRESHOLD_MODE_CHAR) and writes [1]; ConnectionClass.onCharacteristicWrite matches the same UUID.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -6000,8 +5972,172 @@
                 "version_name": "1.1.4",
                 "package_path": "AndroZoo/apks/22/app.com.SteelPro_22740BEF9149A8CE5967DBA54F6FD9C952C8E3277CDA1A9B9C0CA6FD77404C01.apk",
                 "description": "Uses the Arresto safety sensor profile."
+            },
+            {
+                "package_id": "app.com.Karam_Africa",
+                "version_code": 7,
+                "version_name": "1.0.6",
+                "package_path": "AndroZoo/apks/2a/app.com.Karam_Africa_2ABE244E4318820C0CD6354BF85F0EF1E43C47CB744BD7272EEEF11729A55E54.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `THRESHOLD_MODE_CHAR`."
             }
-        ]
+        ],
+        "parent_UUID": "36870000-16e1-4fc2-be6b-c7e3f7288527"
+    },
+    {
+        "UUID": "36870005-16e1-4fc2-be6b-c7e3f7288527",
+        "company": "Arresto Solutions Private Limited",
+        "UUID_name": "Reset count",
+        "UUID_purpose": "Receives a command to reset the sensor count.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Source review identifies an Arresto safety sensor profile: AndroZoo/apks_jadx/22/app.com.SteelPro_22740BEF9149A8CE5967DBA54F6FD9C952C8E3277CDA1A9B9C0CA6FD77404C01.apk.jadx.tar.xz!/sources/app/com/arresto/arresto_connect/ui/modules/sensor/server/SensorConstants.java:8-22 and ConnectionClass.java.",
+                "submitter": "OpenAI Codex"
+            },
+            {
+                "URL": "https://www.arrestosafe.com/offerings/universal-sensors-real-time-safety-monitoring",
+                "description": "Arresto describes its universal safety sensor system.",
+                "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled DEX of app.com.Karam_Africa v1.0.6 (versionCode 7), in Java field `CLEAR_LOG_CHAR`, declared in Java package `app.com.arresto.arresto_connect.ui.modules.sensor.server` (third-party SDK). Classification source: cross-file usage:getCharacteristic(CLEAR_LOG_CHAR).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of app.com.Karam_Africa v1.0.6: used as a GATT Characteristic of service 36870000-16e1-4fc2-be6b-c7e3f7288527. writeReset gets getService(SETTING_SERVICE).getCharacteristic(CLEAR_LOG_CHAR) and writes 'CLEAR_RT_CNT'; it is called from TempGattService's 'reset' intent path.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "app.com.Austlift",
+                "version_code": 11,
+                "version_name": "1.0.10",
+                "package_path": "AndroZoo/apks/a5/app.com.Austlift_A5D15BEA34709C3F615745D5108EAF3C8DC2C6B56AE340664C8247DAC4AE5F0C.apk",
+                "description": "Declares this UUID in the bundled Arresto sensor module."
+            },
+            {
+                "package_id": "app.com.SteelPro",
+                "version_code": 15,
+                "version_name": "1.1.4",
+                "package_path": "AndroZoo/apks/22/app.com.SteelPro_22740BEF9149A8CE5967DBA54F6FD9C952C8E3277CDA1A9B9C0CA6FD77404C01.apk",
+                "description": "Uses the Arresto safety sensor profile."
+            },
+            {
+                "package_id": "app.com.Karam_Africa",
+                "version_code": 7,
+                "version_name": "1.0.6",
+                "package_path": "AndroZoo/apks/2a/app.com.Karam_Africa_2ABE244E4318820C0CD6354BF85F0EF1E43C47CB744BD7272EEEF11729A55E54.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CLEAR_LOG_CHAR`."
+            }
+        ],
+        "parent_UUID": "36870000-16e1-4fc2-be6b-c7e3f7288527"
+    },
+    {
+        "UUID": "36870006-16e1-4fc2-be6b-c7e3f7288527",
+        "company": "Arresto Solutions Private Limited",
+        "UUID_name": "Sensor reboot",
+        "UUID_purpose": "Receives a command to restart the sensor.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Source review identifies an Arresto safety sensor profile: AndroZoo/apks_jadx/22/app.com.SteelPro_22740BEF9149A8CE5967DBA54F6FD9C952C8E3277CDA1A9B9C0CA6FD77404C01.apk.jadx.tar.xz!/sources/app/com/arresto/arresto_connect/ui/modules/sensor/server/SensorConstants.java:8-22 and ConnectionClass.java.",
+                "submitter": "OpenAI Codex"
+            },
+            {
+                "URL": "https://www.arrestosafe.com/offerings/universal-sensors-real-time-safety-monitoring",
+                "description": "Arresto describes its universal safety sensor system.",
+                "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled DEX of app.com.Karam_Africa v1.0.6 (versionCode 7), in Java field `REBOOT_CHAR`, declared in Java package `app.com.arresto.arresto_connect.ui.modules.sensor.server` (third-party SDK). Classification source: cross-file usage:getCharacteristic(REBOOT_CHAR).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of app.com.Karam_Africa v1.0.6: used as a GATT Characteristic of service 36870000-16e1-4fc2-be6b-c7e3f7288527. rebootDevice and both writeRebootService methods get getService(SETTING_SERVICE).getCharacteristic(REBOOT_CHAR) and write [1].",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "app.com.Austlift",
+                "version_code": 11,
+                "version_name": "1.0.10",
+                "package_path": "AndroZoo/apks/a5/app.com.Austlift_A5D15BEA34709C3F615745D5108EAF3C8DC2C6B56AE340664C8247DAC4AE5F0C.apk",
+                "description": "Declares this UUID in the bundled Arresto sensor module."
+            },
+            {
+                "package_id": "app.com.SteelPro",
+                "version_code": 15,
+                "version_name": "1.1.4",
+                "package_path": "AndroZoo/apks/22/app.com.SteelPro_22740BEF9149A8CE5967DBA54F6FD9C952C8E3277CDA1A9B9C0CA6FD77404C01.apk",
+                "description": "Uses the Arresto safety sensor profile."
+            },
+            {
+                "package_id": "app.com.Karam_Africa",
+                "version_code": 7,
+                "version_name": "1.0.6",
+                "package_path": "AndroZoo/apks/2a/app.com.Karam_Africa_2ABE244E4318820C0CD6354BF85F0EF1E43C47CB744BD7272EEEF11729A55E54.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `REBOOT_CHAR`."
+            }
+        ],
+        "parent_UUID": "36870000-16e1-4fc2-be6b-c7e3f7288527"
+    },
+    {
+        "UUID": "36870008-16e1-4fc2-be6b-c7e3f7288527",
+        "company": "Arresto Solutions Private Limited",
+        "UUID_name": "Hook mode",
+        "UUID_purpose": "Sets the safety sensor’s hook mode.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Source review identifies an Arresto safety sensor profile: AndroZoo/apks_jadx/22/app.com.SteelPro_22740BEF9149A8CE5967DBA54F6FD9C952C8E3277CDA1A9B9C0CA6FD77404C01.apk.jadx.tar.xz!/sources/app/com/arresto/arresto_connect/ui/modules/sensor/server/SensorConstants.java:8-22 and ConnectionClass.java.",
+                "submitter": "OpenAI Codex"
+            },
+            {
+                "URL": "https://www.arrestosafe.com/offerings/universal-sensors-real-time-safety-monitoring",
+                "description": "Arresto describes its universal safety sensor system.",
+                "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled DEX of app.com.Karam_Africa v1.0.6 (versionCode 7), in Java field `HOOK_MODE_CHAR`, declared in Java package `app.com.arresto.arresto_connect.ui.modules.sensor.server` (third-party SDK). Classification source: cross-file usage:getCharacteristic(HOOK_MODE_CHAR).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of app.com.Karam_Africa v1.0.6: used as a GATT Characteristic of service 36870000-16e1-4fc2-be6b-c7e3f7288527. hookMode gets getService(SETTING_SERVICE).getCharacteristic(HOOK_MODE_CHAR) and writes 'SET_HM:'+mode; setSensorInfo calls it for hook assets.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "app.com.Austlift",
+                "version_code": 11,
+                "version_name": "1.0.10",
+                "package_path": "AndroZoo/apks/a5/app.com.Austlift_A5D15BEA34709C3F615745D5108EAF3C8DC2C6B56AE340664C8247DAC4AE5F0C.apk",
+                "description": "Declares this UUID in the bundled Arresto sensor module."
+            },
+            {
+                "package_id": "app.com.SteelPro",
+                "version_code": 15,
+                "version_name": "1.1.4",
+                "package_path": "AndroZoo/apks/22/app.com.SteelPro_22740BEF9149A8CE5967DBA54F6FD9C952C8E3277CDA1A9B9C0CA6FD77404C01.apk",
+                "description": "Uses the Arresto safety sensor profile."
+            },
+            {
+                "package_id": "app.com.Karam_Africa",
+                "version_code": 7,
+                "version_name": "1.0.6",
+                "package_path": "AndroZoo/apks/2a/app.com.Karam_Africa_2ABE244E4318820C0CD6354BF85F0EF1E43C47CB744BD7272EEEF11729A55E54.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `HOOK_MODE_CHAR`."
+            }
+        ],
+        "parent_UUID": "36870000-16e1-4fc2-be6b-c7e3f7288527"
     },
     {
         "UUID": "3010",
@@ -7498,6 +7634,123 @@
             }
         ],
         "parent_UUID": "6e400001-b5a3-f393-e0a9-e50e24dcca9e"
+    },
+    {
+        "UUID": "376b8104-b4ce-4d78-93a2-b5ae4ddb9130",
+        "company": "Third-party SDK code (declared in Java package `com.raven.ravensdk.ble` — distinct from host ki.HoursOfService; Phase-4 identification needed)",
+        "UUID_name": "ARUBA_CONSOLE_CHARACTERISTIC",
+        "UUID_purpose": "GATT Characteristic observed in Android app ki.HoursOfService but declared in third-party SDK package `com.raven.ravensdk.ble` as Java field `L`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: usage:getCharacteristic.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of ki.HoursOfService v4.05.005 (versionCode 405005), in Java field `L`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: usage:getCharacteristic.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of fl.HoursOfService v4.05.005 (versionCode 405005), in Java field `L`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: usage:getCharacteristic.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of gf.HoursOfService v4.05.005 (versionCode 405005), in Java field `L`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: usage:getCharacteristic.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of gp.HoursOfService v254.1 (versionCode 257), in Java field `G`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: usage:getCharacteristic.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of tm.HoursOfService v4.05.005 (versionCode 405005), in Java field `L`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: usage:getCharacteristic.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of in.HoursOfService v4.05.005 (versionCode 405005), in Java field `L`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: usage:getCharacteristic.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of lv.HoursOfService v4.05.005 (versionCode 405005), in Java field `L`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: usage:getCharacteristic.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of em.HoursOfService v4.05.005 (versionCode 405005), in Java field `L`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: usage:getCharacteristic.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Deep Phase-5 UUID-name resolution: Deep Phase-5 RE recovered name from UUID-field dataflow, GATT alias usage, and nearby UI/log strings: BleConnection.java:653 getCharacteristic(L)",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of xl.HoursOfService v4.05.011 (versionCode 405011), in Java field `L`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: usage:getCharacteristic.",
+                "submitter": "GPT-6.1 Terra"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "ki.HoursOfService",
+                "version_code": 405005,
+                "version_name": "4.05.005",
+                "package_path": "BLUUID_APKS/0048/c28d9759e3602418b78c06c8cc7f547ed252969b959e62de7a9d5ea83786637f/c28d9759e3602418b78c06c8cc7f547ed252969b959e62de7a9d5ea83786637f.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `L`."
+            },
+            {
+                "package_id": "fl.HoursOfService",
+                "version_code": 405005,
+                "version_name": "4.05.005",
+                "package_path": "BLUUID_APKS/0260/f40a77ed750c5cf9757d2419a724636e6890ba572b4e46dd7205b80ec3011ad6/f40a77ed750c5cf9757d2419a724636e6890ba572b4e46dd7205b80ec3011ad6.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `L`."
+            },
+            {
+                "package_id": "gf.HoursOfService",
+                "version_code": 405005,
+                "version_name": "4.05.005",
+                "package_path": "BLUUID_APKS/0307/fba41afc6330949cc0890acb531bd36251a3a856c047c9f0778240666baf40e0/fba41afc6330949cc0890acb531bd36251a3a856c047c9f0778240666baf40e0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `L`."
+            },
+            {
+                "package_id": "gp.HoursOfService",
+                "version_code": 257,
+                "version_name": "254.1",
+                "package_path": "BLUUID_APKS/0449/40b2166559b0850829514fa04bc95ec30576f24cf6f2a627cdbb6833ffb4c17a/40b2166559b0850829514fa04bc95ec30576f24cf6f2a627cdbb6833ffb4c17a.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `G`."
+            },
+            {
+                "package_id": "tm.HoursOfService",
+                "version_code": 405005,
+                "version_name": "4.05.005",
+                "package_path": "BLUUID_APKS/0463/5aada6902abadddfd796d6f9bdeec33b5eb27e194966746e2857f1c5b66add91/5aada6902abadddfd796d6f9bdeec33b5eb27e194966746e2857f1c5b66add91.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `L`."
+            },
+            {
+                "package_id": "in.HoursOfService",
+                "version_code": 405005,
+                "version_name": "4.05.005",
+                "package_path": "BLUUID_APKS/0578/a8cc549d77e7e1b11016a0b751c9af5d87b7981395aa8d9acda75e9715862019/a8cc549d77e7e1b11016a0b751c9af5d87b7981395aa8d9acda75e9715862019.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `L`."
+            },
+            {
+                "package_id": "lv.HoursOfService",
+                "version_code": 405005,
+                "version_name": "4.05.005",
+                "package_path": "BLUUID_APKS/0887/5ac4ac39a3a40675691c059b9d1c9c4bed3e57be668240311d27aa633854ab29/5ac4ac39a3a40675691c059b9d1c9c4bed3e57be668240311d27aa633854ab29.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `L`."
+            },
+            {
+                "package_id": "em.HoursOfService",
+                "version_code": 405005,
+                "version_name": "4.05.005",
+                "package_path": "BLUUID_APKS/0897/54e36ef2e391f1f1de09182716beb8a1f438176a0d02c9f32ff3dd0f006d38ee/54e36ef2e391f1f1de09182716beb8a1f438176a0d02c9f32ff3dd0f006d38ee.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `L`."
+            },
+            {
+                "package_id": "xl.HoursOfService",
+                "version_code": 405011,
+                "version_name": "4.05.011",
+                "package_path": "AndroZoo/apks/00/xl.HoursOfService_00896263568F9379EB46CDE3A62EDBE1CA984A1DA23A15C33F446EE742D70D3D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `L`."
+            }
+        ],
+        "parent_UUID": "00000000-cb73-437d-8fad-842c16c7aa6f"
     },
     {
         "UUID": "333e15dd-3535-4076-9f89-25d62271ad95",
@@ -11503,6 +11756,104 @@
             }
         ],
         "parent_UUID": "c9282723-4680-491b-a904-c066fa81061f"
+    },
+    {
+        "UUID": "3f4e1400-d5c9-46c3-a2a5-090606023d85",
+        "company": "INCUS Performance Ltd.",
+        "UUID_name": "DEVICE_STATUS_SERVICE",
+        "UUID_purpose": "Lets the phone send GPS fixes to the INCUS NOVA sensor during a Live Run and read the sensor's status flags.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.incusperformance.incuscloud v1.3.7 (versionCode 106), in Java field `DEVICE_STATUS_SERVICE`. Classification source: field-name:DEVICE_STATUS_SERVICE.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.incusperformance.incuscloud v1.3.7: used as a GATT Service. The same UUID is declared as both GPS_SERVICE and DEVICE_STATUS_SERVICE (:82), and each name is the service argument of a host helper that calls getService: read(DEVICE_STATUS_SERVICE, DEVICE_STATUS_CHARACTERISTIC) and…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: In com/incusperformance/incuscloud/Nova/NovaManagerKt.java this UUID is declared twice, once as GPS_SERVICE and once as DEVICE_STATUS_SERVICE. Both names are passed as the service argument to helpers that call getService(...).getCharacteristic(...): read(DEVICE_STATUS_SERVICE, DEVICE_STATUS_CHARACTERISTIC) and write(GPS_SERVICE, LOCATION_CHARACTERISTIC, byte[]). See NovaManager.java:108 and :189, and NovaConnectionManager.java:991 and :1193. Only 3f4e1401 and 3f4e1403 are used under it; there is no 3f4e1402. The ownership claim is an inference. The UUIDs appear only in the app's own Nova package, which serves INCUS's NOVA sensor (the scanner keeps only devices named 'NOVA_*'). The base is a random v4 UUID that belongs to no known SDK, and public code search found nothing.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.incusperformance.incuscloud",
+                "version_code": 106,
+                "version_name": "1.3.7",
+                "package_path": "AndroZoo/apks/29/com.incusperformance.incuscloud_29C54403C25482E2D1CAFEF0D4EABFE51A300C4426F94C8BD02679208DF66E2F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DEVICE_STATUS_SERVICE`."
+            }
+        ]
+    },
+    {
+        "UUID": "3f4e1401-d5c9-46c3-a2a5-090606023d85",
+        "company": "INCUS Performance Ltd.",
+        "UUID_name": "LOCATION_CHARACTERISTIC",
+        "UUID_purpose": "Receives the phone's GPS fixes during a Live Run. Each write carries latitude, longitude and altitude as little-endian floats, then the fix time in Unix seconds and a trailing zero byte.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.incusperformance.incuscloud v1.3.7 (versionCode 106), in Java field `LOCATION_CHARACTERISTIC`. Classification source: ambiguous-role-conflict.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.incusperformance.incuscloud v1.3.7: used as a GATT Characteristic of service 3f4e1400-d5c9-46c3-a2a5-090606023d85. sendLocationFlexbin (reached from processRunning) and sendLocation call the byte[] overload write(GPS_SERVICE, LOCATION_CHARACTERISTIC, bytes), which does getService(serviceUUID).getCharacteristic(characteristic), sets…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: LocationService (fused location every 1 s, notification titled 'Live Run') passes each fix to NovaConnectionManager.addRunning(). processRunning() then sends the head of the queue (up to 512 fixes) with NovaManager.sendLocationFlexbin() (NovaManager.java:187-189). The write uses write type 2 (with response) only for this characteristic (NovaConnectionManager.java:1197-1198). The next fix goes out only after onCharacteristicWrite reports success. An older sendLocation() (lat, lat, accuracy) has no callers. The app does not show what the firmware does with the fixes.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.incusperformance.incuscloud",
+                "version_code": 106,
+                "version_name": "1.3.7",
+                "package_path": "AndroZoo/apks/29/com.incusperformance.incuscloud_29C54403C25482E2D1CAFEF0D4EABFE51A300C4426F94C8BD02679208DF66E2F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `LOCATION_CHARACTERISTIC`."
+            }
+        ],
+        "parent_UUID": "3f4e1400-d5c9-46c3-a2a5-090606023d85"
+    },
+    {
+        "UUID": "3f4e1403-d5c9-46c3-a2a5-090606023d85",
+        "company": "INCUS Performance Ltd.",
+        "UUID_name": "DEVICE_STATUS_CHARACTERISTIC",
+        "UUID_purpose": "Reports the NOVA's status flags: error, USB connected, BLE connected, logging, file transfer active, charging, shutdown complete, battery low, battery critical, system warning, battery test and power connected. The app reads it 2 s after starting a Live Run and resends the start-session command if the logging flag is clear.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.incusperformance.incuscloud v1.3.7 (versionCode 106), in Java field `DEVICE_STATUS_CHARACTERISTIC`. Classification source: field-name:DEVICE_STATUS_CHARACTERISTIC.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.incusperformance.incuscloud v1.3.7: used as a GATT Characteristic of service 3f4e1400-d5c9-46c3-a2a5-090606023d85. getDeviceState, called from enforceRunStart, calls read(DEVICE_STATUS_SERVICE, DEVICE_STATUS_CHARACTERISTIC), which resolves to readCharacteristic(getService(3f4e1400).getCharacteristic(3f4e1403)); onCharacteristicRead…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: startRunning() writes START_SESSION_COMMAND 's%' over Nordic UART. enforceRunStart() then calls NovaManager.getDeviceState() 2 s later, which reads this characteristic. onCharacteristicRead (NovaConnectionManager.java:233-245) decodes the value as a little-endian int (ByteArrayExtensionsKt.toInt) and calls startRunning() again if STATE_LOGGING (8) is not set. The bit values come from the NovaManagerKt STATE_* constants: 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.incusperformance.incuscloud",
+                "version_code": 106,
+                "version_name": "1.3.7",
+                "package_path": "AndroZoo/apks/29/com.incusperformance.incuscloud_29C54403C25482E2D1CAFEF0D4EABFE51A300C4426F94C8BD02679208DF66E2F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `DEVICE_STATUS_CHARACTERISTIC`."
+            }
+        ],
+        "parent_UUID": "3f4e1400-d5c9-46c3-a2a5-090606023d85"
     },
     {
         "UUID": "36cc22c2-f9c4-4b29-a3e9-cd9988d81367",
@@ -18804,6 +19155,225 @@
         "parent_UUID": "4f540002-4245-4665-6e64-61536d617274"
     },
     {
+        "UUID": "3c961040-b9dd-4885-52f6-ed6699edb9e7",
+        "company": "PI Labs GmbH",
+        "UUID_name": "Safety Tag Service",
+        "UUID_purpose": "Possible GATT Service; the role remains an extractor inference.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "The extractor suggests a gatt service in com.swissre.srdrive; the role is unverified.",
+                "submitter": "OpenAI Codex (GPT-6)"
+            },
+            {
+                "description": "Found in decompiled DEX of za.co.dotsure.android v3.95.4 (versionCode 2023080102), in Java field `f20589w`, declared in Java package `ns` (third-party SDK). Classification source: cross-file usage:getService(f20589w).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of za.co.dotsure.android v3.95.4: used as a GATT Service. Declared as ns.a.f20589w and passed to gatt.getService in the SafetyTag BLE manager ns.d; it is also the ScanFilter service UUID used to discover tags.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source: dotsure 3.95.4 (versionCode 2023080102). ns/a.java declares the UUID. In ns/d.java, c1() calls gatt.getService(3c961040) and gets 3c961041-44 from it; the SIG battery service 180F/2A19 comes from a separate service. In ps/g.java, ScanFilter.Builder().setServiceUuid(3c961040) is used with a PendingIntent to com.pixida.safetytagapi SafetyTagBleScanReceiver, action 'com.pixida.safetytagapi.TAG_DISCOVERED'. i9/a.n() checks ScanRecord.getServiceUuids() for this UUID. Why 'ns' is SDK code and not host code: the ns BleManager subclass of no.nordicsemi.android.ble.c is registered by Koin module ns.l. That module is loaded through jq.a from com.pixida.safetytagapi.di.KoinApplicationInitializer (Kotlin module 'safetytagapi_release'), so 'ns' is the R8-moved Pixida Safety Tag API SDK. Owner: PI Labs GmbH (Munich, HRB 223578; it says it is 'part of the Pixida Group') sells the Safety Tag with a 'BLE GATT' interface, an 'SDK for Android and iOS', a tactile button, an LED indicator and CE/ICASA certification (https://www.pi-labs.eu/safety-tag.html , https://www.pi-labs.eu/Safety_Tag_Flyer.pdf , imprint https://www.pi-labs.eu/impressum.html). Its home page lists Moving Dots and dotsure.co.za as customers. movingdots, which makes the host Coloride app, calls PI Labs 'our hardware manufacturing partner' and says the Coloride Drive/Safety Tag was developed with PI Labs (https://www.movingdots.com/news-einblicke/how-smart-hardware-can-boost-your-telematics-product). dotsure's guide describes a windscreen 'Smart Driver Tag' with a button you hold for 4 s until it blinks (https://www.dotsure.co.za/dsd/guide). UUID_name is descriptive: obfuscation removed any source name, and the SDK treats devices advertising this UUID as Safety Tags.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.swissre.srdrive",
+                "version_code": 2022120702,
+                "version_name": "3.80.6",
+                "package_path": "AndroZoo/apks/7d/com.swissre.srdrive_7D944DF3A036524A0ED38EC7F6A3417B319737C00C7FAA8F2E7F362B771DF163.apk",
+                "description": "The extractor suggests a gatt service in com.swissre.srdrive; the role is unverified."
+            },
+            {
+                "package_id": "za.co.dotsure.android",
+                "version_code": 2023080102,
+                "version_name": "3.95.4",
+                "package_path": "AndroZoo/apks/29/za.co.dotsure.android_29AA783482E2A1013157214037BFA6538246F1D3DDDDEBD0A8EF8D74D3BEFA7A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f20589w`."
+            }
+        ]
+    },
+    {
+        "UUID": "3c961041-b9dd-4885-52f6-ed6699edb9e7",
+        "company": "PI Labs GmbH",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Possible GATT Characteristic; the role remains an extractor inference.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The extractor suggests a gatt characteristic in com.swissre.srdrive; the role is unverified.",
+                "submitter": "OpenAI Codex (GPT-6)"
+            },
+            {
+                "description": "Found in decompiled DEX of za.co.dotsure.android v3.95.4 (versionCode 2023080102), in Java field `f20590x`, declared in Java package `ns` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f20590x).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of za.co.dotsure.android v3.95.4: used as a GATT Characteristic of service 3c961040-b9dd-4885-52f6-ed6699edb9e7. ns.a.f20590x is fetched with getService(3C961040).getCharacteristic into field M, which must have NOTIFY and READ, gets setCharacteristicNotification, and is read (Nordic ReadRequest) in the bondDevice step.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Parent: getService(3c961040).getCharacteristic(3c961041) in ns/d.java c1(), field M. Setup requires the READ and NOTIFY properties. In bondDevice(), the app logs 'Attempting to bond to …'. If the bond state is BOND_NONE it starts a 10 s BONDING_STATE_CHANGE_TIMEOUT_TIMER, then queues a Nordic ReadRequest (type READ) on this characteristic. The read callback (ns/c.java case 1) marks the BONDING step successful. Inference: the tag probably requires encryption on this characteristic, so the read makes Android pair. That is undocumented, and the value read is never parsed. If the tag's CCCD is already enabled, c1() re-enables local notifications, but no notification handler is registered for this characteristic. What the tag sends on it is therefore unknown. No UUID_name is given because no name survives in the source.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.swissre.srdrive",
+                "version_code": 2022120702,
+                "version_name": "3.80.6",
+                "package_path": "AndroZoo/apks/7d/com.swissre.srdrive_7D944DF3A036524A0ED38EC7F6A3417B319737C00C7FAA8F2E7F362B771DF163.apk",
+                "description": "The extractor suggests a gatt characteristic in com.swissre.srdrive; the role is unverified."
+            },
+            {
+                "package_id": "za.co.dotsure.android",
+                "version_code": 2023080102,
+                "version_name": "3.95.4",
+                "package_path": "AndroZoo/apks/29/za.co.dotsure.android_29AA783482E2A1013157214037BFA6538246F1D3DDDDEBD0A8EF8D74D3BEFA7A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f20590x`."
+            }
+        ],
+        "parent_UUID": "3c961040-b9dd-4885-52f6-ed6699edb9e7"
+    },
+    {
+        "UUID": "3c961042-b9dd-4885-52f6-ed6699edb9e7",
+        "company": "PI Labs GmbH",
+        "UUID_name": "Safety Tag Transmission",
+        "UUID_purpose": "Possible GATT Characteristic; the role remains an extractor inference.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The extractor suggests a gatt characteristic in com.swissre.srdrive; the role is unverified.",
+                "submitter": "OpenAI Codex (GPT-6)"
+            },
+            {
+                "description": "Found in decompiled DEX of za.co.dotsure.android v3.95.4 (versionCode 2023080102), in Java field `f20591y`, declared in Java package `ns` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f20591y).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of za.co.dotsure.android v3.95.4: used as a GATT Characteristic of service 3c961040-b9dd-4885-52f6-ed6699edb9e7. ns.a.f20591y is fetched with getService(3C961040).getCharacteristic into field O (NOTIFY); enableTransmissionNotifications enables its notifications, logging 'enabling transmission characteristic notifications.', and…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Parent: getService(3c961040) in ns/d.java c1(), field O. Setup requires the NOTIFY property. enableTransmissionNotifications() enables notifications with a Nordic WriteRequest of type ENABLE_NOTIFICATIONS and logs 'enabling transmission characteristic notifications.' The same enabling is repeated before every command write. The value callback (ns.e → d.s()) maps the first byte (as hex) or the first two ASCII digits to enum as.c: FULL_TRIP 1, TRIP_START 2, TRIP_END 3, TRIPS_ERASE_STATUS 4, CONFIGURATION_RESPONSE 5, VERSION_NUMBERS 6, SELF_DIAGNOSTIC 7, CONFIG_STATUS 8, ACCELEROMETER_DATA 9, CRASH_EVENT 10, AXIS_ALIGNMENT_DATA 11, UNIX_TIMESTAMP_INPUT_REQUIRED 14, CRASH_BUFFER_DATA a, CRASH_ALIGNMENT_DATA c. It then passes the payload to the registered parser. UUID_name comes from the SDK's own label, 'transmission characteristic'.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.swissre.srdrive",
+                "version_code": 2022120702,
+                "version_name": "3.80.6",
+                "package_path": "AndroZoo/apks/7d/com.swissre.srdrive_7D944DF3A036524A0ED38EC7F6A3417B319737C00C7FAA8F2E7F362B771DF163.apk",
+                "description": "The extractor suggests a gatt characteristic in com.swissre.srdrive; the role is unverified."
+            },
+            {
+                "package_id": "za.co.dotsure.android",
+                "version_code": 2023080102,
+                "version_name": "3.95.4",
+                "package_path": "AndroZoo/apks/29/za.co.dotsure.android_29AA783482E2A1013157214037BFA6538246F1D3DDDDEBD0A8EF8D74D3BEFA7A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f20591y`."
+            }
+        ],
+        "parent_UUID": "3c961040-b9dd-4885-52f6-ed6699edb9e7"
+    },
+    {
+        "UUID": "3c961043-b9dd-4885-52f6-ed6699edb9e7",
+        "company": "PI Labs GmbH",
+        "UUID_name": "Safety Tag Command",
+        "UUID_purpose": "Possible GATT Characteristic; the role remains an extractor inference.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The extractor suggests a gatt characteristic in com.swissre.srdrive; the role is unverified.",
+                "submitter": "OpenAI Codex (GPT-6)"
+            },
+            {
+                "description": "Found in decompiled DEX of za.co.dotsure.android v3.95.4 (versionCode 2023080102), in Java field `z`, declared in Java package `ns` (third-party SDK). Classification source: cross-file usage:getCharacteristic(z).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of za.co.dotsure.android v3.95.4: used as a GATT Characteristic of service 3c961040-b9dd-4885-52f6-ed6699edb9e7. ns.a.z is fetched with getService(3C961040).getCharacteristic into field N, which must have WRITE, and is the target of the Nordic WriteRequest that sends the 'command' byte array.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Parent: getService(3c961040) in ns/d.java c1(), field N. Setup requires the WRITE property. ns/d.java k(byte[] command, …) enables notifications on 3c961042, then queues a Nordic WriteRequest (type WRITE) of the command bytes to this characteristic. Command strings come from enum as.b, for example TRANSMIT_TRIPS_WITH_FRAUD_DETECTION 'C3', ERASE_TRIPS 'C2', DEVICE_INFORMATION 'C7', READ_CONFIGURATION 'C9', TRANSMIT_CRASH_DATA 'CA', ERASE_CRASH_DATA 'CB', DISCONNECT 'CE', ENABLE/DISABLE_ACCELEROMETER_DATA_STREAM 'C4'/'C5', ALIGN_ACC_Z_AXIS 'CC', SEND_PHI_ANGLE 'C17' and SEND_THETA_ANGLE_AND_Z_ROTATION_AXIS 'C30M'. Setters in pl/c.java append 'V' plus a value, for example SET_UNIX_TIMESTAMP 'C29' + 'V' + time, and CRASH_THRESHOLD_XYZ_NORMALIZED 'C20' + 'V' + value. Callers: yp/i.java, pl/c.java, nl/f.java, aq/c.java, kl/b.java, i6/c.java, bl/f.java. UUID_name comes from the write method's 'command' parameter.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.swissre.srdrive",
+                "version_code": 2022120702,
+                "version_name": "3.80.6",
+                "package_path": "AndroZoo/apks/7d/com.swissre.srdrive_7D944DF3A036524A0ED38EC7F6A3417B319737C00C7FAA8F2E7F362B771DF163.apk",
+                "description": "The extractor suggests a gatt characteristic in com.swissre.srdrive; the role is unverified."
+            },
+            {
+                "package_id": "za.co.dotsure.android",
+                "version_code": 2023080102,
+                "version_name": "3.95.4",
+                "package_path": "AndroZoo/apks/29/za.co.dotsure.android_29AA783482E2A1013157214037BFA6538246F1D3DDDDEBD0A8EF8D74D3BEFA7A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `z`."
+            }
+        ],
+        "parent_UUID": "3c961040-b9dd-4885-52f6-ed6699edb9e7"
+    },
+    {
+        "UUID": "3c961044-b9dd-4885-52f6-ed6699edb9e7",
+        "company": "PI Labs GmbH",
+        "UUID_name": "Safety Tag Device Time",
+        "UUID_purpose": "Possible GATT Characteristic; the role remains an extractor inference.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "The extractor suggests a gatt characteristic in com.swissre.srdrive; the role is unverified.",
+                "submitter": "OpenAI Codex (GPT-6)"
+            },
+            {
+                "description": "Found in decompiled DEX of za.co.dotsure.android v3.95.4 (versionCode 2023080102), in Java field `A`, declared in Java package `ns` (third-party SDK). Classification source: cross-file usage:getCharacteristic(A).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of za.co.dotsure.android v3.95.4: used as a GATT Characteristic of service 3c961040-b9dd-4885-52f6-ed6699edb9e7. ns.a.A is fetched with getService(3C961040).getCharacteristic into field P (READ); syncDeviceTimeStep reads it and the callback parses the value as the device time ('Successfully read device time').",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Parent: getService(3c961040) in ns/d.java c1(), field P. Setup requires the READ property. In the TIME_SYNC setup step, syncDeviceTimeStep() queues a Nordic ReadRequest (type READ). The callback (ns/c.java case 0) reads little-endian uint32 values at offsets 0 and 4 (eq.a.b) and computes ms = seconds*1000 + value/1,000,000. It logs 'Successfully read device time' or 'Failed to read device time', and 'Initial device time offset: …, ElapsedRealtimeOffset: …'. It stores both offsets with cl.d.g(); phone time comes from GNSS time or System.currentTimeMillis, plus SystemClock.elapsedRealtime. The 'Safety Tag' prefix avoids confusion with the SIG Device Time service (0x1847) and characteristic (0x2B90). The app can also set the tag's clock with command C29 on 3c961043.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.swissre.srdrive",
+                "version_code": 2022120702,
+                "version_name": "3.80.6",
+                "package_path": "AndroZoo/apks/7d/com.swissre.srdrive_7D944DF3A036524A0ED38EC7F6A3417B319737C00C7FAA8F2E7F362B771DF163.apk",
+                "description": "The extractor suggests a gatt characteristic in com.swissre.srdrive; the role is unverified."
+            },
+            {
+                "package_id": "za.co.dotsure.android",
+                "version_code": 2023080102,
+                "version_name": "3.95.4",
+                "package_path": "AndroZoo/apks/29/za.co.dotsure.android_29AA783482E2A1013157214037BFA6538246F1D3DDDDEBD0A8EF8D74D3BEFA7A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `A`."
+            }
+        ],
+        "parent_UUID": "3c961040-b9dd-4885-52f6-ed6699edb9e7"
+    },
+    {
         "UUID": "32d631ff-f383-4c5b-a9b4-1c1d5f8b0b31",
         "company": "Universidad de Alicante",
         "UUID_name": "CHARACTERISTIC_TEXT",
@@ -22572,6 +23142,14 @@
             {
                 "description": "Source review of com.thegreengoddessbakery v2.52542.1: used as a GATT Characteristic of service 134441a1-384e-4100-9c1d-d0cff27c5a60. The Solo getter returns this UUID and the shared Air-like handler passes that getter to getCharacteristic on the discovered Solo service.",
                 "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.umihealth v2.65048.0 (versionCode 65048000), in Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:WRITE_TO_PERIPHERAL_CHARACTERISTIC.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.umihealth v2.65048.0: used as a GATT Characteristic of service 134441a1-384e-4100-9c1d-d0cff27c5a60. BtSmartSoloTransport.getWriteToPeripheralCharacteristicUUID returns it, and it is passed to service.getCharacteristic on the single Solo service.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -22699,6 +23277,13 @@
                 "version_code": 52542001,
                 "version_name": "2.52542.1",
                 "package_path": "AndroZoo/apks/28/com.thegreengoddessbakery_28FD392D6A3FFC73A742C8531F673534310332145958AAA945F089ED5B92BA3F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "com.umihealth",
+                "version_code": 65048000,
+                "version_name": "2.65048.0",
+                "package_path": "AndroZoo/apks/29/com.umihealth_29360E7AA5DE3C7F73434E130CB914C2C72C874828CC0D0189535B6DE01C455A.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WRITE_TO_PERIPHERAL_CHARACTERISTIC`."
             }
         ],
@@ -29343,123 +29928,6 @@
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `RX_SERVICE_UUID`."
             }
         ]
-    },
-    {
-        "UUID": "376b8104-b4ce-4d78-93a2-b5ae4ddb9130",
-        "company": "Third-party SDK code (declared in Java package `com.raven.ravensdk.ble` — distinct from host ki.HoursOfService; Phase-4 identification needed)",
-        "UUID_name": "ARUBA_CONSOLE_CHARACTERISTIC",
-        "UUID_purpose": "GATT Characteristic observed in Android app ki.HoursOfService but declared in third-party SDK package `com.raven.ravensdk.ble` as Java field `L`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: usage:getCharacteristic.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of ki.HoursOfService v4.05.005 (versionCode 405005), in Java field `L`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: usage:getCharacteristic.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of fl.HoursOfService v4.05.005 (versionCode 405005), in Java field `L`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: usage:getCharacteristic.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of gf.HoursOfService v4.05.005 (versionCode 405005), in Java field `L`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: usage:getCharacteristic.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of gp.HoursOfService v254.1 (versionCode 257), in Java field `G`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: usage:getCharacteristic.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of tm.HoursOfService v4.05.005 (versionCode 405005), in Java field `L`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: usage:getCharacteristic.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of in.HoursOfService v4.05.005 (versionCode 405005), in Java field `L`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: usage:getCharacteristic.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of lv.HoursOfService v4.05.005 (versionCode 405005), in Java field `L`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: usage:getCharacteristic.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of em.HoursOfService v4.05.005 (versionCode 405005), in Java field `L`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: usage:getCharacteristic.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Deep Phase-5 UUID-name resolution: Deep Phase-5 RE recovered name from UUID-field dataflow, GATT alias usage, and nearby UI/log strings: BleConnection.java:653 getCharacteristic(L)",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of xl.HoursOfService v4.05.011 (versionCode 405011), in Java field `L`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: usage:getCharacteristic.",
-                "submitter": "GPT-6.1 Terra"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "ki.HoursOfService",
-                "version_code": 405005,
-                "version_name": "4.05.005",
-                "package_path": "BLUUID_APKS/0048/c28d9759e3602418b78c06c8cc7f547ed252969b959e62de7a9d5ea83786637f/c28d9759e3602418b78c06c8cc7f547ed252969b959e62de7a9d5ea83786637f.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `L`."
-            },
-            {
-                "package_id": "fl.HoursOfService",
-                "version_code": 405005,
-                "version_name": "4.05.005",
-                "package_path": "BLUUID_APKS/0260/f40a77ed750c5cf9757d2419a724636e6890ba572b4e46dd7205b80ec3011ad6/f40a77ed750c5cf9757d2419a724636e6890ba572b4e46dd7205b80ec3011ad6.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `L`."
-            },
-            {
-                "package_id": "gf.HoursOfService",
-                "version_code": 405005,
-                "version_name": "4.05.005",
-                "package_path": "BLUUID_APKS/0307/fba41afc6330949cc0890acb531bd36251a3a856c047c9f0778240666baf40e0/fba41afc6330949cc0890acb531bd36251a3a856c047c9f0778240666baf40e0.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `L`."
-            },
-            {
-                "package_id": "gp.HoursOfService",
-                "version_code": 257,
-                "version_name": "254.1",
-                "package_path": "BLUUID_APKS/0449/40b2166559b0850829514fa04bc95ec30576f24cf6f2a627cdbb6833ffb4c17a/40b2166559b0850829514fa04bc95ec30576f24cf6f2a627cdbb6833ffb4c17a.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `G`."
-            },
-            {
-                "package_id": "tm.HoursOfService",
-                "version_code": 405005,
-                "version_name": "4.05.005",
-                "package_path": "BLUUID_APKS/0463/5aada6902abadddfd796d6f9bdeec33b5eb27e194966746e2857f1c5b66add91/5aada6902abadddfd796d6f9bdeec33b5eb27e194966746e2857f1c5b66add91.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `L`."
-            },
-            {
-                "package_id": "in.HoursOfService",
-                "version_code": 405005,
-                "version_name": "4.05.005",
-                "package_path": "BLUUID_APKS/0578/a8cc549d77e7e1b11016a0b751c9af5d87b7981395aa8d9acda75e9715862019/a8cc549d77e7e1b11016a0b751c9af5d87b7981395aa8d9acda75e9715862019.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `L`."
-            },
-            {
-                "package_id": "lv.HoursOfService",
-                "version_code": 405005,
-                "version_name": "4.05.005",
-                "package_path": "BLUUID_APKS/0887/5ac4ac39a3a40675691c059b9d1c9c4bed3e57be668240311d27aa633854ab29/5ac4ac39a3a40675691c059b9d1c9c4bed3e57be668240311d27aa633854ab29.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `L`."
-            },
-            {
-                "package_id": "em.HoursOfService",
-                "version_code": 405005,
-                "version_name": "4.05.005",
-                "package_path": "BLUUID_APKS/0897/54e36ef2e391f1f1de09182716beb8a1f438176a0d02c9f32ff3dd0f006d38ee/54e36ef2e391f1f1de09182716beb8a1f438176a0d02c9f32ff3dd0f006d38ee.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `L`."
-            },
-            {
-                "package_id": "xl.HoursOfService",
-                "version_code": 405011,
-                "version_name": "4.05.011",
-                "package_path": "AndroZoo/apks/00/xl.HoursOfService_00896263568F9379EB46CDE3A62EDBE1CA984A1DA23A15C33F446EE742D70D3D.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `L`."
-            }
-        ],
-        "parent_UUID": "00000000-cb73-437d-8fad-842c16c7aa6f"
     },
     {
         "UUID": "31313230-5352-5643-3030-524547554c41",
@@ -36228,102 +36696,6 @@
         ]
     },
     {
-        "UUID": "3c961041-b9dd-4885-52f6-ed6699edb9e7",
-        "company": "Unknown",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Possible GATT Characteristic; the role remains an extractor inference.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "The extractor suggests a gatt characteristic in com.swissre.srdrive; the role is unverified.",
-                "submitter": "OpenAI Codex (GPT-6)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.swissre.srdrive",
-                "version_code": 2022120702,
-                "version_name": "3.80.6",
-                "package_path": "AndroZoo/apks/7d/com.swissre.srdrive_7D944DF3A036524A0ED38EC7F6A3417B319737C00C7FAA8F2E7F362B771DF163.apk",
-                "description": "The extractor suggests a gatt characteristic in com.swissre.srdrive; the role is unverified."
-            }
-        ]
-    },
-    {
-        "UUID": "3c961042-b9dd-4885-52f6-ed6699edb9e7",
-        "company": "Unknown",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Possible GATT Characteristic; the role remains an extractor inference.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "The extractor suggests a gatt characteristic in com.swissre.srdrive; the role is unverified.",
-                "submitter": "OpenAI Codex (GPT-6)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.swissre.srdrive",
-                "version_code": 2022120702,
-                "version_name": "3.80.6",
-                "package_path": "AndroZoo/apks/7d/com.swissre.srdrive_7D944DF3A036524A0ED38EC7F6A3417B319737C00C7FAA8F2E7F362B771DF163.apk",
-                "description": "The extractor suggests a gatt characteristic in com.swissre.srdrive; the role is unverified."
-            }
-        ]
-    },
-    {
-        "UUID": "3c961043-b9dd-4885-52f6-ed6699edb9e7",
-        "company": "Unknown",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Possible GATT Characteristic; the role remains an extractor inference.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "The extractor suggests a gatt characteristic in com.swissre.srdrive; the role is unverified.",
-                "submitter": "OpenAI Codex (GPT-6)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.swissre.srdrive",
-                "version_code": 2022120702,
-                "version_name": "3.80.6",
-                "package_path": "AndroZoo/apks/7d/com.swissre.srdrive_7D944DF3A036524A0ED38EC7F6A3417B319737C00C7FAA8F2E7F362B771DF163.apk",
-                "description": "The extractor suggests a gatt characteristic in com.swissre.srdrive; the role is unverified."
-            }
-        ]
-    },
-    {
-        "UUID": "3c961044-b9dd-4885-52f6-ed6699edb9e7",
-        "company": "Unknown",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Possible GATT Characteristic; the role remains an extractor inference.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "The extractor suggests a gatt characteristic in com.swissre.srdrive; the role is unverified.",
-                "submitter": "OpenAI Codex (GPT-6)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.swissre.srdrive",
-                "version_code": 2022120702,
-                "version_name": "3.80.6",
-                "package_path": "AndroZoo/apks/7d/com.swissre.srdrive_7D944DF3A036524A0ED38EC7F6A3417B319737C00C7FAA8F2E7F362B771DF163.apk",
-                "description": "The extractor suggests a gatt characteristic in com.swissre.srdrive; the role is unverified."
-            }
-        ]
-    },
-    {
         "UUID": "3de773a2-a546-4032-af7f-99cd6b41e957",
         "company": "Unknown",
         "UUID_name": "DATE_CHARACTERISTIC",
@@ -36488,30 +36860,6 @@
                 "version_name": "2.60.1 (3365)",
                 "package_path": "AndroZoo/apks/42/com.matterport.android.capture.gov_42500E60DAA5670AA5375E5A45A10A5188B318A7A1205D978595F166DB63AEC0.apk",
                 "description": "The extractor suggests a gatt service in com.matterport.android.capture.gov; the role is unverified."
-            }
-        ]
-    },
-    {
-        "UUID": "3c961040-b9dd-4885-52f6-ed6699edb9e7",
-        "company": "Unknown",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "Possible GATT Service; the role remains an extractor inference.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "The extractor suggests a gatt service in com.swissre.srdrive; the role is unverified.",
-                "submitter": "OpenAI Codex (GPT-6)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.swissre.srdrive",
-                "version_code": 2022120702,
-                "version_name": "3.80.6",
-                "package_path": "AndroZoo/apks/7d/com.swissre.srdrive_7D944DF3A036524A0ED38EC7F6A3417B319737C00C7FAA8F2E7F362B771DF163.apk",
-                "description": "The extractor suggests a gatt service in com.swissre.srdrive; the role is unverified."
             }
         ]
     },
