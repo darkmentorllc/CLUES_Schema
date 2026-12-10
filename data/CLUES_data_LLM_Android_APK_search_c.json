@@ -9201,6 +9201,10 @@
             {
                 "description": "Source review of fl.HoursOfService v253.1: used as a GATT Service and Characteristic. The reachable ELD4UGattBluetooth declares this value as both SERVICE_UUID and ECM_UUID, calls getService(SERVICE_UUID).getCharacteristic(ECM_UUID) and then enables notifications.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: fl.HoursOfService v253.1 (versionCode 254): ELD4UGattBluetooth declares this value as both SERVICE_UUID and ECM_UUID (ecm/processors/eld4u/ELD4UGattBluetooth.java:25-26). It calls getService().getCharacteristic(), enables notifications (:35-41), buffers to '<\\r' (:66-78) and reads fields 2-7 (:174-199). The app uses this driver for devices named 'ELD4U*' (ecm/connection/BluetoothConnectionManager.java:547), and the FMCSA apollo ELD guide lists 'ELD4U'. Company is null because the curated B-Electronics LLC was not re-verified; the existing value stands. The unreferenced UCGattBluetooth binds it under 0xFFE0. Search: Chrome unavailable, so Sourcegraph stood in for GitHub; regex over dashed, undashed and fully byte-reversed forms returned 0 hits (complete), and the C-array regex (with and without spaces) timed out; grep.app HTTP 429.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -11792,6 +11796,10 @@
             {
                 "description": "Source review of fl.HoursOfService v253.1: used as a GATT Characteristic of service 4439c0c0-bd26-11e4-aaa3-0002a5d5c51b. VNAGattBluetoothDriver.EnableCharacteristic calls getService(SERVICE_UUID=4439C0C0-...).getCharacteristic(VNA2_UUID), enables notifications and writes SLIP-framed J1939 PGN request commands to it.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: fl.HoursOfService v253.1 (versionCode 254): EnableCharacteristic enables notifications on VNA2_UUID (ecm/processors/vna/VNAGattBluetoothDriver.java:25) and writes C00006010000F00405, C00006010000FEE01B or C00006010000FEC13A (:30-55). The classic-Bluetooth VNA driver names these frames rpmCommand, odoCommand and highOdoCommand (ecm/processors/vna/VNABluetoothDriver.java:18-22). Owner kept as curated: the app uses this driver for BLE devices named 'VNA*' or 'RNBT*' (ecm/connection/BluetoothConnectionManager.java:517), and Simma Software sells the VNA adapter family, including the BLE VNA2-BT (https://www.cartft.com/catalog/PDF/1801/VNA2-BT.pdf). Search: Chrome unavailable, so Sourcegraph stood in for GitHub; regex over dashed, undashed, fully byte-reversed and C-array (with and without spaces) forms timed out with 0 hits (incomplete); literal queries: 4439c0c0 dashed 0 hits (complete), 4439C0C0 undashed 0 hits (complete); grep.app HTTP 429.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -11912,7 +11920,7 @@
     },
     {
         "UUID": "c608fd9f-3b6d-4a18-b956-85842892c6d3",
-        "company": "Third-party SDK code (declared in Java package `com.raven.ravensdk.ble` — distinct from host ki.HoursOfService; Phase-4 identification needed)",
+        "company": "Klashwerks",
         "UUID_name": "ARUBA_CONSOLE_WRITE_CHARACTERISTIC",
         "UUID_purpose": "GATT Characteristic observed in Android app ki.HoursOfService but declared in third-party SDK package `com.raven.ravensdk.ble` as Java field `D`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: usage:getCharacteristic.",
         "UUID_usage_array": [
@@ -11958,6 +11966,18 @@
             {
                 "description": "Found in decompiled DEX of xl.HoursOfService v4.05.011 (versionCode 405011), in Java field `D`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: usage:getCharacteristic.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "Found in decompiled DEX of fl.HoursOfService v253.1 (versionCode 254), in Java field `y`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: cross-file usage:getCharacteristic(y).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of fl.HoursOfService v253.1: used as a GATT Characteristic of service 481e69e3-e763-475f-9275-dcd5f2c67432. getService(f870c=481e69e3-...).getCharacteristic(y) is the 1st characteristic (f923a) of the 'live record channel' CharacteristicChannelIn.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: fl.HoursOfService v253.1 (versionCode 254): BleConnection.y (com/raven/ravensdk/ble/BleConnection.java:65) is the data characteristic of the SDK's 'live record channel' (com/raven/ravensdk/ble/BleConnection.java:414-417). It is notified, then read until the message is complete (com/raven/ravensdk/ble/CharacteristicChannelIn.java:45-46, :78, :91). The message is parsed as RavenEld.ELDLiveRecord (com/raven/ravensdk/RavenELD.java:103); its fields are in com/raven/ravensdk/RavenELDRecord.java:62-113. Owner: the payloads are com.klashwerks.raven protobufs bundled with com.raven.ravensdk, which the app uses for devices named 'Raven*' (ecm/connection/BluetoothConnectionManager.java:415-416, :554-557). Klashwerks Inc. makes the Raven fleet device (FMCSA ELD RAV001); Raven Connected Inc. now holds the Raven trademarks. The published ARUBA_CONSOLE_* name has no support in this APK. Search: Chrome unavailable, so Sourcegraph stood in for GitHub. Literal queries for all five forms of 481e69e3 (dashed, undashed, fully byte-reversed, C array with and without spaces) and for com.klashwerks.raven returned 0 hits; the family-wide regex timed out (incomplete); grep.app HTTP 429; WebSearch on the dashed service UUID found nothing relevant.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -12023,6 +12043,13 @@
                 "version_name": "4.05.011",
                 "package_path": "AndroZoo/apks/00/xl.HoursOfService_00896263568F9379EB46CDE3A62EDBE1CA984A1DA23A15C33F446EE742D70D3D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `D`."
+            },
+            {
+                "package_id": "fl.HoursOfService",
+                "version_code": 254,
+                "version_name": "253.1",
+                "package_path": "AndroZoo/apks/2a/fl.HoursOfService_2A2E2AC027A617529632FB5A9F1482349135452442325E1E23A034097226D7D0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `y`."
             }
         ],
         "parent_UUID": "00000000-cb73-437d-8fad-842c16c7aa6f"
@@ -53557,6 +53584,14 @@
             {
                 "description": "Source review of com.technogym.mywellness.kinculture v6.5.17: used as a GATT Characteristic. TGEquipmentConnection gets it with getCharacteristic on every discovered service, then calls readCharacteristic and writeCharacteristic with the login payload.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.mywellness.ucrecsportapp v6.5.14 (versionCode 17), in Java field `f26268r`. Classification source: cross-file usage:getCharacteristic(f26268r).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.mywellness.ucrecsportapp v6.5.14: used as a GATT Characteristic. TGEquipmentConnection calls getCharacteristic(f26268r) on every discovered service, so no parent is fixed.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -54637,6 +54672,13 @@
                 "version_name": "6.5.17",
                 "package_path": "AndroZoo/apks/2a/com.technogym.mywellness.kinculture_2A5E03C55DE63D4A0FC27847F3424FCF8798CCD5D83EB5C9261C7313730584C2.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26380r`."
+            },
+            {
+                "package_id": "com.technogym.mywellness.ucrecsportapp",
+                "version_code": 17,
+                "version_name": "6.5.14",
+                "package_path": "AndroZoo/apks/2a/com.technogym.mywellness.ucrecsportapp_2A4337A21099BFF3B386F8AEBC5D88DC7D54C4BDF89608E928A1EE489BA808B0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26268r`."
             }
         ]
     },
@@ -68380,6 +68422,262 @@
                 "version_code": 163,
                 "version_name": "3.3.15",
                 "package_path": "AndroZoo/apks/09/com.edelkrone.edelkroneapp_096778D71E289C71658AB119F62B6813995FFB40A254B692933575ABF13803A4.apk"
+            }
+        ]
+    },
+    {
+        "UUID": "c4de86a2-5a9d-11e9-8647-d663bd873d93",
+        "company": "i-SENS, Inc.",
+        "UUID_name": "UUIDchar4 / fwRevision",
+        "UUID_purpose": "Reports the CareSens Air sensor's firmware revision string. Juggluco accepts only revisions at or above 500.300.1.1 and otherwise disconnects.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of tk.glucodata v11.1.0-phone-li3-si-x-g (versionCode 909). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of tk.glucodata v11.1.0-phone-li3-si-x-g: used as a GATT Characteristic. It is found by scanning every service.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: AirGattCallback onCharacteristicRead logs 'Accepted fwRevision' or 'WRONG fwRevision', then disconnects on failure. In the pinned source this read belongs to the debug-only extra-info chain (askExtraInfo=doLog), so this release build does not reach it. Owner attribution: Juggluco uses this UUID only in its CareSens Air callback (tk.glucodata.b, log tag AirGattCallback; device-name prefix 'CSAir ', app ID 'csair'). CareSens Air is made by i-SENS, Inc. (https://i-sens.com/products/caresens-air-receiver/). The UUID is a version-1 UUID from a single ~2 ms batch generated 2019-04-09 08:02:07 UTC with clock-seq/node 8647-d663bd873d93. That batch also contains c4dea010/c4dea3bc, which existing CLUES evidence finds in i-SENS's own com.isens.standard.ble meter SDK. Characteristic labels come from Juggluco's reverse-engineered code, not from i-SENS documentation.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "tk.glucodata",
+                "version_code": 909,
+                "version_name": "11.1.0-phone-li3-si-x-g",
+                "package_path": "AndroZoo/apks/2a/tk.glucodata_2ABD51C353789CF3BADD89A72ED0118A3158B34902B9B31678C5403609296855.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ]
+    },
+    {
+        "UUID": "c4de87e2-5a9d-11e9-8647-d663bd873d93",
+        "company": "i-SENS, Inc.",
+        "UUID_name": "UUIDchar5 / hwRevision",
+        "UUID_purpose": "Reports the CareSens Air sensor's hardware revision string.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of tk.glucodata v11.1.0-phone-li3-si-x-g (versionCode 909). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of tk.glucodata v11.1.0-phone-li3-si-x-g: used as a GATT Characteristic. It is found by scanning every service and appears in AirGattCallback's chain of characteristic reads.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Juggluco reads it in the debug-only extra-info chain and logs it as 'hwRevision' (AirGattCallback UUIDchar5, j-kaltes/Juggluco@23ebeaa8); it is not used otherwise. Owner attribution: Juggluco uses this UUID only in its CareSens Air callback (tk.glucodata.b, log tag AirGattCallback; device-name prefix 'CSAir ', app ID 'csair'). CareSens Air is made by i-SENS, Inc. (https://i-sens.com/products/caresens-air-receiver/). The UUID is a version-1 UUID from a single ~2 ms batch generated 2019-04-09 08:02:07 UTC with clock-seq/node 8647-d663bd873d93. That batch also contains c4dea010/c4dea3bc, which existing CLUES evidence finds in i-SENS's own com.isens.standard.ble meter SDK. Characteristic labels come from Juggluco's reverse-engineered code, not from i-SENS documentation.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "tk.glucodata",
+                "version_code": 909,
+                "version_name": "11.1.0-phone-li3-si-x-g",
+                "package_path": "AndroZoo/apks/2a/tk.glucodata_2ABD51C353789CF3BADD89A72ED0118A3158B34902B9B31678C5403609296855.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ]
+    },
+    {
+        "UUID": "c4de8af8-5a9d-11e9-8647-d663bd873d93",
+        "company": "i-SENS, Inc.",
+        "UUID_name": "UUIDchar7 / manufacturer",
+        "UUID_purpose": "Reports the CareSens Air sensor's manufacturer name string.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of tk.glucodata v11.1.0-phone-li3-si-x-g (versionCode 909). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of tk.glucodata v11.1.0-phone-li3-si-x-g: used as a GATT Characteristic. It is found by scanning every service and appears in AirGattCallback's chain of characteristic reads.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Juggluco reads it in the debug-only extra-info chain and logs it as 'manufacturer' (AirGattCallback UUIDchar7, j-kaltes/Juggluco@23ebeaa8); it is not used otherwise. Owner attribution: Juggluco uses this UUID only in its CareSens Air callback (tk.glucodata.b, log tag AirGattCallback; device-name prefix 'CSAir ', app ID 'csair'). CareSens Air is made by i-SENS, Inc. (https://i-sens.com/products/caresens-air-receiver/). The UUID is a version-1 UUID from a single ~2 ms batch generated 2019-04-09 08:02:07 UTC with clock-seq/node 8647-d663bd873d93. That batch also contains c4dea010/c4dea3bc, which existing CLUES evidence finds in i-SENS's own com.isens.standard.ble meter SDK. Characteristic labels come from Juggluco's reverse-engineered code, not from i-SENS documentation.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "tk.glucodata",
+                "version_code": 909,
+                "version_name": "11.1.0-phone-li3-si-x-g",
+                "package_path": "AndroZoo/apks/2a/tk.glucodata_2ABD51C353789CF3BADD89A72ED0118A3158B34902B9B31678C5403609296855.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ]
+    },
+    {
+        "UUID": "c4de8544-5a9d-11e9-8647-d663bd873d93",
+        "company": "i-SENS, Inc.",
+        "UUID_name": "UUIDchar3 / sensorSerial",
+        "UUID_purpose": "Reports the CareSens Air sensor's serial number string. Juggluco uses it to build the AES-encrypted authentication value it writes to the sensor (software revision 1.4 and later).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of tk.glucodata v11.1.0-phone-li3-si-x-g (versionCode 909). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of tk.glucodata v11.1.0-phone-li3-si-x-g: used as a GATT Characteristic. It is found by scanning every service and is the first characteristic AirGattCallback reads after discovery.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: tk.glucodata.b reads this characteristic first after service discovery, unless it is cached from an earlier connection, and logs 'discover: ERROR: c4de8544... missing' if it is absent. The serial is the AES/CBC plaintext, and its last 6+6+4 characters form the IV, for the 0xC0 0x01 authentication write to c4de9ee4. It also appears in the 'Sensor Ended <serial>' status. Source label: UUIDchar3 / 'sensorSerial/charact3' (j-kaltes/Juggluco@23ebeaa8). Owner attribution: Juggluco uses this UUID only in its CareSens Air callback (tk.glucodata.b, log tag AirGattCallback; device-name prefix 'CSAir ', app ID 'csair'). CareSens Air is made by i-SENS, Inc. (https://i-sens.com/products/caresens-air-receiver/). The UUID is a version-1 UUID from a single ~2 ms batch generated 2019-04-09 08:02:07 UTC with clock-seq/node 8647-d663bd873d93. That batch also contains c4dea010/c4dea3bc, which existing CLUES evidence finds in i-SENS's own com.isens.standard.ble meter SDK. Characteristic labels come from Juggluco's reverse-engineered code, not from i-SENS documentation.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "tk.glucodata",
+                "version_code": 909,
+                "version_name": "11.1.0-phone-li3-si-x-g",
+                "package_path": "AndroZoo/apks/2a/tk.glucodata_2ABD51C353789CF3BADD89A72ED0118A3158B34902B9B31678C5403609296855.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ]
+    },
+    {
+        "UUID": "c4de89ae-5a9d-11e9-8647-d663bd873d93",
+        "company": "i-SENS, Inc.",
+        "UUID_name": "UUIDchar6 / swRevision",
+        "UUID_purpose": "Reports the CareSens Air sensor's software revision string. Juggluco uses it to choose protocol variants: float start-sensor values from 1.3, AES-encrypted serial authentication from 1.4, and the app-ID handshake plus QC/key-check result fields from 1.5.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of tk.glucodata v11.1.0-phone-li3-si-x-g (versionCode 909). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of tk.glucodata v11.1.0-phone-li3-si-x-g: used as a GATT Characteristic. It is found by scanning every service and read after c4de8544.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Read right after the serial (c4de8544) until cached. tk.glucodata.b compares the value with '1.3', '1.4' and '1.5'. Source label: UUIDchar6 / swRevision (j-kaltes/Juggluco@23ebeaa8). Owner attribution: Juggluco uses this UUID only in its CareSens Air callback (tk.glucodata.b, log tag AirGattCallback; device-name prefix 'CSAir ', app ID 'csair'). CareSens Air is made by i-SENS, Inc. (https://i-sens.com/products/caresens-air-receiver/). The UUID is a version-1 UUID from a single ~2 ms batch generated 2019-04-09 08:02:07 UTC with clock-seq/node 8647-d663bd873d93. That batch also contains c4dea010/c4dea3bc, which existing CLUES evidence finds in i-SENS's own com.isens.standard.ble meter SDK. Characteristic labels come from Juggluco's reverse-engineered code, not from i-SENS documentation.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "tk.glucodata",
+                "version_code": 909,
+                "version_name": "11.1.0-phone-li3-si-x-g",
+                "package_path": "AndroZoo/apks/2a/tk.glucodata_2ABD51C353789CF3BADD89A72ED0118A3158B34902B9B31678C5403609296855.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ]
+    },
+    {
+        "UUID": "c4dec61c-5a9d-11e9-8647-d663bd873d93",
+        "company": "i-SENS, Inc.",
+        "UUID_name": "UUIDchar22",
+        "UUID_purpose": "Runs the CareSens Air app-ID pairing handshake. The app writes 0xC0 0x03 + 'csair' (byte 34 flags an unused sensor). The sensor notifies back the app ID with a result code: 1 device match failed, 2 app ID match failed, anything else reconnect failed.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of tk.glucodata v11.1.0-phone-li3-si-x-g (versionCode 909). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of tk.glucodata v11.1.0-phone-li3-si-x-g: used as a GATT Characteristic. It is found by scanning every service, and the 'csair' app-ID packet is written to it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Used for sensor software revision 1.5 and later, where afterReads enables notifications on it first. On success Juggluco calls createBond or enables glucose notifications on c4de9b74. Source: AirGattCallback onDescriptorWrite / onChar22Changed, AppID=\"csair\" (j-kaltes/Juggluco@23ebeaa8). Owner attribution: Juggluco uses this UUID only in its CareSens Air callback (tk.glucodata.b, log tag AirGattCallback; device-name prefix 'CSAir ', app ID 'csair'). CareSens Air is made by i-SENS, Inc. (https://i-sens.com/products/caresens-air-receiver/). The UUID is a version-1 UUID from a single ~2 ms batch generated 2019-04-09 08:02:07 UTC with clock-seq/node 8647-d663bd873d93. That batch also contains c4dea010/c4dea3bc, which existing CLUES evidence finds in i-SENS's own com.isens.standard.ble meter SDK. Characteristic labels come from Juggluco's reverse-engineered code, not from i-SENS documentation.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "tk.glucodata",
+                "version_code": 909,
+                "version_name": "11.1.0-phone-li3-si-x-g",
+                "package_path": "AndroZoo/apks/2a/tk.glucodata_2ABD51C353789CF3BADD89A72ED0118A3158B34902B9B31678C5403609296855.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ]
+    },
+    {
+        "UUID": "c4de9b74-5a9d-11e9-8647-d663bd873d93",
+        "company": "i-SENS, Inc.",
+        "UUID_name": "UUIDchar11",
+        "UUID_purpose": "Streams CareSens Air glucose records to the app as notifications. It also takes the app's record requests: 0xC4 0x01 plus the last-received index fetches newer records, and 0xC5 0x01 asks for the record count.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of tk.glucodata v11.1.0-phone-li3-si-x-g (versionCode 909). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of tk.glucodata v11.1.0-phone-li3-si-x-g: used as a GATT Characteristic. It is found by scanning every service.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Notifications go to Natives.airProcessData and then handleGlucoseResult. The writes come from requestData() and numberRecords() in AirGattCallback (j-kaltes/Juggluco@23ebeaa8; obfuscated tk.glucodata.b methods E() and onCharacteristicChanged). Its notifications are enabled first after bonding or the app-ID handshake, then those on c4de9ee4. Owner attribution: Juggluco uses this UUID only in its CareSens Air callback (tk.glucodata.b, log tag AirGattCallback; device-name prefix 'CSAir ', app ID 'csair'). CareSens Air is made by i-SENS, Inc. (https://i-sens.com/products/caresens-air-receiver/). The UUID is a version-1 UUID from a single ~2 ms batch generated 2019-04-09 08:02:07 UTC with clock-seq/node 8647-d663bd873d93. That batch also contains c4dea010/c4dea3bc, which existing CLUES evidence finds in i-SENS's own com.isens.standard.ble meter SDK. Characteristic labels come from Juggluco's reverse-engineered code, not from i-SENS documentation.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "tk.glucodata",
+                "version_code": 909,
+                "version_name": "11.1.0-phone-li3-si-x-g",
+                "package_path": "AndroZoo/apks/2a/tk.glucodata_2ABD51C353789CF3BADD89A72ED0118A3158B34902B9B31678C5403609296855.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ]
+    },
+    {
+        "UUID": "c4de7e96-5a9d-11e9-8647-d663bd873d93",
+        "company": "i-SENS, Inc.",
+        "UUID_name": "UUIDchar1",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of tk.glucodata v11.1.0-phone-li3-si-x-g (versionCode 909). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of tk.glucodata v11.1.0-phone-li3-si-x-g: used as a GATT Characteristic. AirGattCallback (CareSens Air) only compares it exactly to a characteristic UUID inside onCharacteristicRead.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: CareSens Air sensor characteristic. Juggluco's AirGattCallback (j-kaltes/Juggluco@23ebeaa8, Common/src/dex/java/tk/glucodata/AirGattCallback.java) names it UUIDchar1. It reads it only in debug builds (askExtraInfo=doLog) and only logs the raw bytes as 'charact1' without interpreting them; this release build never reads it. Owner attribution: Juggluco uses this UUID only in its CareSens Air callback (tk.glucodata.b, log tag AirGattCallback; device-name prefix 'CSAir ', app ID 'csair'). CareSens Air is made by i-SENS, Inc. (https://i-sens.com/products/caresens-air-receiver/). The UUID is a version-1 UUID from a single ~2 ms batch generated 2019-04-09 08:02:07 UTC with clock-seq/node 8647-d663bd873d93. That batch also contains c4dea010/c4dea3bc, which existing CLUES evidence finds in i-SENS's own com.isens.standard.ble meter SDK. Characteristic labels come from Juggluco's reverse-engineered code, not from i-SENS documentation.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "tk.glucodata",
+                "version_code": 909,
+                "version_name": "11.1.0-phone-li3-si-x-g",
+                "package_path": "AndroZoo/apks/2a/tk.glucodata_2ABD51C353789CF3BADD89A72ED0118A3158B34902B9B31678C5403609296855.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
             }
         ]
     },

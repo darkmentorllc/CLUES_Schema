@@ -38582,7 +38582,7 @@
     },
     {
         "UUID": "55db6c71-2205-4ba1-b8c0-1b8f3133e726",
-        "company": "Third-party SDK code (declared in Java package `com.raven.ravensdk.ble` — distinct from host ki.HoursOfService; Phase-4 identification needed)",
+        "company": "Klashwerks",
         "UUID_name": "ARUBA_CONSOLE_CHARACTERISTIC",
         "UUID_purpose": "GATT Characteristic observed in Android app ki.HoursOfService but declared in third-party SDK package `com.raven.ravensdk.ble` as Java field `N`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: usage:getCharacteristic.",
         "UUID_usage_array": [
@@ -38628,6 +38628,18 @@
             {
                 "description": "Found in decompiled DEX of xl.HoursOfService v4.05.011 (versionCode 405011), in Java field `N`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: usage:getCharacteristic.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "Found in decompiled DEX of fl.HoursOfService v253.1 (versionCode 254), in Java field `I`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: cross-file usage:getCharacteristic(I).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of fl.HoursOfService v253.1: used as a GATT Characteristic of service 481e69e3-e763-475f-9275-dcd5f2c67432. service.getCharacteristic(I) is the data characteristic of the 'trip request channel' CharacteristicChannelOut and is written in chunks with writeCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: fl.HoursOfService v253.1 (versionCode 254): BleConnection.I (com/raven/ravensdk/ble/BleConnection.java:75) is the data characteristic of the SDK's 'trip request channel' (com/raven/ravensdk/ble/BleConnection.java:433-435). The request is written to it in MTU-3 byte chunks (com/raven/ravensdk/ble/CharacteristicChannelOut.java:113, :128). The request is a RavenEld.ELDUnidentifiedTripListRequest (com/raven/ravensdk/RavenELD.java:318) sent through sendTripListRequest (BleConnection.java:521-522). Owner: the payloads are com.klashwerks.raven protobufs bundled with com.raven.ravensdk, which the app uses for devices named 'Raven*' (ecm/connection/BluetoothConnectionManager.java:415-416, :554-557). Klashwerks Inc. makes the Raven fleet device (FMCSA ELD RAV001); Raven Connected Inc. now holds the Raven trademarks. The published ARUBA_CONSOLE_* name has no support in this APK. Search: Chrome unavailable, so Sourcegraph stood in for GitHub. Literal queries for all five forms of 481e69e3 (dashed, undashed, fully byte-reversed, C array with and without spaces) and for com.klashwerks.raven returned 0 hits; the family-wide regex timed out (incomplete); grep.app HTTP 429; WebSearch on the dashed service UUID found nothing relevant.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -38693,6 +38705,13 @@
                 "version_name": "4.05.011",
                 "package_path": "AndroZoo/apks/00/xl.HoursOfService_00896263568F9379EB46CDE3A62EDBE1CA984A1DA23A15C33F446EE742D70D3D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `N`."
+            },
+            {
+                "package_id": "fl.HoursOfService",
+                "version_code": 254,
+                "version_name": "253.1",
+                "package_path": "AndroZoo/apks/2a/fl.HoursOfService_2A2E2AC027A617529632FB5A9F1482349135452442325E1E23A034097226D7D0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `I`."
             }
         ],
         "parent_UUID": "00000000-cb73-437d-8fad-842c16c7aa6f"
@@ -38764,6 +38783,10 @@
             },
             {
                 "description": "Source review of fl.HoursOfService v253.1: used as a GATT Characteristic of service 569a1103-b87f-490c-92cb-11ba5ea5167c. In getDTCCodes, getService(DTC_SERVICE_UUID).getCharacteristic(DTC_RX_UUID) is written with 'AT!GXAPP DIAG HOS'.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: fl.HoursOfService v253.1 (versionCode 254): getDTCCodes writes 'AT!GXAPP DIAG HOS\\r' to DTC_RX_UUID under the DTC service (ecm/processors/gnx/GNXGattBluetooth.java:37, :361-365). Owner kept as curated: the app uses this driver for devices named 'GENX*' (ecm/connection/BluetoothConnectionManager.java:521), and the FMCSA apollo ELD guide lists 'Sierra Wireless GNX6' (https://eld.fmcsa.dot.gov/File/Index/97b1871d-6964-bc3f-e063-0100007fb983). Search: Chrome unavailable, so Sourcegraph stood in for GitHub; regex over dashed, undashed, fully byte-reversed and C-array (with and without spaces) forms timed out with 0 hits (incomplete); literal queries: 569a1104 dashed 0 hits (complete), 569A1104 undashed 0 hits (complete), 569a1103 dashed 0 hits (complete), 569A1103 undashed 0 hits (complete); grep.app HTTP 429.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -38935,6 +38958,10 @@
             {
                 "description": "Source review of fl.HoursOfService v253.1: used as a GATT Characteristic of service 569a1103-b87f-490c-92cb-11ba5ea5167c. getService(DTC_SERVICE_UUID).getCharacteristic(DTC_UUID) is followed by setCharacteristicNotification and a CCCD indication write.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: fl.HoursOfService v253.1 (versionCode 254): DTC_UUID (ecm/processors/gnx/GNXGattBluetooth.java:36) gets setCharacteristicNotification and a CCCD indication write (:69-75). Its text is buffered (:128-145) and parsed for '43' responses (:249-268). Owner kept as curated: the app uses this driver for devices named 'GENX*' (ecm/connection/BluetoothConnectionManager.java:521), and the FMCSA apollo ELD guide lists 'Sierra Wireless GNX6' (https://eld.fmcsa.dot.gov/File/Index/97b1871d-6964-bc3f-e063-0100007fb983). Search: Chrome unavailable, so Sourcegraph stood in for GitHub; regex over dashed, undashed, fully byte-reversed and C-array (with and without spaces) forms timed out with 0 hits (incomplete); literal queries: 569a1104 dashed 0 hits (complete), 569A1104 undashed 0 hits (complete), 569a1103 dashed 0 hits (complete), 569A1103 undashed 0 hits (complete); grep.app HTTP 429.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -39034,7 +39061,7 @@
     },
     {
         "UUID": "5e8825b3-0d49-42a0-9789-801e1653c143",
-        "company": "Third-party SDK code (declared in Java package `com.raven.ravensdk.ble` — distinct from host ki.HoursOfService; Phase-4 identification needed)",
+        "company": "Klashwerks",
         "UUID_name": "ARUBA_CONSOLE_CHARACTERISTIC",
         "UUID_purpose": "GATT Characteristic observed in Android app ki.HoursOfService but declared in third-party SDK package `com.raven.ravensdk.ble` as Java field `F`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: usage:getCharacteristic.",
         "UUID_usage_array": [
@@ -39080,6 +39107,18 @@
             {
                 "description": "Found in decompiled DEX of xl.HoursOfService v4.05.011 (versionCode 405011), in Java field `F`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: usage:getCharacteristic.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "Found in decompiled DEX of fl.HoursOfService v253.1 (versionCode 254), in Java field `A`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: cross-file usage:getCharacteristic(A).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of fl.HoursOfService v253.1: used as a GATT Characteristic of service 481e69e3-e763-475f-9275-dcd5f2c67432. service.getCharacteristic(A) is the first (data) characteristic of the 'dtc channel' CharacteristicChannelIn; it is notified and then read.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: fl.HoursOfService v253.1 (versionCode 254): BleConnection.A (com/raven/ravensdk/ble/BleConnection.java:67) is the data characteristic of the SDK's 'dtc channel' (com/raven/ravensdk/ble/BleConnection.java:418-421). It is notified, then read until the message is complete (com/raven/ravensdk/ble/CharacteristicChannelIn.java:45-46, :78, :91). The message is parsed as RavenObd.OBDDTCList (com/raven/ravensdk/RavenELD.java:86). Owner: the payloads are com.klashwerks.raven protobufs bundled with com.raven.ravensdk, which the app uses for devices named 'Raven*' (ecm/connection/BluetoothConnectionManager.java:415-416, :554-557). Klashwerks Inc. makes the Raven fleet device (FMCSA ELD RAV001); Raven Connected Inc. now holds the Raven trademarks. The published ARUBA_CONSOLE_* name has no support in this APK. Search: Chrome unavailable, so Sourcegraph stood in for GitHub. Literal queries for all five forms of 481e69e3 (dashed, undashed, fully byte-reversed, C array with and without spaces) and for com.klashwerks.raven returned 0 hits; the family-wide regex timed out (incomplete); grep.app HTTP 429; WebSearch on the dashed service UUID found nothing relevant.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -39145,13 +39184,20 @@
                 "version_name": "4.05.011",
                 "package_path": "AndroZoo/apks/00/xl.HoursOfService_00896263568F9379EB46CDE3A62EDBE1CA984A1DA23A15C33F446EE742D70D3D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `F`."
+            },
+            {
+                "package_id": "fl.HoursOfService",
+                "version_code": 254,
+                "version_name": "253.1",
+                "package_path": "AndroZoo/apks/2a/fl.HoursOfService_2A2E2AC027A617529632FB5A9F1482349135452442325E1E23A034097226D7D0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `A`."
             }
         ],
         "parent_UUID": "00000000-cb73-437d-8fad-842c16c7aa6f"
     },
     {
         "UUID": "5efb4871-db6b-44f6-9558-a27c5792b7e7",
-        "company": "Third-party SDK code (declared in Java package `com.raven.ravensdk.ble` — distinct from host ki.HoursOfService; Phase-4 identification needed)",
+        "company": "Klashwerks",
         "UUID_name": "ARUBA_CONSOLE_CHARACTERISTIC",
         "UUID_purpose": "GATT Characteristic observed in Android app ki.HoursOfService but declared in third-party SDK package `com.raven.ravensdk.ble` as Java field `G`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: usage:getCharacteristic.",
         "UUID_usage_array": [
@@ -39197,6 +39243,18 @@
             {
                 "description": "Found in decompiled DEX of xl.HoursOfService v4.05.011 (versionCode 405011), in Java field `G`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: usage:getCharacteristic.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "Found in decompiled DEX of fl.HoursOfService v253.1 (versionCode 254), in Java field `B`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: cross-file usage:getCharacteristic(B).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of fl.HoursOfService v253.1: used as a GATT Characteristic of service 481e69e3-e763-475f-9275-dcd5f2c67432. service.getCharacteristic(B) is the second characteristic of the 'dtc channel' CharacteristicChannelIn; it is notified and carries a uint32 read length.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: fl.HoursOfService v253.1 (versionCode 254): BleConnection.B (com/raven/ravensdk/ble/BleConnection.java:68) is the length characteristic of the SDK's 'dtc channel' (com/raven/ravensdk/ble/BleConnection.java:418-421). Its notification carries a uint32 byte count that drives repeated reads of 5e8825b3 (com/raven/ravensdk/ble/CharacteristicChannelIn.java:46, :70). Owner: the payloads are com.klashwerks.raven protobufs bundled with com.raven.ravensdk, which the app uses for devices named 'Raven*' (ecm/connection/BluetoothConnectionManager.java:415-416, :554-557). Klashwerks Inc. makes the Raven fleet device (FMCSA ELD RAV001); Raven Connected Inc. now holds the Raven trademarks. The published ARUBA_CONSOLE_* name has no support in this APK. Search: Chrome unavailable, so Sourcegraph stood in for GitHub. Literal queries for all five forms of 481e69e3 (dashed, undashed, fully byte-reversed, C array with and without spaces) and for com.klashwerks.raven returned 0 hits; the family-wide regex timed out (incomplete); grep.app HTTP 429; WebSearch on the dashed service UUID found nothing relevant.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -39262,6 +39320,13 @@
                 "version_name": "4.05.011",
                 "package_path": "AndroZoo/apks/00/xl.HoursOfService_00896263568F9379EB46CDE3A62EDBE1CA984A1DA23A15C33F446EE742D70D3D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `G`."
+            },
+            {
+                "package_id": "fl.HoursOfService",
+                "version_code": 254,
+                "version_name": "253.1",
+                "package_path": "AndroZoo/apks/2a/fl.HoursOfService_2A2E2AC027A617529632FB5A9F1482349135452442325E1E23A034097226D7D0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `B`."
             }
         ],
         "parent_UUID": "00000000-cb73-437d-8fad-842c16c7aa6f"
@@ -63316,6 +63381,65 @@
         ]
     },
     {
+        "UUID": "5c8256b5-225f-45e6-a102-f9307a4d30c4",
+        "company": "IDEMIA",
+        "UUID_name": "GOV_PROXY_OUTPUT_NOTIFY_CHARACTERISTIC",
+        "UUID_purpose": "GATT Characteristic observed in Android app gov.iowaabd.agetopurchase but declared in third-party SDK package `a.a.a.g.a.b` as Java field `b`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
+        "UUID_usage_array": [
+            "GATT Characteristic",
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of gov.iowaabd.agetopurchase v1.5.1 (versionCode 169), in Java field `b`, declared in Java package `a.a.a.g.a.b` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.idemia.idverify.android v3.6.4 (versionCode 2043), in Java field `f4457b`, declared in Java package `wb` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Deep Phase-5 UUID-name resolution: Deep Phase-5 RE recovered name from UUID-field dataflow, GATT alias usage, and nearby UI/log strings: SESSIONKey.java:39 write path; a.java:107 write path; a.java:119 write path; a.java:120 write path; a.java:121 write path; a.java:133 write path; a.java:136 write path; a.java:149 write path",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.idemia.idverify.android v4.5.2 (versionCode 2737), in Java field `UUID_VERIFY_PERIPHERAL_SERVICE`. Classification source: field-name:UUID_VERIFY_PERIPHERAL_SERVICE.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.idemia.idverify.android v4.5.2: used as a GATT Service. V0BleGattServer and V01BleGattServer assign this UUID in getServiceUUID only when no engagement or config UUID was set.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: APK v4.5.2: idemia/verify/sdk/versionmodel/bleconnection/v0/V0Constants.java:20 and v01/V01Constants.java:20. V01BleGattServer.getServiceUUID() uses it only when bleServiceUUID (from engagement BleOptions or IApiConfigs) is null. It is then used in new BluetoothGattService(getServiceUUID(), 0) at connection/mode/ble/core/peripheral/BLEGattServer.java:336 and in AdvertiseData.addServiceUuid at :382. It is not ISO-defined: ISO/IEC 18013-5 8.3.3.1.1.3 requires a transaction-unique service UUID. An obfuscated copy is also in gov.iowaabd.agetopurchase, consistent with the embedded Verify SDK. WebSearch found nothing for the dashed, undashed, byte-reversed or C-array forms.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "gov.iowaabd.agetopurchase",
+                "version_code": 169,
+                "version_name": "1.5.1",
+                "package_path": "BLUUID_APKS/0386/18d8ee004fe18f3c144bba5b61903ba3c9a98c37afe302e376522bd208c6bc98/18d8ee004fe18f3c144bba5b61903ba3c9a98c37afe302e376522bd208c6bc98.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `b`."
+            },
+            {
+                "package_id": "com.idemia.idverify.android",
+                "version_code": 2043,
+                "version_name": "3.6.4",
+                "package_path": "BLUUID_APKS/0741/328e7eed9fe67d45b3bee12515a9f60b5e68013edd4e38409a7439a5ac230945/328e7eed9fe67d45b3bee12515a9f60b5e68013edd4e38409a7439a5ac230945.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f4457b`."
+            },
+            {
+                "package_id": "com.idemia.idverify.android",
+                "version_code": 2737,
+                "version_name": "4.5.2",
+                "package_path": "AndroZoo/apks/2a/com.idemia.idverify.android_2A7F9982AEB184F4EB3D73E878E05A522F0E3F0EC5A14787F7A3AF3E331753D3.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_VERIFY_PERIPHERAL_SERVICE`."
+            }
+        ]
+    },
+    {
         "UUID": "538eb114-0c31-459a-9c6a-41de84eea8a8",
         "company": "Insta GmbH",
         "UUID_name": "NEXENTRO device parameters characteristic",
@@ -69696,6 +69820,153 @@
         "parent_UUID": "202b6cfd-96bf-4b63-95b2-b4b794591caa"
     },
     {
+        "UUID": "5b36ee10-8a3e-4401-afac-b78a2499abca",
+        "company": "Third-party SDK code (declared in Java package `defpackage` — distinct from host com.nexudusspaces.bureau; Phase-4 identification needed)",
+        "UUID_name": "Pdl",
+        "UUID_purpose": "GATT Service observed in Android app com.nexudusspaces.bureau but declared in third-party SDK package `defpackage` as Java field `Pdl`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.nexudusspaces.bureau v3.8.2 (versionCode 320250909), in Java field `Pdl`, declared in Java package `defpackage` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "Found in decompiled DEX of com.nexudusspaces.impacthubmadrid v3.8.5 (versionCode 320251013), in Java field `Pdl`, declared in Java package `defpackage` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "GPT-6.1 Terra"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.nexudusspaces.bureau",
+                "version_code": 320250909,
+                "version_name": "3.8.2",
+                "package_path": "AndroZoo/apks/00/com.nexudusspaces.bureau_004EDABD20675654DACA1DDCB05997326C949941D2262B984AABB3E35979FA0E.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `Pdl`."
+            },
+            {
+                "package_id": "com.nexudusspaces.impacthubmadrid",
+                "version_code": 320251013,
+                "version_name": "3.8.5",
+                "package_path": "AndroZoo/apks/00/com.nexudusspaces.impacthubmadrid_00ED594E6D414F7BE7012243770BF18FBEF1F4B94ADCFDAEC7523C5726BBA4E5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `Pdl`."
+            }
+        ]
+    },
+    {
+        "UUID": "5b36ee11-8a3e-4401-afac-b78a2499abca",
+        "company": "Parakey AB",
+        "UUID_name": "PDL rx",
+        "UUID_purpose": "GATT Service observed in Android app com.nexudusspaces.bureau but declared in third-party SDK package `defpackage` as Java field `rx`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
+        "UUID_usage_array": [
+            "GATT Service",
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.nexudusspaces.bureau v3.8.2 (versionCode 320250909), in Java field `rx`, declared in Java package `defpackage` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "Found in decompiled DEX of com.nexudusspaces.impacthubmadrid v3.8.5 (versionCode 320251013), in Java field `rx`, declared in Java package `defpackage` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "Found in decompiled DEX of com.nexudusspaces.werqwise v3.8.2 (versionCode 320250909), in Java field `rx`, declared in Java package `defpackage` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.nexudusspaces.werqwise v3.8.2: used as a GATT Characteristic of service 5b36ee10-8a3e-4401-afac-b78a2499abca. It is passed as the 'rx' constructor argument (D0 to C3537v4 to C3544w4); getService(5b36ee10).getCharacteristic(rx) is stored in field h, which is then written with writeCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source is the Parakey SDK (co.parakey.sdk with com.parakeysdkreactnative) bundled in com.nexudusspaces.werqwise 3.8.2. APK SHA-256 is 2a29beb7e1294021050be248a6abba5f9a3fd70d33631476f973a6d8f972d8f6 (verified); JADX 1.5.6 decompile is partial. defpackage/D0.java:36-40 passes this UUID as the 'rx' argument of C3537v4(context, mac, service, rx, tx, 251, ...) (C3537v4.java:79-90, 100). C3537v4 forwards it to C3544w4, a Nordic Android-BLE-Library BleManager. C3544w4.java:339-340 resolves gatt.getService(5b36ee10).getCharacteristic(rx). C3544w4.java:188-191 writes each queued packet to it with writeCharacteristic(...).split(), after requestMtu(251) at line 165. F0, K0 and L0 build the packets with the CBOR encoder S2. S2.java:66 encodes InitCryptoSession {intent, userId, ts, dhe, sig}. S2.java:84 encodes Unlock {intent, userId, ts, d, fu}. Other intent codes come from enum J0: SetTime 3, UpdateSettings 4, Calibrate 5, SetSchedule 7, ReleaseCylinderPins 8, DetachCylinder 9, Lock 10, UpdateOutputSettings 14. Encryption wrappers are C1485a0/L4/O0 (AES) and C3349i2. Ownership: D0's Kotlin metadata names co/parakey/sdk/bluetooth/NordicSemiBle. EnumC3354j0.java:37 labels the parent 5B36EE10 'Pdl'. Parakey AB (Goteborg, org. no. 556975-7296) markets Parakey PDL as a lock case that unlocks over encrypted Bluetooth LE: https://help.parakey.co/en/articles/257-pdl-introduction and https://en.parakey.co/platform/pdl. UUID_name joins the SDK enum label 'Pdl' with the SDK parameter name 'rx'. 'rx' is named from the lock's side: the phone writes to it. Exact-UUID web searches found nothing. GitHub code search was not run; see notes.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.nexudusspaces.bureau",
+                "version_code": 320250909,
+                "version_name": "3.8.2",
+                "package_path": "AndroZoo/apks/00/com.nexudusspaces.bureau_004EDABD20675654DACA1DDCB05997326C949941D2262B984AABB3E35979FA0E.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `rx`."
+            },
+            {
+                "package_id": "com.nexudusspaces.impacthubmadrid",
+                "version_code": 320251013,
+                "version_name": "3.8.5",
+                "package_path": "AndroZoo/apks/00/com.nexudusspaces.impacthubmadrid_00ED594E6D414F7BE7012243770BF18FBEF1F4B94ADCFDAEC7523C5726BBA4E5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `rx`."
+            },
+            {
+                "package_id": "com.nexudusspaces.werqwise",
+                "version_code": 320250909,
+                "version_name": "3.8.2",
+                "package_path": "AndroZoo/apks/2a/com.nexudusspaces.werqwise_2A29BEB7E1294021050BE248A6ABBA5F9A3FD70D33631476F973A6D8F972D8F6.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `rx`."
+            }
+        ],
+        "parent_UUID": "5b36ee10-8a3e-4401-afac-b78a2499abca"
+    },
+    {
+        "UUID": "5b36ee12-8a3e-4401-afac-b78a2499abca",
+        "company": "Parakey AB",
+        "UUID_name": "PDL tx",
+        "UUID_purpose": "GATT Service observed in Android app com.nexudusspaces.bureau but declared in third-party SDK package `defpackage` as Java field `tx`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
+        "UUID_usage_array": [
+            "GATT Service",
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.nexudusspaces.bureau v3.8.2 (versionCode 320250909), in Java field `tx`, declared in Java package `defpackage` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "Found in decompiled DEX of com.nexudusspaces.impacthubmadrid v3.8.5 (versionCode 320251013), in Java field `tx`, declared in Java package `defpackage` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "Found in decompiled DEX of com.nexudusspaces.werqwise v3.8.2 (versionCode 320250909), in Java field `tx`, declared in Java package `defpackage` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.nexudusspaces.werqwise v3.8.2: used as a GATT Characteristic of service 5b36ee10-8a3e-4401-afac-b78a2499abca. It is passed as the 'tx' constructor argument; getService(5b36ee10).getCharacteristic(tx) is stored in field i, which gets enableNotifications in initialize and a notification callback.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Same SDK and APK as 5b36ee11. defpackage/D0.java:38-40 passes this UUID as the 'tx' argument (C3537v4.java:90, 100). C3544w4.java:341 resolves gatt.getService(5b36ee10).getCharacteristic(tx) into field i. initialize() enables notifications on it (C3544w4.java:333), and C3544w4.java:290 attaches the DataReceivedCallback. F0 collects the notified bytes in C3337g4 until their total equals the 4-byte length prefix plus 8 (C3337g4.java:24). L0 and R2 then decode the reply as CBOR and map failures to co.parakey.sdk.messaging.StatusCode; a 'c' key means SECURITY_SETTING_MISMATCH. C3553y parses the key-exchange reply after dropping the 8-byte header. 'tx' is named from the lock's side: the lock sends on it. Device context and ownership evidence are the same as for 5b36ee11. Exact-UUID web searches found nothing. GitHub code search was not run; see notes.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.nexudusspaces.bureau",
+                "version_code": 320250909,
+                "version_name": "3.8.2",
+                "package_path": "AndroZoo/apks/00/com.nexudusspaces.bureau_004EDABD20675654DACA1DDCB05997326C949941D2262B984AABB3E35979FA0E.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `tx`."
+            },
+            {
+                "package_id": "com.nexudusspaces.impacthubmadrid",
+                "version_code": 320251013,
+                "version_name": "3.8.5",
+                "package_path": "AndroZoo/apks/00/com.nexudusspaces.impacthubmadrid_00ED594E6D414F7BE7012243770BF18FBEF1F4B94ADCFDAEC7523C5726BBA4E5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `tx`."
+            },
+            {
+                "package_id": "com.nexudusspaces.werqwise",
+                "version_code": 320250909,
+                "version_name": "3.8.2",
+                "package_path": "AndroZoo/apks/2a/com.nexudusspaces.werqwise_2A29BEB7E1294021050BE248A6ABBA5F9A3FD70D33631476F973A6D8F972D8F6.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `tx`."
+            }
+        ],
+        "parent_UUID": "5b36ee10-8a3e-4401-afac-b78a2499abca"
+    },
+    {
         "UUID": "5833ff01-9b8b-5191-6142-22a4536ef123",
         "company": "Phyplus Technologies (Shanghai) Co., Ltd.",
         "UUID_name": "PHY6202_OAD_SERVICE / OTA App",
@@ -73881,6 +74152,38 @@
         "parent_UUID": "8af982b1-f1ff-4d49-83f0-a56db4c431a7"
     },
     {
+        "UUID": "56420400-a454-11eb-bcbc-0242ac130002",
+        "company": "Ridge Tool Company",
+        "UUID_name": "Firmware versions service",
+        "UUID_purpose": "Lists the tool's firmware components for version reporting. The app reads each characteristic's value as a component name, then reads its vendor descriptors for application-started state, version number, version name, hardware version and project code.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ridgid.softwaresolutions.link v3.1.8 (versionCode 130). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.ridgid.softwaresolutions.link v3.1.8: used as a GATT Service. w.d(56420400-...) wraps BluetoothGatt.getService.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source: APK 3.1.8. ReadFirmwareVersionsBleOperation.java:126 calls w.d(this UUID), which wraps BluetoothGatt.getService. If the service is missing, line 128 returns 'Firmware versions service not available'; the name comes from that literal. Line 112 reads every characteristic in the service with w.h(char, service) and decodes the bytes as characteristicName. managers/i.java:40-42 calls readDescriptor on those characteristics. Lines 73-91 parse descriptors 5642ff01 (applicationStarted, byte==1), 5642ff02 (versionNumber, uint32 LE), 5642ff03 (versionName), 5642ff04 (hardwareVersion) and 5642ff05 (projectCode). The read is started from the shared generic-tool manager base managers/w2.java:63, which the drain-cleaner manager s2 and managers f3/m3 extend. This is a GATT service: managers/w.java imports android.bluetooth. The UUID has a v1-style layout with node 02:42:ac:13:00:02, a Docker bridge MAC typical of online UUID generators; the vendor's 5642xxxx scheme replaces the first field. No search form matched; GitHub code search was blocked (see notes).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ridgid.softwaresolutions.link",
+                "version_code": 130,
+                "version_name": "3.1.8",
+                "package_path": "AndroZoo/apks/2a/com.ridgid.softwaresolutions.link_2A418B4344B453C58EFB625A1752CC891B56C2BE22D49924920E6C37B1D38449.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            }
+        ]
+    },
+    {
         "UUID": "52495356-454e-534f-5253-455256494345",
         "company": "Rivian, LLC.",
         "UUID_name": "BLE_ACTIVE_ENTRY_SERVICE",
@@ -76611,6 +76914,70 @@
         ]
     },
     {
+        "UUID": "5071b8c6-0972-49c8-9f9d-f9f8fe9192d4",
+        "company": "Sensata",
+        "UUID_name": "UTIL_SERVICE",
+        "UUID_purpose": "Provides the BlueRex reboot command that the app uses to restart the receiver.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.sensata.service_app_android v3.10.42 (versionCode 151), in Java field `UTIL_SERVICE`. Classification source: cross-file usage:getService(UTIL_SERVICE).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.sensata.service_app_android v3.10.42: used as a GATT Service. BluerexClient.onServicesDiscovered compares it with each discovered BluetoothGattService UUID, then searches that service's characteristics for REBOOT_CHARACTERISTIC.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: com/sensata/bluerex/utils/Constants.java:14. BluerexClient.java:203-210 binds only REBOOT_CHARACTERISTIC inside this service. This app does not use any other characteristic in it.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.sensata.service_app_android",
+                "version_code": 151,
+                "version_name": "3.10.42",
+                "package_path": "AndroZoo/apks/2a/com.sensata.service_app_android_2A73A734D8ECF5877F39855365D7B7D97B2CE83AB8BD8CC5A1EDF78D83DFA70D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UTIL_SERVICE`."
+            }
+        ]
+    },
+    {
+        "UUID": "5a70e973-501b-476a-b0b9-82cb4fb99fcf",
+        "company": "Sensata",
+        "UUID_name": "ASSET_CONFIG_SERVICE",
+        "UUID_purpose": "Provides the BlueRex tire-pressure receiver's asset configuration: the axle layout, the list of tire pressure sensors, the list of auxiliary sensors, and commands that clear those lists.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.sensata.service_app_android v3.10.42 (versionCode 151), in Java field `ASSET_CONFIG_SERVICE`. Classification source: cross-file usage:getService(ASSET_CONFIG_SERVICE).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.sensata.service_app_android v3.10.42: used as a GATT Service. BluerexClient.onServicesDiscovered compares it with each discovered service UUID, then scans that service's getCharacteristics for the six BlueRex asset-configuration characteristics.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: com/sensata/bluerex/utils/Constants.java:7. BluerexClient.onServicesDiscovered (BluerexClient.java:174-201) matches this service and binds SENSOR, VEHICLE, CLEAR_SENSORS, AUXILIARY_SENSORS, CLEAR_AUXILIARY_SENSORS and AUTO_LOCATION inside it. The embedded Vue sources (assets/www/js/app.d6a984a8.js.map, pages/BluerexWorkflow) call the device 'Bluerex' and expose 'Configure an Asset', 'Configure Tire Pressure Monitors' and 'Auxiliary Sensors'. Random v4 UUID with no public web hits.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.sensata.service_app_android",
+                "version_code": 151,
+                "version_name": "3.10.42",
+                "package_path": "AndroZoo/apks/2a/com.sensata.service_app_android_2A73A734D8ECF5877F39855365D7B7D97B2CE83AB8BD8CC5A1EDF78D83DFA70D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `ASSET_CONFIG_SERVICE`."
+            }
+        ]
+    },
+    {
         "UUID": "552bfd36-8a69-42d1-b6ce-e1c0ea2137ef",
         "company": "Sensemore",
         "UUID_name": "Batch Measurement Data",
@@ -77833,6 +78200,10 @@
             {
                 "description": "Source review of fl.HoursOfService v253.1: used as a GATT Service. The GNX driver calls getService(SERVICE_UUID) for the ECM and VIN notifications; the name ECM_SERVICE_UUID comes from the unreferenced GNXGattBluetoothTest.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: fl.HoursOfService v253.1 (versionCode 254): SERVICE_UUID (ecm/processors/gnx/GNXGattBluetooth.java:30). getService() is called with it before notifications are enabled on ECM (:49-57) and VIN (:85-93). The published name ECM_SERVICE comes from the unreferenced GNXGattBluetoothTest. Owner kept as curated: the app uses this driver for devices named 'GENX*' (ecm/connection/BluetoothConnectionManager.java:521), and the FMCSA apollo ELD guide lists 'Sierra Wireless GNX6' (https://eld.fmcsa.dot.gov/File/Index/97b1871d-6964-bc3f-e063-0100007fb983). Search: Chrome unavailable, so Sourcegraph stood in for GitHub; regex over dashed, undashed, fully byte-reversed and C-array (with and without spaces) forms timed out with 0 hits (incomplete); literal queries: 569a1104 dashed 0 hits (complete), 569A1104 undashed 0 hits (complete), 569a1103 dashed 0 hits (complete), 569A1103 undashed 0 hits (complete); grep.app HTTP 429.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -78023,6 +78394,10 @@
             },
             {
                 "description": "Source review of fl.HoursOfService v253.1: used as a GATT Characteristic of service 569a1104-b87f-490c-92cb-11ba5ea5167c. getService(SERVICE_UUID=569A1104).getCharacteristic(ECM_UUID) is followed by setCharacteristicNotification and a CCCD write.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: fl.HoursOfService v253.1 (versionCode 254): ECM_UUID (ecm/processors/gnx/GNXGattBluetooth.java:31) gets notifications enabled (:51-57). The value is decoded at :288-321: byte 0 is speed in km/h, bytes 1-8 hold two odometer values in 1/100 units, bytes 10-11 RPM, and bytes 12-15 engine time in minutes. Owner kept as curated: the app uses this driver for devices named 'GENX*' (ecm/connection/BluetoothConnectionManager.java:521), and the FMCSA apollo ELD guide lists 'Sierra Wireless GNX6' (https://eld.fmcsa.dot.gov/File/Index/97b1871d-6964-bc3f-e063-0100007fb983). Search: Chrome unavailable, so Sourcegraph stood in for GitHub; regex over dashed, undashed, fully byte-reversed and C-array (with and without spaces) forms timed out with 0 hits (incomplete); literal queries: 569a1104 dashed 0 hits (complete), 569A1104 undashed 0 hits (complete), 569a1103 dashed 0 hits (complete), 569A1103 undashed 0 hits (complete); grep.app HTTP 429.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -78223,6 +78598,10 @@
             {
                 "description": "Source review of fl.HoursOfService v253.1: used as a GATT Characteristic of service 569a1104-b87f-490c-92cb-11ba5ea5167c. getService(SERVICE_UUID=569A1104).getCharacteristic(VIN_UUID) is followed by setCharacteristicNotification and a CCCD write.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: fl.HoursOfService v253.1 (versionCode 254): VIN_UUID (ecm/processors/gnx/GNXGattBluetooth.java:32) gets notifications enabled (:87-93). Its value goes to ECMDataManager.OnVIN with '*' removed (:124, :336). Owner kept as curated: the app uses this driver for devices named 'GENX*' (ecm/connection/BluetoothConnectionManager.java:521), and the FMCSA apollo ELD guide lists 'Sierra Wireless GNX6' (https://eld.fmcsa.dot.gov/File/Index/97b1871d-6964-bc3f-e063-0100007fb983). Search: Chrome unavailable, so Sourcegraph stood in for GitHub; regex over dashed, undashed, fully byte-reversed and C-array (with and without spaces) forms timed out with 0 hits (incomplete); literal queries: 569a1104 dashed 0 hits (complete), 569A1104 undashed 0 hits (complete), 569a1103 dashed 0 hits (complete), 569A1103 undashed 0 hits (complete); grep.app HTTP 429.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -78401,6 +78780,10 @@
             },
             {
                 "description": "Source review of fl.HoursOfService v253.1: used as a GATT Service. The GNX driver ('GENX' devices) calls getService(DTC_SERVICE_UUID) to reach the DTC (indicate) and DTC_RX (write) characteristics; the harpbt driver only declares it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: fl.HoursOfService v253.1 (versionCode 254): DTC_SERVICE_UUID (ecm/processors/gnx/GNXGattBluetooth.java:35). getService() is called with it to reach DTC for indications (:68-75) and DTC_RX for the diagnostic command (:361-365). ecm.processors.harpbt declares it but never uses it. Owner kept as curated: the app uses this driver for devices named 'GENX*' (ecm/connection/BluetoothConnectionManager.java:521), and the FMCSA apollo ELD guide lists 'Sierra Wireless GNX6' (https://eld.fmcsa.dot.gov/File/Index/97b1871d-6964-bc3f-e063-0100007fb983). Search: Chrome unavailable, so Sourcegraph stood in for GitHub; regex over dashed, undashed, fully byte-reversed and C-array (with and without spaces) forms timed out with 0 hits (incomplete); literal queries: 569a1104 dashed 0 hits (complete), 569A1104 undashed 0 hits (complete), 569a1103 dashed 0 hits (complete), 569A1103 undashed 0 hits (complete); grep.app HTTP 429.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -88882,45 +89265,6 @@
         "parent_UUID": "89a6b758-e20a-4b50-a0d6-c2e3c689973d"
     },
     {
-        "UUID": "5c8256b5-225f-45e6-a102-f9307a4d30c4",
-        "company": "Third-party SDK code (declared in Java package `a.a.a.g.a.b` — distinct from host gov.iowaabd.agetopurchase; Phase-4 identification needed)",
-        "UUID_name": "GOV_PROXY_OUTPUT_NOTIFY_CHARACTERISTIC",
-        "UUID_purpose": "GATT Characteristic observed in Android app gov.iowaabd.agetopurchase but declared in third-party SDK package `a.a.a.g.a.b` as Java field `b`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of gov.iowaabd.agetopurchase v1.5.1 (versionCode 169), in Java field `b`, declared in Java package `a.a.a.g.a.b` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.idemia.idverify.android v3.6.4 (versionCode 2043), in Java field `f4457b`, declared in Java package `wb` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Deep Phase-5 UUID-name resolution: Deep Phase-5 RE recovered name from UUID-field dataflow, GATT alias usage, and nearby UI/log strings: SESSIONKey.java:39 write path; a.java:107 write path; a.java:119 write path; a.java:120 write path; a.java:121 write path; a.java:133 write path; a.java:136 write path; a.java:149 write path",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "gov.iowaabd.agetopurchase",
-                "version_code": 169,
-                "version_name": "1.5.1",
-                "package_path": "BLUUID_APKS/0386/18d8ee004fe18f3c144bba5b61903ba3c9a98c37afe302e376522bd208c6bc98/18d8ee004fe18f3c144bba5b61903ba3c9a98c37afe302e376522bd208c6bc98.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `b`."
-            },
-            {
-                "package_id": "com.idemia.idverify.android",
-                "version_code": 2043,
-                "version_name": "3.6.4",
-                "package_path": "BLUUID_APKS/0741/328e7eed9fe67d45b3bee12515a9f60b5e68013edd4e38409a7439a5ac230945/328e7eed9fe67d45b3bee12515a9f60b5e68013edd4e38409a7439a5ac230945.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f4457b`."
-            }
-        ]
-    },
-    {
         "UUID": "50632720-4c0f-4bc4-960a-2404bdfdfbca",
         "company": "Third-party SDK code (declared in Java package `a.b.a.a.p` — distinct from host com.miracleear.mdapp; Phase-4 identification needed)",
         "UUID_name": "Unknown",
@@ -95071,111 +95415,6 @@
                 "version_name": "3.8.5",
                 "package_path": "AndroZoo/apks/00/com.nexudusspaces.impacthubmadrid_00ED594E6D414F7BE7012243770BF18FBEF1F4B94ADCFDAEC7523C5726BBA4E5.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `ControlUnit`."
-            }
-        ]
-    },
-    {
-        "UUID": "5b36ee10-8a3e-4401-afac-b78a2499abca",
-        "company": "Third-party SDK code (declared in Java package `defpackage` — distinct from host com.nexudusspaces.bureau; Phase-4 identification needed)",
-        "UUID_name": "Pdl",
-        "UUID_purpose": "GATT Service observed in Android app com.nexudusspaces.bureau but declared in third-party SDK package `defpackage` as Java field `Pdl`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.nexudusspaces.bureau v3.8.2 (versionCode 320250909), in Java field `Pdl`, declared in Java package `defpackage` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "GPT-6.1 Terra"
-            },
-            {
-                "description": "Found in decompiled DEX of com.nexudusspaces.impacthubmadrid v3.8.5 (versionCode 320251013), in Java field `Pdl`, declared in Java package `defpackage` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "GPT-6.1 Terra"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.nexudusspaces.bureau",
-                "version_code": 320250909,
-                "version_name": "3.8.2",
-                "package_path": "AndroZoo/apks/00/com.nexudusspaces.bureau_004EDABD20675654DACA1DDCB05997326C949941D2262B984AABB3E35979FA0E.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `Pdl`."
-            },
-            {
-                "package_id": "com.nexudusspaces.impacthubmadrid",
-                "version_code": 320251013,
-                "version_name": "3.8.5",
-                "package_path": "AndroZoo/apks/00/com.nexudusspaces.impacthubmadrid_00ED594E6D414F7BE7012243770BF18FBEF1F4B94ADCFDAEC7523C5726BBA4E5.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `Pdl`."
-            }
-        ]
-    },
-    {
-        "UUID": "5b36ee11-8a3e-4401-afac-b78a2499abca",
-        "company": "Third-party SDK code (declared in Java package `defpackage` — distinct from host com.nexudusspaces.bureau; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.nexudusspaces.bureau but declared in third-party SDK package `defpackage` as Java field `rx`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.nexudusspaces.bureau v3.8.2 (versionCode 320250909), in Java field `rx`, declared in Java package `defpackage` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "GPT-6.1 Terra"
-            },
-            {
-                "description": "Found in decompiled DEX of com.nexudusspaces.impacthubmadrid v3.8.5 (versionCode 320251013), in Java field `rx`, declared in Java package `defpackage` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "GPT-6.1 Terra"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.nexudusspaces.bureau",
-                "version_code": 320250909,
-                "version_name": "3.8.2",
-                "package_path": "AndroZoo/apks/00/com.nexudusspaces.bureau_004EDABD20675654DACA1DDCB05997326C949941D2262B984AABB3E35979FA0E.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `rx`."
-            },
-            {
-                "package_id": "com.nexudusspaces.impacthubmadrid",
-                "version_code": 320251013,
-                "version_name": "3.8.5",
-                "package_path": "AndroZoo/apks/00/com.nexudusspaces.impacthubmadrid_00ED594E6D414F7BE7012243770BF18FBEF1F4B94ADCFDAEC7523C5726BBA4E5.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `rx`."
-            }
-        ]
-    },
-    {
-        "UUID": "5b36ee12-8a3e-4401-afac-b78a2499abca",
-        "company": "Third-party SDK code (declared in Java package `defpackage` — distinct from host com.nexudusspaces.bureau; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Service observed in Android app com.nexudusspaces.bureau but declared in third-party SDK package `defpackage` as Java field `tx`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.nexudusspaces.bureau v3.8.2 (versionCode 320250909), in Java field `tx`, declared in Java package `defpackage` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "GPT-6.1 Terra"
-            },
-            {
-                "description": "Found in decompiled DEX of com.nexudusspaces.impacthubmadrid v3.8.5 (versionCode 320251013), in Java field `tx`, declared in Java package `defpackage` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "GPT-6.1 Terra"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.nexudusspaces.bureau",
-                "version_code": 320250909,
-                "version_name": "3.8.2",
-                "package_path": "AndroZoo/apks/00/com.nexudusspaces.bureau_004EDABD20675654DACA1DDCB05997326C949941D2262B984AABB3E35979FA0E.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `tx`."
-            },
-            {
-                "package_id": "com.nexudusspaces.impacthubmadrid",
-                "version_code": 320251013,
-                "version_name": "3.8.5",
-                "package_path": "AndroZoo/apks/00/com.nexudusspaces.impacthubmadrid_00ED594E6D414F7BE7012243770BF18FBEF1F4B94ADCFDAEC7523C5726BBA4E5.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `tx`."
             }
         ]
     },

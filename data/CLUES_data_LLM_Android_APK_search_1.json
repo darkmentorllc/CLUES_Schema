@@ -2094,8 +2094,8 @@
     },
     {
         "UUID": "12345678-90ab-cdef-fedc-ba0987654321",
-        "company": "Third-party SDK code (declared in Java package `com.reactnativeespidfprovisioning` — distinct from host com.echargeks.app; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
+        "company": "Espressif Systems",
+        "UUID_name": "ESP-IDF Wi-Fi Provisioning Service (v3.3/v4.0 example UUID)",
         "UUID_purpose": "GATT Service observed in Android app com.echargeks.app but declared in third-party SDK package `com.reactnativeespidfprovisioning`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
         "UUID_usage_array": [
             "GATT Service"
@@ -2141,6 +2141,18 @@
             {
                 "description": "Found in decompiled DEX of cat.amb.electrolineres v2.119.0 (versionCode 1706263512), declared in Java package `com.reactnativeespidfprovisioning` (third-party SDK). Classification source: file-level-default.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of uk.co.assistev.cp.app v2.74.0 (versionCode 107), declared in Java package `com.reactnativeespidfprovisioning` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of uk.co.assistev.cp.app v2.74.0: used as a GATT Service. This is the default for EspIdfProvisioningModule.serviceUUID when the scan record has no service UUID; it goes through ESPDevice.connectBLEDevice(device, str), then BLETransport.connect(device, UUID.fromString(str)),…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: This is a Bluetooth UUID. The code uses it as a GATT service UUID, and Espressif published it as a BLE provisioning service UUID. ORIGIN: Espressif's ESP-IDF 'Wi-Fi Provisioning Manager Example', examples/provisioning/manager/main/app_main.c, at tags v3.3 and v4.0 (lines 183-198 at v4.0, https://github.com/espressif/esp-idf/blob/v4.0/examples/provisioning/manager/main/app_main.c#L183-L198). It defines custom_service_uuid least-significant byte first as {0x21,0x43,0x65,0x87,0x09,0xba,0xdc,0xfe,0xef,0xcd,0xab,0x90,0x78,0x56,0x34,0x12}, which is this UUID. The example's comment calls it 'the primary GATT service that provides provisioning endpoints as GATT characteristics'; the characteristics are built from it by replacing bytes 12-13 and are named by 0x2901 descriptors. Espressif gives it no formal name beyond custom_service_uuid, so the UUID_name above is descriptive. I fetched the file at each tag: v4.0.1, v4.0.2, v4.0.4, v4.1 and v4.2 use 021a9004-0382-4aea-bff4-6b3f1c5adfb4 instead. APK PATH: com/reactnativeespidfprovisioning/EspIdfProvisioningModule.java:70 uses this UUID only when the scan did not learn a service UUID. Lines 141-143 otherwise take the first service UUID the device advertised. The UUID is passed to ESPDevice.connectBLEDevice (ESPDevice.java:621), then BLETransport.connect, then bluetoothGatt.getService (BLETransport.java:183). The endpoints proto-ver, prov-session, prov-scan and prov-config are then found by reading 0x2901 descriptor text (BLETransport.java:140-141). The JS bundle (assets/index.android.bundle) calls getBleDevices(personalCharger.ble_provisioning_settings.prefix), connectBleDevice(address, ble_provisioning_settings.pop), scanWifiList and provision(ssid, password). Its UI strings include 'Applying Wi-Fi settings, please remain in close proximity of the charger...' and 'Unable to retrieve available Wi-Fi networks from charger'. WRAPPER HISTORY: com.reactnativeespidfprovisioning is a fork of amoghpalnitkar/react-native-esp-idf-provisioning, whose upstream hard-codes 021a9004-... with SECURITY_0. Fork commit 470edb7 'fix: ble service uuid' (2022-07-11) replaced that with this value, with the comment 'See config.service_uuid in app_prov.c'. Commit 17377e4 then made it the fallback after the advertised UUID (https://github.com/nkolev-ampeco/react-native-esp-idf-provisioning/commit/470edb7bd74dc75daa1a6aaa9aac9c2140bc6782). The same code is in github.com/nkolev-ampeco/... and github.com/nikolllay/..., which are AMPECO developer forks. OTHER USE: esp-idf issue #12844 (https://github.com/espressif/esp-idf/issues/12844, Dec 2023, custom ESP32-WROOM-32E board on IDF v5.1) logs 'UUID = 1234ff52-90ab-cdef-fedc-ba0987654321' matched to prov-config. That fits third-party firmware still shipping this example service UUID. UNCERTAINTY: which charger model exposes this service is unknown, because the device name prefix and PoP come from the AMPECO backend. The string is also a generic sequential placeholder that appears in non-Bluetooth docs (API key and ID examples). A sighting therefore suggests firmware built from the ESP-IDF example, not one specific vendor. SEARCH LOG: forms came from UUID_Search_Permutations.py. Chrome tools were not available in this session, so no Chrome GitHub code search was done. WebSearch for the dashed form (extended mode) found only non-BLE placeholder uses (Coinbase, CloudBlue, nShield docs). Undashed 1234567890ABCDEFFEDCBA0987654321: nothing relevant. Fully byte-reversed undashed 2143658709BADCFEEFCDAB9078563412: nothing. Byte-reversed C array with spaces and without spaces, in the script's uppercase: only unrelated binary blobs, and ESP-IDF did not show up. Product-context query '12345678-90ab-cdef-fedc-ba0987654321 ESP32 BLE provisioning service_uuid app_prov.c' (extended): found esp-idf #12844. UUID16 short form: not applicable, because this is not a Bluetooth Base UUID. The grep.app API returned HTTP 429 for the dashed form and the lowercase C-array form, so that search is incomplete. Origin and history were confirmed with npm registry, GitHub fork pages, the api.github.com commits API, and raw.githubusercontent.com fetches at each ESP-IDF tag.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -2205,6 +2217,13 @@
                 "version_code": 1706263512,
                 "version_name": "2.119.0",
                 "package_path": "BLUUID_APKS/0928/da5f10722fc766312e96c4cd709040bd2048cceb26de6fd988bc3d1e49635a42/da5f10722fc766312e96c4cd709040bd2048cceb26de6fd988bc3d1e49635a42.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            },
+            {
+                "package_id": "uk.co.assistev.cp.app",
+                "version_code": 107,
+                "version_name": "2.74.0",
+                "package_path": "AndroZoo/apks/2a/uk.co.assistev.cp.app_2A9AA9E45D723E5AB1A54A0F8B65E1C537E47280FD7890F479EA533F1F277D0F.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
             }
         ]
@@ -4894,6 +4913,99 @@
             }
         ],
         "parent_UUID": "00000000-deca-fade-deca-deafdecacafe"
+    },
+    {
+        "UUID": "1deca38d-dc21-484e-83f2-e90866ac40b1",
+        "company": "AoFrio",
+        "UUID_name": "SCS Asset Track Service",
+        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.wdtl.scs.scscommunicationsdk`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_usage_array": [
+            "GATT Characteristic",
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), declared in Java package `com.wdtl.scs.scscommunicationsdk` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), declared in Java package `com.wdtl.scs.scscommunicationsdk` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), declared in Java package `com.wdtl.scs.scscommunicationsdk` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.reigndesign.embonor.pos v1.2.4099 (versionCode 8165), in Java field `SCS_ASSET_TRACK_SERVICE`, declared in Java package `com.wdtl.scs.scscommunicationsdk.internal` (third-party SDK). Classification source: field-name:SCS_ASSET_TRACK_SERVICE.",
+                "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "Found in decompiled DEX of com.solkos.coolector v2.6.14 (versionCode 75), in Java field `uuidFromString3`, declared in Java package `b` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.solkos.coolector v2.6.14: used as a GATT Service. Passed to J.a(serviceId), which calls bluetoothGatt.getService.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Name comes from the SDK constant SCS_ASSET_TRACK_SERVICE (same CoolerImplConstants in com.reigndesign.embonor.pos 1.2.4099). In com.solkos.coolector, b/AbstractC0232w.java:595 looks it up with getService(), and a miss raises 'Could not find SCS asset track service'. The characteristics fetched from it (b/AbstractC0232w.java:601-619) carry these SDK names: D224EEED-BB11-416D-B587-01D0DBEE198B REQ_DATA, 0D3DE66C-9B66-4D21-B2CF-9D4ABB18E60D RX, EFDD2460-6E34-4BC6-A262-32F0D30E8D65 TX, FFDD2460-6E34-4BC6-A262-32F0D30E8D65 BULK_TX, 864580BA-C669-4B97-B4BA-B729B7A30FA3 OEM_SERIAL_NUMBER, 23201DEA-C8DA-44C6-B170-136A597901E2 BOTTLER_ASSET_NUMBER, D8EB11C3-92C3-4195-9DC0-FEE7ED5FA16B COOLER_MODEL. Request codes are written to ReqData by c/c.java:440-470. Callers send codes 1, 2, 3, 4, 5 and 7 in the track state machine (c/p.java), 64-69 for beacon reads (c/l.java) and 72-76 for beacon writes (c/r.java). The code meanings come from CoolerImplConstants: REQUEST_CURRENT_SCS_TIMESTAMP=1, REQUEST_CURRENT_STATUS=2, REQUEST_LIFETIME_COUNTS_1/2=3/4, REQUEST_EVENTS_START_ADDRESS=5, REQUEST_RESET_STATS_LOG=7, REQUEST_*BEACON*/IBEACON*=64-77. Block reads ({3,addr,len} or {1,start32,end32,0xFF,0}) are written to the Rx characteristic at c/k.java:250-275 (log 'mSCSAssetTrackRxCharacteristic is null'); in the embonor copy the event-block download calls readSCSAssetTrackAddress. Tx and Bulk Tx notifications are enabled at connect (c/a.java:95-104), with error 'Could not enable notification on asset track Tx'. Identifier writes are at c/l.java:1249-1277 (updateBottlerAssetNumber, updateModel, updateOemSerial), and the app strings include 'Read Asset number characteristic failed', 'Read Cooler Model characteristic failed' and 'Read OEM serial characteristic failed'. Exact-form web searches found no public page for this UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ebest.warehouseapp",
+                "version_code": 77,
+                "version_name": "7.5",
+                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.ebestiot.vhlite",
+                "version_code": 61,
+                "version_name": "6.0",
+                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.eBestIoT.main",
+                "version_code": 527,
+                "version_name": "5.7",
+                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.reigndesign.embonor.pos",
+                "version_code": 8165,
+                "version_name": "1.2.4099",
+                "package_path": "AndroZoo/apks/01/com.reigndesign.embonor.pos_01BE4E2D6BDB4159640FCB269A26E33F5E9657E215DD6851E19B952ECC28B41D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SCS_ASSET_TRACK_SERVICE`."
+            },
+            {
+                "package_id": "com.solkos.coolector",
+                "version_code": 75,
+                "version_name": "2.6.14",
+                "package_path": "AndroZoo/apks/2a/com.solkos.coolector_2AD9C813145DA6ECEC61562ACE3215ABB2160B924167C9CA699E6C8297BE0353.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `uuidFromString3`."
+            }
+        ],
+        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
     },
     {
         "UUID": "1e5a67e5-63d8-4242-9882-95d9a7f4e114",
@@ -23491,6 +23603,18 @@
             {
                 "description": "Source review of com.f24.ensplus v3.28.1: used as a GATT Service. Kontakt's service enum entry is matched against discovered GATT services.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.tishmanspeyer.thezowilshire v10.8.0 (versionCode 13816), in Java field `KONTAKT_DFU_SERVICE`, declared in Java package `com.kontakt.sdk.android.ble.spec` (third-party SDK). Classification source: field-name:KONTAKT_DFU_SERVICE.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.tishmanspeyer.thezowilshire v10.8.0: used as a GATT Service. KontaktDeviceService entry matched against discovered BluetoothGattService UUIDs; the store's getService(KONTAKT_DFU_SERVICE) parents the KDFU characteristics that DfuControllerImpl writes and subscribes to.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "SDK identification: This cluster comes from the Kontakt.io Android SDK (package com.kontakt.sdk.android, published on Maven Central as io.kontakt.mvn:sdk). The host apps bundle SDK 5.0.15 (com.Tobit.android.Slitte6494911528 7.221, Tobit chayns), 7.0.12.2 (com.f24.ensplus 3.28.1) and 7.1.13 (com.tishmanspeyer.thezowilshire 10.8.0). All 14 are real GATT UUIDs. They are declared in ble/spec/KontaktDeviceService and KontaktDeviceCharacteristic and used through android.bluetooth GATT calls in KontaktDeviceServiceStore, SecureGattController, KontaktDeviceConnectionImpl, PeerAccessTokenAuthorizer, ble/dfu/DfuControllerImpl and ble/image_streaming/ImageStreamerImpl. The vendor's sources jars (https://repo1.maven.org/maven2/io/kontakt/mvn/sdk/7.1.13/sdk-7.1.13-sources.jar and the 5.0.15 jar, both sha1-verified) contain the same constants with javadoc. The javadoc says the KDFU service was 'introduced with Beacon PRO devices', the secure config service A1EA81F0 was 'introduced in 4.0 firmware', the gateway Wi-Fi service was 'introduced with hardware Gateway devices', and image streaming is 'Currently implemented on Portal Beam devices'. Parents: 1b314d71-73 -> 1b314d70; a1ea81f1-f4 -> a1ea81f0 (not in this unit); e04a8f73 -> e04a8f70; f533ef58-5a -> f533ef57. The apps share these UUIDs because they bundle the SDK for beacon features. Tobit chayns scans iBeacons with ProximityManager. Its KontaktBeaconUpdateTask fetches pending secure configs from Kontakt Cloud, writes them with applySecureConfig, and posts the secure response back with applySecureConfigs, so the a1ea81f1-f4 path is reachable in that app. The ZO Wilshire app reaches the SDK only through ProximityManager scanning inside the bundled UbiPark parking SDK. ENS+ bundles the SDK, but no DEX caller was found; its many com.kontakt imports are jadx constant-inlining artifacts. In these hosts the KDFU, sensor-data and gateway-network characteristics are SDK capability, not observed host calls. The e04a8f73 image stream matches the Portal Beam's thermal occupancy imaging (kontakt.io/portal-beam) and the SDK's Portal Beam cloud image model (raw, calibration, recognitionBoxes), but the BLE code itself never says 'thermal'. Searches: Claude-in-Chrome tools were absent, so GitHub-in-Chrome search was blocked; zero GitHub requests were made and the gate was not used. WebSearch was run on all 70 generated forms (14 UUIDs x dashed, undashed, fully byte-reversed undashed, and byte-reversed C arrays with and without spaces); none returned a relevant hit. One search summary claimed exploit-db 18636 contained the a1ea81f3 array; fetching the file showed that is false. Bluetooth-base UUID16 short forms 0x4D71, 0x81F1, 0x8F73 and 0xEF58, searched with Kontakt.io context, also had no hits. A search summary linking 0x81F1 to the Secure Profile advertisement is unsupported. None of the 16-bit values is in the SIG UUID16 table. Existing CLUES rows (shards 1, a, e, f) already credit Kontakt.io with matching names and parents, so there is no conflict.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -24214,6 +24338,13 @@
                 "version_name": "3.28.1",
                 "package_path": "AndroZoo/apks/2a/com.f24.ensplus_2A8319C0A2519089A287C0B7C721B34471E3E15EE6FA7CE9A36B97B8AE1B2D7B.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `KONTAKT_DFU_SERVICE`."
+            },
+            {
+                "package_id": "com.tishmanspeyer.thezowilshire",
+                "version_code": 13816,
+                "version_name": "10.8.0",
+                "package_path": "AndroZoo/apks/2a/com.tishmanspeyer.thezowilshire_2AACA402C0026F5BACCC16F1A5C80ECB903C04ABC2950FB101DC3A546F8AFA87.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `KONTAKT_DFU_SERVICE`."
             }
         ]
     },
@@ -24750,6 +24881,18 @@
             },
             {
                 "description": "Source review of com.f24.ensplus v3.28.1: used as a GATT Characteristic of service 1b314d70-6c97-43fc-b5dd-3d0e125e15fb. getDfuCommandCharacteristic returns getCharacteristic(getService(KONTAKT_DFU_SERVICE), KDFU_COMMAND).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.tishmanspeyer.thezowilshire v10.8.0 (versionCode 13816), in Java field `KDFU_COMMAND`, declared in Java package `com.kontakt.sdk.android.ble.spec` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.tishmanspeyer.thezowilshire v10.8.0: used as a GATT Characteristic of service 1b314d70-6c97-43fc-b5dd-3d0e125e15fb. getCharacteristic(getService(KONTAKT_DFU_SERVICE), KDFU_COMMAND); DfuControllerImpl.sendCommand writes KDFU commands to it through GattController to BluetoothGatt.writeCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "SDK identification: This cluster comes from the Kontakt.io Android SDK (package com.kontakt.sdk.android, published on Maven Central as io.kontakt.mvn:sdk). The host apps bundle SDK 5.0.15 (com.Tobit.android.Slitte6494911528 7.221, Tobit chayns), 7.0.12.2 (com.f24.ensplus 3.28.1) and 7.1.13 (com.tishmanspeyer.thezowilshire 10.8.0). All 14 are real GATT UUIDs. They are declared in ble/spec/KontaktDeviceService and KontaktDeviceCharacteristic and used through android.bluetooth GATT calls in KontaktDeviceServiceStore, SecureGattController, KontaktDeviceConnectionImpl, PeerAccessTokenAuthorizer, ble/dfu/DfuControllerImpl and ble/image_streaming/ImageStreamerImpl. The vendor's sources jars (https://repo1.maven.org/maven2/io/kontakt/mvn/sdk/7.1.13/sdk-7.1.13-sources.jar and the 5.0.15 jar, both sha1-verified) contain the same constants with javadoc. The javadoc says the KDFU service was 'introduced with Beacon PRO devices', the secure config service A1EA81F0 was 'introduced in 4.0 firmware', the gateway Wi-Fi service was 'introduced with hardware Gateway devices', and image streaming is 'Currently implemented on Portal Beam devices'. Parents: 1b314d71-73 -> 1b314d70; a1ea81f1-f4 -> a1ea81f0 (not in this unit); e04a8f73 -> e04a8f70; f533ef58-5a -> f533ef57. The apps share these UUIDs because they bundle the SDK for beacon features. Tobit chayns scans iBeacons with ProximityManager. Its KontaktBeaconUpdateTask fetches pending secure configs from Kontakt Cloud, writes them with applySecureConfig, and posts the secure response back with applySecureConfigs, so the a1ea81f1-f4 path is reachable in that app. The ZO Wilshire app reaches the SDK only through ProximityManager scanning inside the bundled UbiPark parking SDK. ENS+ bundles the SDK, but no DEX caller was found; its many com.kontakt imports are jadx constant-inlining artifacts. In these hosts the KDFU, sensor-data and gateway-network characteristics are SDK capability, not observed host calls. The e04a8f73 image stream matches the Portal Beam's thermal occupancy imaging (kontakt.io/portal-beam) and the SDK's Portal Beam cloud image model (raw, calibration, recognitionBoxes), but the BLE code itself never says 'thermal'. Searches: Claude-in-Chrome tools were absent, so GitHub-in-Chrome search was blocked; zero GitHub requests were made and the gate was not used. WebSearch was run on all 70 generated forms (14 UUIDs x dashed, undashed, fully byte-reversed undashed, and byte-reversed C arrays with and without spaces); none returned a relevant hit. One search summary claimed exploit-db 18636 contained the a1ea81f3 array; fetching the file showed that is false. Bluetooth-base UUID16 short forms 0x4D71, 0x81F1, 0x8F73 and 0xEF58, searched with Kontakt.io context, also had no hits. A search summary linking 0x81F1 to the Secure Profile advertisement is unsupported. None of the 16-bit values is in the SIG UUID16 table. Existing CLUES rows (shards 1, a, e, f) already credit Kontakt.io with matching names and parents, so there is no conflict.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -25458,6 +25601,13 @@
                 "version_code": 6607,
                 "version_name": "3.28.1",
                 "package_path": "AndroZoo/apks/2a/com.f24.ensplus_2A8319C0A2519089A287C0B7C721B34471E3E15EE6FA7CE9A36B97B8AE1B2D7B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `KDFU_COMMAND`."
+            },
+            {
+                "package_id": "com.tishmanspeyer.thezowilshire",
+                "version_code": 13816,
+                "version_name": "10.8.0",
+                "package_path": "AndroZoo/apks/2a/com.tishmanspeyer.thezowilshire_2AACA402C0026F5BACCC16F1A5C80ECB903C04ABC2950FB101DC3A546F8AFA87.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `KDFU_COMMAND`."
             }
         ],
@@ -25997,6 +26147,18 @@
             {
                 "description": "Source review of com.f24.ensplus v3.28.1: used as a GATT Characteristic of service 1b314d70-6c97-43fc-b5dd-3d0e125e15fb. getDfuResponseCharacteristic binds it under KONTAKT_DFU_SERVICE.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.tishmanspeyer.thezowilshire v10.8.0 (versionCode 13816), in Java field `KDFU_RESPONSE`, declared in Java package `com.kontakt.sdk.android.ble.spec` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.tishmanspeyer.thezowilshire v10.8.0: used as a GATT Characteristic of service 1b314d70-6c97-43fc-b5dd-3d0e125e15fb. Bound under KONTAKT_DFU_SERVICE by getDfuResponseCharacteristic; DfuControllerImpl enables notifications on it (CharacteristicEnabler: setCharacteristicNotification plus CCCD write) and parses KDFU responses.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "SDK identification: This cluster comes from the Kontakt.io Android SDK (package com.kontakt.sdk.android, published on Maven Central as io.kontakt.mvn:sdk). The host apps bundle SDK 5.0.15 (com.Tobit.android.Slitte6494911528 7.221, Tobit chayns), 7.0.12.2 (com.f24.ensplus 3.28.1) and 7.1.13 (com.tishmanspeyer.thezowilshire 10.8.0). All 14 are real GATT UUIDs. They are declared in ble/spec/KontaktDeviceService and KontaktDeviceCharacteristic and used through android.bluetooth GATT calls in KontaktDeviceServiceStore, SecureGattController, KontaktDeviceConnectionImpl, PeerAccessTokenAuthorizer, ble/dfu/DfuControllerImpl and ble/image_streaming/ImageStreamerImpl. The vendor's sources jars (https://repo1.maven.org/maven2/io/kontakt/mvn/sdk/7.1.13/sdk-7.1.13-sources.jar and the 5.0.15 jar, both sha1-verified) contain the same constants with javadoc. The javadoc says the KDFU service was 'introduced with Beacon PRO devices', the secure config service A1EA81F0 was 'introduced in 4.0 firmware', the gateway Wi-Fi service was 'introduced with hardware Gateway devices', and image streaming is 'Currently implemented on Portal Beam devices'. Parents: 1b314d71-73 -> 1b314d70; a1ea81f1-f4 -> a1ea81f0 (not in this unit); e04a8f73 -> e04a8f70; f533ef58-5a -> f533ef57. The apps share these UUIDs because they bundle the SDK for beacon features. Tobit chayns scans iBeacons with ProximityManager. Its KontaktBeaconUpdateTask fetches pending secure configs from Kontakt Cloud, writes them with applySecureConfig, and posts the secure response back with applySecureConfigs, so the a1ea81f1-f4 path is reachable in that app. The ZO Wilshire app reaches the SDK only through ProximityManager scanning inside the bundled UbiPark parking SDK. ENS+ bundles the SDK, but no DEX caller was found; its many com.kontakt imports are jadx constant-inlining artifacts. In these hosts the KDFU, sensor-data and gateway-network characteristics are SDK capability, not observed host calls. The e04a8f73 image stream matches the Portal Beam's thermal occupancy imaging (kontakt.io/portal-beam) and the SDK's Portal Beam cloud image model (raw, calibration, recognitionBoxes), but the BLE code itself never says 'thermal'. Searches: Claude-in-Chrome tools were absent, so GitHub-in-Chrome search was blocked; zero GitHub requests were made and the gate was not used. WebSearch was run on all 70 generated forms (14 UUIDs x dashed, undashed, fully byte-reversed undashed, and byte-reversed C arrays with and without spaces); none returned a relevant hit. One search summary claimed exploit-db 18636 contained the a1ea81f3 array; fetching the file showed that is false. Bluetooth-base UUID16 short forms 0x4D71, 0x81F1, 0x8F73 and 0xEF58, searched with Kontakt.io context, also had no hits. A search summary linking 0x81F1 to the Secure Profile advertisement is unsupported. None of the 16-bit values is in the SIG UUID16 table. Existing CLUES rows (shards 1, a, e, f) already credit Kontakt.io with matching names and parents, so there is no conflict.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -26704,6 +26866,13 @@
                 "version_code": 6607,
                 "version_name": "3.28.1",
                 "package_path": "AndroZoo/apks/2a/com.f24.ensplus_2A8319C0A2519089A287C0B7C721B34471E3E15EE6FA7CE9A36B97B8AE1B2D7B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `KDFU_RESPONSE`."
+            },
+            {
+                "package_id": "com.tishmanspeyer.thezowilshire",
+                "version_code": 13816,
+                "version_name": "10.8.0",
+                "package_path": "AndroZoo/apks/2a/com.tishmanspeyer.thezowilshire_2AACA402C0026F5BACCC16F1A5C80ECB903C04ABC2950FB101DC3A546F8AFA87.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `KDFU_RESPONSE`."
             }
         ],
@@ -27243,6 +27412,18 @@
             {
                 "description": "Source review of com.f24.ensplus v3.28.1: used as a GATT Characteristic of service 1b314d70-6c97-43fc-b5dd-3d0e125e15fb. getDfuDataCharacteristic binds it under KONTAKT_DFU_SERVICE.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.tishmanspeyer.thezowilshire v10.8.0 (versionCode 13816), in Java field `KDFU_DATA`, declared in Java package `com.kontakt.sdk.android.ble.spec` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.tishmanspeyer.thezowilshire v10.8.0: used as a GATT Characteristic of service 1b314d70-6c97-43fc-b5dd-3d0e125e15fb. Bound under KONTAKT_DFU_SERVICE by getDfuDataCharacteristic; DfuControllerImpl enables notifications on it and writes firmware chunks to it in sendChunk.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "SDK identification: This cluster comes from the Kontakt.io Android SDK (package com.kontakt.sdk.android, published on Maven Central as io.kontakt.mvn:sdk). The host apps bundle SDK 5.0.15 (com.Tobit.android.Slitte6494911528 7.221, Tobit chayns), 7.0.12.2 (com.f24.ensplus 3.28.1) and 7.1.13 (com.tishmanspeyer.thezowilshire 10.8.0). All 14 are real GATT UUIDs. They are declared in ble/spec/KontaktDeviceService and KontaktDeviceCharacteristic and used through android.bluetooth GATT calls in KontaktDeviceServiceStore, SecureGattController, KontaktDeviceConnectionImpl, PeerAccessTokenAuthorizer, ble/dfu/DfuControllerImpl and ble/image_streaming/ImageStreamerImpl. The vendor's sources jars (https://repo1.maven.org/maven2/io/kontakt/mvn/sdk/7.1.13/sdk-7.1.13-sources.jar and the 5.0.15 jar, both sha1-verified) contain the same constants with javadoc. The javadoc says the KDFU service was 'introduced with Beacon PRO devices', the secure config service A1EA81F0 was 'introduced in 4.0 firmware', the gateway Wi-Fi service was 'introduced with hardware Gateway devices', and image streaming is 'Currently implemented on Portal Beam devices'. Parents: 1b314d71-73 -> 1b314d70; a1ea81f1-f4 -> a1ea81f0 (not in this unit); e04a8f73 -> e04a8f70; f533ef58-5a -> f533ef57. The apps share these UUIDs because they bundle the SDK for beacon features. Tobit chayns scans iBeacons with ProximityManager. Its KontaktBeaconUpdateTask fetches pending secure configs from Kontakt Cloud, writes them with applySecureConfig, and posts the secure response back with applySecureConfigs, so the a1ea81f1-f4 path is reachable in that app. The ZO Wilshire app reaches the SDK only through ProximityManager scanning inside the bundled UbiPark parking SDK. ENS+ bundles the SDK, but no DEX caller was found; its many com.kontakt imports are jadx constant-inlining artifacts. In these hosts the KDFU, sensor-data and gateway-network characteristics are SDK capability, not observed host calls. The e04a8f73 image stream matches the Portal Beam's thermal occupancy imaging (kontakt.io/portal-beam) and the SDK's Portal Beam cloud image model (raw, calibration, recognitionBoxes), but the BLE code itself never says 'thermal'. Searches: Claude-in-Chrome tools were absent, so GitHub-in-Chrome search was blocked; zero GitHub requests were made and the gate was not used. WebSearch was run on all 70 generated forms (14 UUIDs x dashed, undashed, fully byte-reversed undashed, and byte-reversed C arrays with and without spaces); none returned a relevant hit. One search summary claimed exploit-db 18636 contained the a1ea81f3 array; fetching the file showed that is false. Bluetooth-base UUID16 short forms 0x4D71, 0x81F1, 0x8F73 and 0xEF58, searched with Kontakt.io context, also had no hits. A search summary linking 0x81F1 to the Secure Profile advertisement is unsupported. None of the 16-bit values is in the SIG UUID16 table. Existing CLUES rows (shards 1, a, e, f) already credit Kontakt.io with matching names and parents, so there is no conflict.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -27950,6 +28131,13 @@
                 "version_code": 6607,
                 "version_name": "3.28.1",
                 "package_path": "AndroZoo/apks/2a/com.f24.ensplus_2A8319C0A2519089A287C0B7C721B34471E3E15EE6FA7CE9A36B97B8AE1B2D7B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `KDFU_DATA`."
+            },
+            {
+                "package_id": "com.tishmanspeyer.thezowilshire",
+                "version_code": 13816,
+                "version_name": "10.8.0",
+                "package_path": "AndroZoo/apks/2a/com.tishmanspeyer.thezowilshire_2AACA402C0026F5BACCC16F1A5C80ECB903C04ABC2950FB101DC3A546F8AFA87.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `KDFU_DATA`."
             }
         ],
@@ -52302,6 +52490,14 @@
             {
                 "description": "Source review of com.technogym.mywellness.kinculture v6.5.17: used as a GATT Characteristic. TGEquipmentConnection calls getCharacteristic(identity) on every discovered service, then subscribes with setCharacteristicNotification plus a CCCD write and handles 'CharacteristicChanged for IDENTITY'.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.mywellness.ucrecsportapp v6.5.14 (versionCode 17), in Java field `f26269s`. Classification source: cross-file usage:getCharacteristic(f26269s).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.mywellness.ucrecsportapp v6.5.14: used as a GATT Characteristic. TGEquipmentConnection calls getCharacteristic(f26269s) on every discovered service, so no parent is fixed.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -53382,6 +53578,13 @@
                 "version_name": "6.5.17",
                 "package_path": "AndroZoo/apks/2a/com.technogym.mywellness.kinculture_2A5E03C55DE63D4A0FC27847F3424FCF8798CCD5D83EB5C9261C7313730584C2.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26381s`."
+            },
+            {
+                "package_id": "com.technogym.mywellness.ucrecsportapp",
+                "version_code": 17,
+                "version_name": "6.5.14",
+                "package_path": "AndroZoo/apks/2a/com.technogym.mywellness.ucrecsportapp_2A4337A21099BFF3B386F8AEBC5D88DC7D54C4BDF89608E928A1EE489BA808B0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26269s`."
             }
         ]
     },
@@ -54200,6 +54403,14 @@
             {
                 "description": "Phase-5 UUID-name resolution: Source: kr/co/iefriends/myps2/HIDDeviceBLESteamController.java:32 declares it; :74-80 resolves characteristics via BluetoothGatt.getService(steamControllerService).getCharacteristic(...); :224-236 matches it among discovered services and logs 'Found Valve steam controller service'. HIDDeviceManager.java:343-355 constructs this handler for bonded LE devices named 'SteamController' (:421-423). The class is SDL2's org.libsdl.app.HIDDeviceBLESteamController renamed into the app package; upstream declares the same UUID at line 47 of https://raw.githubusercontent.com/libsdl-org/SDL/SDL2/android-project/app/src/main/java/org/libsdl/app/HIDDeviceBLESteamController.java (fetched 2026-12-06). Company: the handler reports manufacturer 'Valve Corporation', product 'Steam Controller', VID 0x28DE (10462) and PID 0x1106 (4358; upstream D0G_BLE2_PID) at :343-365; Valve Corporation is SIG company ID 0x055D. The code ships in SDL2; the app publisher (iefriends) does not own this UUID.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.tvt.supercamplus v1.17.0 (versionCode 20093), in Java field `steamControllerService`, declared in Java package `org.libsdl.app` (third-party SDK). Classification source: cross-file usage:getService(steamControllerService).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.tvt.supercamplus v1.17.0: used as a GATT Service. Declared as static UUID steamControllerService in SDL's HIDAPI Steam Controller class.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -54398,6 +54609,13 @@
                 "version_name": "1.3",
                 "package_path": "AndroZoo/apks/27/kr.co.iefriends.myps2_27C5B1E455B65025CABE3BA3C5DFC69597A5D893A2E49093D407F720E4C2680A.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `steamControllerService`."
+            },
+            {
+                "package_id": "com.tvt.supercamplus",
+                "version_code": 20093,
+                "version_name": "1.17.0",
+                "package_path": "AndroZoo/apks/2a/com.tvt.supercamplus_2A3D14E0062C90C21F35E8922E10FA002D137CF5AD5866FAA17CA82B920CF9E2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `steamControllerService`."
             }
         ]
     },
@@ -54528,6 +54746,14 @@
             },
             {
                 "description": "Phase-5 UUID-name resolution: Source: HIDDeviceBLESteamController.java:33 declares it; :227-233 enables notifications on it when it has a 0x2902 CCCD (the CCCD write is at :121-142); :373-378 onCharacteristicChanged forwards its value to HIDDeviceManager.HIDDeviceInputReport, a native SDL HIDAPI callback. Parent 100f6c32 comes from the getService(...).getCharacteristic(...) lookup at :74-80. Upstream SDL2 declares it at line 48 (same URL as the service). The report layout is parsed in native SDL code, which was not inspected, so individual input fields are not asserted.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.tvt.supercamplus v1.17.0 (versionCode 20093), in Java field `inputCharacteristic`, declared in Java package `org.libsdl.app` (third-party SDK). Classification source: ambiguous-usage.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.tvt.supercamplus v1.17.0: used as a GATT Characteristic of service 100f6c32-1735-4313-b402-38567131e5f3. probeService iterates the characteristics of the service whose UUID equals steamControllerService and exact-matches inputCharacteristic.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -54727,6 +54953,13 @@
                 "version_name": "1.3",
                 "package_path": "AndroZoo/apks/27/kr.co.iefriends.myps2_27C5B1E455B65025CABE3BA3C5DFC69597A5D893A2E49093D407F720E4C2680A.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `inputCharacteristic`."
+            },
+            {
+                "package_id": "com.tvt.supercamplus",
+                "version_code": 20093,
+                "version_name": "1.17.0",
+                "package_path": "AndroZoo/apks/2a/com.tvt.supercamplus_2A3D14E0062C90C21F35E8922E10FA002D137CF5AD5866FAA17CA82B920CF9E2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `inputCharacteristic`."
             }
         ],
         "parent_UUID": "100f6c32-1735-4313-b402-38567131e5f3"
@@ -54854,6 +55087,14 @@
             },
             {
                 "description": "Phase-5 UUID-name resolution: Source: HIDDeviceBLESteamController.java:34 declares it; :316-319 getFeatureReport reads it and :381-386 onCharacteristicRead passes the value to HIDDeviceFeatureReport; :479-504 sendFeatureReport and sendOutputReport write it; :424-433 onDescriptorWrite writes SDL's enterValveMode bytes (:35, C0 87 03 08 07 00) right after the input CCCD write; :389-396 registers the controller with SDL on the first write completion. Parent 100f6c32 per :74-80 and :427. Upstream SDL2 declares it at line 49 and enterValveMode at line 50 (same URL as the service). The meaning of the mode-switch bytes beyond SDL's name 'enterValveMode' was not verified.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.tvt.supercamplus v1.17.0 (versionCode 20093), in Java field `reportCharacteristic`, declared in Java package `org.libsdl.app` (third-party SDK). Classification source: cross-file usage:getCharacteristic(reportCharacteristic).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.tvt.supercamplus v1.17.0: used as a GATT Characteristic of service 100f6c32-1735-4313-b402-38567131e5f3. onDescriptorWrite calls getService.getCharacteristic(reportCharacteristic) on the input characteristic's service and writes enterValveMode with writeCharacteristic.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -55045,6 +55286,13 @@
                 "version_code": 8,
                 "version_name": "1.3",
                 "package_path": "AndroZoo/apks/27/kr.co.iefriends.myps2_27C5B1E455B65025CABE3BA3C5DFC69597A5D893A2E49093D407F720E4C2680A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `reportCharacteristic`."
+            },
+            {
+                "package_id": "com.tvt.supercamplus",
+                "version_code": 20093,
+                "version_name": "1.17.0",
+                "package_path": "AndroZoo/apks/2a/com.tvt.supercamplus_2A3D14E0062C90C21F35E8922E10FA002D137CF5AD5866FAA17CA82B920CF9E2.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `reportCharacteristic`."
             }
         ],
@@ -56262,79 +56510,6 @@
             }
         ],
         "parent_UUID": "00000000-86d6-11e5-af63-feff819cdc9f"
-    },
-    {
-        "UUID": "1deca38d-dc21-484e-83f2-e90866ac40b1",
-        "company": "Third-party SDK code (declared in Java package `com.wdtl.scs.scscommunicationsdk` — distinct from host com.ebest.warehouseapp; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.wdtl.scs.scscommunicationsdk`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), declared in Java package `com.wdtl.scs.scscommunicationsdk` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), declared in Java package `com.wdtl.scs.scscommunicationsdk` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), declared in Java package `com.wdtl.scs.scscommunicationsdk` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.reigndesign.embonor.pos v1.2.4099 (versionCode 8165), in Java field `SCS_ASSET_TRACK_SERVICE`, declared in Java package `com.wdtl.scs.scscommunicationsdk.internal` (third-party SDK). Classification source: field-name:SCS_ASSET_TRACK_SERVICE.",
-                "submitter": "GPT-6.1 Terra"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.ebest.warehouseapp",
-                "version_code": 77,
-                "version_name": "7.5",
-                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
-            },
-            {
-                "package_id": "com.ebestiot.vhlite",
-                "version_code": 61,
-                "version_name": "6.0",
-                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
-            },
-            {
-                "package_id": "com.eBestIoT.main",
-                "version_code": 527,
-                "version_name": "5.7",
-                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
-            },
-            {
-                "package_id": "com.reigndesign.embonor.pos",
-                "version_code": 8165,
-                "version_name": "1.2.4099",
-                "package_path": "AndroZoo/apks/01/com.reigndesign.embonor.pos_01BE4E2D6BDB4159640FCB269A26E33F5E9657E215DD6851E19B952ECC28B41D.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SCS_ASSET_TRACK_SERVICE`."
-            }
-        ],
-        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
     },
     {
         "UUID": "1f1e4671-b051-4a30-837c-86f3b11cc5ae",
@@ -77278,6 +77453,14 @@
             {
                 "description": "Source review of com.monbuilding.app.mystories v3.2.2: used as a GATT Service. TRBrokerSession.C is matched against discovered GATT services and the match is stored as the broker service:.",
                 "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.wb.guestapp v1.5.28 (versionCode 68), in Java field `f3474a`, declared in Java package `com.utc.fs.trframework` (third-party SDK). Classification source: cross-file usage:getService(f3474a).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.wb.guestapp v1.5.28: used as a GATT Service. After discovery, TRBrokerSession compares each service from BluetoothGatt.getServices to this UUID and stores the match as this.n.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -78470,6 +78653,13 @@
                 "version_name": "3.2.2",
                 "package_path": "AndroZoo/apks/27/com.monbuilding.app.mystories_276BF9CCD41AE6ACF2254C71F5DB69A494329AB09445D0A8A1B74AB6C8D264A9.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `C`."
+            },
+            {
+                "package_id": "com.wb.guestapp",
+                "version_code": 68,
+                "version_name": "1.5.28",
+                "package_path": "AndroZoo/apks/2a/com.wb.guestapp_2A2E4452A13E1FECBB6BF033FCE2AE42A2988AB6C74A635C441484776EE62BE8.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f3474a`."
             }
         ]
     },
@@ -79215,6 +79405,14 @@
             {
                 "description": "Source review of com.monbuilding.app.mystories v3.2.2: used as a GATT Characteristic of service 1bc5d5a5-0200-9ca5-e311-770e2068dc76. TRBrokerSession.G is retrieved from the matched broker service with `getCharacteristic`:.",
                 "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.wb.guestapp v1.5.28 (versionCode 68), in Java field `e`, declared in Java package `com.utc.fs.trframework` (third-party SDK). Classification source: cross-file usage:getCharacteristic(e).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.wb.guestapp v1.5.28: used as a GATT Characteristic of service 1bc5d5a5-0200-9ca5-e311-770e2068dc76. this.r = getCharacteristic(e) on the matched 9CA5 broker service; the session requires it.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -80414,6 +80612,13 @@
                 "version_name": "3.2.2",
                 "package_path": "AndroZoo/apks/27/com.monbuilding.app.mystories_276BF9CCD41AE6ACF2254C71F5DB69A494329AB09445D0A8A1B74AB6C8D264A9.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `G`."
+            },
+            {
+                "package_id": "com.wb.guestapp",
+                "version_code": 68,
+                "version_name": "1.5.28",
+                "package_path": "AndroZoo/apks/2a/com.wb.guestapp_2A2E4452A13E1FECBB6BF033FCE2AE42A2988AB6C74A635C441484776EE62BE8.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `e`."
             }
         ],
         "parent_UUID": "1bc5d5a5-0200-9ca5-e311-770e2068dc76"
@@ -81160,6 +81365,14 @@
             {
                 "description": "Source review of com.monbuilding.app.mystories v3.2.2: used as a GATT Characteristic of service 1bc5d5a5-0200-9ca5-e311-770e2068dc76. TRBrokerSession.H is retrieved from the matched broker service with `getCharacteristic`:.",
                 "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.wb.guestapp v1.5.28 (versionCode 68), in Java field `f`, declared in Java package `com.utc.fs.trframework` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.wb.guestapp v1.5.28: used as a GATT Characteristic of service 1bc5d5a5-0200-9ca5-e311-770e2068dc76. this.s = getCharacteristic(f) on the matched 9CA5 broker service; the session requires it.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -82359,6 +82572,13 @@
                 "version_name": "3.2.2",
                 "package_path": "AndroZoo/apks/27/com.monbuilding.app.mystories_276BF9CCD41AE6ACF2254C71F5DB69A494329AB09445D0A8A1B74AB6C8D264A9.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `H`."
+            },
+            {
+                "package_id": "com.wb.guestapp",
+                "version_code": 68,
+                "version_name": "1.5.28",
+                "package_path": "AndroZoo/apks/2a/com.wb.guestapp_2A2E4452A13E1FECBB6BF033FCE2AE42A2988AB6C74A635C441484776EE62BE8.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f`."
             }
         ],
         "parent_UUID": "1bc5d5a5-0200-9ca5-e311-770e2068dc76"
@@ -83105,6 +83325,14 @@
             {
                 "description": "Source review of com.monbuilding.app.mystories v3.2.2: used as a GATT Characteristic of service 1bc5d5a5-0200-9ca5-e311-770e2068dc76. TRBrokerSession.F is retrieved from the matched broker service with `getCharacteristic`:.",
                 "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.wb.guestapp v1.5.28 (versionCode 68), in Java field `d`, declared in Java package `com.utc.fs.trframework` (third-party SDK). Classification source: cross-file usage:getCharacteristic(d).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.wb.guestapp v1.5.28: used as a GATT Characteristic of service 1bc5d5a5-0200-9ca5-e311-770e2068dc76. this.p = getCharacteristic(d) on the broker service; the session requires it.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -84304,6 +84532,13 @@
                 "version_name": "3.2.2",
                 "package_path": "AndroZoo/apks/27/com.monbuilding.app.mystories_276BF9CCD41AE6ACF2254C71F5DB69A494329AB09445D0A8A1B74AB6C8D264A9.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `F`."
+            },
+            {
+                "package_id": "com.wb.guestapp",
+                "version_code": 68,
+                "version_name": "1.5.28",
+                "package_path": "AndroZoo/apks/2a/com.wb.guestapp_2A2E4452A13E1FECBB6BF033FCE2AE42A2988AB6C74A635C441484776EE62BE8.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `d`."
             }
         ],
         "parent_UUID": "1bc5d5a5-0200-9ca5-e311-770e2068dc76"
@@ -85050,6 +85285,14 @@
             {
                 "description": "Source review of com.monbuilding.app.mystories v3.2.2: used as a GATT Characteristic of service 1bc5d5a5-0200-9ca5-e311-770e2068dc76. TRBrokerSession.E is retrieved from the matched broker service with `getCharacteristic`:.",
                 "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.wb.guestapp v1.5.28 (versionCode 68), in Java field `c`, declared in Java package `com.utc.fs.trframework` (third-party SDK). Classification source: cross-file usage:getCharacteristic(c).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.wb.guestapp v1.5.28: used as a GATT Characteristic of service 1bc5d5a5-0200-9ca5-e311-770e2068dc76. this.q = getCharacteristic(c) on the matched 9CA5 broker service; the session requires it.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -86249,6 +86492,13 @@
                 "version_name": "3.2.2",
                 "package_path": "AndroZoo/apks/27/com.monbuilding.app.mystories_276BF9CCD41AE6ACF2254C71F5DB69A494329AB09445D0A8A1B74AB6C8D264A9.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `E`."
+            },
+            {
+                "package_id": "com.wb.guestapp",
+                "version_code": 68,
+                "version_name": "1.5.28",
+                "package_path": "AndroZoo/apks/2a/com.wb.guestapp_2A2E4452A13E1FECBB6BF033FCE2AE42A2988AB6C74A635C441484776EE62BE8.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `c`."
             }
         ],
         "parent_UUID": "1bc5d5a5-0200-9ca5-e311-770e2068dc76"
@@ -86995,6 +87245,14 @@
             {
                 "description": "Source review of com.monbuilding.app.mystories v3.2.2: used as a GATT Characteristic of service 1bc5d5a5-0200-9ca5-e311-770e2068dc76. TRBrokerSession.D is retrieved from the matched broker service with `getCharacteristic`:.",
                 "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.wb.guestapp v1.5.28 (versionCode 68), in Java field `b`, declared in Java package `com.utc.fs.trframework` (third-party SDK). Classification source: cross-file usage:getCharacteristic(b).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.wb.guestapp v1.5.28: used as a GATT Characteristic of service 1bc5d5a5-0200-9ca5-e311-770e2068dc76. this.o = getCharacteristic(b) on the broker service; the session requires it.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -88194,6 +88452,13 @@
                 "version_name": "3.2.2",
                 "package_path": "AndroZoo/apks/27/com.monbuilding.app.mystories_276BF9CCD41AE6ACF2254C71F5DB69A494329AB09445D0A8A1B74AB6C8D264A9.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `D`."
+            },
+            {
+                "package_id": "com.wb.guestapp",
+                "version_code": 68,
+                "version_name": "1.5.28",
+                "package_path": "AndroZoo/apks/2a/com.wb.guestapp_2A2E4452A13E1FECBB6BF033FCE2AE42A2988AB6C74A635C441484776EE62BE8.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `b`."
             }
         ],
         "parent_UUID": "1bc5d5a5-0200-9ca5-e311-770e2068dc76"

@@ -5123,6 +5123,916 @@
         "parent_UUID": "9e5d1e47-5c13-43a0-8635-82ad38a1386f"
     },
     {
+        "UUID": "e523405a-8273-407d-a8ab-f1bf20f45b19",
+        "company": "AoFrio",
+        "UUID_name": "SCS Diagnostic Service",
+        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.wdtl.scs.scscommunicationsdk`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_usage_array": [
+            "GATT Characteristic",
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), declared in Java package `com.wdtl.scs.scscommunicationsdk` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), declared in Java package `com.wdtl.scs.scscommunicationsdk` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), declared in Java package `com.wdtl.scs.scscommunicationsdk` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.reigndesign.embonor.pos v1.2.4099 (versionCode 8165), in Java field `SCS_DIAGNOSTIC_SERVICE`, declared in Java package `com.wdtl.scs.scscommunicationsdk.internal` (third-party SDK). Classification source: field-name:SCS_DIAGNOSTIC_SERVICE.",
+                "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "Found in decompiled DEX of com.solkos.coolector v2.6.14 (versionCode 75), in Java field `uuidFromString2`, declared in Java package `b` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.solkos.coolector v2.6.14: used as a GATT Service. This is a service, not a characteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Name comes from the SDK constant SCS_DIAGNOSTIC_SERVICE (same CoolerImplConstants in com.reigndesign.embonor.pos 1.2.4099). In com.solkos.coolector, b/AbstractC0232w.java:577 looks it up with getService(), and a miss raises 'Could not find SCS diagnostic service'. Its characteristics are 71D86C61-FFCA-4A47-A6CD-B79650E6DCB3 (SCS_DIAGNOSTIC_RX_CHARACTERISTIC, written) and DCD9889F-C7A7-4344-8EDC-C968F8E13EF0 (SCS_DIAGNOSTIC_TX_CHARACTERISTIC). Notifications on the Tx characteristic are enabled at connect (c/a.java:105), with error 'Could not enable notification on diagnostic Tx'. Request framing is at c/k.java:681 ({3, addr lo, addr hi, len}) and c/k.java:288-300 ({6, addr lo, addr hi, len, data}). Both go through BleInterface.Diagnostic to the 71D86C61 characteristic; the unobfuscated names are readSCSDiagnosticAddress and writeSCSDiagnosticAddress in CoolerBaseExtKt. The public SCSReadDataItemsRequestBuilder and SCSWriteParameterRequestBuilder default to BleInterface.Diagnostic. Function codes 0x03 and 0x06 match Modbus read-holding-registers and write-single-register, and the SDK defines MODBUS_CMD_EXCEPTION, but Modbus compliance was not confirmed. Exact-form web searches found no public page for this UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ebest.warehouseapp",
+                "version_code": 77,
+                "version_name": "7.5",
+                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.ebestiot.vhlite",
+                "version_code": 61,
+                "version_name": "6.0",
+                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.eBestIoT.main",
+                "version_code": 527,
+                "version_name": "5.7",
+                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.reigndesign.embonor.pos",
+                "version_code": 8165,
+                "version_name": "1.2.4099",
+                "package_path": "AndroZoo/apks/01/com.reigndesign.embonor.pos_01BE4E2D6BDB4159640FCB269A26E33F5E9657E215DD6851E19B952ECC28B41D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SCS_DIAGNOSTIC_SERVICE`."
+            },
+            {
+                "package_id": "com.solkos.coolector",
+                "version_code": 75,
+                "version_name": "2.6.14",
+                "package_path": "AndroZoo/apks/2a/com.solkos.coolector_2AD9C813145DA6ECEC61562ACE3215ABB2160B924167C9CA699E6C8297BE0353.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `uuidFromString2`."
+            }
+        ],
+        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
+    },
+    {
+        "UUID": "efad0001-1bdf-4559-872e-b7947c44ebd8",
+        "company": "Third-party SDK code (declared in Java package `com.carel.carelbtlesdk.carelblediscover` — distinct from host com.ebest.warehouseapp; Phase-4 identification needed)",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.carel.carelbtlesdk.carelblediscover` as Java field `CAREL_SERVICE_UUID_2`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), in Java field `CAREL_SERVICE_UUID_2`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), in Java field `CAREL_SERVICE_UUID_2`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), in Java field `CAREL_SERVICE_UUID_2`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ebest.warehouseapp",
+                "version_code": 77,
+                "version_name": "7.5",
+                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_SERVICE_UUID_2`."
+            },
+            {
+                "package_id": "com.ebestiot.vhlite",
+                "version_code": 61,
+                "version_name": "6.0",
+                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_SERVICE_UUID_2`."
+            },
+            {
+                "package_id": "com.eBestIoT.main",
+                "version_code": 527,
+                "version_name": "5.7",
+                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_SERVICE_UUID_2`."
+            }
+        ],
+        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
+    },
+    {
+        "UUID": "efad0004-1bdf-4559-872e-b7947c44ebd8",
+        "company": "Third-party SDK code (declared in Java package `com.carel.carelbtlesdk.carelblediscover` — distinct from host com.ebest.warehouseapp; Phase-4 identification needed)",
+        "UUID_name": "CAREL_CHARACTERISTIC_SET_NAME",
+        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.carel.carelbtlesdk.carelblediscover` as Java field `CAREL_CHARACTERISTIC_SET_NAME`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:CAREL_CHARACTERISTIC_SET_NAME.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), in Java field `CAREL_CHARACTERISTIC_SET_NAME`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_SET_NAME.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), in Java field `CAREL_CHARACTERISTIC_SET_NAME`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_SET_NAME.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), in Java field `CAREL_CHARACTERISTIC_SET_NAME`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_SET_NAME.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ebest.warehouseapp",
+                "version_code": 77,
+                "version_name": "7.5",
+                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_SET_NAME`."
+            },
+            {
+                "package_id": "com.ebestiot.vhlite",
+                "version_code": 61,
+                "version_name": "6.0",
+                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_SET_NAME`."
+            },
+            {
+                "package_id": "com.eBestIoT.main",
+                "version_code": 527,
+                "version_name": "5.7",
+                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_SET_NAME`."
+            }
+        ],
+        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
+    },
+    {
+        "UUID": "efad0005-1bdf-4559-872e-b7947c44ebd8",
+        "company": "Third-party SDK code (declared in Java package `com.carel.carelbtlesdk.carelblediscover` — distinct from host com.ebest.warehouseapp; Phase-4 identification needed)",
+        "UUID_name": "CAREL_CHARACTERISTIC_WRITE_LOCAL_KEY",
+        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.carel.carelbtlesdk.carelblediscover` as Java field `CAREL_CHARACTERISTIC_WRITE_LOCAL_KEY`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_LOCAL_KEY.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), in Java field `CAREL_CHARACTERISTIC_WRITE_LOCAL_KEY`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_LOCAL_KEY.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), in Java field `CAREL_CHARACTERISTIC_WRITE_LOCAL_KEY`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_LOCAL_KEY.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), in Java field `CAREL_CHARACTERISTIC_WRITE_LOCAL_KEY`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_LOCAL_KEY.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ebest.warehouseapp",
+                "version_code": 77,
+                "version_name": "7.5",
+                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_LOCAL_KEY`."
+            },
+            {
+                "package_id": "com.ebestiot.vhlite",
+                "version_code": 61,
+                "version_name": "6.0",
+                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_LOCAL_KEY`."
+            },
+            {
+                "package_id": "com.eBestIoT.main",
+                "version_code": 527,
+                "version_name": "5.7",
+                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_LOCAL_KEY`."
+            }
+        ],
+        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
+    },
+    {
+        "UUID": "efad0006-1bdf-4559-872e-b7947c44ebd8",
+        "company": "Third-party SDK code (declared in Java package `com.carel.carelbtlesdk.carelblediscover` — distinct from host com.ebest.warehouseapp; Phase-4 identification needed)",
+        "UUID_name": "CAREL_CHARACTERISTIC_READ_FEEDBACK_KEY",
+        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.carel.carelbtlesdk.carelblediscover` as Java field `CAREL_CHARACTERISTIC_READ_FEEDBACK_KEY`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:CAREL_CHARACTERISTIC_READ_FEEDBACK_KEY.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), in Java field `CAREL_CHARACTERISTIC_READ_FEEDBACK_KEY`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_READ_FEEDBACK_KEY.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), in Java field `CAREL_CHARACTERISTIC_READ_FEEDBACK_KEY`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_READ_FEEDBACK_KEY.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), in Java field `CAREL_CHARACTERISTIC_READ_FEEDBACK_KEY`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_READ_FEEDBACK_KEY.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ebest.warehouseapp",
+                "version_code": 77,
+                "version_name": "7.5",
+                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_READ_FEEDBACK_KEY`."
+            },
+            {
+                "package_id": "com.ebestiot.vhlite",
+                "version_code": 61,
+                "version_name": "6.0",
+                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_READ_FEEDBACK_KEY`."
+            },
+            {
+                "package_id": "com.eBestIoT.main",
+                "version_code": 527,
+                "version_name": "5.7",
+                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_READ_FEEDBACK_KEY`."
+            }
+        ],
+        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
+    },
+    {
+        "UUID": "efad0007-1bdf-4559-872e-b7947c44ebd8",
+        "company": "Third-party SDK code (declared in Java package `com.carel.carelbtlesdk.carelblediscover` — distinct from host com.ebest.warehouseapp; Phase-4 identification needed)",
+        "UUID_name": "CAREL_CHARACTERISTIC_WRITE_PASSWORD",
+        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.carel.carelbtlesdk.carelblediscover` as Java field `CAREL_CHARACTERISTIC_WRITE_PASSWORD`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_PASSWORD.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), in Java field `CAREL_CHARACTERISTIC_WRITE_PASSWORD`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_PASSWORD.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), in Java field `CAREL_CHARACTERISTIC_WRITE_PASSWORD`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_PASSWORD.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), in Java field `CAREL_CHARACTERISTIC_WRITE_PASSWORD`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_PASSWORD.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ebest.warehouseapp",
+                "version_code": 77,
+                "version_name": "7.5",
+                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_PASSWORD`."
+            },
+            {
+                "package_id": "com.ebestiot.vhlite",
+                "version_code": 61,
+                "version_name": "6.0",
+                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_PASSWORD`."
+            },
+            {
+                "package_id": "com.eBestIoT.main",
+                "version_code": 527,
+                "version_name": "5.7",
+                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_PASSWORD`."
+            }
+        ],
+        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
+    },
+    {
+        "UUID": "efad0008-1bdf-4559-872e-b7947c44ebd8",
+        "company": "Third-party SDK code (declared in Java package `com.carel.carelbtlesdk.carelblediscover` — distinct from host com.ebest.warehouseapp; Phase-4 identification needed)",
+        "UUID_name": "CAREL_CHARACTERISTIC_WRITE_NEW_PASSWORD",
+        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.carel.carelbtlesdk.carelblediscover` as Java field `CAREL_CHARACTERISTIC_WRITE_NEW_PASSWORD`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_NEW_PASSWORD.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), in Java field `CAREL_CHARACTERISTIC_WRITE_NEW_PASSWORD`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_NEW_PASSWORD.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), in Java field `CAREL_CHARACTERISTIC_WRITE_NEW_PASSWORD`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_NEW_PASSWORD.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), in Java field `CAREL_CHARACTERISTIC_WRITE_NEW_PASSWORD`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_NEW_PASSWORD.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ebest.warehouseapp",
+                "version_code": 77,
+                "version_name": "7.5",
+                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_NEW_PASSWORD`."
+            },
+            {
+                "package_id": "com.ebestiot.vhlite",
+                "version_code": 61,
+                "version_name": "6.0",
+                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_NEW_PASSWORD`."
+            },
+            {
+                "package_id": "com.eBestIoT.main",
+                "version_code": 527,
+                "version_name": "5.7",
+                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_NEW_PASSWORD`."
+            }
+        ],
+        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
+    },
+    {
+        "UUID": "efad0009-1bdf-4559-872e-b7947c44ebd8",
+        "company": "Third-party SDK code (declared in Java package `com.carel.carelbtlesdk.carelblediscover` — distinct from host com.ebest.warehouseapp; Phase-4 identification needed)",
+        "UUID_name": "CAREL_CHARACTERISTIC_READ_OK_PASSWORD",
+        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.carel.carelbtlesdk.carelblediscover` as Java field `CAREL_CHARACTERISTIC_READ_OK_PASSWORD`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:CAREL_CHARACTERISTIC_READ_OK_PASSWORD.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), in Java field `CAREL_CHARACTERISTIC_READ_OK_PASSWORD`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_READ_OK_PASSWORD.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), in Java field `CAREL_CHARACTERISTIC_READ_OK_PASSWORD`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_READ_OK_PASSWORD.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), in Java field `CAREL_CHARACTERISTIC_READ_OK_PASSWORD`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_READ_OK_PASSWORD.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ebest.warehouseapp",
+                "version_code": 77,
+                "version_name": "7.5",
+                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_READ_OK_PASSWORD`."
+            },
+            {
+                "package_id": "com.ebestiot.vhlite",
+                "version_code": 61,
+                "version_name": "6.0",
+                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_READ_OK_PASSWORD`."
+            },
+            {
+                "package_id": "com.eBestIoT.main",
+                "version_code": 527,
+                "version_name": "5.7",
+                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_READ_OK_PASSWORD`."
+            }
+        ],
+        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
+    },
+    {
+        "UUID": "efad000a-1bdf-4559-872e-b7947c44ebd8",
+        "company": "Third-party SDK code (declared in Java package `com.carel.carelbtlesdk.carelblediscover` — distinct from host com.ebest.warehouseapp; Phase-4 identification needed)",
+        "UUID_name": "CAREL_CHARACTERISTIC_READ_OK_NEW_PASSWORD",
+        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.carel.carelbtlesdk.carelblediscover` as Java field `CAREL_CHARACTERISTIC_READ_OK_NEW_PASSWORD`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:CAREL_CHARACTERISTIC_READ_OK_NEW_PASSWORD.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), in Java field `CAREL_CHARACTERISTIC_READ_OK_NEW_PASSWORD`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_READ_OK_NEW_PASSWORD.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), in Java field `CAREL_CHARACTERISTIC_READ_OK_NEW_PASSWORD`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_READ_OK_NEW_PASSWORD.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), in Java field `CAREL_CHARACTERISTIC_READ_OK_NEW_PASSWORD`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_READ_OK_NEW_PASSWORD.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ebest.warehouseapp",
+                "version_code": 77,
+                "version_name": "7.5",
+                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_READ_OK_NEW_PASSWORD`."
+            },
+            {
+                "package_id": "com.ebestiot.vhlite",
+                "version_code": 61,
+                "version_name": "6.0",
+                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_READ_OK_NEW_PASSWORD`."
+            },
+            {
+                "package_id": "com.eBestIoT.main",
+                "version_code": 527,
+                "version_name": "5.7",
+                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_READ_OK_NEW_PASSWORD`."
+            }
+        ],
+        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
+    },
+    {
+        "UUID": "efad000b-1bdf-4559-872e-b7947c44ebd8",
+        "company": "Third-party SDK code (declared in Java package `com.carel.carelbtlesdk.carelblediscover` — distinct from host com.ebest.warehouseapp; Phase-4 identification needed)",
+        "UUID_name": "CAREL_CHARACTERISTIC_WRITE_MAJ_MIN",
+        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.carel.carelbtlesdk.carelblediscover` as Java field `CAREL_CHARACTERISTIC_WRITE_MAJ_MIN`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_MAJ_MIN.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), in Java field `CAREL_CHARACTERISTIC_WRITE_MAJ_MIN`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_MAJ_MIN.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), in Java field `CAREL_CHARACTERISTIC_WRITE_MAJ_MIN`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_MAJ_MIN.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), in Java field `CAREL_CHARACTERISTIC_WRITE_MAJ_MIN`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_MAJ_MIN.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ebest.warehouseapp",
+                "version_code": 77,
+                "version_name": "7.5",
+                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_MAJ_MIN`."
+            },
+            {
+                "package_id": "com.ebestiot.vhlite",
+                "version_code": 61,
+                "version_name": "6.0",
+                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_MAJ_MIN`."
+            },
+            {
+                "package_id": "com.eBestIoT.main",
+                "version_code": 527,
+                "version_name": "5.7",
+                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_MAJ_MIN`."
+            }
+        ],
+        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
+    },
+    {
+        "UUID": "efad000c-1bdf-4559-872e-b7947c44ebd8",
+        "company": "Third-party SDK code (declared in Java package `com.carel.carelbtlesdk.carelblediscover` — distinct from host com.ebest.warehouseapp; Phase-4 identification needed)",
+        "UUID_name": "CAREL_CHARACTERISTIC_WRITE_INSTANCE",
+        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.carel.carelbtlesdk.carelblediscover` as Java field `CAREL_CHARACTERISTIC_WRITE_INSTANCE`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_INSTANCE.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), in Java field `CAREL_CHARACTERISTIC_WRITE_INSTANCE`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_INSTANCE.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), in Java field `CAREL_CHARACTERISTIC_WRITE_INSTANCE`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_INSTANCE.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), in Java field `CAREL_CHARACTERISTIC_WRITE_INSTANCE`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_INSTANCE.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ebest.warehouseapp",
+                "version_code": 77,
+                "version_name": "7.5",
+                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_INSTANCE`."
+            },
+            {
+                "package_id": "com.ebestiot.vhlite",
+                "version_code": 61,
+                "version_name": "6.0",
+                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_INSTANCE`."
+            },
+            {
+                "package_id": "com.eBestIoT.main",
+                "version_code": 527,
+                "version_name": "5.7",
+                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_INSTANCE`."
+            }
+        ],
+        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
+    },
+    {
+        "UUID": "efad000d-1bdf-4559-872e-b7947c44ebd8",
+        "company": "Third-party SDK code (declared in Java package `com.carel.carelbtlesdk.carelblediscover` — distinct from host com.ebest.warehouseapp; Phase-4 identification needed)",
+        "UUID_name": "CAREL_CHARACTERISTIC_WRITE_NAMESPACE",
+        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.carel.carelbtlesdk.carelblediscover` as Java field `CAREL_CHARACTERISTIC_WRITE_NAMESPACE`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_NAMESPACE.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), in Java field `CAREL_CHARACTERISTIC_WRITE_NAMESPACE`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_NAMESPACE.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), in Java field `CAREL_CHARACTERISTIC_WRITE_NAMESPACE`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_NAMESPACE.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), in Java field `CAREL_CHARACTERISTIC_WRITE_NAMESPACE`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_NAMESPACE.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ebest.warehouseapp",
+                "version_code": 77,
+                "version_name": "7.5",
+                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_NAMESPACE`."
+            },
+            {
+                "package_id": "com.ebestiot.vhlite",
+                "version_code": 61,
+                "version_name": "6.0",
+                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_NAMESPACE`."
+            },
+            {
+                "package_id": "com.eBestIoT.main",
+                "version_code": 527,
+                "version_name": "5.7",
+                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_NAMESPACE`."
+            }
+        ],
+        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
+    },
+    {
+        "UUID": "efad000e-1bdf-4559-872e-b7947c44ebd8",
+        "company": "Third-party SDK code (declared in Java package `com.carel.carelbtlesdk.carelblediscover` — distinct from host com.ebest.warehouseapp; Phase-4 identification needed)",
+        "UUID_name": "CAREL_CHARACTERISTIC_WRITE_PROX_UID",
+        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.carel.carelbtlesdk.carelblediscover` as Java field `CAREL_CHARACTERISTIC_WRITE_PROX_UID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_PROX_UID.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), in Java field `CAREL_CHARACTERISTIC_WRITE_PROX_UID`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_PROX_UID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), in Java field `CAREL_CHARACTERISTIC_WRITE_PROX_UID`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_PROX_UID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), in Java field `CAREL_CHARACTERISTIC_WRITE_PROX_UID`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_PROX_UID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ebest.warehouseapp",
+                "version_code": 77,
+                "version_name": "7.5",
+                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_PROX_UID`."
+            },
+            {
+                "package_id": "com.ebestiot.vhlite",
+                "version_code": 61,
+                "version_name": "6.0",
+                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_PROX_UID`."
+            },
+            {
+                "package_id": "com.eBestIoT.main",
+                "version_code": 527,
+                "version_name": "5.7",
+                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_PROX_UID`."
+            }
+        ],
+        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
+    },
+    {
+        "UUID": "efdd2460-6e34-4bc6-a262-32f0d30e8d65",
+        "company": "Third-party SDK code (declared in Java package `com.wdtl.scs.scscommunicationsdk` — distinct from host com.ebest.warehouseapp; Phase-4 identification needed)",
+        "UUID_name": "SCSAssetTrackTxCharacteristic",
+        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.wdtl.scs.scscommunicationsdk`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), declared in Java package `com.wdtl.scs.scscommunicationsdk` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), in Java field `mSCSAssetTrackTxCharacteristic`, declared in Java package `com.wdtl.scs.scscommunicationsdk` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), declared in Java package `com.wdtl.scs.scscommunicationsdk` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.reigndesign.embonor.pos v1.2.4099 (versionCode 8165), in Java field `SCS_ASSET_TRACK_TX_CHARACTERISTIC`, declared in Java package `com.wdtl.scs.scscommunicationsdk.internal` (third-party SDK). Classification source: cross-file usage:getCharacteristic(SCS_ASSET_TRACK_TX_CHARACTERISTIC).",
+                "submitter": "GPT-6.1 Terra"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ebest.warehouseapp",
+                "version_code": 77,
+                "version_name": "7.5",
+                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.ebestiot.vhlite",
+                "version_code": 61,
+                "version_name": "6.0",
+                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `mSCSAssetTrackTxCharacteristic`."
+            },
+            {
+                "package_id": "com.eBestIoT.main",
+                "version_code": 527,
+                "version_name": "5.7",
+                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.reigndesign.embonor.pos",
+                "version_code": 8165,
+                "version_name": "1.2.4099",
+                "package_path": "AndroZoo/apks/01/com.reigndesign.embonor.pos_01BE4E2D6BDB4159640FCB269A26E33F5E9657E215DD6851E19B952ECC28B41D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SCS_ASSET_TRACK_TX_CHARACTERISTIC`."
+            }
+        ],
+        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
+    },
+    {
         "UUID": "e95d7b77-251d-470a-a062-fa1922dfa9a8",
         "company": "Nordic Semiconductor",
         "UUID_name": "Unknown",
@@ -8726,7 +9636,7 @@
     },
     {
         "UUID": "e92927c9-ef9c-4761-810e-1af299fc85e1",
-        "company": "Third-party SDK code (declared in Java package `com.raven.ravensdk.ble` — distinct from host ki.HoursOfService; Phase-4 identification needed)",
+        "company": "Klashwerks",
         "UUID_name": "ARUBA_CONSOLE_WRITE_CHARACTERISTIC",
         "UUID_purpose": "GATT Characteristic observed in Android app ki.HoursOfService but declared in third-party SDK package `com.raven.ravensdk.ble` as Java field `O`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: usage:getCharacteristic.",
         "UUID_usage_array": [
@@ -8772,6 +9682,18 @@
             {
                 "description": "Found in decompiled DEX of xl.HoursOfService v4.05.011 (versionCode 405011), in Java field `O`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: usage:getCharacteristic.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "Found in decompiled DEX of fl.HoursOfService v253.1 (versionCode 254), in Java field `J`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: cross-file usage:getCharacteristic(J).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of fl.HoursOfService v253.1: used as a GATT Characteristic of service 481e69e3-e763-475f-9275-dcd5f2c67432. getService(f870c=481e69e3-...).getCharacteristic(J) is the 2nd characteristic (f932c) of the 'trip request channel' CharacteristicChannelOut, and sendTripListRequest->sendMessage writes the UINT32 message length to it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: fl.HoursOfService v253.1 (versionCode 254): BleConnection.J (com/raven/ravensdk/ble/BleConnection.java:76) is the length characteristic of the SDK's 'trip request channel' (com/raven/ravensdk/ble/BleConnection.java:433-435). sendMessage writes the uint32 request length to it before writing the request to 55db6c71 (com/raven/ravensdk/ble/CharacteristicChannelOut.java:181). Owner: the payloads are com.klashwerks.raven protobufs bundled with com.raven.ravensdk, which the app uses for devices named 'Raven*' (ecm/connection/BluetoothConnectionManager.java:415-416, :554-557). Klashwerks Inc. makes the Raven fleet device (FMCSA ELD RAV001); Raven Connected Inc. now holds the Raven trademarks. The published ARUBA_CONSOLE_* name has no support in this APK. Search: Chrome unavailable, so Sourcegraph stood in for GitHub. Literal queries for all five forms of 481e69e3 (dashed, undashed, fully byte-reversed, C array with and without spaces) and for com.klashwerks.raven returned 0 hits; the family-wide regex timed out (incomplete); grep.app HTTP 429; WebSearch on the dashed service UUID found nothing relevant.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -8837,13 +9759,20 @@
                 "version_name": "4.05.011",
                 "package_path": "AndroZoo/apks/00/xl.HoursOfService_00896263568F9379EB46CDE3A62EDBE1CA984A1DA23A15C33F446EE742D70D3D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `O`."
+            },
+            {
+                "package_id": "fl.HoursOfService",
+                "version_code": 254,
+                "version_name": "253.1",
+                "package_path": "AndroZoo/apks/2a/fl.HoursOfService_2A2E2AC027A617529632FB5A9F1482349135452442325E1E23A034097226D7D0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `J`."
             }
         ],
         "parent_UUID": "00000000-cb73-437d-8fad-842c16c7aa6f"
     },
     {
         "UUID": "edf3390e-7595-44ec-b0ec-78c0994ec480",
-        "company": "Third-party SDK code (declared in Java package `ecm.processors.harpbt` — distinct from host ki.HoursOfService; Phase-4 identification needed)",
+        "company": "Sensata",
         "UUID_name": "XIRGO_LIVE_REC / ELD_LIVEREC",
         "UUID_purpose": "GATT Characteristic observed in Android app ki.HoursOfService but declared in third-party SDK package `ecm.processors.harpbt` as Java field `ELD_LIVEREC_UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: usage:getCharacteristic.",
         "UUID_usage_array": [
@@ -8913,6 +9842,18 @@
             {
                 "description": "Found in decompiled DEX of te.HoursOfService v1.222 (versionCode 222), in Java field `ELD_LIVEREC_UUID`, declared in Java package `ecm.processors.harpbt` (third-party SDK). Classification source: cross-file usage:getCharacteristic(ELD_LIVEREC_UUID).",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "Found in decompiled DEX of fl.HoursOfService v253.1 (versionCode 254), in Java field `ELD_LIVEREC_UUID`, declared in Java package `ecm.processors.harpbt` (third-party SDK). Classification source: cross-file usage:getCharacteristic(ELD_LIVEREC_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of fl.HoursOfService v253.1: used as a GATT Characteristic of service 9e675d27-6168-435f-aeab-8b3b55b88352. Xirgo2500GattBluetooth calls getService(SERVICE_UUID=9e675d27-...).getCharacteristic(ELD_LIVEREC_UUID) and readCharacteristic, then re-polls with performNotificationRequest(SERVICE_UUID, ELD_LIVEREC_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: fl.HoursOfService v253.1 (versionCode 254): ELD_LIVEREC_UUID (ecm/processors/harpbt/Xirgo2500GattBluetooth.java:29) is read on discovery (:39-41). processECMCharacteristic decodes it with MessagePack (:261), reports speed, odometer, RPM, engine hours and VIN, stores the firmware version (:187-233), and re-reads it (:235). Owner: device names starting 'ELD ' map to device type XIRGO_2500 and this driver (ecm/connection/BluetoothConnectionManager.java:551), and an independent ELD codebase (com.clutch.eldcore, in com.alwaystrack.eld, com.hcss.elogs and others) names them XIRGO_SERVICE_UUID and XIRGO_LIVE_REC_UUID. The Xirgo XT2500 (FCC grantee GKM) has an optional Bluetooth interface for ELD applications (https://fcc.report/FCC-ID/GKM-XT2500/5129530.pdf). Xirgo is part of Sensata, and 'Sensata' matches the human-verified Xirgo XT6300/XT2400 records. Search: Chrome unavailable, so Sourcegraph stood in for GitHub; regex over dashed, undashed, fully byte-reversed and C-array (with and without spaces) forms timed out with 0 hits (incomplete); literal queries: 9e675d27 dashed 0 hits (complete), 9E675D27 undashed timed out (incomplete), edf3390e dashed 0 hits (complete); grep.app HTTP 429; WebSearch for both dashed UUIDs with 'Xirgo' found no page containing them.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -9026,6 +9967,13 @@
                 "version_code": 222,
                 "version_name": "1.222",
                 "package_path": "AndroZoo/apks/01/te.HoursOfService_0137A42941E889EDA938A76C0C8726C1CE716538C71228ABA70DAAE23FF5BC98.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `ELD_LIVEREC_UUID`."
+            },
+            {
+                "package_id": "fl.HoursOfService",
+                "version_code": 254,
+                "version_name": "253.1",
+                "package_path": "AndroZoo/apks/2a/fl.HoursOfService_2A2E2AC027A617529632FB5A9F1482349135452442325E1E23A034097226D7D0.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `ELD_LIVEREC_UUID`."
             }
         ],
@@ -30929,6 +31877,38 @@
         ]
     },
     {
+        "UUID": "e4b264d7-4e56-424f-8b5c-d4089ea216ef",
+        "company": "Glue AB",
+        "UUID_name": "LOCK_PROTOCOL",
+        "UUID_purpose": "Carries the Glue smart lock's command protocol: the app writes framed commands to it, including login with an access key, lock/unlock, command-list updates, battery and firmware-version queries, clock setting, door/bolt position, calibration and DFU entry, and receives the lock's replies as indications.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of gluehome.picapau v3.17.0-1574-4920ebb4 (versionCode 3018574), in Java field `LOCK_PROTOCOL`. Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of gluehome.picapau v3.17.0-1574-4920ebb4: used as a GATT Characteristic. GlueLock's post-connection step calls RxBleConnection.c(LOCK_PROTOCOL uuid), which is setupIndication (I4.j0 checks PROPERTY_INDICATE, then writes the CCCD).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source is the jadx output of gluehome.picapau 3.17.0-1574-4920ebb4 (versionCode 3018574, APK SHA-256 2AC820F6B2B07114192CFA931E974AF6016EA513C8F208C360F84661E434639E). The name is Glue's own Gluetooth SDK enum value Characteristic.LOCK_PROTOCOL (gluehome/gluetooth/sdk/v2/internals/ble/Characteristic.java:42). GlueLock's post-connection action (GlueLock.java:1052-1060; R4 at :1089) calls RxBleConnection.c(LOCK_PROTOCOL). In this obfuscated RxAndroidBle build, c() is setupIndication: I4/j0.java:103-104 calls g(), and f() at :117-118 checks PROPERTY_INDICATE (32) and enables indications. The result is stored as the device's indicationObservable (j5/E.java:479). GlueLock.java:572-573 builds the command dispatcher L with LOCK_PROTOCOL as characteristicToWrite. L.java:107-112 hands it to BLECommand, which long-writes each frame in 20-byte chunks (BLECommand.java:186-188) and rejects replies whose LockByteResponseCode is not SUCCESS (BLECommand.java:194-197). The frames come from FrameBuilder.java:80-186: LOG_IN with the key, OPERATE LOCK/UNLOCK, UPDATE/COMMIT_COMMAND_LIST, GET_ACCESS_LIST_VERSION, BATTERY_LEVEL, GET_FIRMWARE_VERSION, DEVICE_SET/GET_TIME, DOOR_POSITION*, BOLT_POSITION*, CALIBRATION*, FIRMWARE_ENTER_DFU_MODE and DEVICE_SET_LATCH_MODE. Each frame carries a challenge, which each reply refreshes (L.D()). The same UUID is also an advertised-service ScanFilter that the app uses to find Glue locks (s5/a.java:34 -> gluehome/gluetooth/sdk/scanner/BLEScanner.java:55-62; scanner/D.java; j5/P.java:127). So the lock probably also exposes a primary service with this UUID, but no getService() call proves a parent service. RxAndroidBle looks characteristics up across all discovered services. No web or GitHub page was found for any search form (see notes).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "gluehome.picapau",
+                "version_code": 3018574,
+                "version_name": "3.17.0-1574-4920ebb4",
+                "package_path": "AndroZoo/apks/2a/gluehome.picapau_2AC820F6B2B07114192CFA931E974AF6016EA513C8F208C360F84661E434639E.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `LOCK_PROTOCOL`."
+            }
+        ]
+    },
+    {
         "UUID": "e62a0002-1362-4f28-9327-f5b74e970801",
         "company": "Third-party SDK code (declared in Java package `com.tempsense.support.nordic.entity` — distinct from host com.taguard.bxp; Phase-4 identification needed)",
         "UUID_name": "CHAR_PARAMS",
@@ -37743,6 +38723,202 @@
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `Bowlfex Best TreadMill`."
             }
         ]
+    },
+    {
+        "UUID": "e65f6d30-3f4b-4d2a-9f75-6a7567676c75",
+        "company": "Juggluco (open source project)",
+        "UUID_name": "BleMirror.ANDROID5_SERVICE_UUID",
+        "UUID_purpose": "Identifies the shared BLE mirror GATT service hosted by older (v5/v6) Android-5 Juggluco builds. This build recognizes its advertisement and connects to it as a client to exchange mirror data with such peers.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of tk.glucodata v11.1.0-phone-li3-si-x-g (versionCode 909), in Java field `d`, declared in Java package `defpackage` (third-party SDK). Classification source: cross-file usage:getService(d).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of tk.glucodata v11.1.0-phone-li3-si-x-g: used as a GATT Service. On the reversed-role path, used after a peer advertising the g1(d,key) variant is found, the client calls getService(d) with this exact UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source comment (j-kaltes/Juggluco@23ebeaa8): 'Compatibility namespace emitted by v5/v6 Android-5 builds. v7 no longer advertises or registers this shared service, but clients still recognize it so peers can be upgraded independently.' In dd, a scan match on g1(d30, token) leads to a connection and bluetoothGatt.getService(e65f6d30) with e65f6d31/e65f6d32. Juggluco's own UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "tk.glucodata",
+                "version_code": 909,
+                "version_name": "11.1.0-phone-li3-si-x-g",
+                "package_path": "AndroZoo/apks/2a/tk.glucodata_2ABD51C353789CF3BADD89A72ED0118A3158B34902B9B31678C5403609296855.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `d`."
+            }
+        ]
+    },
+    {
+        "UUID": "e65f6d31-3f4b-4d2a-9f75-6a7567676c75",
+        "company": "Juggluco (open source project)",
+        "UUID_name": "BleMirror.ANDROID5_RX_UUID",
+        "UUID_purpose": "Receives the mirror-protocol frames that this app, as GATT client, writes to an older Android-5 Juggluco peer's shared mirror service.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of tk.glucodata v11.1.0-phone-li3-si-x-g (versionCode 909), in Java field `e`, declared in Java package `defpackage` (third-party SDK). Classification source: cross-file usage:getCharacteristic(e).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of tk.glucodata v11.1.0-phone-li3-si-x-g: used as a GATT Characteristic of service e65f6d30-3f4b-4d2a-9f75-6a7567676c75. The reversed-role client calls getService(d).getCharacteristic(e) and keeps it as the mirror write characteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: In dd.f(), service.getCharacteristic(e65f6d31) becomes the client write characteristic (zc.h) that sendFragment writes to. Juggluco's own UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "tk.glucodata",
+                "version_code": 909,
+                "version_name": "11.1.0-phone-li3-si-x-g",
+                "package_path": "AndroZoo/apks/2a/tk.glucodata_2ABD51C353789CF3BADD89A72ED0118A3158B34902B9B31678C5403609296855.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `e`."
+            }
+        ],
+        "parent_UUID": "e65f6d30-3f4b-4d2a-9f75-6a7567676c75"
+    },
+    {
+        "UUID": "e65f6d32-3f4b-4d2a-9f75-6a7567676c75",
+        "company": "Juggluco (open source project)",
+        "UUID_name": "BleMirror.ANDROID5_TX_UUID",
+        "UUID_purpose": "Delivers mirror-protocol frames from an older Android-5 Juggluco peer to this app as indications.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of tk.glucodata v11.1.0-phone-li3-si-x-g (versionCode 909), in Java field `f`, declared in Java package `defpackage` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of tk.glucodata v11.1.0-phone-li3-si-x-g: used as a GATT Characteristic of service e65f6d30-3f4b-4d2a-9f75-6a7567676c75. The reversed-role client calls getService(d).getCharacteristic(f), then turns on indications with setCharacteristicNotification and a CCCD write.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: In dd.f(), getCharacteristic(e65f6d32) becomes zc.i. The client enables indications through CCCD 2902, and xc.onCharacteristicChanged hands the values to the mirror receiver. Juggluco's own UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "tk.glucodata",
+                "version_code": 909,
+                "version_name": "11.1.0-phone-li3-si-x-g",
+                "package_path": "AndroZoo/apks/2a/tk.glucodata_2ABD51C353789CF3BADD89A72ED0118A3158B34902B9B31678C5403609296855.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f`."
+            }
+        ],
+        "parent_UUID": "e65f6d30-3f4b-4d2a-9f75-6a7567676c75"
+    },
+    {
+        "UUID": "e65f6d20-3f4b-4d2a-9f75-6a7567676c75",
+        "company": "Juggluco (open source project)",
+        "UUID_name": "BleMirror.SERVICE_UUID",
+        "UUID_purpose": "Identifies the GATT service that carries Juggluco's BLE mirror link, which syncs glucose and sensor data between two Juggluco installations (phone, watch or tablet). Each link advertises, scans for and hosts it with the last 4 bytes replaced by a per-link token.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of tk.glucodata v11.1.0-phone-li3-si-x-g (versionCode 909), in Java field `a`, declared in Java package `defpackage` (third-party SDK). Classification source: cross-file usage:getService(a).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of tk.glucodata v11.1.0-phone-li3-si-x-g: used as a GATT Service. The client falls back to getService(a) with this exact UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: defpackage.dd is tk.glucodata.BleMirror (log tag 'BleMirror'). Its source javadoc (j-kaltes/Juggluco@23ebeaa8) reads 'BLE GATT carrier for the existing mirror byte protocol', authenticated by AutoQR label/password with a protocol-v3 handshake and an AES-GCM session key. Server side: new BluetoothGattService(g1(SERVICE_UUID, token)) holding the RX/TX characteristics. Advertiser: addServiceUuid(g1(...)) plus service data. Scanner: a ScanFilter whose mask clears bit 36, so the d20 and d30 forms both match. g1() overwrites the low 32 bits, so the literal value ending 67676c75 appears only when no token exists or as the client's fallback lookup.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "tk.glucodata",
+                "version_code": 909,
+                "version_name": "11.1.0-phone-li3-si-x-g",
+                "package_path": "AndroZoo/apks/2a/tk.glucodata_2ABD51C353789CF3BADD89A72ED0118A3158B34902B9B31678C5403609296855.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `a`."
+            }
+        ]
+    },
+    {
+        "UUID": "e65f6d21-3f4b-4d2a-9f75-6a7567676c75",
+        "company": "Juggluco (open source project)",
+        "UUID_name": "BleMirror.RX_UUID",
+        "UUID_purpose": "Receives the Juggluco mirror-protocol frames that the connecting Juggluco peer writes to the GATT server of a BLE mirror link.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of tk.glucodata v11.1.0-phone-li3-si-x-g (versionCode 909), in Java field `b`, declared in Java package `defpackage` (third-party SDK). Classification source: ambiguous-usage.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of tk.glucodata v11.1.0-phone-li3-si-x-g: used as a GATT Characteristic of service e65f6d20-3f4b-4d2a-9f75-6a7567676c75. The client calls getService(a).getCharacteristic(b) with exact UUIDs as a fallback.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Created as BluetoothGattCharacteristic(g1(RX_UUID, token), PROPERTY_WRITE, PERMISSION_WRITE). defpackage.wc.onCharacteristicWriteRequest passes the bytes to the mirror receiver (dd.c), and the client side writes fragments with writeCharacteristic. On air it is token-derived like the service. Juggluco's own UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "tk.glucodata",
+                "version_code": 909,
+                "version_name": "11.1.0-phone-li3-si-x-g",
+                "package_path": "AndroZoo/apks/2a/tk.glucodata_2ABD51C353789CF3BADD89A72ED0118A3158B34902B9B31678C5403609296855.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `b`."
+            }
+        ],
+        "parent_UUID": "e65f6d20-3f4b-4d2a-9f75-6a7567676c75"
+    },
+    {
+        "UUID": "e65f6d22-3f4b-4d2a-9f75-6a7567676c75",
+        "company": "Juggluco (open source project)",
+        "UUID_name": "BleMirror.TX_UUID",
+        "UUID_purpose": "Sends Juggluco mirror-protocol frames from the GATT server of a BLE mirror link to the connected Juggluco peer as indications.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of tk.glucodata v11.1.0-phone-li3-si-x-g (versionCode 909), in Java field `c`, declared in Java package `defpackage` (third-party SDK). Classification source: cross-file usage:getCharacteristic(c).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of tk.glucodata v11.1.0-phone-li3-si-x-g: used as a GATT Characteristic of service e65f6d20-3f4b-4d2a-9f75-6a7567676c75. The client calls getService(a).getCharacteristic(c) and turns on indications.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Created as BluetoothGattCharacteristic(g1(TX_UUID, token), PROPERTY_INDICATE, PERMISSION_READ) with CCCD 2902. The server sends through notifyCharacteristicChanged(..., true, bytes) ('indication' in sendFragment). The client enables ENABLE_INDICATION_VALUE and passes received values to dd.c. Token-derived on air. Juggluco's own UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "tk.glucodata",
+                "version_code": 909,
+                "version_name": "11.1.0-phone-li3-si-x-g",
+                "package_path": "AndroZoo/apks/2a/tk.glucodata_2ABD51C353789CF3BADD89A72ED0118A3158B34902B9B31678C5403609296855.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `c`."
+            }
+        ],
+        "parent_UUID": "e65f6d20-3f4b-4d2a-9f75-6a7567676c75"
     },
     {
         "UUID": "e065d9cc-0afa-443b-8e8a-be9fd1f36b8f",
@@ -45393,6 +46569,18 @@
             {
                 "description": "Source review of com.f24.ensplus v3.28.1: used as a GATT Service. getService(KONTAKT_SENSORS_SERVICE) is the parent lookup for SENSORS_DATA, which image streaming subscribes to and writes, and for LIGHT_SENSOR_PERCENTAGE, which readLightSensor subscribes to.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.tishmanspeyer.thezowilshire v10.8.0 (versionCode 13816), in Java field `KONTAKT_SENSORS_SERVICE`, declared in Java package `com.kontakt.sdk.android.ble.spec` (third-party SDK). Classification source: field-name:KONTAKT_SENSORS_SERVICE.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.tishmanspeyer.thezowilshire v10.8.0: used as a GATT Service. The store's getService(KONTAKT_SENSORS_SERVICE) parents LIGHT_SENSOR_PERCENTAGE (readLightSensor notifications) and SENSORS_DATA (image-streaming notify and write).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "SDK identification: This cluster comes from the Kontakt.io Android SDK (package com.kontakt.sdk.android, published on Maven Central as io.kontakt.mvn:sdk). The host apps bundle SDK 5.0.15 (com.Tobit.android.Slitte6494911528 7.221, Tobit chayns), 7.0.12.2 (com.f24.ensplus 3.28.1) and 7.1.13 (com.tishmanspeyer.thezowilshire 10.8.0). All 14 are real GATT UUIDs. They are declared in ble/spec/KontaktDeviceService and KontaktDeviceCharacteristic and used through android.bluetooth GATT calls in KontaktDeviceServiceStore, SecureGattController, KontaktDeviceConnectionImpl, PeerAccessTokenAuthorizer, ble/dfu/DfuControllerImpl and ble/image_streaming/ImageStreamerImpl. The vendor's sources jars (https://repo1.maven.org/maven2/io/kontakt/mvn/sdk/7.1.13/sdk-7.1.13-sources.jar and the 5.0.15 jar, both sha1-verified) contain the same constants with javadoc. The javadoc says the KDFU service was 'introduced with Beacon PRO devices', the secure config service A1EA81F0 was 'introduced in 4.0 firmware', the gateway Wi-Fi service was 'introduced with hardware Gateway devices', and image streaming is 'Currently implemented on Portal Beam devices'. Parents: 1b314d71-73 -> 1b314d70; a1ea81f1-f4 -> a1ea81f0 (not in this unit); e04a8f73 -> e04a8f70; f533ef58-5a -> f533ef57. The apps share these UUIDs because they bundle the SDK for beacon features. Tobit chayns scans iBeacons with ProximityManager. Its KontaktBeaconUpdateTask fetches pending secure configs from Kontakt Cloud, writes them with applySecureConfig, and posts the secure response back with applySecureConfigs, so the a1ea81f1-f4 path is reachable in that app. The ZO Wilshire app reaches the SDK only through ProximityManager scanning inside the bundled UbiPark parking SDK. ENS+ bundles the SDK, but no DEX caller was found; its many com.kontakt imports are jadx constant-inlining artifacts. In these hosts the KDFU, sensor-data and gateway-network characteristics are SDK capability, not observed host calls. The e04a8f73 image stream matches the Portal Beam's thermal occupancy imaging (kontakt.io/portal-beam) and the SDK's Portal Beam cloud image model (raw, calibration, recognitionBoxes), but the BLE code itself never says 'thermal'. Searches: Claude-in-Chrome tools were absent, so GitHub-in-Chrome search was blocked; zero GitHub requests were made and the gate was not used. WebSearch was run on all 70 generated forms (14 UUIDs x dashed, undashed, fully byte-reversed undashed, and byte-reversed C arrays with and without spaces); none returned a relevant hit. One search summary claimed exploit-db 18636 contained the a1ea81f3 array; fetching the file showed that is false. Bluetooth-base UUID16 short forms 0x4D71, 0x81F1, 0x8F73 and 0xEF58, searched with Kontakt.io context, also had no hits. A search summary linking 0x81F1 to the Secure Profile advertisement is unsupported. None of the 16-bit values is in the SIG UUID16 table. Existing CLUES rows (shards 1, a, e, f) already credit Kontakt.io with matching names and parents, so there is no conflict.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -46116,6 +47304,13 @@
                 "version_name": "3.28.1",
                 "package_path": "AndroZoo/apks/2a/com.f24.ensplus_2A8319C0A2519089A287C0B7C721B34471E3E15EE6FA7CE9A36B97B8AE1B2D7B.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `KONTAKT_SENSORS_SERVICE`."
+            },
+            {
+                "package_id": "com.tishmanspeyer.thezowilshire",
+                "version_code": 13816,
+                "version_name": "10.8.0",
+                "package_path": "AndroZoo/apks/2a/com.tishmanspeyer.thezowilshire_2AACA402C0026F5BACCC16F1A5C80ECB903C04ABC2950FB101DC3A546F8AFA87.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `KONTAKT_SENSORS_SERVICE`."
             }
         ]
     },
@@ -46546,6 +47741,18 @@
             },
             {
                 "description": "Source review of com.f24.ensplus v3.28.1: used as a GATT Characteristic of service e04a8f70-d020-fc8e-4f45-c2e225fcaf89. getSensorsDataCharacteristic returns getCharacteristic(getService(KONTAKT_SENSORS_SERVICE), SENSORS_DATA).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.tishmanspeyer.thezowilshire v10.8.0 (versionCode 13816), in Java field `SENSORS_DATA`, declared in Java package `com.kontakt.sdk.android.ble.spec` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.tishmanspeyer.thezowilshire v10.8.0: used as a GATT Characteristic of service e04a8f70-d020-fc8e-4f45-c2e225fcaf89. Bound under KONTAKT_SENSORS_SERVICE by getSensorsDataCharacteristic; ImageStreamerImpl enables notifications on it and writes commands to it with gattController.writeCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "SDK identification: This cluster comes from the Kontakt.io Android SDK (package com.kontakt.sdk.android, published on Maven Central as io.kontakt.mvn:sdk). The host apps bundle SDK 5.0.15 (com.Tobit.android.Slitte6494911528 7.221, Tobit chayns), 7.0.12.2 (com.f24.ensplus 3.28.1) and 7.1.13 (com.tishmanspeyer.thezowilshire 10.8.0). All 14 are real GATT UUIDs. They are declared in ble/spec/KontaktDeviceService and KontaktDeviceCharacteristic and used through android.bluetooth GATT calls in KontaktDeviceServiceStore, SecureGattController, KontaktDeviceConnectionImpl, PeerAccessTokenAuthorizer, ble/dfu/DfuControllerImpl and ble/image_streaming/ImageStreamerImpl. The vendor's sources jars (https://repo1.maven.org/maven2/io/kontakt/mvn/sdk/7.1.13/sdk-7.1.13-sources.jar and the 5.0.15 jar, both sha1-verified) contain the same constants with javadoc. The javadoc says the KDFU service was 'introduced with Beacon PRO devices', the secure config service A1EA81F0 was 'introduced in 4.0 firmware', the gateway Wi-Fi service was 'introduced with hardware Gateway devices', and image streaming is 'Currently implemented on Portal Beam devices'. Parents: 1b314d71-73 -> 1b314d70; a1ea81f1-f4 -> a1ea81f0 (not in this unit); e04a8f73 -> e04a8f70; f533ef58-5a -> f533ef57. The apps share these UUIDs because they bundle the SDK for beacon features. Tobit chayns scans iBeacons with ProximityManager. Its KontaktBeaconUpdateTask fetches pending secure configs from Kontakt Cloud, writes them with applySecureConfig, and posts the secure response back with applySecureConfigs, so the a1ea81f1-f4 path is reachable in that app. The ZO Wilshire app reaches the SDK only through ProximityManager scanning inside the bundled UbiPark parking SDK. ENS+ bundles the SDK, but no DEX caller was found; its many com.kontakt imports are jadx constant-inlining artifacts. In these hosts the KDFU, sensor-data and gateway-network characteristics are SDK capability, not observed host calls. The e04a8f73 image stream matches the Portal Beam's thermal occupancy imaging (kontakt.io/portal-beam) and the SDK's Portal Beam cloud image model (raw, calibration, recognitionBoxes), but the BLE code itself never says 'thermal'. Searches: Claude-in-Chrome tools were absent, so GitHub-in-Chrome search was blocked; zero GitHub requests were made and the gate was not used. WebSearch was run on all 70 generated forms (14 UUIDs x dashed, undashed, fully byte-reversed undashed, and byte-reversed C arrays with and without spaces); none returned a relevant hit. One search summary claimed exploit-db 18636 contained the a1ea81f3 array; fetching the file showed that is false. Bluetooth-base UUID16 short forms 0x4D71, 0x81F1, 0x8F73 and 0xEF58, searched with Kontakt.io context, also had no hits. A search summary linking 0x81F1 to the Secure Profile advertisement is unsupported. None of the 16-bit values is in the SIG UUID16 table. Existing CLUES rows (shards 1, a, e, f) already credit Kontakt.io with matching names and parents, so there is no conflict.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -47100,6 +48307,13 @@
                 "version_code": 6607,
                 "version_name": "3.28.1",
                 "package_path": "AndroZoo/apks/2a/com.f24.ensplus_2A8319C0A2519089A287C0B7C721B34471E3E15EE6FA7CE9A36B97B8AE1B2D7B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SENSORS_DATA`."
+            },
+            {
+                "package_id": "com.tishmanspeyer.thezowilshire",
+                "version_code": 13816,
+                "version_name": "10.8.0",
+                "package_path": "AndroZoo/apks/2a/com.tishmanspeyer.thezowilshire_2AACA402C0026F5BACCC16F1A5C80ECB903C04ABC2950FB101DC3A546F8AFA87.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SENSORS_DATA`."
             }
         ],
@@ -368662,896 +369876,6 @@
         ]
     },
     {
-        "UUID": "e523405a-8273-407d-a8ab-f1bf20f45b19",
-        "company": "Third-party SDK code (declared in Java package `com.wdtl.scs.scscommunicationsdk` — distinct from host com.ebest.warehouseapp; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.wdtl.scs.scscommunicationsdk`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), declared in Java package `com.wdtl.scs.scscommunicationsdk` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), declared in Java package `com.wdtl.scs.scscommunicationsdk` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), declared in Java package `com.wdtl.scs.scscommunicationsdk` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.reigndesign.embonor.pos v1.2.4099 (versionCode 8165), in Java field `SCS_DIAGNOSTIC_SERVICE`, declared in Java package `com.wdtl.scs.scscommunicationsdk.internal` (third-party SDK). Classification source: field-name:SCS_DIAGNOSTIC_SERVICE.",
-                "submitter": "GPT-6.1 Terra"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.ebest.warehouseapp",
-                "version_code": 77,
-                "version_name": "7.5",
-                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
-            },
-            {
-                "package_id": "com.ebestiot.vhlite",
-                "version_code": 61,
-                "version_name": "6.0",
-                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
-            },
-            {
-                "package_id": "com.eBestIoT.main",
-                "version_code": 527,
-                "version_name": "5.7",
-                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
-            },
-            {
-                "package_id": "com.reigndesign.embonor.pos",
-                "version_code": 8165,
-                "version_name": "1.2.4099",
-                "package_path": "AndroZoo/apks/01/com.reigndesign.embonor.pos_01BE4E2D6BDB4159640FCB269A26E33F5E9657E215DD6851E19B952ECC28B41D.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SCS_DIAGNOSTIC_SERVICE`."
-            }
-        ],
-        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
-    },
-    {
-        "UUID": "efad0001-1bdf-4559-872e-b7947c44ebd8",
-        "company": "Third-party SDK code (declared in Java package `com.carel.carelbtlesdk.carelblediscover` — distinct from host com.ebest.warehouseapp; Phase-4 identification needed)",
-        "UUID_name": "Unknown",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.carel.carelbtlesdk.carelblediscover` as Java field `CAREL_SERVICE_UUID_2`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), in Java field `CAREL_SERVICE_UUID_2`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), in Java field `CAREL_SERVICE_UUID_2`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), in Java field `CAREL_SERVICE_UUID_2`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.ebest.warehouseapp",
-                "version_code": 77,
-                "version_name": "7.5",
-                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_SERVICE_UUID_2`."
-            },
-            {
-                "package_id": "com.ebestiot.vhlite",
-                "version_code": 61,
-                "version_name": "6.0",
-                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_SERVICE_UUID_2`."
-            },
-            {
-                "package_id": "com.eBestIoT.main",
-                "version_code": 527,
-                "version_name": "5.7",
-                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_SERVICE_UUID_2`."
-            }
-        ],
-        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
-    },
-    {
-        "UUID": "efad0004-1bdf-4559-872e-b7947c44ebd8",
-        "company": "Third-party SDK code (declared in Java package `com.carel.carelbtlesdk.carelblediscover` — distinct from host com.ebest.warehouseapp; Phase-4 identification needed)",
-        "UUID_name": "CAREL_CHARACTERISTIC_SET_NAME",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.carel.carelbtlesdk.carelblediscover` as Java field `CAREL_CHARACTERISTIC_SET_NAME`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:CAREL_CHARACTERISTIC_SET_NAME.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), in Java field `CAREL_CHARACTERISTIC_SET_NAME`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_SET_NAME.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), in Java field `CAREL_CHARACTERISTIC_SET_NAME`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_SET_NAME.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), in Java field `CAREL_CHARACTERISTIC_SET_NAME`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_SET_NAME.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.ebest.warehouseapp",
-                "version_code": 77,
-                "version_name": "7.5",
-                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_SET_NAME`."
-            },
-            {
-                "package_id": "com.ebestiot.vhlite",
-                "version_code": 61,
-                "version_name": "6.0",
-                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_SET_NAME`."
-            },
-            {
-                "package_id": "com.eBestIoT.main",
-                "version_code": 527,
-                "version_name": "5.7",
-                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_SET_NAME`."
-            }
-        ],
-        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
-    },
-    {
-        "UUID": "efad0005-1bdf-4559-872e-b7947c44ebd8",
-        "company": "Third-party SDK code (declared in Java package `com.carel.carelbtlesdk.carelblediscover` — distinct from host com.ebest.warehouseapp; Phase-4 identification needed)",
-        "UUID_name": "CAREL_CHARACTERISTIC_WRITE_LOCAL_KEY",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.carel.carelbtlesdk.carelblediscover` as Java field `CAREL_CHARACTERISTIC_WRITE_LOCAL_KEY`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_LOCAL_KEY.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), in Java field `CAREL_CHARACTERISTIC_WRITE_LOCAL_KEY`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_LOCAL_KEY.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), in Java field `CAREL_CHARACTERISTIC_WRITE_LOCAL_KEY`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_LOCAL_KEY.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), in Java field `CAREL_CHARACTERISTIC_WRITE_LOCAL_KEY`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_LOCAL_KEY.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.ebest.warehouseapp",
-                "version_code": 77,
-                "version_name": "7.5",
-                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_LOCAL_KEY`."
-            },
-            {
-                "package_id": "com.ebestiot.vhlite",
-                "version_code": 61,
-                "version_name": "6.0",
-                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_LOCAL_KEY`."
-            },
-            {
-                "package_id": "com.eBestIoT.main",
-                "version_code": 527,
-                "version_name": "5.7",
-                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_LOCAL_KEY`."
-            }
-        ],
-        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
-    },
-    {
-        "UUID": "efad0006-1bdf-4559-872e-b7947c44ebd8",
-        "company": "Third-party SDK code (declared in Java package `com.carel.carelbtlesdk.carelblediscover` — distinct from host com.ebest.warehouseapp; Phase-4 identification needed)",
-        "UUID_name": "CAREL_CHARACTERISTIC_READ_FEEDBACK_KEY",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.carel.carelbtlesdk.carelblediscover` as Java field `CAREL_CHARACTERISTIC_READ_FEEDBACK_KEY`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:CAREL_CHARACTERISTIC_READ_FEEDBACK_KEY.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), in Java field `CAREL_CHARACTERISTIC_READ_FEEDBACK_KEY`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_READ_FEEDBACK_KEY.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), in Java field `CAREL_CHARACTERISTIC_READ_FEEDBACK_KEY`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_READ_FEEDBACK_KEY.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), in Java field `CAREL_CHARACTERISTIC_READ_FEEDBACK_KEY`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_READ_FEEDBACK_KEY.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.ebest.warehouseapp",
-                "version_code": 77,
-                "version_name": "7.5",
-                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_READ_FEEDBACK_KEY`."
-            },
-            {
-                "package_id": "com.ebestiot.vhlite",
-                "version_code": 61,
-                "version_name": "6.0",
-                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_READ_FEEDBACK_KEY`."
-            },
-            {
-                "package_id": "com.eBestIoT.main",
-                "version_code": 527,
-                "version_name": "5.7",
-                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_READ_FEEDBACK_KEY`."
-            }
-        ],
-        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
-    },
-    {
-        "UUID": "efad0007-1bdf-4559-872e-b7947c44ebd8",
-        "company": "Third-party SDK code (declared in Java package `com.carel.carelbtlesdk.carelblediscover` — distinct from host com.ebest.warehouseapp; Phase-4 identification needed)",
-        "UUID_name": "CAREL_CHARACTERISTIC_WRITE_PASSWORD",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.carel.carelbtlesdk.carelblediscover` as Java field `CAREL_CHARACTERISTIC_WRITE_PASSWORD`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_PASSWORD.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), in Java field `CAREL_CHARACTERISTIC_WRITE_PASSWORD`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_PASSWORD.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), in Java field `CAREL_CHARACTERISTIC_WRITE_PASSWORD`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_PASSWORD.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), in Java field `CAREL_CHARACTERISTIC_WRITE_PASSWORD`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_PASSWORD.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.ebest.warehouseapp",
-                "version_code": 77,
-                "version_name": "7.5",
-                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_PASSWORD`."
-            },
-            {
-                "package_id": "com.ebestiot.vhlite",
-                "version_code": 61,
-                "version_name": "6.0",
-                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_PASSWORD`."
-            },
-            {
-                "package_id": "com.eBestIoT.main",
-                "version_code": 527,
-                "version_name": "5.7",
-                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_PASSWORD`."
-            }
-        ],
-        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
-    },
-    {
-        "UUID": "efad0008-1bdf-4559-872e-b7947c44ebd8",
-        "company": "Third-party SDK code (declared in Java package `com.carel.carelbtlesdk.carelblediscover` — distinct from host com.ebest.warehouseapp; Phase-4 identification needed)",
-        "UUID_name": "CAREL_CHARACTERISTIC_WRITE_NEW_PASSWORD",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.carel.carelbtlesdk.carelblediscover` as Java field `CAREL_CHARACTERISTIC_WRITE_NEW_PASSWORD`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_NEW_PASSWORD.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), in Java field `CAREL_CHARACTERISTIC_WRITE_NEW_PASSWORD`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_NEW_PASSWORD.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), in Java field `CAREL_CHARACTERISTIC_WRITE_NEW_PASSWORD`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_NEW_PASSWORD.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), in Java field `CAREL_CHARACTERISTIC_WRITE_NEW_PASSWORD`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_NEW_PASSWORD.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.ebest.warehouseapp",
-                "version_code": 77,
-                "version_name": "7.5",
-                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_NEW_PASSWORD`."
-            },
-            {
-                "package_id": "com.ebestiot.vhlite",
-                "version_code": 61,
-                "version_name": "6.0",
-                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_NEW_PASSWORD`."
-            },
-            {
-                "package_id": "com.eBestIoT.main",
-                "version_code": 527,
-                "version_name": "5.7",
-                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_NEW_PASSWORD`."
-            }
-        ],
-        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
-    },
-    {
-        "UUID": "efad0009-1bdf-4559-872e-b7947c44ebd8",
-        "company": "Third-party SDK code (declared in Java package `com.carel.carelbtlesdk.carelblediscover` — distinct from host com.ebest.warehouseapp; Phase-4 identification needed)",
-        "UUID_name": "CAREL_CHARACTERISTIC_READ_OK_PASSWORD",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.carel.carelbtlesdk.carelblediscover` as Java field `CAREL_CHARACTERISTIC_READ_OK_PASSWORD`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:CAREL_CHARACTERISTIC_READ_OK_PASSWORD.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), in Java field `CAREL_CHARACTERISTIC_READ_OK_PASSWORD`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_READ_OK_PASSWORD.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), in Java field `CAREL_CHARACTERISTIC_READ_OK_PASSWORD`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_READ_OK_PASSWORD.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), in Java field `CAREL_CHARACTERISTIC_READ_OK_PASSWORD`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_READ_OK_PASSWORD.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.ebest.warehouseapp",
-                "version_code": 77,
-                "version_name": "7.5",
-                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_READ_OK_PASSWORD`."
-            },
-            {
-                "package_id": "com.ebestiot.vhlite",
-                "version_code": 61,
-                "version_name": "6.0",
-                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_READ_OK_PASSWORD`."
-            },
-            {
-                "package_id": "com.eBestIoT.main",
-                "version_code": 527,
-                "version_name": "5.7",
-                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_READ_OK_PASSWORD`."
-            }
-        ],
-        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
-    },
-    {
-        "UUID": "efad000a-1bdf-4559-872e-b7947c44ebd8",
-        "company": "Third-party SDK code (declared in Java package `com.carel.carelbtlesdk.carelblediscover` — distinct from host com.ebest.warehouseapp; Phase-4 identification needed)",
-        "UUID_name": "CAREL_CHARACTERISTIC_READ_OK_NEW_PASSWORD",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.carel.carelbtlesdk.carelblediscover` as Java field `CAREL_CHARACTERISTIC_READ_OK_NEW_PASSWORD`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:CAREL_CHARACTERISTIC_READ_OK_NEW_PASSWORD.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), in Java field `CAREL_CHARACTERISTIC_READ_OK_NEW_PASSWORD`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_READ_OK_NEW_PASSWORD.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), in Java field `CAREL_CHARACTERISTIC_READ_OK_NEW_PASSWORD`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_READ_OK_NEW_PASSWORD.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), in Java field `CAREL_CHARACTERISTIC_READ_OK_NEW_PASSWORD`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_READ_OK_NEW_PASSWORD.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.ebest.warehouseapp",
-                "version_code": 77,
-                "version_name": "7.5",
-                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_READ_OK_NEW_PASSWORD`."
-            },
-            {
-                "package_id": "com.ebestiot.vhlite",
-                "version_code": 61,
-                "version_name": "6.0",
-                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_READ_OK_NEW_PASSWORD`."
-            },
-            {
-                "package_id": "com.eBestIoT.main",
-                "version_code": 527,
-                "version_name": "5.7",
-                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_READ_OK_NEW_PASSWORD`."
-            }
-        ],
-        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
-    },
-    {
-        "UUID": "efad000b-1bdf-4559-872e-b7947c44ebd8",
-        "company": "Third-party SDK code (declared in Java package `com.carel.carelbtlesdk.carelblediscover` — distinct from host com.ebest.warehouseapp; Phase-4 identification needed)",
-        "UUID_name": "CAREL_CHARACTERISTIC_WRITE_MAJ_MIN",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.carel.carelbtlesdk.carelblediscover` as Java field `CAREL_CHARACTERISTIC_WRITE_MAJ_MIN`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_MAJ_MIN.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), in Java field `CAREL_CHARACTERISTIC_WRITE_MAJ_MIN`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_MAJ_MIN.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), in Java field `CAREL_CHARACTERISTIC_WRITE_MAJ_MIN`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_MAJ_MIN.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), in Java field `CAREL_CHARACTERISTIC_WRITE_MAJ_MIN`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_MAJ_MIN.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.ebest.warehouseapp",
-                "version_code": 77,
-                "version_name": "7.5",
-                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_MAJ_MIN`."
-            },
-            {
-                "package_id": "com.ebestiot.vhlite",
-                "version_code": 61,
-                "version_name": "6.0",
-                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_MAJ_MIN`."
-            },
-            {
-                "package_id": "com.eBestIoT.main",
-                "version_code": 527,
-                "version_name": "5.7",
-                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_MAJ_MIN`."
-            }
-        ],
-        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
-    },
-    {
-        "UUID": "efad000c-1bdf-4559-872e-b7947c44ebd8",
-        "company": "Third-party SDK code (declared in Java package `com.carel.carelbtlesdk.carelblediscover` — distinct from host com.ebest.warehouseapp; Phase-4 identification needed)",
-        "UUID_name": "CAREL_CHARACTERISTIC_WRITE_INSTANCE",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.carel.carelbtlesdk.carelblediscover` as Java field `CAREL_CHARACTERISTIC_WRITE_INSTANCE`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_INSTANCE.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), in Java field `CAREL_CHARACTERISTIC_WRITE_INSTANCE`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_INSTANCE.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), in Java field `CAREL_CHARACTERISTIC_WRITE_INSTANCE`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_INSTANCE.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), in Java field `CAREL_CHARACTERISTIC_WRITE_INSTANCE`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_INSTANCE.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.ebest.warehouseapp",
-                "version_code": 77,
-                "version_name": "7.5",
-                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_INSTANCE`."
-            },
-            {
-                "package_id": "com.ebestiot.vhlite",
-                "version_code": 61,
-                "version_name": "6.0",
-                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_INSTANCE`."
-            },
-            {
-                "package_id": "com.eBestIoT.main",
-                "version_code": 527,
-                "version_name": "5.7",
-                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_INSTANCE`."
-            }
-        ],
-        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
-    },
-    {
-        "UUID": "efad000d-1bdf-4559-872e-b7947c44ebd8",
-        "company": "Third-party SDK code (declared in Java package `com.carel.carelbtlesdk.carelblediscover` — distinct from host com.ebest.warehouseapp; Phase-4 identification needed)",
-        "UUID_name": "CAREL_CHARACTERISTIC_WRITE_NAMESPACE",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.carel.carelbtlesdk.carelblediscover` as Java field `CAREL_CHARACTERISTIC_WRITE_NAMESPACE`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_NAMESPACE.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), in Java field `CAREL_CHARACTERISTIC_WRITE_NAMESPACE`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_NAMESPACE.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), in Java field `CAREL_CHARACTERISTIC_WRITE_NAMESPACE`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_NAMESPACE.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), in Java field `CAREL_CHARACTERISTIC_WRITE_NAMESPACE`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_NAMESPACE.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.ebest.warehouseapp",
-                "version_code": 77,
-                "version_name": "7.5",
-                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_NAMESPACE`."
-            },
-            {
-                "package_id": "com.ebestiot.vhlite",
-                "version_code": 61,
-                "version_name": "6.0",
-                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_NAMESPACE`."
-            },
-            {
-                "package_id": "com.eBestIoT.main",
-                "version_code": 527,
-                "version_name": "5.7",
-                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_NAMESPACE`."
-            }
-        ],
-        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
-    },
-    {
-        "UUID": "efad000e-1bdf-4559-872e-b7947c44ebd8",
-        "company": "Third-party SDK code (declared in Java package `com.carel.carelbtlesdk.carelblediscover` — distinct from host com.ebest.warehouseapp; Phase-4 identification needed)",
-        "UUID_name": "CAREL_CHARACTERISTIC_WRITE_PROX_UID",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.carel.carelbtlesdk.carelblediscover` as Java field `CAREL_CHARACTERISTIC_WRITE_PROX_UID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_PROX_UID.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), in Java field `CAREL_CHARACTERISTIC_WRITE_PROX_UID`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_PROX_UID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), in Java field `CAREL_CHARACTERISTIC_WRITE_PROX_UID`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_PROX_UID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), in Java field `CAREL_CHARACTERISTIC_WRITE_PROX_UID`, declared in Java package `com.carel.carelbtlesdk.carelblediscover` (third-party SDK). Classification source: field-name:CAREL_CHARACTERISTIC_WRITE_PROX_UID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.ebest.warehouseapp",
-                "version_code": 77,
-                "version_name": "7.5",
-                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_PROX_UID`."
-            },
-            {
-                "package_id": "com.ebestiot.vhlite",
-                "version_code": 61,
-                "version_name": "6.0",
-                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_PROX_UID`."
-            },
-            {
-                "package_id": "com.eBestIoT.main",
-                "version_code": 527,
-                "version_name": "5.7",
-                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CAREL_CHARACTERISTIC_WRITE_PROX_UID`."
-            }
-        ],
-        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
-    },
-    {
-        "UUID": "efdd2460-6e34-4bc6-a262-32f0d30e8d65",
-        "company": "Third-party SDK code (declared in Java package `com.wdtl.scs.scscommunicationsdk` — distinct from host com.ebest.warehouseapp; Phase-4 identification needed)",
-        "UUID_name": "SCSAssetTrackTxCharacteristic",
-        "UUID_purpose": "GATT Characteristic observed in Android app com.ebest.warehouseapp but declared in third-party SDK package `com.wdtl.scs.scscommunicationsdk`. The host APK's vendor is NOT the UUID owner; the SDK author is. No Java field-name hint (obfuscated).",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.ebest.warehouseapp v7.5 (versionCode 77), declared in Java package `com.wdtl.scs.scscommunicationsdk` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.ebestiot.vhlite v6.0 (versionCode 61), in Java field `mSCSAssetTrackTxCharacteristic`, declared in Java package `com.wdtl.scs.scscommunicationsdk` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.eBestIoT.main v5.7 (versionCode 527), declared in Java package `com.wdtl.scs.scscommunicationsdk` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebest/com.ebest.warehouseapp/download/7.5",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/ebestiot/com.ebestiot.vhlite/download/6.0",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/eBestIoT/com.eBestIoT.main/download/5.7",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.reigndesign.embonor.pos v1.2.4099 (versionCode 8165), in Java field `SCS_ASSET_TRACK_TX_CHARACTERISTIC`, declared in Java package `com.wdtl.scs.scscommunicationsdk.internal` (third-party SDK). Classification source: cross-file usage:getCharacteristic(SCS_ASSET_TRACK_TX_CHARACTERISTIC).",
-                "submitter": "GPT-6.1 Terra"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.ebest.warehouseapp",
-                "version_code": 77,
-                "version_name": "7.5",
-                "package_path": "BLUUID_APKS/0310/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812/df1ee9f0f623d1e78ebb2a9f7944d1188fbff4d0bb40c4f4d63b4b07d3ce8812.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
-            },
-            {
-                "package_id": "com.ebestiot.vhlite",
-                "version_code": 61,
-                "version_name": "6.0",
-                "package_path": "BLUUID_APKS/0577/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a/88ac60c1dd39201a21f67a1ab96d61803a29a80065068a055b0b93e50b60415a.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `mSCSAssetTrackTxCharacteristic`."
-            },
-            {
-                "package_id": "com.eBestIoT.main",
-                "version_code": 527,
-                "version_name": "5.7",
-                "package_path": "BLUUID_APKS/0649/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477/f8a415dc12104ed81ce652918687fa94479a6fc527fe4f81cba8c5702a699477.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
-            },
-            {
-                "package_id": "com.reigndesign.embonor.pos",
-                "version_code": 8165,
-                "version_name": "1.2.4099",
-                "package_path": "AndroZoo/apks/01/com.reigndesign.embonor.pos_01BE4E2D6BDB4159640FCB269A26E33F5E9657E215DD6851E19B952ECC28B41D.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SCS_ASSET_TRACK_TX_CHARACTERISTIC`."
-            }
-        ],
-        "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
-    },
-    {
         "UUID": "e014",
         "company": "Third-party SDK code (declared in Java package `com.cchip.fty.ble` — distinct from host com.vanson.marvelight; Phase-4 identification needed)",
         "UUID_name": "DEVICE_SERVICE_CABINET",
@@ -378227,6 +378551,39 @@
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `WIFI_SSID_PWD`."
             }
         ]
+    },
+    {
+        "UUID": "e134ec17-272e-4fd8-a327-e036c69bdd4f",
+        "company": "VDOM, Inc.",
+        "UUID_name": "characteristicUuid",
+        "UUID_purpose": "Receives ASCII commands from the app. 'ATC,START,,,' inflates the VDOM wearable prosthetic phallus, 'ATC,STOP,,,' deflates it, 'ATC,SOC,,,' requests its battery level and 'ATC,OFF,,,' powers it off. The device notifies its battery state of charge or charging status back to the app as 'SOC=>…'.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.vdom v7.1 (versionCode 26), in Java field `characteristicUuid`. Classification source: field-name:characteristicUuid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.vdom v7.1: used as a GATT Characteristic of service 926a7f8e-d526-4fa2-8215-eab5ad84399d. Looked up as gatt.getService(serviceUuid).getCharacteristic(characteristicUuid), then notifications are enabled with setCharacteristicNotification and ASCII 'ATC...' commands are written with writeCharacteristic",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: This is the characteristic of service 926a7f8e-d526-4fa2-8215-eab5ad84399d (VDomApp.java:76 and :137). After service discovery the app does three things. It enables notifications (VDomApp.java:139). It writes ENABLE_NOTIFICATION_VALUE to vendor descriptor bd122961-c2bc-45a0-ad70-746149a74b85 (VDomApp.java:143 and :158-162). It writes 'ATC,SOC,,,' (VDomApp.java:147-153). In DeviceConnectedFragment.java:391-465 the button lambdas take parameters named batteryCommand, inflateCommand, deflateCommand, offCommand and onCommand. In OffFragment.java:645-653 the commands sit next to the labels 'Inflate', 'Deflate', 'Off' and 'On'. Mapping: START is inflate, STOP is deflate, and 'ATC,SKIP,,,' is sent by both the On and Off mode buttons. VDomApp.powerOff writes 'ATC,OFF,,,' (VDomApp.java:322, called from SettingFragment.java:766). VDomApp.resetDevice writes 'ATC,STOP,,,' (VDomApp.java:517, called from DeviceConnectedFragment.java:271). Notifications are decoded as UTF-8 (DeviceConnectedFragment.java:1583-1596). 'SOC=>CHARGING' marks the device as charging; after that, inflate and deflate show a 'VDOM charging' dialog and write nothing. 'SOC=><n>' is shown as n/10 percent. 'ERR=>2' and 'SKIP=>' are ignored (DeviceConnectedFragment.java:301-343). The same tokens are also handled in SettingFragment.java:587-623 and OffFragment.java:70-97. Not established: what SKIP does on the device and what error 2 means. The hydraulic pump mechanism comes from patent US11865003B2, not from the app. The same six WebSearch forms as for the service (alias EC17) found nothing relevant, and Chrome GitHub search was blocked.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.vdom",
+                "version_code": 26,
+                "version_name": "7.1",
+                "package_path": "AndroZoo/apks/2a/com.vdom_2A1B5F9446E1752F6022D582C7878EBCF54557EFCEF9CCC2F6251EBD57C4F985.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `characteristicUuid`."
+            }
+        ],
+        "parent_UUID": "926a7f8e-d526-4fa2-8215-eab5ad84399d"
     },
     {
         "UUID": "e46a6e70-1008-4001-1333-df45c65ae082",

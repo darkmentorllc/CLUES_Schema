@@ -9353,7 +9353,7 @@
     },
     {
         "UUID": "9a612383-a865-4208-abfb-91a66c349f02",
-        "company": "Third-party SDK code (declared in Java package `com.raven.ravensdk.ble` — distinct from host ki.HoursOfService; Phase-4 identification needed)",
+        "company": "Klashwerks",
         "UUID_name": "ARUBA_CONSOLE_CHARACTERISTIC",
         "UUID_purpose": "GATT Characteristic observed in Android app ki.HoursOfService but declared in third-party SDK package `com.raven.ravensdk.ble` as Java field `M`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: usage:getCharacteristic.",
         "UUID_usage_array": [
@@ -9399,6 +9399,18 @@
             {
                 "description": "Found in decompiled DEX of xl.HoursOfService v4.05.011 (versionCode 405011), in Java field `M`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: usage:getCharacteristic.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "Found in decompiled DEX of fl.HoursOfService v253.1 (versionCode 254), in Java field `H`, declared in Java package `com.raven.ravensdk.ble` (third-party SDK). Classification source: cross-file usage:getCharacteristic(H).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of fl.HoursOfService v253.1: used as a GATT Characteristic of service 481e69e3-e763-475f-9275-dcd5f2c67432. getService(f870c).getCharacteristic(H) is the 2nd characteristic (f932c) of the 'record request channel' CharacteristicChannelOut, and sendRecordRequest->sendMessage writes the UINT32 message length to it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: fl.HoursOfService v253.1 (versionCode 254): BleConnection.H (com/raven/ravensdk/ble/BleConnection.java:74) is the length characteristic of the SDK's 'record request channel' (com/raven/ravensdk/ble/BleConnection.java:430-432). sendMessage writes the uint32 request length to it before writing the request to 376b8104 (com/raven/ravensdk/ble/CharacteristicChannelOut.java:181). Owner: the payloads are com.klashwerks.raven protobufs bundled with com.raven.ravensdk, which the app uses for devices named 'Raven*' (ecm/connection/BluetoothConnectionManager.java:415-416, :554-557). Klashwerks Inc. makes the Raven fleet device (FMCSA ELD RAV001); Raven Connected Inc. now holds the Raven trademarks. The published ARUBA_CONSOLE_* name has no support in this APK. Search: Chrome unavailable, so Sourcegraph stood in for GitHub. Literal queries for all five forms of 481e69e3 (dashed, undashed, fully byte-reversed, C array with and without spaces) and for com.klashwerks.raven returned 0 hits; the family-wide regex timed out (incomplete); grep.app HTTP 429; WebSearch on the dashed service UUID found nothing relevant.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -9464,6 +9476,13 @@
                 "version_name": "4.05.011",
                 "package_path": "AndroZoo/apks/00/xl.HoursOfService_00896263568F9379EB46CDE3A62EDBE1CA984A1DA23A15C33F446EE742D70D3D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `M`."
+            },
+            {
+                "package_id": "fl.HoursOfService",
+                "version_code": 254,
+                "version_name": "253.1",
+                "package_path": "AndroZoo/apks/2a/fl.HoursOfService_2A2E2AC027A617529632FB5A9F1482349135452442325E1E23A034097226D7D0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `H`."
             }
         ],
         "parent_UUID": "00000000-cb73-437d-8fad-842c16c7aa6f"
@@ -197441,6 +197460,38 @@
         ]
     },
     {
+        "UUID": "94a8dfd9-49f7-4365-95d2-d2b94624b72c",
+        "company": "Glue AB",
+        "UUID_name": "WAKE_UP",
+        "UUID_purpose": "Receives the wake-up command (opcode 0x01) that the app writes to wake a LOCK_V0-type Glue smart lock; the app treats the lock as awake once the reply arrives.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of gluehome.picapau v3.17.0-1574-4920ebb4 (versionCode 3018574), in Java field `WAKE_UP`. Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of gluehome.picapau v3.17.0-1574-4920ebb4: used as a GATT Characteristic. wakeUpV0Lock passes WAKE_UP as characteristicToWrite.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Name from the SDK enum Characteristic.WAKE_UP (Characteristic.java:39). GlueLock.h3() emits WakingUpLock (GlueLock.java:1785-1814). Only when GlueHardware.g() is true does it call d6(), the Kotlin wakeUpV0Lock (GlueLock.java:2623-2624): N3().p(frameFactory.t(), HOST_READY, WAKE_UP). g() means LOCK_V0, a serial number without '.' (GlueHardware.java:42). frameFactory.t() is the raw DeviceCommand.WAKE_UP frame, opcode 0x01 with payload 0x01 (FrameBuilder.java:165-166). L.p() passes WAKE_UP as characteristicToWrite into BLECommand (L.java:107-112, 182). BLECommand long-writes the frame to WAKE_UP (BLECommand.java:186-188), then waits for the reply on the lock's indication observable, which the post-connection step set up on LOCK_PROTOCOL (GlueLock.java:1060/1089; j5/E.java:479). The reply's first byte is converted to a string (GlueLock.java:1696, 1776, 1906), and the SDK then emits LockOperationState.LockAwaken (GlueLock.java:1970-1976). Other lock types are woken differently: a GET_FIRMWARE_VERSION frame on LOCK_PROTOCOL (V5(), GlueLock.java:2548-2549). 'LOCK_V0' is the SDK's hardware-type name; the source does not say which retail model it is. No web or GitHub page was found for any search form.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "gluehome.picapau",
+                "version_code": 3018574,
+                "version_name": "3.17.0-1574-4920ebb4",
+                "package_path": "AndroZoo/apks/2a/gluehome.picapau_2AC820F6B2B07114192CFA931E974AF6016EA513C8F208C360F84661E434639E.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WAKE_UP`."
+            }
+        ]
+    },
+    {
         "UUID": "9ff50b39-76b6-499f-bebf-cc04b0ce8c18",
         "company": "Google LLC (Google Home / Chromecast BLE setup)",
         "UUID_name": "GOOGLE_HOME_BLE_SETUP_UUID_9FF50B39",
@@ -202026,6 +202077,14 @@
             {
                 "description": "Source review of com.technogym.mywellness.kinculture v6.5.17: used as a GATT Service. It is compared with BluetoothGattService.getUuid during service discovery and logged as 'Found DUMBBELLS_SERVICE!'.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.mywellness.ucrecsportapp v6.5.14 (versionCode 17), in Java field `f30974k`, declared in Java package `hv` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.mywellness.ucrecsportapp v6.5.14: used as a GATT Service. onServicesDiscovered matches it against BluetoothGattService.getUuid and logs 'Found DUMBBELLS_SERVICE!'.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -202063,6 +202122,13 @@
                 "version_name": "6.5.17",
                 "package_path": "AndroZoo/apks/2a/com.technogym.mywellness.kinculture_2A5E03C55DE63D4A0FC27847F3424FCF8798CCD5D83EB5C9261C7313730584C2.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f31095k`."
+            },
+            {
+                "package_id": "com.technogym.mywellness.ucrecsportapp",
+                "version_code": 17,
+                "version_name": "6.5.14",
+                "package_path": "AndroZoo/apks/2a/com.technogym.mywellness.ucrecsportapp_2A4337A21099BFF3B386F8AEBC5D88DC7D54C4BDF89608E928A1EE489BA808B0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f30974k`."
             }
         ]
     },
@@ -203687,6 +203753,170 @@
         ]
     },
     {
+        "UUID": "91ae0100-2ba0-4165-be19-32408fa44859",
+        "company": "Ridge Tool Company",
+        "UUID_name": "DrainCleanerService",
+        "UUID_purpose": "Groups the FlexShaft drain cleaner's cable-counter and machine-data characteristics: unit-of-measure setting, cable distance and its zero command, cable diameter, motor statistics and run-recording data.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ridgid.softwaresolutions.link v3.1.8 (versionCode 130). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.ridgid.softwaresolutions.link v3.1.8: used as a GATT Service. Flex-shaft drain-cleaner service.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source: getDrainCleanerService() and the getServiceUUIDAddress() getters return this UUID only when GenericToolType.isFlexShaftDrainCleanerTool is true (tool type '16' FLEX_SHAFT). See ReadDrainCleanerRunDataBleOperation.java:180-182; the name comes from that getter. It is the getService argument for 91ae0101/0103/0104/010c, for 91ae0102 (ReadFlexShaftMotorStatisticsBleOperation.java:43) and for 91ae0105-0109 (run data). The cable sizes in the app (1/4 and 5/16 in) match the public FlexShaft KM-1004 spec, which also lists a digital cable counter and RIDGID Link (https://www.newequipment.com/home/product/55359812/ridgid-flexshaft-km-1004-milling-machine-delivers-80-ft-reach). The exact model mapping is not proven. No search form matched; GitHub code search was blocked (see notes).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ridgid.softwaresolutions.link",
+                "version_code": 130,
+                "version_name": "3.1.8",
+                "package_path": "AndroZoo/apks/2a/com.ridgid.softwaresolutions.link_2A418B4344B453C58EFB625A1752CC891B56C2BE22D49924920E6C37B1D38449.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ]
+    },
+    {
+        "UUID": "91ae0101-2ba0-4165-be19-32408fa44859",
+        "company": "Ridge Tool Company",
+        "UUID_name": "MetricDisplay",
+        "UUID_purpose": "Holds the FlexShaft drain cleaner's unit-of-measure flag (1 = metric, otherwise imperial). The app reads it, subscribes to changes, and writes it when the user changes the unit of measure.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ridgid.softwaresolutions.link v3.1.8 (versionCode 130). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.ridgid.softwaresolutions.link v3.1.8: used as a GATT Characteristic of service 91ae0100-2ba0-4165-be19-32408fa44859. Flex-shaft branch of ReadMetricDisplayBleOperation/WriteMetricDisplayBleOperation.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source: FlexShaft branch of ReadMetricDisplayBleOperation.java:47 and WriteMetricDisplayBleOperation.java:41. It is read with w.h(char, 91ae0100) at line 59 as one byte, and written with w.k(char, service, {isMetricDisplay}) at line 52. The write comes from the unit-of-measure dialog (fragments/n4.java:97). managers/s2.java:41 subscribes to it through b3.f (CCCD 0x2902). viewmodels/z0.java:38 sets metricDisplay = (byte == 1) and broadcasts UNIT_OF_MEASURE_CHANGED. The name comes from the operation class. No search form matched; GitHub code search was blocked (see notes).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ridgid.softwaresolutions.link",
+                "version_code": 130,
+                "version_name": "3.1.8",
+                "package_path": "AndroZoo/apks/2a/com.ridgid.softwaresolutions.link_2A418B4344B453C58EFB625A1752CC891B56C2BE22D49924920E6C37B1D38449.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ],
+        "parent_UUID": "91ae0100-2ba0-4165-be19-32408fa44859"
+    },
+    {
+        "UUID": "91ae0103-2ba0-4165-be19-32408fa44859",
+        "company": "Ridge Tool Company",
+        "UUID_name": "CableDistance",
+        "UUID_purpose": "Reports the FlexShaft cable counter's in-pipe cable distance as a signed 16-bit little-endian value in hundredths of a foot. The app reads it and takes notifications for a live distance display.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ridgid.softwaresolutions.link v3.1.8 (versionCode 130). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.ridgid.softwaresolutions.link v3.1.8: used as a GATT Characteristic of service 91ae0100-2ba0-4165-be19-32408fa44859. Flex-shaft branch of ReadCableDistanceBleOperation: w.h(getCharacteristicUUIDAddress=91ae0103, getServiceUUIDAddress=91ae0100) reads it, and b3.f(char, service) subscribes to notifications.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source: FlexShaft branch of ReadCableDistanceBleOperation.java:47. It is read with w.h(char, 91ae0100) at line 59 and parsed with getShort (LE). viewmodels/y.java:80 subscribes with b3.f. y.java:103-119 divides the absolute value by 100 to get feet, then shows ft/in, or meters (x 0.3048) when the metric flag is set; negative values are shown with a minus sign. The name comes from the operation class. No search form matched; GitHub code search was blocked (see notes).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ridgid.softwaresolutions.link",
+                "version_code": 130,
+                "version_name": "3.1.8",
+                "package_path": "AndroZoo/apks/2a/com.ridgid.softwaresolutions.link_2A418B4344B453C58EFB625A1752CC891B56C2BE22D49924920E6C37B1D38449.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ],
+        "parent_UUID": "91ae0100-2ba0-4165-be19-32408fa44859"
+    },
+    {
+        "UUID": "91ae0104-2ba0-4165-be19-32408fa44859",
+        "company": "Ridge Tool Company",
+        "UUID_name": "ZeroCableDistance",
+        "UUID_purpose": "Zeroes the FlexShaft cable counter's distance when the app writes 0x01 for the Zero Cable Distance action.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ridgid.softwaresolutions.link v3.1.8 (versionCode 130). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.ridgid.softwaresolutions.link v3.1.8: used as a GATT Characteristic of service 91ae0100-2ba0-4165-be19-32408fa44859. Flex-shaft branch of WriteZeroCableDistanceBleOperation: w.k(91ae0104, 91ae0100, {1}) queues a helper that calls getService(91ae0100).getCharacteristic(91ae0104) and writeCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source: FlexShaft branch of WriteZeroCableDistanceBleOperation.java:39. At line 51, w.k(char, 91ae0100, {1}) writes the characteristic. The operation is created from the 'Zero Cable Distance' UI action (composables/l.java:15214; analytics label 'ZeroCable-Click'). After the write, viewmodels/x.java:53-56 sets the shown distance to the returned value 0. The name comes from the operation class. No search form matched; GitHub code search was blocked (see notes).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ridgid.softwaresolutions.link",
+                "version_code": 130,
+                "version_name": "3.1.8",
+                "package_path": "AndroZoo/apks/2a/com.ridgid.softwaresolutions.link_2A418B4344B453C58EFB625A1752CC891B56C2BE22D49924920E6C37B1D38449.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ],
+        "parent_UUID": "91ae0100-2ba0-4165-be19-32408fa44859"
+    },
+    {
+        "UUID": "91ae010c-2ba0-4165-be19-32408fa44859",
+        "company": "Ridge Tool Company",
+        "UUID_name": "CableDiameter",
+        "UUID_purpose": "Reports the FlexShaft drain cleaner's cable diameter as a 1-byte size index. The app maps it to cable sizes (0 = 5/8 in, 1 = 3/4 in, 2 = 11/16 in, 6 = 1/4 in, 8 = 5/16 in), reading it and taking notifications for display.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ridgid.softwaresolutions.link v3.1.8 (versionCode 130). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.ridgid.softwaresolutions.link v3.1.8: used as a GATT Characteristic of service 91ae0100-2ba0-4165-be19-32408fa44859. Flex-shaft branch of ReadCableDiameterBleOperation: w.h(91ae010c, 91ae0100) reads it, and b3.f(char, service) subscribes to notifications.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source: FlexShaft branch of ReadCableDiameterBleOperation.java:48. It is read with w.h(char, 91ae0100) at line 60 as one unsigned byte. viewmodels/a1.java:87 subscribes with b3.f. The value is stored as cableDiameterId (viewmodels/y0.java:59) and mapped to in/mm labels through DrainCleanerToolParameterUtils$CableDiameterEnum (utils/a.java:500-505). The public KM-1004 spec lists 1/4 and 5/16 in FlexShaft cables, matching indexes 6 and 8. The name comes from the operation class. No search form matched; GitHub code search was blocked (see notes).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ridgid.softwaresolutions.link",
+                "version_code": 130,
+                "version_name": "3.1.8",
+                "package_path": "AndroZoo/apks/2a/com.ridgid.softwaresolutions.link_2A418B4344B453C58EFB625A1752CC891B56C2BE22D49924920E6C37B1D38449.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ],
+        "parent_UUID": "91ae0100-2ba0-4165-be19-32408fa44859"
+    },
+    {
         "UUID": "912ffff0-3d4b-11e3-a760-0002a5d5c51b",
         "company": "Robur S.p.A.",
         "UUID_name": "Robur BLE232 service",
@@ -204099,6 +204329,214 @@
             }
         ],
         "parent_UUID": "39389a30-dee3-4afe-8cf8-a8137a568b08"
+    },
+    {
+        "UUID": "9e675d27-6168-435f-aeab-8b3b55b88352",
+        "company": "Sensata",
+        "UUID_name": "XIRGO_SERVICE / SERVICE_UUID",
+        "UUID_purpose": "GATT Service observed in Android app ki.HoursOfService but declared in third-party SDK package `ecm.processors.harpbt` as Java field `SERVICE_UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: usage:getService.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of ki.HoursOfService v4.05.005 (versionCode 405005), in Java field `SERVICE_UUID`, declared in Java package `ecm.processors.harpbt` (third-party SDK). Classification source: usage:getService.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.alwaystrack.eld v1.9.2-alwaystrack (versionCode 19), in Java field `XIRGO_SERVICE_UUID`, declared in Java package `com.clutch.eldcore.eldmanager.hardware.model` (third-party SDK). Classification source: cross-file usage:getService(XIRGO_SERVICE_UUID).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of fl.HoursOfService v4.05.005 (versionCode 405005), in Java field `SERVICE_UUID`, declared in Java package `ecm.processors.harpbt` (third-party SDK). Classification source: usage:getService.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.hcss.elogs v1.13.2-hcss (versionCode 22), in Java field `XIRGO_SERVICE_UUID`, declared in Java package `com.clutch.eldcore.eldmanager.hardware.model` (third-party SDK). Classification source: cross-file usage:getService(XIRGO_SERVICE_UUID).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of gf.HoursOfService v4.05.005 (versionCode 405005), in Java field `SERVICE_UUID`, declared in Java package `ecm.processors.harpbt` (third-party SDK). Classification source: usage:getService.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of gp.HoursOfService v254.1 (versionCode 257), in Java field `SERVICE_UUID`, declared in Java package `ecm.processors.harpbt` (third-party SDK). Classification source: usage:getService.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of tm.HoursOfService v4.05.005 (versionCode 405005), in Java field `SERVICE_UUID`, declared in Java package `ecm.processors.harpbt` (third-party SDK). Classification source: usage:getService.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.gorilla.eldx v1.10.2-eldx (versionCode 20), in Java field `XIRGO_SERVICE_UUID`, declared in Java package `com.clutch.eldcore.eldmanager.hardware.model` (third-party SDK). Classification source: cross-file usage:getService(XIRGO_SERVICE_UUID).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.jjkeller.kmb v3.8500.308 (versionCode 308), in Java field `K0`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of in.HoursOfService v4.05.005 (versionCode 405005), in Java field `SERVICE_UUID`, declared in Java package `ecm.processors.harpbt` (third-party SDK). Classification source: usage:getService.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.patriot.eld v1.2.2-patriot (versionCode 5), in Java field `XIRGO_SERVICE_UUID`, declared in Java package `com.clutch.eldcore.eldmanager.hardware.model` (third-party SDK). Classification source: cross-file usage:getService(XIRGO_SERVICE_UUID).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.gorillasafetyplus.eld v4.14.2-gorilla (versionCode 49), in Java field `XIRGO_SERVICE_UUID`, declared in Java package `com.clutch.eldcore.eldmanager.hardware.model` (third-party SDK). Classification source: cross-file usage:getService(XIRGO_SERVICE_UUID).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of lv.HoursOfService v4.05.005 (versionCode 405005), in Java field `SERVICE_UUID`, declared in Java package `ecm.processors.harpbt` (third-party SDK). Classification source: usage:getService.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of em.HoursOfService v4.05.005 (versionCode 405005), in Java field `SERVICE_UUID`, declared in Java package `ecm.processors.harpbt` (third-party SDK). Classification source: usage:getService.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of xl.HoursOfService v4.05.011 (versionCode 405011), in Java field `SERVICE_UUID`, declared in Java package `ecm.processors.harpbt` (third-party SDK). Classification source: usage:getService.",
+                "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "Found in decompiled DEX of te.HoursOfService v1.222 (versionCode 222), in Java field `SERVICE_UUID`, declared in Java package `ecm.processors.harpbt` (third-party SDK). Classification source: usage:getService.",
+                "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "Found in decompiled DEX of fl.HoursOfService v253.1 (versionCode 254), in Java field `SERVICE_UUID`, declared in Java package `ecm.processors.harpbt` (third-party SDK). Classification source: cross-file usage:getService(SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of fl.HoursOfService v253.1: used as a GATT Service. Xirgo2500GattBluetooth (device type XIRGO_2500, chosen for device names starting 'ELD ') calls getService(SERVICE_UUID) on discovery and as the outer service for ELD_LIVEREC reads.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: fl.HoursOfService v253.1 (versionCode 254): Xirgo2500GattBluetooth.SERVICE_UUID (ecm/processors/harpbt/Xirgo2500GattBluetooth.java:28). getService() is called with it on discovery (:38) and before each re-read of ELD_LIVEREC (:143, :170). Owner: device names starting 'ELD ' map to device type XIRGO_2500 and this driver (ecm/connection/BluetoothConnectionManager.java:551), and an independent ELD codebase (com.clutch.eldcore, in com.alwaystrack.eld, com.hcss.elogs and others) names them XIRGO_SERVICE_UUID and XIRGO_LIVE_REC_UUID. The Xirgo XT2500 (FCC grantee GKM) has an optional Bluetooth interface for ELD applications (https://fcc.report/FCC-ID/GKM-XT2500/5129530.pdf). Xirgo is part of Sensata, and 'Sensata' matches the human-verified Xirgo XT6300/XT2400 records. Search: Chrome unavailable, so Sourcegraph stood in for GitHub; regex over dashed, undashed, fully byte-reversed and C-array (with and without spaces) forms timed out with 0 hits (incomplete); literal queries: 9e675d27 dashed 0 hits (complete), 9E675D27 undashed timed out (incomplete), edf3390e dashed 0 hits (complete); grep.app HTTP 429; WebSearch for both dashed UUIDs with 'Xirgo' found no page containing them.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "ki.HoursOfService",
+                "version_code": 405005,
+                "version_name": "4.05.005",
+                "package_path": "BLUUID_APKS/0048/c28d9759e3602418b78c06c8cc7f547ed252969b959e62de7a9d5ea83786637f/c28d9759e3602418b78c06c8cc7f547ed252969b959e62de7a9d5ea83786637f.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.alwaystrack.eld",
+                "version_code": 19,
+                "version_name": "1.9.2-alwaystrack",
+                "package_path": "BLUUID_APKS/0184/ebe6ec96b44982ba9c5b4cc1ef2e57c50ce0025d97c76cc0f89618e8f83fdae0/ebe6ec96b44982ba9c5b4cc1ef2e57c50ce0025d97c76cc0f89618e8f83fdae0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `XIRGO_SERVICE_UUID`."
+            },
+            {
+                "package_id": "fl.HoursOfService",
+                "version_code": 405005,
+                "version_name": "4.05.005",
+                "package_path": "BLUUID_APKS/0260/f40a77ed750c5cf9757d2419a724636e6890ba572b4e46dd7205b80ec3011ad6/f40a77ed750c5cf9757d2419a724636e6890ba572b4e46dd7205b80ec3011ad6.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.hcss.elogs",
+                "version_code": 22,
+                "version_name": "1.13.2-hcss",
+                "package_path": "BLUUID_APKS/0298/723472ddf84664fa66a46d0ac4a9e62edb0272526b2aba7d4072ad1a6dbf1f4a/723472ddf84664fa66a46d0ac4a9e62edb0272526b2aba7d4072ad1a6dbf1f4a.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `XIRGO_SERVICE_UUID`."
+            },
+            {
+                "package_id": "gf.HoursOfService",
+                "version_code": 405005,
+                "version_name": "4.05.005",
+                "package_path": "BLUUID_APKS/0307/fba41afc6330949cc0890acb531bd36251a3a856c047c9f0778240666baf40e0/fba41afc6330949cc0890acb531bd36251a3a856c047c9f0778240666baf40e0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
+            },
+            {
+                "package_id": "gp.HoursOfService",
+                "version_code": 257,
+                "version_name": "254.1",
+                "package_path": "BLUUID_APKS/0449/40b2166559b0850829514fa04bc95ec30576f24cf6f2a627cdbb6833ffb4c17a/40b2166559b0850829514fa04bc95ec30576f24cf6f2a627cdbb6833ffb4c17a.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
+            },
+            {
+                "package_id": "tm.HoursOfService",
+                "version_code": 405005,
+                "version_name": "4.05.005",
+                "package_path": "BLUUID_APKS/0463/5aada6902abadddfd796d6f9bdeec33b5eb27e194966746e2857f1c5b66add91/5aada6902abadddfd796d6f9bdeec33b5eb27e194966746e2857f1c5b66add91.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.gorilla.eldx",
+                "version_code": 20,
+                "version_name": "1.10.2-eldx",
+                "package_path": "BLUUID_APKS/0501/737d213aabff1d58462823e8a60f4affe2a38780ccdcf1c2eeb48137807aa457/737d213aabff1d58462823e8a60f4affe2a38780ccdcf1c2eeb48137807aa457.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `XIRGO_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.jjkeller.kmb",
+                "version_code": 308,
+                "version_name": "3.8500.308",
+                "package_path": "BLUUID_APKS/0505/31c68a28577bea3434400e77d338f8bc03d1f2e4619990ba4834436ee6ef8a75/31c68a28577bea3434400e77d338f8bc03d1f2e4619990ba4834436ee6ef8a75.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `K0`."
+            },
+            {
+                "package_id": "in.HoursOfService",
+                "version_code": 405005,
+                "version_name": "4.05.005",
+                "package_path": "BLUUID_APKS/0578/a8cc549d77e7e1b11016a0b751c9af5d87b7981395aa8d9acda75e9715862019/a8cc549d77e7e1b11016a0b751c9af5d87b7981395aa8d9acda75e9715862019.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.patriot.eld",
+                "version_code": 5,
+                "version_name": "1.2.2-patriot",
+                "package_path": "BLUUID_APKS/0855/5f7aea6e01d4b8967aed3afa49591bc090cbcd8980a5549f5d00aea4de014289/5f7aea6e01d4b8967aed3afa49591bc090cbcd8980a5549f5d00aea4de014289.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `XIRGO_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.gorillasafetyplus.eld",
+                "version_code": 49,
+                "version_name": "4.14.2-gorilla",
+                "package_path": "BLUUID_APKS/0858/a9fb7a47904c86aa9277646607f92324bc97c2158b5a12b3d4e5bad8d146d787/a9fb7a47904c86aa9277646607f92324bc97c2158b5a12b3d4e5bad8d146d787.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `XIRGO_SERVICE_UUID`."
+            },
+            {
+                "package_id": "lv.HoursOfService",
+                "version_code": 405005,
+                "version_name": "4.05.005",
+                "package_path": "BLUUID_APKS/0887/5ac4ac39a3a40675691c059b9d1c9c4bed3e57be668240311d27aa633854ab29/5ac4ac39a3a40675691c059b9d1c9c4bed3e57be668240311d27aa633854ab29.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
+            },
+            {
+                "package_id": "em.HoursOfService",
+                "version_code": 405005,
+                "version_name": "4.05.005",
+                "package_path": "BLUUID_APKS/0897/54e36ef2e391f1f1de09182716beb8a1f438176a0d02c9f32ff3dd0f006d38ee/54e36ef2e391f1f1de09182716beb8a1f438176a0d02c9f32ff3dd0f006d38ee.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
+            },
+            {
+                "package_id": "xl.HoursOfService",
+                "version_code": 405011,
+                "version_name": "4.05.011",
+                "package_path": "AndroZoo/apks/00/xl.HoursOfService_00896263568F9379EB46CDE3A62EDBE1CA984A1DA23A15C33F446EE742D70D3D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
+            },
+            {
+                "package_id": "te.HoursOfService",
+                "version_code": 222,
+                "version_name": "1.222",
+                "package_path": "AndroZoo/apks/01/te.HoursOfService_0137A42941E889EDA938A76C0C8726C1CE716538C71228ABA70DAAE23FF5BC98.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
+            },
+            {
+                "package_id": "fl.HoursOfService",
+                "version_code": 254,
+                "version_name": "253.1",
+                "package_path": "AndroZoo/apks/2a/fl.HoursOfService_2A2E2AC027A617529632FB5A9F1482349135452442325E1E23A034097226D7D0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
+            }
+        ]
     },
     {
         "UUID": "9a6f2cb4-69e4-451c-bfff-8481b1791844",
@@ -213885,195 +214323,6 @@
         ]
     },
     {
-        "UUID": "9e675d27-6168-435f-aeab-8b3b55b88352",
-        "company": "Third-party SDK code (declared in Java package `ecm.processors.harpbt` — distinct from host ki.HoursOfService; Phase-4 identification needed)",
-        "UUID_name": "XIRGO_SERVICE / SERVICE_UUID",
-        "UUID_purpose": "GATT Service observed in Android app ki.HoursOfService but declared in third-party SDK package `ecm.processors.harpbt` as Java field `SERVICE_UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: usage:getService.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of ki.HoursOfService v4.05.005 (versionCode 405005), in Java field `SERVICE_UUID`, declared in Java package `ecm.processors.harpbt` (third-party SDK). Classification source: usage:getService.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.alwaystrack.eld v1.9.2-alwaystrack (versionCode 19), in Java field `XIRGO_SERVICE_UUID`, declared in Java package `com.clutch.eldcore.eldmanager.hardware.model` (third-party SDK). Classification source: cross-file usage:getService(XIRGO_SERVICE_UUID).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of fl.HoursOfService v4.05.005 (versionCode 405005), in Java field `SERVICE_UUID`, declared in Java package `ecm.processors.harpbt` (third-party SDK). Classification source: usage:getService.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.hcss.elogs v1.13.2-hcss (versionCode 22), in Java field `XIRGO_SERVICE_UUID`, declared in Java package `com.clutch.eldcore.eldmanager.hardware.model` (third-party SDK). Classification source: cross-file usage:getService(XIRGO_SERVICE_UUID).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of gf.HoursOfService v4.05.005 (versionCode 405005), in Java field `SERVICE_UUID`, declared in Java package `ecm.processors.harpbt` (third-party SDK). Classification source: usage:getService.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of gp.HoursOfService v254.1 (versionCode 257), in Java field `SERVICE_UUID`, declared in Java package `ecm.processors.harpbt` (third-party SDK). Classification source: usage:getService.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of tm.HoursOfService v4.05.005 (versionCode 405005), in Java field `SERVICE_UUID`, declared in Java package `ecm.processors.harpbt` (third-party SDK). Classification source: usage:getService.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.gorilla.eldx v1.10.2-eldx (versionCode 20), in Java field `XIRGO_SERVICE_UUID`, declared in Java package `com.clutch.eldcore.eldmanager.hardware.model` (third-party SDK). Classification source: cross-file usage:getService(XIRGO_SERVICE_UUID).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.jjkeller.kmb v3.8500.308 (versionCode 308), in Java field `K0`. Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of in.HoursOfService v4.05.005 (versionCode 405005), in Java field `SERVICE_UUID`, declared in Java package `ecm.processors.harpbt` (third-party SDK). Classification source: usage:getService.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.patriot.eld v1.2.2-patriot (versionCode 5), in Java field `XIRGO_SERVICE_UUID`, declared in Java package `com.clutch.eldcore.eldmanager.hardware.model` (third-party SDK). Classification source: cross-file usage:getService(XIRGO_SERVICE_UUID).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.gorillasafetyplus.eld v4.14.2-gorilla (versionCode 49), in Java field `XIRGO_SERVICE_UUID`, declared in Java package `com.clutch.eldcore.eldmanager.hardware.model` (third-party SDK). Classification source: cross-file usage:getService(XIRGO_SERVICE_UUID).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of lv.HoursOfService v4.05.005 (versionCode 405005), in Java field `SERVICE_UUID`, declared in Java package `ecm.processors.harpbt` (third-party SDK). Classification source: usage:getService.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of em.HoursOfService v4.05.005 (versionCode 405005), in Java field `SERVICE_UUID`, declared in Java package `ecm.processors.harpbt` (third-party SDK). Classification source: usage:getService.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of xl.HoursOfService v4.05.011 (versionCode 405011), in Java field `SERVICE_UUID`, declared in Java package `ecm.processors.harpbt` (third-party SDK). Classification source: usage:getService.",
-                "submitter": "GPT-6.1 Terra"
-            },
-            {
-                "description": "Found in decompiled DEX of te.HoursOfService v1.222 (versionCode 222), in Java field `SERVICE_UUID`, declared in Java package `ecm.processors.harpbt` (third-party SDK). Classification source: usage:getService.",
-                "submitter": "GPT-6.1 Terra"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "ki.HoursOfService",
-                "version_code": 405005,
-                "version_name": "4.05.005",
-                "package_path": "BLUUID_APKS/0048/c28d9759e3602418b78c06c8cc7f547ed252969b959e62de7a9d5ea83786637f/c28d9759e3602418b78c06c8cc7f547ed252969b959e62de7a9d5ea83786637f.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
-            },
-            {
-                "package_id": "com.alwaystrack.eld",
-                "version_code": 19,
-                "version_name": "1.9.2-alwaystrack",
-                "package_path": "BLUUID_APKS/0184/ebe6ec96b44982ba9c5b4cc1ef2e57c50ce0025d97c76cc0f89618e8f83fdae0/ebe6ec96b44982ba9c5b4cc1ef2e57c50ce0025d97c76cc0f89618e8f83fdae0.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `XIRGO_SERVICE_UUID`."
-            },
-            {
-                "package_id": "fl.HoursOfService",
-                "version_code": 405005,
-                "version_name": "4.05.005",
-                "package_path": "BLUUID_APKS/0260/f40a77ed750c5cf9757d2419a724636e6890ba572b4e46dd7205b80ec3011ad6/f40a77ed750c5cf9757d2419a724636e6890ba572b4e46dd7205b80ec3011ad6.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
-            },
-            {
-                "package_id": "com.hcss.elogs",
-                "version_code": 22,
-                "version_name": "1.13.2-hcss",
-                "package_path": "BLUUID_APKS/0298/723472ddf84664fa66a46d0ac4a9e62edb0272526b2aba7d4072ad1a6dbf1f4a/723472ddf84664fa66a46d0ac4a9e62edb0272526b2aba7d4072ad1a6dbf1f4a.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `XIRGO_SERVICE_UUID`."
-            },
-            {
-                "package_id": "gf.HoursOfService",
-                "version_code": 405005,
-                "version_name": "4.05.005",
-                "package_path": "BLUUID_APKS/0307/fba41afc6330949cc0890acb531bd36251a3a856c047c9f0778240666baf40e0/fba41afc6330949cc0890acb531bd36251a3a856c047c9f0778240666baf40e0.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
-            },
-            {
-                "package_id": "gp.HoursOfService",
-                "version_code": 257,
-                "version_name": "254.1",
-                "package_path": "BLUUID_APKS/0449/40b2166559b0850829514fa04bc95ec30576f24cf6f2a627cdbb6833ffb4c17a/40b2166559b0850829514fa04bc95ec30576f24cf6f2a627cdbb6833ffb4c17a.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
-            },
-            {
-                "package_id": "tm.HoursOfService",
-                "version_code": 405005,
-                "version_name": "4.05.005",
-                "package_path": "BLUUID_APKS/0463/5aada6902abadddfd796d6f9bdeec33b5eb27e194966746e2857f1c5b66add91/5aada6902abadddfd796d6f9bdeec33b5eb27e194966746e2857f1c5b66add91.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
-            },
-            {
-                "package_id": "com.gorilla.eldx",
-                "version_code": 20,
-                "version_name": "1.10.2-eldx",
-                "package_path": "BLUUID_APKS/0501/737d213aabff1d58462823e8a60f4affe2a38780ccdcf1c2eeb48137807aa457/737d213aabff1d58462823e8a60f4affe2a38780ccdcf1c2eeb48137807aa457.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `XIRGO_SERVICE_UUID`."
-            },
-            {
-                "package_id": "com.jjkeller.kmb",
-                "version_code": 308,
-                "version_name": "3.8500.308",
-                "package_path": "BLUUID_APKS/0505/31c68a28577bea3434400e77d338f8bc03d1f2e4619990ba4834436ee6ef8a75/31c68a28577bea3434400e77d338f8bc03d1f2e4619990ba4834436ee6ef8a75.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `K0`."
-            },
-            {
-                "package_id": "in.HoursOfService",
-                "version_code": 405005,
-                "version_name": "4.05.005",
-                "package_path": "BLUUID_APKS/0578/a8cc549d77e7e1b11016a0b751c9af5d87b7981395aa8d9acda75e9715862019/a8cc549d77e7e1b11016a0b751c9af5d87b7981395aa8d9acda75e9715862019.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
-            },
-            {
-                "package_id": "com.patriot.eld",
-                "version_code": 5,
-                "version_name": "1.2.2-patriot",
-                "package_path": "BLUUID_APKS/0855/5f7aea6e01d4b8967aed3afa49591bc090cbcd8980a5549f5d00aea4de014289/5f7aea6e01d4b8967aed3afa49591bc090cbcd8980a5549f5d00aea4de014289.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `XIRGO_SERVICE_UUID`."
-            },
-            {
-                "package_id": "com.gorillasafetyplus.eld",
-                "version_code": 49,
-                "version_name": "4.14.2-gorilla",
-                "package_path": "BLUUID_APKS/0858/a9fb7a47904c86aa9277646607f92324bc97c2158b5a12b3d4e5bad8d146d787/a9fb7a47904c86aa9277646607f92324bc97c2158b5a12b3d4e5bad8d146d787.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `XIRGO_SERVICE_UUID`."
-            },
-            {
-                "package_id": "lv.HoursOfService",
-                "version_code": 405005,
-                "version_name": "4.05.005",
-                "package_path": "BLUUID_APKS/0887/5ac4ac39a3a40675691c059b9d1c9c4bed3e57be668240311d27aa633854ab29/5ac4ac39a3a40675691c059b9d1c9c4bed3e57be668240311d27aa633854ab29.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
-            },
-            {
-                "package_id": "em.HoursOfService",
-                "version_code": 405005,
-                "version_name": "4.05.005",
-                "package_path": "BLUUID_APKS/0897/54e36ef2e391f1f1de09182716beb8a1f438176a0d02c9f32ff3dd0f006d38ee/54e36ef2e391f1f1de09182716beb8a1f438176a0d02c9f32ff3dd0f006d38ee.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
-            },
-            {
-                "package_id": "xl.HoursOfService",
-                "version_code": 405011,
-                "version_name": "4.05.011",
-                "package_path": "AndroZoo/apks/00/xl.HoursOfService_00896263568F9379EB46CDE3A62EDBE1CA984A1DA23A15C33F446EE742D70D3D.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
-            },
-            {
-                "package_id": "te.HoursOfService",
-                "version_code": 222,
-                "version_name": "1.222",
-                "package_path": "AndroZoo/apks/01/te.HoursOfService_0137A42941E889EDA938A76C0C8726C1CE716538C71228ABA70DAAE23FF5BC98.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
-            }
-        ]
-    },
-    {
         "UUID": "9c472323-271b-4902-a73c-be07433aad15",
         "company": "Third-party SDK code (declared in Java package `f.f.a.a` — distinct from host com.eni.enjoy; Phase-4 identification needed)",
         "UUID_name": "ENI_IBEACON_OUTPUT_NOTIFY_CHARACTERISTIC",
@@ -221982,6 +222231,38 @@
         ]
     },
     {
+        "UUID": "926a7f8e-d526-4fa2-8215-eab5ad84399d",
+        "company": "VDOM, Inc.",
+        "UUID_name": "serviceUuid",
+        "UUID_purpose": "Holds the VDOM wearable's control characteristic (e134ec17-272e-4fd8-a327-e036c69bdd4f). The app uses that characteristic to send inflate, deflate, power-off and battery-query commands and to receive battery and charging-status notifications.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.vdom v7.1 (versionCode 26), in Java field `serviceUuid`. Classification source: field-name:serviceUuid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.vdom v7.1: used as a GATT Service. In onServicesDiscovered, the serviceUuid field is passed to BluetoothGatt.getService, through getServiceUuid in VDomApp and directly in the fragments",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: This is a GATT service in the decompiled source of com.vdom v7.1 (versionCode 26), taken from the predecompiled jadx cache. It is declared at com/vdom/VDomApp.java:75. Its only use is gatt.getService(serviceUuid).getCharacteristic(characteristicUuid) in onServicesDiscovered (VDomApp.java:137; the same lookup is in com/vdom/kotlin/ui/main/off/OffFragment.java:639). The code uses raw android.bluetooth.BluetoothGatt and no other vendor service. The UUID_name is the app's generic Java field name; the app gives the service no vendor name. The value is a random RFC 4122 v4 UUID, not on the Bluetooth base. WebSearch found nothing relevant for the dashed form, the undashed form, the fully byte-reversed undashed form ('9D3984ADB5EA1582A24F26D58E7F6A92'), the reversed C array with spaces, the reversed C array without spaces, or 'VDOM' with the 16-bit alias 7F8E. Chrome GitHub code search was blocked because this session had no Chrome tools and no gh CLI.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.vdom",
+                "version_code": 26,
+                "version_name": "7.1",
+                "package_path": "AndroZoo/apks/2a/com.vdom_2A1B5F9446E1752F6022D582C7878EBCF54557EFCEF9CCC2F6251EBD57C4F985.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `serviceUuid`."
+            }
+        ]
+    },
+    {
         "UUID": "9c9606ce-8bbd-45f4-be52-291aab681edb",
         "company": "Vipps MobilePay AS",
         "UUID_name": "POS_GOAPPIFIED_TERMINAL_SERVICE",
@@ -222252,6 +222533,102 @@
             }
         ],
         "parent_UUID": "fabca1ea-9cc3-4640-bb58-6d8be824421c"
+    },
+    {
+        "UUID": "9ba3fbe6-ea3d-11e6-b006-92361f002671",
+        "company": "WEG",
+        "UUID_name": "NOTIFICATION",
+        "UUID_purpose": "Notifies the app of a WEG Motor Scan sensor's replies to its commands. These include acknowledgements and error codes, the random authentication token, device ID, firmware and hardware versions, temperature readings, and multi-packet transfers of stored measurements, vibration FFT and time-waveform data, schedules and motor or gearbox data. It also reports when the sensor accepts the firmware-upgrade header and when the update succeeds or fails.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of net.weg.iot.app v6.6.23 (versionCode 383), in Java field `I`, declared in Java package `le` (third-party SDK). Classification source: cross-file usage:getCharacteristic(I).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of net.weg.iot.app v6.6.23: used as a GATT Characteristic. The field I = UUID.fromString(\"9BA3FBE6-...\") is declared in WEG's net.weg.iot.app.libraries.bluetooth, not in a package `le`.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Declared as bluetooth.I at net/weg/iot/app/libraries/bluetooth.java:27. bluetooth.q() enables notifications by writing CCCD 0x2902, but only for this UUID or for Nordic UART TX 6e400003 (bluetooth.java:1297-1311). onCharacteristicChanged passes the value to g(), which parses replies by opcode (bluetooth.java:151-1161). Examples: 14 gives fwVersion and hwVersion, ff gives an error with command, component and code, and 16/19 gives firmwareHeader. g() also handles Nordic UART notifications for second-generation device types MCS006-MCS008; the purpose above lists only the first-generation branches. The unit's 'Third-party SDK code (package le)' attribution is wrong. le/a.java is an R8-renamed WEG fragment: it imports net.weg.iot.app.libraries.bluetooth, global_variables, update_config and other WEG classes (le/a.java:37-48), and it uses this UUID the same way as the other WEG screens. UUID_name comes from the log tag 'NOTIFICATIONUUID'. The parent service is unknown.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "net.weg.iot.app",
+                "version_code": 383,
+                "version_name": "6.6.23",
+                "package_path": "AndroZoo/apks/2a/net.weg.iot.app_2AE944B55F18F58409C8E3E1BC853C35DAEEA1651418D2460767B1AFE1084D67.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `I`."
+            }
+        ]
+    },
+    {
+        "UUID": "9ba3fff6-ea3d-11e6-b006-92361f002671",
+        "company": "WEG",
+        "UUID_name": "WRITEFirmware",
+        "UUID_purpose": "Receives a WEG Motor Scan sensor's new firmware image from the app in 16-byte chunks during an over-the-air update. The transfer starts after the sensor accepts the firmware-upgrade header, and each completed write triggers the next chunk.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of net.weg.iot.app v6.6.23 (versionCode 383). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of net.weg.iot.app v6.6.23: used as a GATT Characteristic. This is the firmware-data write characteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Matched in net/weg/iot/app/configuration/update_config.java:484, generic_configuration/generic_update.java:464 and wegnology/gearbox/configuration/gearbox_update.java:472 (log tag 'WRITEFirmwareUUID', message 'SUCCESS GET WRITE FIRMWARE UUID'). After the firmwareHeader notification, the screen calls bluetooth.p(V) (update_config.java:372). p() writes successive 16-byte slices of the stored 'newFirmware' image (libraries/bluetooth.java:1277-1295). When a write completes on this UUID, or on second-generation Nordic UART RX 6e400002, onCharacteristicWrite sends the next slice (bluetooth.java:104-107). The app never reads this characteristic or enables notifications on it. Do not attribute the UUID16-style value 0xFFF6 to WEG, because FFFx short UUIDs are widely reused. UUID_name comes from the log tag. The parent service is unknown.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "net.weg.iot.app",
+                "version_code": 383,
+                "version_name": "6.6.23",
+                "package_path": "AndroZoo/apks/2a/net.weg.iot.app_2AE944B55F18F58409C8E3E1BC853C35DAEEA1651418D2460767B1AFE1084D67.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ]
+    },
+    {
+        "UUID": "9ba3fad8-ea3d-11e6-b006-92361f002671",
+        "company": "WEG",
+        "UUID_name": "WRITE",
+        "UUID_purpose": "Receives the WEGscan app's opcode commands to a WEG Motor Scan sensor. These cover token authentication, configuration (nickname, serial number, measurement schedule, UTC date, motor or gearbox data, operating mode), activation and temperature calibration. They also include requests for stored measurements, vibration FFTs, temperature and firmware version, and the firmware-upgrade header with the image length and CRC-32.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of net.weg.iot.app v6.6.23 (versionCode 383). Classification source: naming-convention.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of net.weg.iot.app v6.6.23: used as a GATT Characteristic. WEG host code matches this UUID against the characteristics of every discovered service, stores the match in U (log tag \"WRITEUUID\"), then calls U.setValue(cmd) and R.r(U); R is net.weg.iot.app.libraries.bluetooth, and…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source: WEG's own code in net.weg.iot.app 6.6.23. Each first-generation screen finds this UUID among all discovered characteristics (log tag 'WRITEUUID'; e.g. net/weg/iot/app/configuration/update_config.java:474). It then calls setValue(hex command) and bluetooth.r(), which calls BluetoothGatt.writeCharacteristic (net/weg/iot/app/libraries/bluetooth.java:1313). The opcode tables for each device type are in net/weg/iot/app/libraries/global_variables.java:389-700, for example sendNickname=01, sendUTCDate=04, getAllMeasures=0b, getFwVersion=14, sendRandomToken=17/20, activate=1d and sendGearboxData1-4=22-25. The firmware header is written at update_config.java:691: opcode, 4-byte length, then a CRC-32 with polynomial 0x04C11DB7 (table at xd/b.java:10). Commands seen per screen: synchronize sends getAllMeasures, getHourly and sendUTCDate; vibmeasure sends getSingleFFT; adjust_temperature sends sendCalibrate; gateway_mode sends sendChangeMode; wakeup_sync sends activate; send_wegnology_* send configuration. UUID_name is the developer's log-tag label with the 'UUID' suffix removed; it is not a field name. The parent service is unknown: the app scans every discovered service, and no service UUID from this family appears anywhere in the APK.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "net.weg.iot.app",
+                "version_code": 383,
+                "version_name": "6.6.23",
+                "package_path": "AndroZoo/apks/2a/net.weg.iot.app_2AE944B55F18F58409C8E3E1BC853C35DAEEA1651418D2460767B1AFE1084D67.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ]
     },
     {
         "UUID": "9585d137-001f-4252-9c78-d2de312cad30",

@@ -197095,6 +197095,14 @@
             {
                 "description": "Source review of com.guestu.themoleresort v7.1.0: used as a GATT Characteristic. LEGIC Mobile SDK builds it as a ReadOnly server characteristic (properties 0x02, permissions 0x01) in the same runtime-formatted GATT-server service, and of.a matches it in onCharacteristicReadRequest.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.wb.guestapp v1.5.28 (versionCode 68), in Java field `context`, declared in Java package `com.legic.mobile.sdk.U` (third-party SDK). Classification source: cross-file usage:getCharacteristic(i).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.wb.guestapp v1.5.28: used as a GATT Characteristic. Wrapped as a ReadOnly V.a, which creates new BluetoothGattCharacteristic(uuid, READ, PERMISSION_READ).",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -197566,6 +197574,13 @@
                 "version_name": "7.1.0",
                 "package_path": "AndroZoo/apks/2a/com.guestu.themoleresort_2AD0BCF06CD32E2447FA93469D13F34222F5376D93B719B674BFF3EA1ADBA569.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `bArr`."
+            },
+            {
+                "package_id": "com.wb.guestapp",
+                "version_code": 68,
+                "version_name": "1.5.28",
+                "package_path": "AndroZoo/apks/2a/com.wb.guestapp_2A2E4452A13E1FECBB6BF033FCE2AE42A2988AB6C74A635C441484776EE62BE8.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `context`."
             }
         ]
     },
@@ -204637,6 +204652,104 @@
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SRV_SERIAL`."
             }
         ]
+    },
+    {
+        "UUID": "b00d02af-0307-47dc-bbc8-7194a9638863",
+        "company": "OPPO",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Groups the account-binding characteristics that OPPO's Melody app checks in its automatic Bluetooth-bonding (AutoBTBondTask) flow: an account key filter (b10d02af) and an account-key match channel (b20d02af).",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.heytap.headset v16.9.1 (versionCode 116009001), in Java field `f5876l`, declared in Java package `X8` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.heytap.headset v16.9.1: used as a GATT Service. AutoBTBondTask.f(f5876l...) passes it as the first argument to BluetoothGatt.getService for both account-key characteristics.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: X8/m.java is AutoBTBondTask.kt, first-party code that imports com.heytap.headset.HeyMelodyApplication. Its helper f(service, characteristic) calls getService(b00d02af).getCharacteristic(...) for both children (m.java:483-489; X8/j.java case 2 setupService). A BLE scan with the OPPO and OnePlus manufacturer filters triggers the task (X8/e.java, B/RunnableC0367a.java:810-835). However, Ba/C0386e.java:1288-1313 starts the flow only when the package name is com.oplus.melody (the preinstalled Melody app) and the SDK level is 33 or higher. HeyMelody (com.heytap.headset) therefore ships this code but does not run it. There were no public search hits for any form of this UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.heytap.headset",
+                "version_code": 116009001,
+                "version_name": "16.9.1",
+                "package_path": "AndroZoo/apks/2a/com.heytap.headset_2AFC9E9651EA743480A3B54BF74D39BBB6F19C156F143B54D41EC26241178F59.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f5876l`."
+            }
+        ]
+    },
+    {
+        "UUID": "b10d02af-0307-47dc-bbc8-7194a9638863",
+        "company": "OPPO",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Holds the earbuds' account key filter, which the app reads and checks against the phone's signed-in HeyTap account (SSOID) to decide whether the earbuds belong to that account.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.heytap.headset v16.9.1 (versionCode 116009001), in Java field `f5877m`, declared in Java package `X8` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.heytap.headset v16.9.1: used as a GATT Characteristic of service b00d02af-0307-47dc-bbc8-7194a9638863. readAccountKeyFilter gets the characteristic with f(f5876l, f5877m), i.e.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Read by readAccountKeyFilter (X8/m.java:310-335) once the CCCD write on b20d02af succeeds. In onCharacteristicRead (m.java:122-158) the value is hex-encoded as accountKeyFilter and passed with the address and SSOID to TriangleMyDeviceRepository.g() (logged as isMatchCurrentAccountByFilter). A match triggers writeAccountKeyMatchResult. The parent b00d02af is confirmed by getService(b00d02af).getCharacteristic(b10d02af). Like the rest of this flow, it runs only in package com.oplus.melody (see the b00d02af note). No public search hits.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.heytap.headset",
+                "version_code": 116009001,
+                "version_name": "16.9.1",
+                "package_path": "AndroZoo/apks/2a/com.heytap.headset_2AFC9E9651EA743480A3B54BF74D39BBB6F19C156F143B54D41EC26241178F59.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f5877m`."
+            }
+        ],
+        "parent_UUID": "b00d02af-0307-47dc-bbc8-7194a9638863"
+    },
+    {
+        "UUID": "b20d02af-0307-47dc-bbc8-7194a9638863",
+        "company": "OPPO",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Carries the account-key match exchange in the auto-bonding check: the app subscribes to its notifications and, after the account key filter matches, prepares a 16-byte match-result message for it.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.heytap.headset v16.9.1 (versionCode 116009001), in Java field `f5878n`, declared in Java package `X8` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.heytap.headset v16.9.1: used as a GATT Characteristic of service b00d02af-0307-47dc-bbc8-7194a9638863. The characteristic is fetched with f(f5876l, f5878n) and logged as 'writeCharacteristic'.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: enableNotification turns on notifications and writes CCCD 0x2902 (X8/m.java:443-481). onCharacteristicChanged handles only this UUID (m.java:79-111), and the logs call it the 'writeCharacteristic'. writeAccountKeyMatchResult (m.java:337-370) builds 0x0D 0x00 + 12 random bytes + a CRC-16/CCITT-FALSE (K9/a.java:518-532). In this build it then exits with 'accountKeyStr is empty!' before any writeCharacteristic call, and the DEX contains no strings for a write path, so the final payload is not visible. The parent b00d02af is confirmed. The flow runs only in package com.oplus.melody. No public search hits.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.heytap.headset",
+                "version_code": 116009001,
+                "version_name": "16.9.1",
+                "package_path": "AndroZoo/apks/2a/com.heytap.headset_2AFC9E9651EA743480A3B54BF74D39BBB6F19C156F143B54D41EC26241178F59.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f5878n`."
+            }
+        ],
+        "parent_UUID": "b00d02af-0307-47dc-bbc8-7194a9638863"
     },
     {
         "UUID": "bbb1",
@@ -212470,6 +212583,14 @@
             {
                 "description": "Source review of com.risesoftware.fivehc v24.08.100: used as a GATT Service. JustinBleService.getSupportedGattServices returns only getService(b.f6564a), and every JustIN characteristic is fetched from that service.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.wb.guestapp v1.5.28 (versionCode 68), in Java field `SALTO_GATT_SERVICE`, declared in Java package `com.saltosystems.justinmobile.obscured` (third-party SDK). Classification source: cross-file usage:getService(SALTO_GATT_SERVICE).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.wb.guestapp v1.5.28: used as a GATT Service. JustinBleService.getSupportedGattServices calls bluetoothGatt.getService(UUID.fromString(SALTO_GATT_SERVICE)) and returns it as the single service that every Salto characteristic lookup uses.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -220283,6 +220404,13 @@
                 "version_name": "24.08.100",
                 "package_path": "AndroZoo/apks/2a/com.risesoftware.fivehc_2A09A4CAE642EA997AAD6C9576B626AE17B374FCDEB4E7AEF356368C182B0528.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f6564a`."
+            },
+            {
+                "package_id": "com.wb.guestapp",
+                "version_code": 68,
+                "version_name": "1.5.28",
+                "package_path": "AndroZoo/apks/2a/com.wb.guestapp_2A2E4452A13E1FECBB6BF033FCE2AE42A2988AB6C74A635C441484776EE62BE8.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SALTO_GATT_SERVICE`."
             }
         ]
     },
@@ -225723,6 +225851,14 @@
             },
             {
                 "description": "Source review of com.risesoftware.fivehc v24.08.100: used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. Fetched from getSupportedGattServices.get(0) (the b6e60001 service), then read and subscribed for indications or notifications.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.wb.guestapp v1.5.28 (versionCode 68), in Java field `SALTO_CHARACTERISTIC_READ_ONLY`, declared in Java package `com.saltosystems.justinmobile.obscured` (third-party SDK). Classification source: field-name:SALTO_CHARACTERISTIC_READ_ONLY.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.wb.guestapp v1.5.28: used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. getSupportedGattServices.get(0), which is the B6E60001 service.getCharacteristic(SALTO_CHARACTERISTIC_READ_ONLY).",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -233530,6 +233666,13 @@
                 "version_name": "24.08.100",
                 "package_path": "AndroZoo/apks/2a/com.risesoftware.fivehc_2A09A4CAE642EA997AAD6C9576B626AE17B374FCDEB4E7AEF356368C182B0528.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f6565b`."
+            },
+            {
+                "package_id": "com.wb.guestapp",
+                "version_code": 68,
+                "version_name": "1.5.28",
+                "package_path": "AndroZoo/apks/2a/com.wb.guestapp_2A2E4452A13E1FECBB6BF033FCE2AE42A2988AB6C74A635C441484776EE62BE8.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SALTO_CHARACTERISTIC_READ_ONLY`."
             }
         ],
         "parent_UUID": "b6e60001-e2e3-bc82-4c72-929d0d29ca17"
@@ -238975,6 +239118,14 @@
             },
             {
                 "description": "Source review of com.risesoftware.fivehc v24.08.100: used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. Fetched from getSupportedGattServices.get(0) (the b6e60001 service), then setValue and writeCharacteristic are called on it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.wb.guestapp v1.5.28 (versionCode 68), in Java field `SALTO_CHARACTERISTIC_WRITE_ONLY`, declared in Java package `com.saltosystems.justinmobile.obscured` (third-party SDK). Classification source: field-name:SALTO_CHARACTERISTIC_WRITE_ONLY.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.wb.guestapp v1.5.28: used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. getSupportedGattServices.get(0), which is the B6E60001 service.getCharacteristic(SALTO_CHARACTERISTIC_WRITE_ONLY), followed by setValue and writeCharacteristic.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -246782,6 +246933,13 @@
                 "version_name": "24.08.100",
                 "package_path": "AndroZoo/apks/2a/com.risesoftware.fivehc_2A09A4CAE642EA997AAD6C9576B626AE17B374FCDEB4E7AEF356368C182B0528.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f6566c`."
+            },
+            {
+                "package_id": "com.wb.guestapp",
+                "version_code": 68,
+                "version_name": "1.5.28",
+                "package_path": "AndroZoo/apks/2a/com.wb.guestapp_2A2E4452A13E1FECBB6BF033FCE2AE42A2988AB6C74A635C441484776EE62BE8.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SALTO_CHARACTERISTIC_WRITE_ONLY`."
             }
         ],
         "parent_UUID": "b6e60001-e2e3-bc82-4c72-929d0d29ca17"
@@ -248264,6 +248422,38 @@
             }
         ],
         "parent_UUID": "bbb99e70-fff7-46cf-abc7-2d32c71820f2"
+    },
+    {
+        "UUID": "bd28e457-4026-4270-a99f-f9bc20182e15",
+        "company": "Smart Atoms",
+        "UUID_name": "Time Offset",
+        "UUID_purpose": "Accepts a 4-byte little-endian time-offset value that a connected client writes to the GATT server the LaMetric app runs on the phone to forward notifications; the app stores the value and returns it when the client reads the app's emulated ANCS Notification Source, Control Point or Data Source characteristic.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.smartatoms.lametric v2.10.4 (versionCode 277), in Java field `f19913c`. Classification source: file-level-default.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.smartatoms.lametric v2.10.4: used as a GATT Characteristic. The registered GATT server callback (NotificationService$b, passed to openGattServer at:1444) checks this field (b.f19913c) for an exact match against the written characteristic's getUuid in…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: This UUID is declared as static field c (JADX f19913c) at com/smartatoms/lametric/model/notifications/b.java:17. The bytecode scan of all three DEX files finds exactly one reader: NotificationService$b.onCharacteristicWriteRequest (NotificationService.java:218-228). That class is the BluetoothGattServerCallback passed to openGattServer (:113, :1444). When a written characteristic's getUuid() equals this value, the app decodes bytes 0-3 as a little-endian int with b.d(), stores it through S() (:1096-1100) in field F, echoes the bytes if a response is needed, and logs 'Time Offset Updated'. onCharacteristicReadRequest (:192-206) then returns that stored int, encoded by b.a() as 4 little-endian bytes, for the ANCS characteristics 9FBF120D, 69D1D8F3 and 22EAC6E9. The name 'Time Offset' comes from that log string in the same branch; the real field name is obfuscated. Uncertainty: in v2.10.4 no BluetoothGattCharacteristic with this UUID is ever created or added. NotificationService.x() (:1456-1493) adds only the ANCS service 7905F431 and its three characteristics, so a remote write cannot reach this branch in this build and the handler is dormant. The code does not show who writes the value (by design it would be the LaMetric device the app connects to), what the offset measures, or its units. Its parent is unknown, because 275348FB is only declared nearby and is never bound to it. It is first-party LaMetric code, not a third-party SDK. The APK signing certificate (O=Smartatoms, Lviv, UA) and the App Store seller 'Smart Atoms Limited' identify the company. I found no public reference to this UUID. GitHub code search in Chrome was not performed (see notes).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.smartatoms.lametric",
+                "version_code": 277,
+                "version_name": "2.10.4",
+                "package_path": "AndroZoo/apks/2a/com.smartatoms.lametric_2A9516E34A957ABF6111821C1A065C2BD5CA365C3096372D8086C49449AF862F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f19913c`."
+            }
+        ]
     },
     {
         "UUID": "b0890000-04e1-4e65-a906-4c83325c6e01",
