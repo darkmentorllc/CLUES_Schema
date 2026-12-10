@@ -87286,6 +87286,14 @@
             {
                 "description": "Source review of com.tiffintompartner1 v9.4: used as a GATT Characteristic of service ffe0. getService(FFE0).getCharacteristic(FFE1) carries scale commands such as EB_ClearTare via writeCharacteristic and has notifications enabled; onCharacteristicChanged parses FFE1 weight frames.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Xphyter.dll` of com.sunburstsensors.phyter v2.3 (versionCode 7), source `Xphyter/Constants.cs`, binding `PhyterCharacteristicGuid`. Managed no-hit audit: static Guid field passed with the ffe0 service to the app GetCharacteristicAsync wrapper (Xphyter.dll: Xphyter.Utilities/BleService.cs:228), which calls IService.GetCharacteristicAsync(guid) (:285); the app subscribes with ValueUpdated/StartUpdatesAsync and sends commands with WriteAsync (:142).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.sunburstsensors.phyter v2.3: used as a GATT Characteristic of service ffe0. Constants.PhyterCharacteristicGuid is the guid argument of the helper GetCharacteristicAsync(IService service, Guid guid).",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -94162,6 +94170,13 @@
                 "version_name": "9.4",
                 "package_path": "AndroZoo/apks/2a/com.tiffintompartner1_2A250FD3CA1359043DC21AE9061B6459F5A108DA687B9E2A3CA69349AEDFE68C.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.sunburstsensors.phyter",
+                "version_code": 7,
+                "version_name": "2.3",
+                "package_path": "AndroZoo/apks/2a/com.sunburstsensors.phyter_2A8B360A86FC5AEA2C9FD1A183F4C4232402D46323E90674DCEB669C86E728D8.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `PhyterCharacteristicGuid`."
             }
         ],
         "parent_UUID": "ffe0"
@@ -198183,6 +198198,14 @@
             {
                 "description": "Source review of com.tiffintompartner1 v9.4: used as a GATT Service. The ZQ electronic-scale BLE class zqebble calls getService(FFE0) to write commands to FFE1 and to enable its notifications; FFE0 is the common HM-10/CC254x serial-module service.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Xphyter.dll` of com.sunburstsensors.phyter v2.3 (versionCode 7), source `Xphyter/Constants.cs`, binding `PhyterServiceGuid`. Managed no-hit audit: static Guid field read as Constants.PhyterServiceGuid from another file, which the scanner does not follow; passed to the app GetServiceAsync wrapper (Xphyter.dll: Xphyter.Utilities/BleService.cs:228), which calls Plugin.BLE IDevice.GetServiceAsync(guid) (:268).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.sunburstsensors.phyter v2.3: used as a GATT Service. Constants.PhyterServiceGuid (0000ffe0-0000-1000-8000-00805f9b34fb) is the inner argument at the nested call site to the app helper GetServiceAsync(IDevice device, Guid guid).",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -204863,6 +204886,13 @@
                 "version_name": "9.4",
                 "package_path": "AndroZoo/apks/2a/com.tiffintompartner1_2A250FD3CA1359043DC21AE9061B6459F5A108DA687B9E2A3CA69349AEDFE68C.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            },
+            {
+                "package_id": "com.sunburstsensors.phyter",
+                "version_code": 7,
+                "version_name": "2.3",
+                "package_path": "AndroZoo/apks/2a/com.sunburstsensors.phyter_2A8B360A86FC5AEA2C9FD1A183F4C4232402D46323E90674DCEB669C86E728D8.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `PhyterServiceGuid`."
             }
         ],
         "parent_UUID": "0000d0ff-3c17-d293-8e48-14fe2e4da212"

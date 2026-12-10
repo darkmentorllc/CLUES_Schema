@@ -25607,6 +25607,137 @@
         ]
     },
     {
+        "UUID": "44696769-7461-6c20-4d61-747465720a00",
+        "company": "Digital Matter",
+        "UUID_name": "DmServiceBleDriverIdUuid",
+        "UUID_purpose": "Carries Digital Matter's BLE Driver ID exchange on the vehicle tracker. The app finds this service on the tracker that advertises as 'DM:<device serial>'. It uses the service's nonce, driver-ID and status characteristics to tell the tracker which authorised driver is using the asset. The tracker can then unlock driver-gated functions, such as turning off a buzzer that would otherwise sound.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Telematics.Guru.Mobile.Core.dll` of guru.telematics.mobile.droid.cabcar.v2 v2.33.3 (versionCode 152), source `Telematics.Guru.Mobile.Core.Providers/BleDriverIdProvider.cs`, binding `DmServiceBleDriverIdUuid`. Managed no-hit audit: expression-bodied string property; GetCharacteristics() loops over Plugin.BLE IService objects from IDevice.GetServicesAsync and keeps the one whose Id.ToString() equals it (Telematics.Guru.Mobile.Droid.Ui.CabCar.v2.dll: Telematics.Guru.Mobile.Droid.Ui.Activities/BleDriverIdActivity.cs:273), then calls GetCharacteristicsAsync on it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of guru.telematics.mobile.droid.cabcar.v2 v2.33.3: used as a GATT Service. The app compares this exact string with the IService.Id of each service returned by IDevice.GetServicesAsync, skips any service that does not match, and calls GetCharacteristicsAsync on the one that does; Unity DI binds…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Defined as a C# property in Telematics.Guru.Mobile.Core.dll BleDriverIdProvider.cs:30. BleDriverIdActivity.cs:466 connects to the device whose name contains 'DM:'+DeviceSerial. Line 273 loops over the services from IDevice.GetServicesAsync and keeps only the one whose Id equals this UUID, then gets its characteristics. Bytes 0-13 are ASCII 'Digital Matter', followed by 0x0A and the index byte 0x00. The app also checks for the Digital Matter company ID 0x064F in scan data (BlePayloads.cs:9, BleListAdapter.cs:90); the SIG company list assigns 0x064F to Digital Matter Pty Ltd. Digital Matter's guide describes the BLE Driver ID feature (G70-4G-BLE and DART3-4G-BLE trackers, organisation-key cryptography, buzzer use case, '(asset name) accepted Driver' message) at https://support.digitalmatter.com/ble-driver-id-setup-guide. The guide does not list UUIDs.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "guru.telematics.mobile.droid.cabcar.v2",
+                "version_code": 152,
+                "version_name": "2.33.3",
+                "package_path": "AndroZoo/apks/2a/guru.telematics.mobile.droid.cabcar.v2_2ACE63A46D322A6D69436E16F1F5CE6A26E1727C34357FE01217837B89A2B097.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `DmServiceBleDriverIdUuid`."
+            }
+        ]
+    },
+    {
+        "UUID": "44696769-7461-6c20-4d61-747465720a01",
+        "company": "Digital Matter",
+        "UUID_name": "DmCharNonceUuid",
+        "UUID_purpose": "Exchanges the BLE Driver ID session nonce. The app reads the tracker's 8-byte nonce from this characteristic. It then writes back a 16-byte session nonce (the tracker nonce followed by 8 random phone bytes), which keys the encryption of the driver ID.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Telematics.Guru.Mobile.Core.dll` of guru.telematics.mobile.droid.cabcar.v2 v2.33.3 (versionCode 152), source `Telematics.Guru.Mobile.Core.Providers/BleDriverIdProvider.cs`, binding `DmCharNonceUuid`. Managed no-hit audit: expression-bodied string property; an ICharacteristic of that service whose Uuid contains it becomes _charNonce, is read with ReadAsync and its first 8 bytes are copied to the device nonce (Telematics.Guru.Mobile.Droid.Ui.CabCar.v2.dll: Telematics.Guru.Mobile.Droid.Ui.Activities/BleDriverIdActivity.cs:287).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of guru.telematics.mobile.droid.cabcar.v2 v2.33.3: used as a GATT Characteristic of service 44696769-7461-6c20-4d61-747465720a00. Among the characteristics of the matched 0a00 service, the one matching this full UUID becomes _charNonce: the app reads it with ReadAsync to get the device nonce, then writes the 16-byte session nonce back with…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Child of service 0a00. BleDriverIdActivity.cs:287-291 picks this characteristic, reads it with ReadAsync and copies the first 8 bytes to _deviceNonce. SendNonce at line 353 writes _sessionNonce, which is the device nonce plus a random phone nonce. BleDriverIdProvider.Encrypt (lines 128-147) uses this session nonce as the AES input for the 0a02 write.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "guru.telematics.mobile.droid.cabcar.v2",
+                "version_code": 152,
+                "version_name": "2.33.3",
+                "package_path": "AndroZoo/apks/2a/guru.telematics.mobile.droid.cabcar.v2_2ACE63A46D322A6D69436E16F1F5CE6A26E1727C34357FE01217837B89A2B097.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `DmCharNonceUuid`."
+            }
+        ],
+        "parent_UUID": "44696769-7461-6c20-4d61-747465720a00"
+    },
+    {
+        "UUID": "44696769-7461-6c20-4d61-747465720a02",
+        "company": "Digital Matter",
+        "UUID_name": "DmCharIdUuid",
+        "UUID_purpose": "Receives the encrypted driver identity. The app writes a 16-byte record: Unix time, the 5-byte driver ID serial number, an origin byte for asset-list or checklist login, and a Fletcher-16 checksum. The record is XORed with the AES-256 encryption of the session nonce under the organisation key.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Telematics.Guru.Mobile.Core.dll` of guru.telematics.mobile.droid.cabcar.v2 v2.33.3 (versionCode 152), source `Telematics.Guru.Mobile.Core.Providers/BleDriverIdProvider.cs`, binding `DmCharIdUuid`. Managed no-hit audit: expression-bodied string property; the ICharacteristic of that service whose Uuid contains it becomes _charID (Telematics.Guru.Mobile.Droid.Ui.CabCar.v2.dll: Telematics.Guru.Mobile.Droid.Ui.Activities/BleDriverIdActivity.cs:294).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of guru.telematics.mobile.droid.cabcar.v2 v2.33.3: used as a GATT Characteristic of service 44696769-7461-6c20-4d61-747465720a00. Among the characteristics of the matched 0a00 service, the one matching this full UUID becomes _charID, and SendDriver writes the AES-encrypted driver ID payload to it with WriteAsync.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Child of service 0a00. SendDriver (BleDriverIdActivity.cs:370) writes BleDriverIdProvider.Encrypt(_driverID, _sessionNonce) when the 0a03 status is 0x01. The record layout comes from BuildPayload (BleDriverIdProvider.cs:93-126). The origin values come from Enums.cs:116 (None, AssetList, Checklists), set at BaseAssetsFragment.cs:340 and ChecklistInformYesNoActivity.cs:603. GetPSK builds the 32-byte key from the hex OrganisationKey.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "guru.telematics.mobile.droid.cabcar.v2",
+                "version_code": 152,
+                "version_name": "2.33.3",
+                "package_path": "AndroZoo/apks/2a/guru.telematics.mobile.droid.cabcar.v2_2ACE63A46D322A6D69436E16F1F5CE6A26E1727C34357FE01217837B89A2B097.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `DmCharIdUuid`."
+            }
+        ],
+        "parent_UUID": "44696769-7461-6c20-4d61-747465720a00"
+    },
+    {
+        "UUID": "44696769-7461-6c20-4d61-747465720a03",
+        "company": "Digital Matter",
+        "UUID_name": "DmCharIndicatorUuid",
+        "UUID_purpose": "Reports the tracker's BLE Driver ID status. The app reads it and subscribes to updates. A value of 0x01 asks the app to send the encrypted driver ID, 0x10 means the tracker accepted the driver, and any other value means it declined the driver.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Telematics.Guru.Mobile.Core.dll` of guru.telematics.mobile.droid.cabcar.v2 v2.33.3 (versionCode 152), source `Telematics.Guru.Mobile.Core.Providers/BleDriverIdProvider.cs`, binding `DmCharIndicatorUuid`. Managed no-hit audit: expression-bodied string property; the ICharacteristic of that service whose Uuid contains it becomes _charIndicator, is read and SubscribeToIndications() follows (Telematics.Guru.Mobile.Droid.Ui.CabCar.v2.dll: Telematics.Guru.Mobile.Droid.Ui.Activities/BleDriverIdActivity.cs:298).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of guru.telematics.mobile.droid.cabcar.v2 v2.33.3: used as a GATT Characteristic of service 44696769-7461-6c20-4d61-747465720a00. Among the characteristics of the matched 0a00 service, the one matching this full UUID becomes _charIndicator: the app reads it with ReadAsync, subscribes with StartUpdatesAsync, and checks its value in the ValueUpdated…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Child of service 0a00. BleDriverIdActivity.cs:298-301 reads it and subscribes with StartUpdatesAsync (line 334). Line 306 calls SendDriver when Value[0] is 1. OnCharacteristicUpdated (lines 491-512) shows '<asset> accepted Driver' for 0x10 (_statusSuccess = 16), resends on 0x01 (_statusWait), and otherwise shows '<asset> declined Driver'. The code calls it 'Indicator'; it does not show whether the tracker uses notify or indicate.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "guru.telematics.mobile.droid.cabcar.v2",
+                "version_code": 152,
+                "version_name": "2.33.3",
+                "package_path": "AndroZoo/apks/2a/guru.telematics.mobile.droid.cabcar.v2_2ACE63A46D322A6D69436E16F1F5CE6A26E1727C34357FE01217837B89A2B097.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `DmCharIndicatorUuid`."
+            }
+        ],
+        "parent_UUID": "44696769-7461-6c20-4d61-747465720a00"
+    },
+    {
         "UUID": "45c453bf-2175-407e-911b-99eb4baee230",
         "company": "Dorel Juvenile Europe",
         "UUID_name": "e-Safety cushion status",
