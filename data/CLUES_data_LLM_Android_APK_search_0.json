@@ -17765,7 +17765,7 @@
     {
         "UUID": "00000000-0000-1000-8000-bbbd00000000",
         "company": "AQUAEASY PTE. LTD.",
-        "UUID_name": "Unknown",
+        "UUID_name": "SPIN_TOUCH_SERVICE",
         "UUID_purpose": "Custom GATT Service observed in Android app com.bosch.aquaeasy, declared as Java field `parcelUuidFromString`. Classification determined by file-level-default.",
         "UUID_usage_array": [
             "GATT Service"
@@ -17783,6 +17783,18 @@
             {
                 "description": "Source review: ChemicalSensorViewModel.java:953-956 compares this UUID against BluetoothGattService.getUuid(). AndroZoo/apks_jadx/01/com.bosch.aquaeasy_013EA35CA1CB66328752759395F612CC5EE610E26E0EE56371C3A05FAD95F670.apk.jadx.tar.xz.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `WaterLinkConnect.Core.dll` of com.lamotte.waterlinkconnect v4.11.0.1 (versionCode 51), source `WaterLinkConnect.Core.Api/Constants.cs`, binding `SPIN_TOUCH_SERVICE`. Managed no-hit audit: UUID literal at `WaterLinkConnect.Core.Api/Constants.cs:233` (`public static Guid SPIN_TOUCH_SERVICE = new Guid(\"00000000-0000-1000-8000-BBBD00000000\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLE, BluetoothLe, IAdapter, ScanFilter, UUID.FromString). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.lamotte.waterlinkconnect v4.11.0.1: used as a GATT Service. In LEGattConnectionCallback.OnServicesDiscovered (DeviceType.SpinTouch branch), each BluetoothGattService from gatt.Services is checked for an exact UUID match against Constants.SPIN_TOUCH_SERVICE.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source: v4.11.0.1 (versionCode 51), Constants.cs:233. In AndroidBLEService.cs, LEGattConnectionCallback.OnServicesDiscovered (SpinTouch branch, used when the scan name contains 'SpinTouch') looks for this service in gatt.Services and binds its characteristics. 8000-bbbd00000011 SPIN_TOUCH_TESTAVAIL: notifications enabled. 8000-bbbd00000010 SPIN_TOUCH_TTEST: read on notify and parsed by TestStructure.Parse (start/end signatures; 12×{test type, decimals, float}; 8-byte test time; valid count; disk type; sanitizer). 8000-bbbd00000013 SPIN_TOUCH_TESTACK: written with 0x01. 8000-bbbd00000012 SPIN_TOUCH_SENDTEST: bound but never used. The UUID is vendor-specific: it has the v1/SIG-base field layout, but its node BBBD00000000 is not the SIG base, so it has no UUID16 alias. LaMotte's two live apps, WaterLink Solutions 1.35.4 and WaterLink Solutions Home 1.30.0, carry the same constant table. Bosch AquaEasy (com.bosch.aquaeasy, ChemicalSensorViewModel.java) uses this service only for LaMotte 'SpinTouch-' sensors (isLamotteSensor, connectToLamotte, 'time from lamotte'), so AquaEasy is a host app, not the owner. The staged and published record currently shows company 'AQUAEASY PTE. LTD.'. That is not a placeholder, so the pipeline will not apply this company. See notes.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -17792,8 +17804,80 @@
                 "version_name": "22.0.3",
                 "package_path": "AndroZoo/apks/01/com.bosch.aquaeasy_013EA35CA1CB66328752759395F612CC5EE610E26E0EE56371C3A05FAD95F670.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `parcelUuidFromString`."
+            },
+            {
+                "package_id": "com.lamotte.waterlinkconnect",
+                "version_code": 51,
+                "version_name": "4.11.0.1",
+                "package_path": "AndroZoo/apks/29/com.lamotte.waterlinkconnect_292E9E25533164C4530BB100058BE1E6A45DFFA8537071B93EC3E8B4608BACA3.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `SPIN_TOUCH_SERVICE`."
             }
         ]
+    },
+    {
+        "UUID": "0073d4a2-acfa-49f8-a2a7-757e2aa588ff",
+        "company": "ARB Corporation Limited",
+        "UUID_name": "UUID_FRIDGE_SERVICE_TX",
+        "UUID_purpose": "Holds the ARB fridge status characteristic 0073d4a2-aacf-49f8-a2a7-757e2aa588ff, which the app reads on connect to get the fridge's temperature, set point, supply voltage, operating state and fault codes.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `ARB.LINX.FridgeModule.Android.dll` of au.com.arb.fridgeconnect.android v2.0.0 (versionCode 321), source `ARB.LINX.FridgeModule.FridgeComms/FridgeBleManager.cs`, binding `UUID_FRIDGE_SERVICE_TX`. Managed no-hit audit: UUID literal at `ARB.LINX.FridgeModule.FridgeComms/FridgeBleManager.cs:28` (`public static string UUID_FRIDGE_SERVICE_TX = \"0073d4a2-acfa-49f8-a2a7-757e2aa588ff\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, ICharacteristic, Plugin.BLE, ScanFilter). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of au.com.arb.fridgeconnect.android v2.0.0: used as a GATT Service. UUID_FRIDGE_SERVICE_TX is parsed into TX_UUID_SERVICE and passed to Plugin.BLE Fridge.GetServiceAsync in ReadCharacteristicsFromFridge, and DeviceBase.GetServiceAsync matches the Guid exactly against the discovered…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source: ARB Fridge Connect v2.0.0 (versionCode 321), ARB.LINX.FridgeModule.Android.dll. FridgeBleManager.cs:28/32 define UUID_FRIDGE_SERVICE_TX -> TX_UUID_SERVICE. Its only use is :298 in ReadCharacteristicsFromFridge: Fridge.GetServiceAsync(TX_UUID_SERVICE).GetCharacteristicAsync(TX_UUID_CHAR).ReadAsync() via Plugin.BLE. It is not a scan filter: ArbBleManager scans with null ScanFilterOptions and matches device names. FridgeBleManager serves devices whose name contains 'LINXF' (ArbBleManager.cs:28, :225). That is ARB's Bluetooth interface for Classic Series and Elements fridges, most likely the Fridge App Connect Module, part 10900041. ZERO fridges use FridgeZeroBleManager with 0xFFF0 instead. The same device also exposes Microchip's ISSC Transparent UART service 49535343-fe7d-..., so this pair is probably a private service configured on a Microchip BLE module. Whether ARB or a contract designer configured it is not public. Company is ARB as device brand and app publisher. 'TX' appears to mean fridge-to-app; that reading is inferred from the code. No public web page or indexed code mentions this UUID (search log in unit notes).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "au.com.arb.fridgeconnect.android",
+                "version_code": 321,
+                "version_name": "2.0.0",
+                "package_path": "AndroZoo/apks/23/au.com.arb.fridgeconnect.android_23F89998AB71A120A98AE10CD5E1298ED1918953384600A142E23E54835FBFE4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `UUID_FRIDGE_SERVICE_TX`."
+            }
+        ]
+    },
+    {
+        "UUID": "0073d4a2-aacf-49f8-a2a7-757e2aa588ff",
+        "company": "ARB Corporation Limited",
+        "UUID_name": "UUID_FRIDGE_CHAR_TX",
+        "UUID_purpose": "Returns the ARB fridge's 11-byte status packet: cabinet temperature, supply voltage, set-point temperature, compressor running or idle, standby, lid open, lid-lock state, display dim, battery-protection level, temperature units, compressor and system fault codes, and device ID. The app reads it on connect, and re-reads it after toggling the display dim to tell monitor-only fridges from two-way ones.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `ARB.LINX.FridgeModule.Android.dll` of au.com.arb.fridgeconnect.android v2.0.0 (versionCode 321), source `ARB.LINX.FridgeModule.FridgeComms/FridgeBleManager.cs`, binding `UUID_FRIDGE_CHAR_TX`. Managed no-hit audit: UUID literal at `ARB.LINX.FridgeModule.FridgeComms/FridgeBleManager.cs:30` (`public static string UUID_FRIDGE_CHAR_TX = \"0073d4a2-aacf-49f8-a2a7-757e2aa588ff\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, ICharacteristic, Plugin.BLE, ScanFilter). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of au.com.arb.fridgeconnect.android v2.0.0: used as a GATT Characteristic of service 0073d4a2-acfa-49f8-a2a7-757e2aa588ff. UUID_FRIDGE_CHAR_TX is parsed into TX_UUID_CHAR, looked up with GetCharacteristicAsync on the service returned by GetServiceAsync(TX_UUID_SERVICE), and read with ReadAsync, which calls BluetoothGatt.ReadCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source: FridgeBleManager.cs:30/34 (UUID_FRIDGE_CHAR_TX -> TX_UUID_CHAR). HandleConnected (:193) calls ReadCharacteristicsFromFridge(force: true). At :293-317 the app reads this characteristic and parses the bytes with FridgeToAppPacket (11 bytes, or 12 with the first byte dropped; checksum in byte 10). That is the same format the ISSC notify characteristic 49535343-1e4d-... delivers. DetermineFridgeType (:385-410) runs only when the fridge type is unknown. It writes a dim change through 49535343-8841-..., waits 2 s and re-reads this characteristic: an unchanged dim value means ClassicBlueOneWay (monitor-only Series 1), a changed one means ClassicBlackTwoWay; Elements S2 is flagged by bit 3 of settings byte 1. FridgeToAppPacket.cs gives the layout: bytes 0-1 temperature, 2-3 voltage (x0.1 V), 4 settings 1 (battery-protection level bits 0-1, dim bit 2, Elements S2 bit 3), 5 settings 2 (compressor, standby, units, AC cut-in, alarm, lock enabled, lock engaged, lid open), 6 compressor malfunction, 7 system malfunction, 8 target temperature, 9 device ID, 10 checksum. The app only reads it; it never writes to it or subscribes. Owner attribution is the same as for the service.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "au.com.arb.fridgeconnect.android",
+                "version_code": 321,
+                "version_name": "2.0.0",
+                "package_path": "AndroZoo/apks/23/au.com.arb.fridgeconnect.android_23F89998AB71A120A98AE10CD5E1298ED1918953384600A142E23E54835FBFE4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `UUID_FRIDGE_CHAR_TX`."
+            }
+        ],
+        "parent_UUID": "0073d4a2-acfa-49f8-a2a7-757e2aa588ff"
     },
     {
         "UUID": "040f9e5c-a38e-4f10-b44c-71c3e8b5477b",
@@ -19272,6 +19356,18 @@
             {
                 "description": "Source review of com.solkos.coolector v2.6.14: used as a GATT Service. This is a service, not a characteristic.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `SceneSet.Droid.dll` of com.helvar.lumo v3.2.25 (versionCode 160), source `SceneSet.Droid/BLEControl.cs`, binding `SERVICE_OTAUPDATE`. Managed no-hit audit: UUID literal at `SceneSet.Droid/BLEControl.cs:57` (`public static string SERVICE_OTAUPDATE = \"00060000-f8ce-11e4-abf4-0002a5d5c51b\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, ParcelUuid, ScanFilter, UUID.FromString). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.helvar.lumo v3.2.25: used as a GATT Service. This is the preferred service match in OnServicesDiscovered: when gatt.Services contains it, its characteristics are the ones searched.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: This is the published Cypress (now Infineon) PSoC 4 BLE / PRoC BLE OTA Bootloader Service, and the staged company is already Cypress / Infineon. The shared -0002a5d5c51b node is not owner evidence. App: BLEControl.cs:57. OnScanResult accepts it as an advertised service (BLEControl.cs:636), and OnServicesDiscovered prefers it over the ILLUSTRIS service (BTGattCallback.cs:263-268). The app first sends enable-BLE-OTA {2,20,0} over the 'Helvar Panel' characteristic (BLEComms.cs:2095-2104). It also accepts a scanned device named 'ILLUSTRIS OTA Bootloader' (BLEControl.cs:63, 655). The panel's application GATT DB in the bundled .cyacd has no bootloader service, which fits a separate bootloader image. The DigiKey TechForum article on PSoC device firmware updates with Python uses this service's command characteristic: https://forum.digikey.com/t/psoc-device-firmware-updates-with-python/11206",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -20457,6 +20553,13 @@
                 "version_name": "2.6.14",
                 "package_path": "AndroZoo/apks/2a/com.solkos.coolector_2AD9C813145DA6ECEC61562ACE3215ABB2160B924167C9CA699E6C8297BE0353.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.helvar.lumo",
+                "version_code": 160,
+                "version_name": "3.2.25",
+                "package_path": "AndroZoo/apks/25/com.helvar.lumo_2505EA62C3C43AC56DDE4F3ED5C24CA4463C74B38A5824E3254813F7F9262052.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `SERVICE_OTAUPDATE`."
             }
         ]
     },
@@ -21979,6 +22082,18 @@
             {
                 "description": "Source review of com.solkos.coolector v2.6.14: used as a GATT Characteristic of service 00060000-f8ce-11e4-abf4-0002a5d5c51b. Obtained with getCharacteristic(00060001-…) on the 00060000-f8ce service and exposed as getOtaNotify.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `SceneSet.Droid.dll` of com.helvar.lumo v3.2.25 (versionCode 160), source `SceneSet.Droid/BLEControl.cs`, binding `str_characteristic_otaupdate`. Managed no-hit audit: UUID literal at `SceneSet.Droid/BLEControl.cs:59` (`public static string str_characteristic_otaupdate = \"00060001-f8ce-11e4-abf4-0002a5d5c51b\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, ParcelUuid, ScanFilter, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.helvar.lumo v3.2.25: used as a GATT Characteristic. Matched exactly among the selected service's characteristics and stored as BtGattChar, with notifications enabled.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: App: BLEControl.cs:59. BTGattCallback.cs:294-337 matches it first, enables notifications, and writes the CCCD (0x2902) only for this characteristic. Packets follow the Cypress bootloader host protocol with SOP 0x01 and EOP 0x17. Enter 0x38, Get Flash Size 0x32 and Exit 0x3B are at BLEComms.cs:463-493. Send Data 0x37 and Program Row 0x39 are built from the bundled ble.cyacd rows at BLEComms.cs:2135-2175. Verify Row 0x3A and Verify Checksum 0x31 are at BLEComms.cs:2309-2350. The generic role is confirmed at https://forum.digikey.com/t/psoc-device-firmware-updates-with-python/11206 ('Command characteristic provided by the Bootloader service').",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -23304,6 +23419,13 @@
                 "version_name": "2.6.14",
                 "package_path": "AndroZoo/apks/2a/com.solkos.coolector_2AD9C813145DA6ECEC61562ACE3215ABB2160B924167C9CA699E6C8297BE0353.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.helvar.lumo",
+                "version_code": 160,
+                "version_name": "3.2.25",
+                "package_path": "AndroZoo/apks/25/com.helvar.lumo_2505EA62C3C43AC56DDE4F3ED5C24CA4463C74B38A5824E3254813F7F9262052.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `str_characteristic_otaupdate`."
             }
         ],
         "parent_UUID": "00060000-f8ce-11e4-abf4-0002a5d5c51b"
@@ -63800,6 +63922,14 @@
             {
                 "description": "Phase-5 UUID-name resolution: This is Nordic Semiconductor's LED Button Service (nRF5 SDK LBS_UUID_SERVICE 0x1523; https://nrfconnectdocs.nordicsemi.com/ncs/latest/nrf/libraries/bluetooth/services/lbs.html). CLUES_data_human_verified.json already has it as Nordic 'LED Button Service (LBS)'. In Cholo Garage, SOLshare's battery dongles advertise it. DevicesLiveData.matchesUuidFilter, which is on by default, lists only devices whose advertisements carry this service UUID, and BlinkyManager then takes 00001524 and 00001525 from it. The other host, kr.co.gilon.isol, uses the service for command writes, so UUID_purpose is left out rather than describing one app's reuse on a shared record.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Mobisoins.dll` of com.dicsit.android.mobisoins v1.7.3 (versionCode 122), source `Mobisoins/BluetoothDevices.cs`, binding `THERMOMETER_SERVICE_UUID`. Managed no-hit audit: UUID literal at `Mobisoins/BluetoothDevices.cs:7` (`public static readonly Guid THERMOMETER_SERVICE_UUID = Guid.Parse(\"00001523-1212-efde-1523-785feabcd123\");`) in an assembly bundled in libmonodroid_bundle_app.so; the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, Region(, Shiny.). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.dicsit.android.mobisoins v1.7.3: used as a GATT Service. THERMOMETER_SERVICE_UUID is the service (first UUID) argument of Shiny.BluetoothLE Extensions.GetKnownCharacteristic(_peripheral, THERMOMETER_SERVICE_UUID, THERMOMETER_CHARACTERISTIC_UUID, false) in StartThermometer,…",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -63816,6 +63946,13 @@
                 "version_name": "1.3.0",
                 "package_path": "AndroZoo/apks/28/kr.co.gilon.isol_287C2EB806189DC993EF58209DF51E8B3B5DE8B41CABB543E8123CE3CF546B1D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BLE_COMM_HRBS_SERVICE`."
+            },
+            {
+                "package_id": "com.dicsit.android.mobisoins",
+                "version_code": 122,
+                "version_name": "1.7.3",
+                "package_path": "AndroZoo/apks/21/com.dicsit.android.mobisoins_211DE15DE12F3768418A0C0F05F24ECBF448C36DEA2930CE7E37169585CE0D64.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `THERMOMETER_SERVICE_UUID`."
             }
         ]
     },
@@ -63863,6 +64000,14 @@
             {
                 "description": "Phase-5 UUID-name resolution: This is the Button characteristic of Nordic Semiconductor's LED Button Service (nRF5 SDK LBS_UUID_BUTTON_CHAR 0x1524; https://web.archive.org/web/20250104223759/https://docs.nordicsemi.com/bundle/ncs-latest/page/nrf/libraries/bluetooth/services/lbs.html). CLUES_data_human_verified.json already has it as Nordic 'Button' under 00001523. The Kraken Smart Housing reuses it for its physical buttons. In Manual 2 v1.0.22, field f17689c in com.ssolstice.camera.manual.remotecontrol.b is Open Camera's KRAKEN_BUTTONS_CHARACTERISTIC. BluetoothLeService enables notifications on it, reads one uint8 and forwards 32 (shutter), 16 (mode/back), 48 (menu), 97 (AF/MF), 64 (up) and 80 (down). It ignores 96, an AF/MF long press. In remotecontrol.a, 32 takes a photo, and up/down zoom by one step or, in manual focus, move the focus slider. The open-source kraken-bridge app independently confirms the Kraken use (https://github.com/pafech/kraken-bridge/blob/main/app/src/main/java/ch/fbc/krakenbridge/BleConnectionManager.kt). It lists this UUID under 'Kraken housing BLE identifiers', with device name 'Kraken', and reads it from service 00001523. Its ButtonCodes.kt treats the high nibble as the button and the low nibble as press state: 0x21 shutter, 0x11 back, 0x31 OK, 0x41 plus, 0x51 minus, 0x62 Fn. Many unrelated devices reuse this UUID. On this staged record, source reviews report SOLshare's battery dongle returning remaining rental time through it (com.solshare.solmobility) and kr.co.gilon.isol writing commands to it. Code search also finds it in RadonEye RD200, LEGO WeDo 2.0 and Vibratissimo code. UUID_purpose is therefore left out so that one device's use does not overwrite the shared record. The name and company match the apk:com.solshare.solmobility result. Within one submitter label, finalize keeps only the last uuid_names entry per UUID, so this entry would replace that one.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Mobisoins.dll` of com.dicsit.android.mobisoins v1.7.3 (versionCode 122), source `Mobisoins/BluetoothDevices.cs`, binding `THERMOMETER_CHARACTERISTIC_UUID`. Managed no-hit audit: UUID literal at `Mobisoins/BluetoothDevices.cs:9` (`public static readonly Guid THERMOMETER_CHARACTERISTIC_UUID = Guid.Parse(\"00001524-1212-efde-1523-785feabcd123\");`) in an assembly bundled in libmonodroid_bundle_app.so; the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, Region(, Shiny.). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.dicsit.android.mobisoins v1.7.3: used as a GATT Characteristic of service 00001523-1212-efde-1523-785feabcd123. THERMOMETER_CHARACTERISTIC_UUID is the characteristic argument of GetKnownCharacteristic(_peripheral, THERMOMETER_SERVICE_UUID, THERMOMETER_CHARACTERISTIC_UUID).",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -63893,6 +64038,13 @@
                 "version_name": "1.3.0",
                 "package_path": "AndroZoo/apks/28/kr.co.gilon.isol_287C2EB806189DC993EF58209DF51E8B3B5DE8B41CABB543E8123CE3CF546B1D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BLE_COMM_RX_TX`."
+            },
+            {
+                "package_id": "com.dicsit.android.mobisoins",
+                "version_code": 122,
+                "version_name": "1.7.3",
+                "package_path": "AndroZoo/apks/21/com.dicsit.android.mobisoins_211DE15DE12F3768418A0C0F05F24ECBF448C36DEA2930CE7E37169585CE0D64.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `THERMOMETER_CHARACTERISTIC_UUID`."
             }
         ],
         "parent_UUID": "00001523-1212-efde-1523-785feabcd123"
@@ -65184,6 +65336,14 @@
             {
                 "description": "Typed source identifies this UUID as a service. The prior opposite-role labels were inferred or could not be bound to the defining field; they do not independently establish dual use. Its function remains unknown in the reviewed app contexts.",
                 "submitter": "GPT-6.1 Sol"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Xplorer2-BLE.dll` of xplorer2_BLE.xplorer2_BLE v3.2 (versionCode 32), source `Xplorer2_BLE/MainActivity.cs`, binding `g`. Managed no-hit audit: UUID literal at `Xplorer2_BLE/MainActivity.cs:1252` (`Guid g = Guid.Parse(\"0003cdd0-0000-1000-8000-00805f9b0131\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, IDescriptor). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of xplorer2_BLE.xplorer2_BLE v3.2: used as a GATT Service. This UUID is the service, not a characteristic: it is parsed into g and passed to connectedDevice.GetServiceAsync(g) in ReadAllCharacteristic and ReadOneCharacteristic, and DeviceConnected matches it against discovered…",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -65431,6 +65591,13 @@
                 "version_name": "1.19.0",
                 "package_path": "AndroZoo/apks/01/de.mpcsoftware.TarisMobile2_016C764F3822606DD0D6601857EA8D4DC7D23F72250A8D3BB131A4D0E9A03F37.apk",
                 "description": "The UUID appears in this app; its earlier role classification was an extractor inference."
+            },
+            {
+                "package_id": "xplorer2_BLE.xplorer2_BLE",
+                "version_code": 32,
+                "version_name": "3.2",
+                "package_path": "AndroZoo/apks/1a/xplorer2_BLE.xplorer2_BLE_1AC7F43E1712620A3AEDD94279B6C5AA218CD2481F50613FF16846BDA58DB4A2.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `g`."
             }
         ]
     },
@@ -65505,6 +65672,14 @@
             {
                 "description": "Source-reviewed shard 01 correction: Read characteristic cdd1 is retrieved from selected cdd0 service. The prior parent 00002a85-0000-1000-8000-00805f9b0131 is retained here as historical context and is not asserted as a universal relationship. AndroZoo/apks_jadx/01/de.mpcsoftware.TarisMobile2_016C764F3822606DD0D6601857EA8D4DC7D23F72250A8D3BB131A4D0E9A03F37.apk.jadx.tar.xz!sources/com/digitax/protocols/DataSource/BleTaxDataSource.java:9-15. AndroZoo/apks_jadx/01/de.mpcsoftware.TarisMobile2_016C764F3822606DD0D6601857EA8D4DC7D23F72250A8D3BB131A4D0E9A03F37.apk.jadx.tar.xz!sources/com/digitax/android/libcomtax2/protocol/BluetoothLEChannel.java:25-28,157-168.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Xplorer2-BLE.dll` of xplorer2_BLE.xplorer2_BLE v3.2 (versionCode 32), source `Xplorer2_BLE/MainActivity.cs`, binding `direct literal in Xplorer2_BLE/MainActivity.cs`. Managed no-hit audit: UUID literal at `Xplorer2_BLE/MainActivity.cs:373` (`Guid.TryParse(\"0003CDD1-0000-1000-8000-00805f9b0131\", out var result);`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, IDescriptor). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of xplorer2_BLE.xplorer2_BLE v3.2: used as a GATT Characteristic of service 0003cdd0-0000-1000-8000-00805f9b0131. XplorerGuids[0] (enum XPGUIDS.TXP; ParseValues case 0 -> ParseTxp) is passed to s.GetCharacteristicAsync(XplorerGuids[tag]), where s = GetServiceAsync(0003cdd0...), when ReadAllCharacteristic(0) turns tag 26 into 0;…",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -65577,6 +65752,13 @@
                 "version_name": "1.19.0",
                 "package_path": "AndroZoo/apks/01/de.mpcsoftware.TarisMobile2_016C764F3822606DD0D6601857EA8D4DC7D23F72250A8D3BB131A4D0E9A03F37.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `GATT_TAXIMETER_READ_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "xplorer2_BLE.xplorer2_BLE",
+                "version_code": 32,
+                "version_name": "3.2",
+                "package_path": "AndroZoo/apks/1a/xplorer2_BLE.xplorer2_BLE_1AC7F43E1712620A3AEDD94279B6C5AA218CD2481F50613FF16846BDA58DB4A2.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in Xplorer2_BLE/MainActivity.cs`."
             }
         ],
         "parent_UUID": "0003cdd0-0000-1000-8000-00805f9b0131"
@@ -66229,6 +66411,302 @@
             }
         ],
         "parent_UUID": "0003cdd0-0000-1000-8000-00805f9b0131"
+    },
+    {
+        "UUID": "01437dce-6d54-4549-b6eb-9ad46035b3d0",
+        "company": "InstroTek, Inc.",
+        "UUID_name": "CON8",
+        "UUID_purpose": "Reports the gauge's density calibration constants A, B and C for the 8-inch source-rod depth, which the app uses to convert the density count ratio into wet density at that position.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Xplorer2-BLE.dll` of xplorer2_BLE.xplorer2_BLE v3.2 (versionCode 32), source `Xplorer2_BLE/MainActivity.cs`, binding `direct literal in Xplorer2_BLE/MainActivity.cs`. Managed no-hit audit: UUID literal at `Xplorer2_BLE/MainActivity.cs:395` (`Guid.TryParse(\"01437DCE-6D54-4549-B6EB-9AD46035B3D0\", out result);`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, IDescriptor). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of xplorer2_BLE.xplorer2_BLE v3.2: used as a GATT Characteristic of service 0003cdd0-0000-1000-8000-00805f9b0131. XplorerGuids[11] (enum XPGUIDS.CON8; ParseValues case 11 -> parseDepths(value,7)) is read through GetCharacteristicAsync on the 0003cdd0 service in ReadAllCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: _managed_csharp/002_Xplorer2-BLE.dll/Xplorer2_BLE/MainActivity.cs:395 adds it as XplorerGuids[11] = XPGUIDS.CON8; case 11 -> parseDepths(value,7) (:1594-1612) stores Depths[7].A/B/C. calculateMoisture and calculateMoistureMc3 use Depths[depth-1] in the wet-density formula (:1135-1169, :1006-1052), and depth 8 is shown as '8 in.' (:1462-1466). The CSV export calls these 'Const A/B/C' (:2248). Read-only on service 0003cdd0 via ReadAllCharacteristic (:1250-1293). Web searches found no public reference; code search was blocked (see unit notes).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "xplorer2_BLE.xplorer2_BLE",
+                "version_code": 32,
+                "version_name": "3.2",
+                "package_path": "AndroZoo/apks/1a/xplorer2_BLE.xplorer2_BLE_1AC7F43E1712620A3AEDD94279B6C5AA218CD2481F50613FF16846BDA58DB4A2.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in Xplorer2_BLE/MainActivity.cs`."
+            }
+        ],
+        "parent_UUID": "0003cdd0-0000-1000-8000-00805f9b0131"
+    },
+    {
+        "UUID": "02407b3c-1756-4a01-8daa-53e8f2d6732d",
+        "company": "InstroTek, Inc.",
+        "UUID_name": "COND",
+        "UUID_purpose": "Reports the gauge's density calibration constants A, B and C for source-rod position 13 (labelled 'AC', accepted only on MC3 Elite and MC3 Smart Panel gauges), which the app uses to convert the density count ratio into wet density at that position.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Xplorer2-BLE.dll` of xplorer2_BLE.xplorer2_BLE v3.2 (versionCode 32), source `Xplorer2_BLE/MainActivity.cs`, binding `direct literal in Xplorer2_BLE/MainActivity.cs`. Managed no-hit audit: UUID literal at `Xplorer2_BLE/MainActivity.cs:405` (`Guid.TryParse(\"02407B3C-1756-4A01-8DAA-53E8F2D6732D\", out result);`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, IDescriptor). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of xplorer2_BLE.xplorer2_BLE v3.2: used as a GATT Characteristic of service 0003cdd0-0000-1000-8000-00805f9b0131. XplorerGuids[16] (enum XPGUIDS.COND; ParseValues case 16 -> parseDepths(value,12)) is read through GetCharacteristicAsync on the 0003cdd0 service in ReadAllCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: _managed_csharp/002_Xplorer2-BLE.dll/Xplorer2_BLE/MainActivity.cs:405 adds it as XplorerGuids[16] = XPGUIDS.COND; case 16 -> parseDepths(value,12) (:1594-1612) stores Depths[12].A/B/C. calculateMoisture and calculateMoistureMc3 use Depths[depth-1] in the wet-density formula (:1135-1169, :1006-1052), and depth 13 is labelled 'AC' and is valid only when the offset mask marks an MC3 gauge (:1457-1467). The CSV export calls these 'Const A/B/C' (:2248). Read-only on service 0003cdd0 via ReadAllCharacteristic (:1250-1293). Web searches found no public reference; code search was blocked (see unit notes).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "xplorer2_BLE.xplorer2_BLE",
+                "version_code": 32,
+                "version_name": "3.2",
+                "package_path": "AndroZoo/apks/1a/xplorer2_BLE.xplorer2_BLE_1AC7F43E1712620A3AEDD94279B6C5AA218CD2481F50613FF16846BDA58DB4A2.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in Xplorer2_BLE/MainActivity.cs`."
+            }
+        ],
+        "parent_UUID": "0003cdd0-0000-1000-8000-00805f9b0131"
+    },
+    {
+        "UUID": "0bc70000-ac91-4a15-ae2d-4fad27e55276",
+        "company": "Bizign",
+        "UUID_name": "WILLIWAWSERVICE",
+        "UUID_purpose": "Williwaw fan control service: holds the fan's command, settings, run-state, temperature-sensor and name characteristics. The app also filters its BLE scan on this UUID to find Williwaw fans to pair with and reconnect to.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Wiliwaw.Droid.dll` of com.bizign.williwaw v1.2.8 (versionCode 71), source `Wiliwaw.Services/FanService.cs`, binding `WILLIWAWSERVICE`. Managed no-hit audit: UUID literal at `Wiliwaw.Services/FanService.cs:34` (`private readonly UUID WILLIWAWSERVICE = UUID.FromString(\"0bc70000-ac91-4a15-ae2d-4fad27e55276\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, ParcelUuid, ScanFilter, UUID.FromString). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bizign.williwaw v1.2.8: used as a GATT Service. During setup, WILLIWAWSERVICE is matched against gatt.Services, and the resulting service is searched for the fan characteristics.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Code: Wiliwaw.Droid.dll Wiliwaw.Services/FanService.cs:34 (WILLIWAWSERVICE). At :481 SetupDeviceConnection looks it up in gatt.Services and searches it for FANCONTROL/FANSTATE/SENSORS/SENSORLIST (:483-487) and DEVICENAME (:546). Also :660 (ScanFilter service UUID) and :1154 (WriteValue service match). Owner: the app is 'Williwaw Fan' by BIZIGN on Google Play and the App Store. The williwaw.eu legal notice says the site belongs to Bizign, which sells the Williwaw fan. The 0bc7xxxx-ac91-4a15-ae2d-4fad27e55276 family is a random v4 vendor base with a 16-bit index in bytes 12-13 (the nRF5 SDK vendor-base layout), which fits the fan's Nordic Secure DFU bootloader. No public page or code outside this app was found; see the top-level notes for search coverage and limits.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bizign.williwaw",
+                "version_code": 71,
+                "version_name": "1.2.8",
+                "package_path": "AndroZoo/apks/27/com.bizign.williwaw_276787B1B783ED795A35FCB7357A25B2DB56992554C20C7ADE15D3A7B55EC01C.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `WILLIWAWSERVICE`."
+            }
+        ]
+    },
+    {
+        "UUID": "0bc70001-ac91-4a15-ae2d-4fad27e55276",
+        "company": "Bizign",
+        "UUID_name": "COMMAND",
+        "UUID_purpose": "Receives one-byte fan commands from the app: 0x02 toggles power, 0x03 toggles oscillation, 0x00 is sent instead when the user stops oscillation with the 'rotate to middle' option, and 0x04 calibrates the two assigned temperature sensors.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Wiliwaw.Droid.dll` of com.bizign.williwaw v1.2.8 (versionCode 71), source `Wiliwaw.Services/FanService.cs`, binding `COMMAND`. Managed no-hit audit: UUID literal at `Wiliwaw.Services/FanService.cs:42` (`private readonly UUID COMMAND = UUID.FromString(\"0bc70001-ac91-4a15-ae2d-4fad27e55276\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, ParcelUuid, ScanFilter, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bizign.williwaw v1.2.8: used as a GATT Characteristic of service 0bc70000-ac91-4a15-ae2d-4fad27e55276. COMMAND is only ever passed as the 3rd argument ('characteristic') of the single FanService.WriteValue(peripheral, service, characteristic, value) overload, with WILLIWAWSERVICE as 'service'.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Code: FanService.cs:42. SetPowerState writes {0x02} for both on and off (:1005; caller DeviceViewModel.TogglePower). SetOscillationState writes {0x00} when setToMiddle is true and oscillation is on (:985), otherwise {0x03} (:990); the caller is DeviceViewModel.ToggleOscillation(oRotateToMiddle). CalibrateSensors writes {0x04} (:1119) after a confirmation dialog in ConnectedSensorsPageViewModel. All writes go through WriteValue (:1144) on WILLIWAWSERVICE. The app never reads it or subscribes to it. The meaning of 0x00 comes only from the app's parameter name ('rotate to middle'), not from firmware documentation.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bizign.williwaw",
+                "version_code": 71,
+                "version_name": "1.2.8",
+                "package_path": "AndroZoo/apks/27/com.bizign.williwaw_276787B1B783ED795A35FCB7357A25B2DB56992554C20C7ADE15D3A7B55EC01C.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `COMMAND`."
+            }
+        ],
+        "parent_UUID": "0bc70000-ac91-4a15-ae2d-4fad27e55276"
+    },
+    {
+        "UUID": "0bc70002-ac91-4a15-ae2d-4fad27e55276",
+        "company": "Bizign",
+        "UUID_name": "FANCONTROL",
+        "UUID_purpose": "Carries the fan's 19-byte settings block: speed (byte 1), oscillation on/off (byte 2), oscillation speed low/medium/high (byte 3), automatic mode (byte 12: 0 off, 1 thermostat, 2 ceiling-to-floor convection) with its target temperature or temperature difference (byte 13), the scheduled wake-up start delay (bytes 15-16) and the switch-off timer (bytes 17-18), both in minutes, little-endian. The app reads it and subscribes on connect, and writes back an edited copy to change speed, oscillation speed, modes and timers.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Wiliwaw.Droid.dll` of com.bizign.williwaw v1.2.8 (versionCode 71), source `Wiliwaw.Services/FanService.cs`, binding `FANCONTROL`. Managed no-hit audit: UUID literal at `Wiliwaw.Services/FanService.cs:44` (`private readonly UUID FANCONTROL = UUID.FromString(\"0bc70002-ac91-4a15-ae2d-4fad27e55276\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, ParcelUuid, ScanFilter, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bizign.williwaw v1.2.8: used as a GATT Characteristic of service 0bc70000-ac91-4a15-ae2d-4fad27e55276. 'control' is looked up as FANCONTROL in williwaw.Characteristics, where williwaw is the WILLIWAWSERVICE match.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Parser: FanDevice.SetStatus in Wiliwaw.dll (Wiliwaw.Models/FanDevice.cs:173-276). That assembly was missing from review_src_xam2, so I extracted it from assemblies.blob and decompiled it with ilspycmd 11.1. SetStatus requires exactly 19 bytes. Enums: OscillationSpeed 1-3 = Low/Medium/High; DeviceMode 1 ScheduledStart, 2 ScheduledStop, 3 Thermostat, 4 TemperatureDifferential. Read at FanService.cs:495, notifications at :560. Writes: :718 ClearAutomaticMode, :898 SetOrUpdateAutomaticMode, :968 SetOscillationSpeed, :1058 SetSpeed, :1078 SetTargetDelta. I mapped TemperatureDifferential to the store's 'Convection mode' (ceiling-floor difference), ScheduledStart to 'Clock mode' (wake-up) and ScheduledStop to 'Timer mode' (switch-off); this mapping is my inference. Byte 0 is written as 1 when thermostat or convection is enabled and as 0 for a wake-up timer, but the app never parses it, so its meaning is uncertain.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bizign.williwaw",
+                "version_code": 71,
+                "version_name": "1.2.8",
+                "package_path": "AndroZoo/apks/27/com.bizign.williwaw_276787B1B783ED795A35FCB7357A25B2DB56992554C20C7ADE15D3A7B55EC01C.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `FANCONTROL`."
+            }
+        ],
+        "parent_UUID": "0bc70000-ac91-4a15-ae2d-4fad27e55276"
+    },
+    {
+        "UUID": "0bc70003-ac91-4a15-ae2d-4fad27e55276",
+        "company": "Bizign",
+        "UUID_name": "SENSORS",
+        "UUID_purpose": "Reports the two wireless 'W Sensor' temperature sensors assigned to the fan as a 20-byte value (for each: 6-byte address, RSSI, battery %, temperature as signed 16-bit hundredths of a degree C). The app shows them and uses the difference between the two readings for the ceiling-to-floor convection mode. Writing 16 bytes holding the two sensor addresses (offsets 0 and 8) assigns the sensors; writing all zeros removes them.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Wiliwaw.Droid.dll` of com.bizign.williwaw v1.2.8 (versionCode 71), source `Wiliwaw.Services/FanService.cs`, binding `SENSORS`. Managed no-hit audit: UUID literal at `Wiliwaw.Services/FanService.cs:46` (`private readonly UUID SENSORS = UUID.FromString(\"0bc70003-ac91-4a15-ae2d-4fad27e55276\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, ParcelUuid, ScanFilter, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bizign.williwaw v1.2.8: used as a GATT Characteristic of service 0bc70000-ac91-4a15-ae2d-4fad27e55276. 'sensors' is looked up as SENSORS in williwaw.Characteristics (the WILLIWAWSERVICE match).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Parser: FanDevice.UpdateDeviceSensors and TemperatureSensor.ParseSensorCharacteristic in Wiliwaw.dll (exactly 20 bytes; sensor names are 'W Sensor' plus address bytes 1 and 0). Read at FanService.cs:521, notifications at :569. Writes: :1041 SetSensor and :805 RemoveSensors (16 zero bytes). SensorTempDiffActivated/DeactivatedViewModel compute |TempSensorA - TempSensorB|. The App Store listing says convection mode measures the ceiling-to-floor temperature difference.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bizign.williwaw",
+                "version_code": 71,
+                "version_name": "1.2.8",
+                "package_path": "AndroZoo/apks/27/com.bizign.williwaw_276787B1B783ED795A35FCB7357A25B2DB56992554C20C7ADE15D3A7B55EC01C.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `SENSORS`."
+            }
+        ],
+        "parent_UUID": "0bc70000-ac91-4a15-ae2d-4fad27e55276"
+    },
+    {
+        "UUID": "0bc70004-ac91-4a15-ae2d-4fad27e55276",
+        "company": "Bizign",
+        "UUID_name": "SENSORLIST",
+        "UUID_purpose": "Notifies one 10-byte record for each 'W Sensor' wireless temperature sensor the fan detects (6-byte address, RSSI, battery %, temperature as signed 16-bit hundredths of a degree C). The app collects these into the list of available sensors from which the user picks the fan's two sensors.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Wiliwaw.Droid.dll` of com.bizign.williwaw v1.2.8 (versionCode 71), source `Wiliwaw.Services/FanService.cs`, binding `SENSORLIST`. Managed no-hit audit: UUID literal at `Wiliwaw.Services/FanService.cs:48` (`private readonly UUID SENSORLIST = UUID.FromString(\"0bc70004-ac91-4a15-ae2d-4fad27e55276\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, ParcelUuid, ScanFilter, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bizign.williwaw v1.2.8: used as a GATT Characteristic of service 0bc70000-ac91-4a15-ae2d-4fad27e55276. 'sensorlist' is looked up as SENSORLIST in williwaw.Characteristics (the WILLIWAWSERVICE match), and notifications are enabled with SetCharacteristicNotification and a CCCD write.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Parser: FanDevice.AddUpdateTemperatureSensor and TemperatureSensor.GetSensor in Wiliwaw.dll (exactly 10 bytes; records with battery > 100 are ignored). Notifications are enabled at FanService.cs:574 and dispatched at UpdateValue :431-434. SelectSensorPageViewModel:60 builds AvailableSensors from Device.TempSensors, and SetSensor (:67) writes the choice to SENSORS (0bc70003). The app never reads or writes this characteristic directly.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bizign.williwaw",
+                "version_code": 71,
+                "version_name": "1.2.8",
+                "package_path": "AndroZoo/apks/27/com.bizign.williwaw_276787B1B783ED795A35FCB7357A25B2DB56992554C20C7ADE15D3A7B55EC01C.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `SENSORLIST`."
+            }
+        ],
+        "parent_UUID": "0bc70000-ac91-4a15-ae2d-4fad27e55276"
+    },
+    {
+        "UUID": "0bc70006-ac91-4a15-ae2d-4fad27e55276",
+        "company": "Bizign",
+        "UUID_name": "FANSTATE",
+        "UUID_purpose": "Reports the fan's 6-byte run state: power on/off (byte 0), which timer is running (byte 1: 1 scheduled wake-up start, 2 switch-off timer) and its remaining time in seconds (bytes 2-5, little-endian). The app reads it and subscribes on connect to show power status and timer countdowns.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Wiliwaw.Droid.dll` of com.bizign.williwaw v1.2.8 (versionCode 71), source `Wiliwaw.Services/FanService.cs`, binding `FANSTATE`. Managed no-hit audit: UUID literal at `Wiliwaw.Services/FanService.cs:52` (`private readonly UUID FANSTATE = UUID.FromString(\"0bc70006-ac91-4a15-ae2d-4fad27e55276\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, ParcelUuid, ScanFilter, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bizign.williwaw v1.2.8: used as a GATT Characteristic of service 0bc70000-ac91-4a15-ae2d-4fad27e55276. 'state' is looked up as FANSTATE in williwaw.Characteristics (the WILLIWAWSERVICE match).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Parser: FanDevice.SetState in Wiliwaw.dll (exactly 6 bytes; values are rejected if byte 0 > 1 or byte 1 > 2). Read at FanService.cs:508, notifications at :564, dispatched at UpdateValue :427-429. The app never writes it; power changes go through COMMAND 0x02.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bizign.williwaw",
+                "version_code": 71,
+                "version_name": "1.2.8",
+                "package_path": "AndroZoo/apks/27/com.bizign.williwaw_276787B1B783ED795A35FCB7357A25B2DB56992554C20C7ADE15D3A7B55EC01C.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `FANSTATE`."
+            }
+        ],
+        "parent_UUID": "0bc70000-ac91-4a15-ae2d-4fad27e55276"
+    },
+    {
+        "UUID": "0bc70007-ac91-4a15-ae2d-4fad27e55276",
+        "company": "Bizign",
+        "UUID_name": "DEVICENAME",
+        "UUID_purpose": "Holds the fan's user-chosen name as UTF-8 text, which the app truncates to 20 characters. The app reads it on reconnect to display the name and writes it when the user renames the fan.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Wiliwaw.Droid.dll` of com.bizign.williwaw v1.2.8 (versionCode 71), source `Wiliwaw.Services/FanService.cs`, binding `DEVICENAME`. Managed no-hit audit: UUID literal at `Wiliwaw.Services/FanService.cs:54` (`private readonly UUID DEVICENAME = UUID.FromString(\"0bc70007-ac91-4a15-ae2d-4fad27e55276\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, ParcelUuid, ScanFilter, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bizign.williwaw v1.2.8: used as a GATT Characteristic of service 0bc70000-ac91-4a15-ae2d-4fad27e55276. DEVICENAME is looked up in williwaw.Characteristics (the WILLIWAWSERVICE match) and read with ReadCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Read at FanService.cs:546-552 (only when not pairing), decoded as UTF-8 at UpdateValue :439-446, and written by SetDeviceName (:923-953) through WriteValue (:945). It is separate from the GAP Device Name characteristic 0x2A00.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bizign.williwaw",
+                "version_code": 71,
+                "version_name": "1.2.8",
+                "package_path": "AndroZoo/apks/27/com.bizign.williwaw_276787B1B783ED795A35FCB7357A25B2DB56992554C20C7ADE15D3A7B55EC01C.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `DEVICENAME`."
+            }
+        ],
+        "parent_UUID": "0bc70000-ac91-4a15-ae2d-4fad27e55276"
     },
     {
         "UUID": "07665bdb-5756-4f06-94f9-73af5af586a9",
@@ -70755,6 +71233,22 @@
             {
                 "description": "SDK identification: Not a third-party SDK. Both UUIDs are Microchip's MLDP (Microchip Low-energy Data Profile) UUIDs from the RN4020 BLE module firmware: 000300 is the MLDP private service and 000301 is the MLDP data characteristic. The three hosts are unrelated products that each use an RN4020: the ION Energy BMS library (co.ionenergy.android.ionbmsmanager, which talks to ION's Edison cloud) inside the FreeView battery app (centreprise.freeview); CCEI's Ofi swimming-pool water analyser (com.ccei.ofismart); and M2Tech's TOSH Remote App (com.m2tech.tosh.ble). The cluster's guess of an ION Energy SDK is wrong: only FreeView contains co.ionenergy code, and even there the BLE class is Microchip's. FreeView and Ofi carry an MldpBluetoothService class copied from Microchip's MLDP Terminal Android demo; its broadcast actions still read com.microchip.mldpterminal3.*. TOSH has its own BluetoothLeService that also supports HM-10 (ffe0/ffe1) and RN4678 (Transparent UART) modules. From the code: all three apps look for service 000300 during service discovery to select the MLDP link. FreeView's and Ofi's legacy (pre-Android 5) scan callbacks list only devices whose 128-bit service-UUID AD structure contains it (SCAN_RECORD_MLDP_PRIVATE_SERVICE). 000301 carries the MLDP serial stream. The apps enable notifications or indications on it and write ASCII commands to it. Examples: ION BMS 'rt+' for realtime data, 'getConf+', and 'sds+'/'gvc<n>+' for the SD-card log download; Ofi 'phy', 'redoxy', 'sensory', Wi-Fi credentials and 'forceota'; TOSH 'VL+', 'IN=01' and 'MUT'. Each device sends its ASCII replies back as notifications on the same characteristic. Docs: Microchip's app note 'Advanced Usage of Microchip RN4020' (https://archive.org/details/advanced-useof-rn-4020-cookbook) names 000300 'Microchip MLDP Service' and 000301 'MLDP data', 'used to exchange MLDP data between two devices', via Write/Indication, or WriteWithoutResponse/Notification for MLDPv2. The RN4020 User's Guide DS70005191B (https://ww1.microchip.com/downloads/en/DeviceDoc/70005191B.pdf, pp.13 and 29) describes MLDP as a private service for asynchronous serial data over BLE but does not print the UUIDs. Its example RN4020 MAC address 00035B0358E6 (pp.38 and 94) matches the UUIDs' first 12 hex digits. Both UUIDs are already in CLUES_data_human_verified.json as Microchip Technology Inc. They are missing from KNOWN_SDK_UUIDS, which is why they formed a cluster. The MLDP control characteristic 0003ff is declared but never used in FreeView or Ofi. Searches: the Claude in Chrome tools were not available in this session, so no Chrome or GitHub code search was run. WebSearch for both UUIDs in canonical dashed, undashed and fully byte-reversed undashed form, and as reversed C arrays with and without spaces, found nothing relevant. The UUID16 short form does not apply because these are not Bluetooth-base UUIDs. A search with context words found a B4X forum thread listing both UUIDs (https://www.b4x.com/android/forum/threads/solved-ble-notify-question-how-to-make-them-work-with-rn4020.62767/) but no public copy of the mldpterminal3 source.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `TechCheck.dll` of com.openarc.techcheck v1.2.3 (versionCode 22), source `TechCheck.Statics/UUIDS.cs`, binding `ServiceUUID`. Managed no-hit audit: UUID literal at `TechCheck.Statics/UUIDS.cs:7` (`public static readonly Guid ServiceUUID = Guid.Parse(\"00035b03-58e6-07dd-021a-08123a000300\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, Plugin.BLE). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.openarc.techcheck v1.2.3: used as a GATT Service. UUIDS.ServiceUUID is passed as the serviceId argument of IBluetoothService.WriteToControllerAsync and SubscribeToNoficationsAsync (implemented by BluetoothService).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Library_Wifi_Xamarin.dll` of com.ccei.meteor_s v3.05 (versionCode 305), source `Library_Wifi_Xamarin.Controllers/ConfigurationController.cs`, binding `MLDP_PRIVATE_SERVICE`. Managed no-hit audit: UUID literal at `Library_Wifi_Xamarin.Controllers/ConfigurationController.cs:51` (`public static string MLDP_PRIVATE_SERVICE => \"00035b03-58e6-07dd-021a-08123a000300\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, BluetoothLe, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.ccei.meteor_s v3.05: used as a GATT Service. MLDP_PRIVATE_SERVICE is exact-matched against discovered services to run SubscribeCharacteristicsMLDP.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -70778,6 +71272,20 @@
                 "version_name": "1.0.0",
                 "package_path": "AndroZoo/apks/28/com.ccei.ofismart_2826C2D91AA5EAF7CF8A329C099E97B4953D699965B7C206AFF1DCF89D31D6A5.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `MLDP_PRIVATE_SERVICE`."
+            },
+            {
+                "package_id": "com.openarc.techcheck",
+                "version_code": 22,
+                "version_name": "1.2.3",
+                "package_path": "AndroZoo/apks/1d/com.openarc.techcheck_1D30DAEB492C268BF4BFE7470B30E517066F51B34A33546241A522338A800BC3.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `ServiceUUID`."
+            },
+            {
+                "package_id": "com.ccei.meteor_s",
+                "version_code": 305,
+                "version_name": "3.05",
+                "package_path": "AndroZoo/apks/1f/com.ccei.meteor_s_1F7C54EF0AA824049679D707EA0E3DCD85231A0E5C4AA273926905488F8CAFB4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `MLDP_PRIVATE_SERVICE`."
             }
         ]
     },
@@ -70817,6 +71325,14 @@
             {
                 "description": "SDK identification: Not a third-party SDK. Both UUIDs are Microchip's MLDP (Microchip Low-energy Data Profile) UUIDs from the RN4020 BLE module firmware: 000300 is the MLDP private service and 000301 is the MLDP data characteristic. The three hosts are unrelated products that each use an RN4020: the ION Energy BMS library (co.ionenergy.android.ionbmsmanager, which talks to ION's Edison cloud) inside the FreeView battery app (centreprise.freeview); CCEI's Ofi swimming-pool water analyser (com.ccei.ofismart); and M2Tech's TOSH Remote App (com.m2tech.tosh.ble). The cluster's guess of an ION Energy SDK is wrong: only FreeView contains co.ionenergy code, and even there the BLE class is Microchip's. FreeView and Ofi carry an MldpBluetoothService class copied from Microchip's MLDP Terminal Android demo; its broadcast actions still read com.microchip.mldpterminal3.*. TOSH has its own BluetoothLeService that also supports HM-10 (ffe0/ffe1) and RN4678 (Transparent UART) modules. From the code: all three apps look for service 000300 during service discovery to select the MLDP link. FreeView's and Ofi's legacy (pre-Android 5) scan callbacks list only devices whose 128-bit service-UUID AD structure contains it (SCAN_RECORD_MLDP_PRIVATE_SERVICE). 000301 carries the MLDP serial stream. The apps enable notifications or indications on it and write ASCII commands to it. Examples: ION BMS 'rt+' for realtime data, 'getConf+', and 'sds+'/'gvc<n>+' for the SD-card log download; Ofi 'phy', 'redoxy', 'sensory', Wi-Fi credentials and 'forceota'; TOSH 'VL+', 'IN=01' and 'MUT'. Each device sends its ASCII replies back as notifications on the same characteristic. Docs: Microchip's app note 'Advanced Usage of Microchip RN4020' (https://archive.org/details/advanced-useof-rn-4020-cookbook) names 000300 'Microchip MLDP Service' and 000301 'MLDP data', 'used to exchange MLDP data between two devices', via Write/Indication, or WriteWithoutResponse/Notification for MLDPv2. The RN4020 User's Guide DS70005191B (https://ww1.microchip.com/downloads/en/DeviceDoc/70005191B.pdf, pp.13 and 29) describes MLDP as a private service for asynchronous serial data over BLE but does not print the UUIDs. Its example RN4020 MAC address 00035B0358E6 (pp.38 and 94) matches the UUIDs' first 12 hex digits. Both UUIDs are already in CLUES_data_human_verified.json as Microchip Technology Inc. They are missing from KNOWN_SDK_UUIDS, which is why they formed a cluster. The MLDP control characteristic 0003ff is declared but never used in FreeView or Ofi. Searches: the Claude in Chrome tools were not available in this session, so no Chrome or GitHub code search was run. WebSearch for both UUIDs in canonical dashed, undashed and fully byte-reversed undashed form, and as reversed C arrays with and without spaces, found nothing relevant. The UUID16 short form does not apply because these are not Bluetooth-base UUIDs. A search with context words found a B4X forum thread listing both UUIDs (https://www.b4x.com/android/forum/threads/solved-ble-notify-question-how-to-make-them-work-with-rn4020.62767/) but no public copy of the mldpterminal3 source.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `TechCheck.dll` of com.openarc.techcheck v1.2.3 (versionCode 22), source `TechCheck.Statics/UUIDS.cs`, binding `DataUUID`. Managed no-hit audit: UUID literal at `TechCheck.Statics/UUIDS.cs:9` (`public static readonly Guid DataUUID = Guid.Parse(\"00035b03-58e6-07dd-021a-08123a000301\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, Plugin.BLE). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.openarc.techcheck v1.2.3: used as a GATT Characteristic of service 00035b03-58e6-07dd-021a-08123a000300. BaseViewModel passes UUIDS.DataUUID as characteristicId and UUIDS.ServiceUUID as serviceId to WriteToControllerAsync and SubscribeToNoficationsAsync.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -70840,6 +71356,13 @@
                 "version_name": "1.0.0",
                 "package_path": "AndroZoo/apks/28/com.ccei.ofismart_2826C2D91AA5EAF7CF8A329C099E97B4953D699965B7C206AFF1DCF89D31D6A5.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MLDP_DATA_PRIVATE_CHAR`."
+            },
+            {
+                "package_id": "com.openarc.techcheck",
+                "version_code": 22,
+                "version_name": "1.2.3",
+                "package_path": "AndroZoo/apks/1d/com.openarc.techcheck_1D30DAEB492C268BF4BFE7470B30E517066F51B34A33546241A522338A800BC3.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `DataUUID`."
             }
         ],
         "parent_UUID": "00035b03-58e6-07dd-021a-08123a000300"
@@ -189287,6 +189810,18 @@
                 "URL": "https://mobile.va.gov/app/gaitlab",
                 "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattCharacteristicId.cs:75; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `FreedomInnovations.dll` of com.freedom_innovations.freedom v3.6.0 (versionCode 74), source `FreedomInnovations/GattCharacteristicId.cs`, binding `QuattroSittingMode`. Managed no-hit audit: UUID literal at `FreedomInnovations/GattCharacteristicId.cs:75` (`public static string QuattroSittingMode => \"0DA36788-D70F-4C5F-8359-E933F9329B1E\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, GattCharacteristic, GattService, ScanFilter, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.freedom_innovations.freedom v3.6.0: used as a GATT Characteristic of service 9a744b43-1628-48f0-8eeb-fc91a5e57bf5. Passed to FindOrCreateCharacteristic('QuattroSittingModeChar'..., QuattroService) with notify and indicate enabled, in the uncalled StartUpQuattroService; BleDevice would call GetCharacteristic and…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Literal in GattCharacteristicId.cs; registered with FindOrCreateCharacteristic in StartUpQuattroService (parent Quattro 9a744b43) (_managed_csharp/004_FreedomInnovations.dll/FreedomInnovations/GattServices.cs:732), which has no caller in v3.6.0. No read, write or notification handler uses it, so only the identifier name suggests a function. Notifications and indications are requested, but no handler exists.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -189296,8 +189831,16 @@
                 "version_name": "3.6.0",
                 "package_path": "AndroZoo/apks/01/com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk",
                 "description": "Managed GATT source: source_002/FreedomInnovations/GattCharacteristicId.cs:75; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
+            },
+            {
+                "package_id": "com.freedom_innovations.freedom",
+                "version_code": 74,
+                "version_name": "3.6.0",
+                "package_path": "AndroZoo/apks/24/com.freedom_innovations.freedom_245928706D559A8E1C64CC47D353A730BD949FFE25DBA2694ED91B04727CD9A4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `QuattroSittingMode`."
             }
-        ]
+        ],
+        "parent_UUID": "9a744b43-1628-48f0-8eeb-fc91a5e57bf5"
     },
     {
         "UUID": "0d2287eb-eeb9-4276-8351-506ee5b1cd3a",
@@ -189312,6 +189855,18 @@
                 "URL": "https://mobile.va.gov/app/gaitlab",
                 "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattCharacteristicId.cs:35; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `FreedomInnovations.dll` of com.freedom_innovations.freedom v3.6.0 (versionCode 74), source `FreedomInnovations/GattCharacteristicId.cs`, binding `HermesAlphaStreamIncomming`. Managed no-hit audit: UUID literal at `FreedomInnovations/GattCharacteristicId.cs:35` (`public static string HermesAlphaStreamIncomming => \"0D2287EB-EEB9-4276-8351-506EE5B1CD3A\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, GattCharacteristic, GattService, ScanFilter, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.freedom_innovations.freedom v3.6.0: used as a GATT Characteristic of service 4cf2f7c9-bde0-4ff8-b52c-85589682c424. The misspelled constant HermesAlphaStreamIncomming is passed to FindOrCreateCharacteristic('HermesAlphaStreamIncomingChar'..., HermiesAlphaStreamService) with notify and indicate enabled, in the uncalled…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: OnHermesAlphaIncomingReceived calls LegacyPacket.Unpacket (_managed_csharp/004_FreedomInnovations.dll/FreedomInnovations/GattServices.cs:606-621). It is registered with notify and indicate in StartUpHermesAlphaStreamService (_managed_csharp/004_FreedomInnovations.dll/FreedomInnovations/GattServices.cs:575), which has no caller in v3.6.0. The source constant is misspelled 'HermesAlphaStreamIncomming'.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -189321,8 +189876,16 @@
                 "version_name": "3.6.0",
                 "package_path": "AndroZoo/apks/01/com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk",
                 "description": "Managed GATT source: source_002/FreedomInnovations/GattCharacteristicId.cs:35; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
+            },
+            {
+                "package_id": "com.freedom_innovations.freedom",
+                "version_code": 74,
+                "version_name": "3.6.0",
+                "package_path": "AndroZoo/apks/24/com.freedom_innovations.freedom_245928706D559A8E1C64CC47D353A730BD949FFE25DBA2694ED91B04727CD9A4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `HermesAlphaStreamIncomming`."
             }
-        ]
+        ],
+        "parent_UUID": "4cf2f7c9-bde0-4ff8-b52c-85589682c424"
     },
     {
         "UUID": "00000a00-0008-6e8b-ea11-8fdbaba44468",
@@ -192722,6 +193285,38 @@
                 "version_name": "3.4.6",
                 "package_path": "AndroZoo/apks/db/com.aliasapps.lucidhearing_DB122FD2601A7168D7C9549B1D68482BE426376515259852914F70EDA5942298.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SOUND_SHAPE_READY`."
+            }
+        ]
+    },
+    {
+        "UUID": "0003cbbb-0000-1000-8000-00805f9b0132",
+        "company": "Helvar Ltd",
+        "UUID_name": "SERVICE_ILLUSTRIS",
+        "UUID_purpose": "Advertised by Helvar ILLUSTRIS scene-setting lighting panels so the SceneSet app can find them, and contains the panel's command characteristic that the app uses to control and configure the panel.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `SceneSet.Droid.dll` of com.helvar.lumo v3.2.25 (versionCode 160), source `SceneSet.Droid/BLEControl.cs`, binding `SERVICE_ILLUSTRIS`. Managed no-hit audit: UUID literal at `SceneSet.Droid/BLEControl.cs:53` (`public static string SERVICE_ILLUSTRIS = \"0003cbbb-0000-1000-8000-00805f9b0132\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, ParcelUuid, ScanFilter, UUID.FromString). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.helvar.lumo v3.2.25: used as a GATT Service. OnServicesDiscovered converts each gatt.Services UUID to a string and checks it against SERVICE_ILLUSTRIS.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Owner rests on usage, not on the UUID's structure. App (com.helvar.lumo v3.2.25, SceneSet.Droid.dll): BLEControl.cs:53 SERVICE_ILLUSTRIS. In OnScanResult (BLEControl.cs:625-636) the app accepts a device only if every advertised service UUID is this one or the Cypress OTA service, then reads the panel serial number from manufacturer data under company ID 0x0438 (Helvar Ltd) or 0x0131 (Cypress). BTGattCallback.cs:269-283 selects this service after discovery when the OTA service is absent. Device: the panel's Bluetooth application firmware ships inside SceneSet.dll as a Cypress .cyacd file (header 135111A30000, version 0102). Its GATT DB declares this UUID as the primary service at handles 0x000C-0x0010. Its advertising template holds flags, the name 'ILLUSTRIS 000...' and manufacturer data with company ID 0x0438, and its scan response lists this UUID as the only 128-bit service (AD type 0x07). Derivation: this is Cypress's AN91162/CySmart RGB LED example service 0003CBBB-0000-1000-8000-00805F9B0131 with the last byte changed from 0x31 to 0x32. The 0x0132 tail is not Helvar's company ID (that is 0x0438); 0x0132 is registered to MADS Inc, and nothing links MADS Inc to this app. Only com.helvar.lumo uses this UUID in the run data. Helvar's four ActiveAhead APKs in the corpus do not contain it. WebSearch found no hits for any of the five byte forms. A product-context search found only Helvar product pages, which confirm that ILLUSTRIS panels pair with SceneSet over Bluetooth (https://helvar.com/product/sceneset-app/).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.helvar.lumo",
+                "version_code": 160,
+                "version_name": "3.2.25",
+                "package_path": "AndroZoo/apks/25/com.helvar.lumo_2505EA62C3C43AC56DDE4F3ED5C24CA4463C74B38A5824E3254813F7F9262052.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `SERVICE_ILLUSTRIS`."
             }
         ]
     },
@@ -212108,6 +212703,466 @@
         ]
     },
     {
+        "UUID": "00001530-d495-11e4-9230-0002a5d5c51b",
+        "company": "M. Züblin AG",
+        "UUID_name": "DFU Service",
+        "UUID_purpose": "Firmware-update service of the Universal RC gateway. When the gateway's software revision (URC_..._<build>) is below build 231, the app uses it to flash the UniversalRC.dfu image bundled in the app.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `UniversalRemoteControlLibrary.Android.dll` of eu.niko.universalrc v2.0.2 (versionCode 133), source `Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`, binding `direct literal in Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`. Managed no-hit audit: UUID literal at `Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs:165` (`new DfuServiceDefinition(\"00001530-d495-11e4-9230-0002a5d5c51b\", \"00001531-d495-11e4-9230-0002a5d5c51b\", \"00001532-d495-11e4-9230-0002a5d5c51b\", (stri`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, IAdapter, ICharacteristic, IDescriptor, ParcelUuid). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of eu.niko.universalrc v2.0.2: used as a GATT Service. Gateway passes it as arg 1 (serviceUuid) of the Basic DfuServiceDefinition in DfuOptions.CompatibleServices; the ctor stores it in ServiceUuid and Arendi's Basic DfuController calls…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Gateway.cs:141-175 (005_UniversalRemoteControlLibrary.Android.dll, Arendi.UniversalRemoteControlLibrary.Ble) passes it as DfuServiceDefinition.ServiceUuid to Arendi's 'Bluetooth LE Library (Nordic DFU)' when CheckForUpdate() finds the build below 231. The embedded resource Arendi.UniversalRemoteControlLibrary.Resources.Firmware.UniversalRC.dfu is a zip of application.hex and dfu.json, and dfu.json lists the same Service/ControlPoint/Packet UUIDs. On the device side, the bundled nRF51/S110 image (app at 0x18000) holds this base little-endian at 0x25b50. A copy of Nordic SDK legacy ble_dfu_init at 0x1e1d2 registers primary service 0x1530 on it (svc 0x63 sd_ble_uuid_vs_add, svc 0xa0), then characteristics 0x1532, 0x1531 and 0x1534. This is Nordic's legacy DFU layout on a vendor base in place of 00001530-1212-efde-1523-785feabcd123, which is the Arendi library's default. The firmware's DIS reports Manufacturer 'Zublin'. No other CLUES record or corpus app uses the d495 base.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "eu.niko.universalrc",
+                "version_code": 133,
+                "version_name": "2.0.2",
+                "package_path": "AndroZoo/apks/23/eu.niko.universalrc_232234010C8C0B45FC3B71591374101D24B89A834FE025C13CADDA5E0F0F8478.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `direct literal in Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`."
+            }
+        ]
+    },
+    {
+        "UUID": "00001531-d495-11e4-9230-0002a5d5c51b",
+        "company": "M. Züblin AG",
+        "UUID_name": "DFU Control Point",
+        "UUID_purpose": "Receives the firmware-update commands the app writes during a gateway update and returns the gateway's responses and packet-receipt notifications. The app requests a receipt every 20 packets.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `UniversalRemoteControlLibrary.Android.dll` of eu.niko.universalrc v2.0.2 (versionCode 133), source `Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`, binding `direct literal in Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`. Managed no-hit audit: UUID literal at `Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs:165` (`new DfuServiceDefinition(\"00001530-d495-11e4-9230-0002a5d5c51b\", \"00001531-d495-11e4-9230-0002a5d5c51b\", \"00001532-d495-11e4-9230-0002a5d5c51b\", (stri`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, IAdapter, ICharacteristic, IDescriptor, ParcelUuid). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of eu.niko.universalrc v2.0.2: used as a GATT Characteristic of service 00001530-d495-11e4-9230-0002a5d5c51b. Arg 2 (controlPointUuid) is stored in ControlPointUuid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: DfuServiceDefinition.ControlPointUuid at Gateway.cs:165, and 'ControlPointUuid' in dfu.json. The firmware char-add at 0x1df30 adds UUID16 0x1531 (literal 0x1532 minus 1) on the d495 base, as in Nordic SDK legacy ble_dfu.c dfu_ctrl_pt_add (write + notify). Arendi's DFU controller is obfuscated, so the opcode exchange comes from the Nordic legacy DFU protocol the library implements (DfuOptions.PacketReceiveNotificationCount = 20), not from readable app code.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "eu.niko.universalrc",
+                "version_code": 133,
+                "version_name": "2.0.2",
+                "package_path": "AndroZoo/apks/23/eu.niko.universalrc_232234010C8C0B45FC3B71591374101D24B89A834FE025C13CADDA5E0F0F8478.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `direct literal in Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`."
+            }
+        ],
+        "parent_UUID": "00001530-d495-11e4-9230-0002a5d5c51b"
+    },
+    {
+        "UUID": "00001532-d495-11e4-9230-0002a5d5c51b",
+        "company": "M. Züblin AG",
+        "UUID_name": "DFU Packet",
+        "UUID_purpose": "Receives the firmware image data (the bundled UniversalRC application image) that the app streams to the gateway during an update.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `UniversalRemoteControlLibrary.Android.dll` of eu.niko.universalrc v2.0.2 (versionCode 133), source `Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`, binding `direct literal in Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`. Managed no-hit audit: UUID literal at `Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs:165` (`new DfuServiceDefinition(\"00001530-d495-11e4-9230-0002a5d5c51b\", \"00001531-d495-11e4-9230-0002a5d5c51b\", \"00001532-d495-11e4-9230-0002a5d5c51b\", (stri`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, IAdapter, ICharacteristic, IDescriptor, ParcelUuid). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of eu.niko.universalrc v2.0.2: used as a GATT Characteristic of service 00001530-d495-11e4-9230-0002a5d5c51b. Arg 3 (packetUuid) is stored in PacketUuid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: DfuServiceDefinition.PacketUuid at Gateway.cs:165, and 'PacketUuid' in dfu.json. The firmware char-add at 0x1de20 adds literal 0x1532 on the d495 base, as in Nordic legacy dfu_pkt_char_add (write without response). The firmware also registers 00001534-d495-11e4-9230-0002a5d5c51b (DFU revision), which the app does not use (RevisionUuid is null).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "eu.niko.universalrc",
+                "version_code": 133,
+                "version_name": "2.0.2",
+                "package_path": "AndroZoo/apks/23/eu.niko.universalrc_232234010C8C0B45FC3B71591374101D24B89A834FE025C13CADDA5E0F0F8478.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `direct literal in Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`."
+            }
+        ],
+        "parent_UUID": "00001530-d495-11e4-9230-0002a5d5c51b"
+    },
+    {
+        "UUID": "0000ad00-0200-11e4-984a-0002a5d5c51b",
+        "company": "M. Züblin AG",
+        "UUID_name": "IRGate Service",
+        "UUID_purpose": "Primary service of the Universal RC Bluetooth-to-infrared gateway (art. 25323). The app finds gateways by scanning for this UUID, then uses its characteristics to send infrared configuration commands to SWISS GARDE detectors, read the gateway's lux meter, and rename the gateway.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `UniversalRemoteControlLibrary.Android.dll` of eu.niko.universalrc v2.0.2 (versionCode 133), source `Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`, binding `direct literal in Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`. Managed no-hit audit: UUID literal at `Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs:183` (`IService val3 = ((ManagedPeripheral)this).Peripheral.FindService(\"0000AD00-0200-11E4-984A-0002A5D5C51B\".ToLower());`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, IAdapter, ICharacteristic, IDescriptor, ParcelUuid). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of eu.niko.universalrc v2.0.2: used as a GATT Service. The literal is passed to Peripheral.FindService, which matches the exact UUID against discovered services; failure is logged as 'IRGate service not found'.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Gateway.cs:183-204 FindService, logging 'IRGate service not found'. GatewayManager.cs:67-70 sets this UUID as the scan UuidFilter, which the Arendi Android library applies through ScanFilter.SetServiceUuid. In the firmware, the base sits LE at 0x25930. The function at 0x199ec builds 0xAD00 (movs/lsls), calls svc 0x63 and svc 0xa0 (primary), then adds characteristics from the rodata table at 0x25940: 10 entries, or 7 when the light-sensor check fails. Device DIS: Manufacturer 'Zublin', Model 'Universal RC', SW 'URC_1.44D0__231'. Owner is M. Züblin AG (Wallisellen CH), a Niko Group subsidiary since Nov 2014. The app is published by Niko nv, and the code comes from contractor Arendi AG.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "eu.niko.universalrc",
+                "version_code": 133,
+                "version_name": "2.0.2",
+                "package_path": "AndroZoo/apks/23/eu.niko.universalrc_232234010C8C0B45FC3B71591374101D24B89A834FE025C13CADDA5E0F0F8478.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `direct literal in Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`."
+            }
+        ]
+    },
+    {
+        "UUID": "0000ad01-0200-11e4-984a-0002a5d5c51b",
+        "company": "M. Züblin AG",
+        "UUID_name": "IRGate Control Point",
+        "UUID_purpose": "Takes 2-byte category/command writes that control the gateway. 0x20 0x00 and 0x20 0x02 start and stop sequence recording around each detector configuration the app sends. 0xA0 0x01 and 0xA0 0x00 start and stop lux-meter measurement. 0xA0 0xD1 unlocks a factory lux-calibration write.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `UniversalRemoteControlLibrary.Android.dll` of eu.niko.universalrc v2.0.2 (versionCode 133), source `Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`, binding `direct literal in Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`. Managed no-hit audit: UUID literal at `Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs:189` (`characteristicControlPoint = val3.GetCharacteristic(\"0000AD01-0200-11E4-984A-0002A5D5C51B\".ToLower());`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, IAdapter, ICharacteristic, IDescriptor, ParcelUuid). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of eu.niko.universalrc v2.0.2: used as a GATT Characteristic of service 0000ad00-0200-11e4-984a-0002a5d5c51b. The AD00 service object (val3) calls GetCharacteristic(literal) and stores the result in characteristicControlPoint, which is written with 2-byte category/command frames (WriteControlPoint, ambient enable, recording).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Gateway.cs:255-261 WriteControlPoint, 336-358 Enable/DisableAmbientLightMeasurement, 409-422 SetAmbientLightFabCalibration and 424-438 Start/StopSequenceRecording. Callers are ProductUnidirectionalStandard/Dali/Servodan.SendConfiguration and MainViewModel.cs:365/383. The firmware table entry has length 2 and is write-only. The firmware's write dispatch at 0x19754 also accepts 0x20 0x01 and 0xF0 0x00/0x01, which the app never sends. What 'sequence recording' does inside the gateway is not established.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "eu.niko.universalrc",
+                "version_code": 133,
+                "version_name": "2.0.2",
+                "package_path": "AndroZoo/apks/23/eu.niko.universalrc_232234010C8C0B45FC3B71591374101D24B89A834FE025C13CADDA5E0F0F8478.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`."
+            }
+        ],
+        "parent_UUID": "0000ad00-0200-11e4-984a-0002a5d5c51b"
+    },
+    {
+        "UUID": "0000ad02-0200-11e4-984a-0002a5d5c51b",
+        "company": "M. Züblin AG",
+        "UUID_name": "IRGate RC3 Transmit",
+        "UUID_purpose": "Sends an RC3 infrared command. The app writes a 16-bit big-endian code plus a repeat count (10), and the gateway transmits it by infrared to standard SWISS GARDE detectors. Examples are a code packing the lux threshold, sensitivity and switch-off time, or the unlock command.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `UniversalRemoteControlLibrary.Android.dll` of eu.niko.universalrc v2.0.2 (versionCode 133), source `Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`, binding `direct literal in Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`. Managed no-hit audit: UUID literal at `Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs:190` (`characteristicRc3Transmit = val3.GetCharacteristic(\"0000AD02-0200-11E4-984A-0002A5D5C51B\".ToLower());`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, IAdapter, ICharacteristic, IDescriptor, ParcelUuid). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of eu.niko.universalrc v2.0.2: used as a GATT Characteristic of service 0000ad00-0200-11e4-984a-0002a5d5c51b. val3 (the AD00 service) calls GetCharacteristic(literal) and stores the result in characteristicRc3Transmit, which WriteRc3Tx writes via WriteDataAsync.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Gateway.cs:263-271 WriteRc3Tx. The caller ProductUnidirectionalStandard.SendConfiguration builds data = LightLevel<<8 | Sensitivity<<4 | Time, and Unlock = CommandValues[Unlock]<<12. The firmware table allows up to 9 bytes, write-only, variable length. The handler at 0x197f6 accepts either a 2-byte code (default 10 repeats) or 1-3 code+repeat triplets, and queues them to the infrared transmit task.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "eu.niko.universalrc",
+                "version_code": 133,
+                "version_name": "2.0.2",
+                "package_path": "AndroZoo/apks/23/eu.niko.universalrc_232234010C8C0B45FC3B71591374101D24B89A834FE025C13CADDA5E0F0F8478.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`."
+            }
+        ],
+        "parent_UUID": "0000ad00-0200-11e4-984a-0002a5d5c51b"
+    },
+    {
+        "UUID": "0000ad03-0200-11e4-984a-0002a5d5c51b",
+        "company": "M. Züblin AG",
+        "UUID_name": "IRGate RC3 Config",
+        "UUID_purpose": "Sets the infrared timing the gateway uses for RC3 transmissions: pause (16-bit, big-endian), logic-0 on/off times, logic-1 on/off times and end delay.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `UniversalRemoteControlLibrary.Android.dll` of eu.niko.universalrc v2.0.2 (versionCode 133), source `Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`, binding `direct literal in Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`. Managed no-hit audit: UUID literal at `Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs:191` (`characteristicRc3Config = val3.GetCharacteristic(\"0000AD03-0200-11E4-984A-0002A5D5C51B\".ToLower());`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, IAdapter, ICharacteristic, IDescriptor, ParcelUuid). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of eu.niko.universalrc v2.0.2: used as a GATT Characteristic of service 0000ad00-0200-11e4-984a-0002a5d5c51b. val3 (the AD00 service) calls GetCharacteristic(literal) and stores the result in characteristicRc3Config, which WriteRc3Configuration writes as a 7-byte timing config.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Gateway.cs:273-285 WriteRc3Configuration writes 7 bytes. The firmware table entry has length 7, read+write, and the handler at 0x19872 copies the 7 bytes into the RC3 timing settings (0x1c33c). The shipped app never calls WriteRc3Configuration; only the library and a mock define it.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "eu.niko.universalrc",
+                "version_code": 133,
+                "version_name": "2.0.2",
+                "package_path": "AndroZoo/apks/23/eu.niko.universalrc_232234010C8C0B45FC3B71591374101D24B89A834FE025C13CADDA5E0F0F8478.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`."
+            }
+        ],
+        "parent_UUID": "0000ad00-0200-11e4-984a-0002a5d5c51b"
+    },
+    {
+        "UUID": "0000ad04-0200-11e4-984a-0002a5d5c51b",
+        "company": "M. Züblin AG",
+        "UUID_name": "IRGate Power Level",
+        "UUID_purpose": "Reads and sets the gateway's stored power-level setting (values 0-3).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `UniversalRemoteControlLibrary.Android.dll` of eu.niko.universalrc v2.0.2 (versionCode 133), source `Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`, binding `direct literal in Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`. Managed no-hit audit: UUID literal at `Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs:192` (`characteristicPowerLevel = val3.GetCharacteristic(\"0000AD04-0200-11E4-984A-0002A5D5C51B\".ToLower());`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, IAdapter, ICharacteristic, IDescriptor, ParcelUuid). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of eu.niko.universalrc v2.0.2: used as a GATT Characteristic of service 0000ad00-0200-11e4-984a-0002a5d5c51b. val3 (the AD00 service) calls GetCharacteristic(literal) and stores the result in characteristicPowerLevel, which GetPowerLevel reads and SetPowerLevel writes (1 byte, 0-3).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Gateway.cs:456-486 Get/SetPowerLevel: 1 byte, range 0-3, with the error 'Gateway firmware doesn't support the power level'. The firmware table entry has length 1, read+write. The handler (0x1c3f0) stores the byte in the gateway settings and reports it back, and a static scan found no other reader. BLE TX power is fixed at 0 dBm, since sd_ble_gap_tx_power_set(0) in GAP init is the only call. What the level controls is therefore not established. The shipped app never calls Get/SetPowerLevel.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "eu.niko.universalrc",
+                "version_code": 133,
+                "version_name": "2.0.2",
+                "package_path": "AndroZoo/apks/23/eu.niko.universalrc_232234010C8C0B45FC3B71591374101D24B89A834FE025C13CADDA5E0F0F8478.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`."
+            }
+        ],
+        "parent_UUID": "0000ad00-0200-11e4-984a-0002a5d5c51b"
+    },
+    {
+        "UUID": "0000ad05-0200-11e4-984a-0002a5d5c51b",
+        "company": "M. Züblin AG",
+        "UUID_name": "IRGate Device Name",
+        "UUID_purpose": "Renames the gateway. The app writes the user's chosen name (UTF-8, up to 16 bytes), and the gateway stores it and applies it as its Bluetooth device name (default 'Universal RC').",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `UniversalRemoteControlLibrary.Android.dll` of eu.niko.universalrc v2.0.2 (versionCode 133), source `Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`, binding `direct literal in Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`. Managed no-hit audit: UUID literal at `Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs:193` (`characteristicDeviceName = val3.GetCharacteristic(\"0000AD05-0200-11E4-984A-0002A5D5C51B\".ToLower());`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, IAdapter, ICharacteristic, IDescriptor, ParcelUuid). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of eu.niko.universalrc v2.0.2: used as a GATT Characteristic of service 0000ad00-0200-11e4-984a-0002a5d5c51b. val3 (the AD00 service) calls GetCharacteristic(literal) and stores the result in characteristicDeviceName, which Get/SetDeviceName read and write as UTF-8 through ReadDataUtf8/WriteUTF8Value.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Gateway.cs:488-497 Get/SetDeviceName, called from MainViewModel.SetGatewayName (MainViewModel.cs:310-316). The firmware table entry allows 16 bytes, read+write, variable length. The write handler stores the name (0x1b8c8), and 0x196ee/0x185da re-apply it with sd_ble_gap_device_name_set (svc 0x7c) and refresh this characteristic's value.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "eu.niko.universalrc",
+                "version_code": 133,
+                "version_name": "2.0.2",
+                "package_path": "AndroZoo/apks/23/eu.niko.universalrc_232234010C8C0B45FC3B71591374101D24B89A834FE025C13CADDA5E0F0F8478.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`."
+            }
+        ],
+        "parent_UUID": "0000ad00-0200-11e4-984a-0002a5d5c51b"
+    },
+    {
+        "UUID": "0000ad06-0200-11e4-984a-0002a5d5c51b",
+        "company": "M. Züblin AG",
+        "UUID_name": "IRGate DALI Transmit",
+        "UUID_purpose": "Sends a DALI-type infrared command frame (frame type, customer code and up to 15 command bytes). The gateway transmits it to SWISS GARDE DALI detectors and to Servodan-protocol detectors (customer code 130).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `UniversalRemoteControlLibrary.Android.dll` of eu.niko.universalrc v2.0.2 (versionCode 133), source `Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`, binding `direct literal in Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`. Managed no-hit audit: UUID literal at `Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs:194` (`characteristicDaliTransmit = val3.GetCharacteristic(\"0000AD06-0200-11E4-984A-0002A5D5C51B\".ToLower());`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, IAdapter, ICharacteristic, IDescriptor, ParcelUuid). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of eu.niko.universalrc v2.0.2: used as a GATT Characteristic of service 0000ad00-0200-11e4-984a-0002a5d5c51b. val3 (the AD00 service) calls GetCharacteristic(literal) and stores the result in characteristicDaliTransmit, which WriteDaliTx writes (type, customer code and DALI command list).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Gateway.cs:287-312 WriteDaliTx, which throws 'DALI is not supported by this gateway' when the characteristic is absent. Callers are ProductUnidirectionalDali (frame types 0-3 with the product's CustomerCode) and ProductUnidirectionalServodan (type 0, customer 130). The firmware table allows up to 17 bytes, write-only, variable length. The handler at 0x198f6 queues type, customer code and commands to the infrared transmit task.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "eu.niko.universalrc",
+                "version_code": 133,
+                "version_name": "2.0.2",
+                "package_path": "AndroZoo/apks/23/eu.niko.universalrc_232234010C8C0B45FC3B71591374101D24B89A834FE025C13CADDA5E0F0F8478.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`."
+            }
+        ],
+        "parent_UUID": "0000ad00-0200-11e4-984a-0002a5d5c51b"
+    },
+    {
+        "UUID": "0000ad07-0200-11e4-984a-0002a5d5c51b",
+        "company": "M. Züblin AG",
+        "UUID_name": "IRGate DALI Config",
+        "UUID_purpose": "Sets the infrared timing the gateway uses for DALI-type transmissions: pause (16-bit, big-endian), on/off times for start, logic-0, logic-1 and end, and end delay.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `UniversalRemoteControlLibrary.Android.dll` of eu.niko.universalrc v2.0.2 (versionCode 133), source `Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`, binding `direct literal in Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`. Managed no-hit audit: UUID literal at `Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs:195` (`characteristicDaliConfig = val3.GetCharacteristic(\"0000AD07-0200-11E4-984A-0002A5D5C51B\".ToLower());`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, IAdapter, ICharacteristic, IDescriptor, ParcelUuid). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of eu.niko.universalrc v2.0.2: used as a GATT Characteristic of service 0000ad00-0200-11e4-984a-0002a5d5c51b. val3 (the AD00 service) calls GetCharacteristic(literal) and stores the result in characteristicDaliConfig, which WriteDaliConfiguration writes as an 11-byte timing config.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Gateway.cs:314-334 WriteDaliConfiguration writes 11 bytes. The firmware table entry has length 11, read+write. The shipped app never calls WriteDaliConfiguration; only the library and a mock define it.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "eu.niko.universalrc",
+                "version_code": 133,
+                "version_name": "2.0.2",
+                "package_path": "AndroZoo/apks/23/eu.niko.universalrc_232234010C8C0B45FC3B71591374101D24B89A834FE025C13CADDA5E0F0F8478.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`."
+            }
+        ],
+        "parent_UUID": "0000ad00-0200-11e4-984a-0002a5d5c51b"
+    },
+    {
+        "UUID": "0000ad09-0200-11e4-984a-0002a5d5c51b",
+        "company": "M. Züblin AG",
+        "UUID_name": "IRGate Ambient Value",
+        "UUID_purpose": "Notifies the gateway's lux-meter reading (16-bit, big-endian, in lux). The app shows it live on its illuminance-measurement screen while measurement is enabled.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `UniversalRemoteControlLibrary.Android.dll` of eu.niko.universalrc v2.0.2 (versionCode 133), source `Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`, binding `direct literal in Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`. Managed no-hit audit: UUID literal at `Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs:196` (`characteristicAmbientValue = val3.GetCharacteristic(\"0000AD09-0200-11E4-984A-0002A5D5C51B\".ToLower());`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, IAdapter, ICharacteristic, IDescriptor, ParcelUuid). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of eu.niko.universalrc v2.0.2: used as a GATT Characteristic of service 0000ad00-0200-11e4-984a-0002a5d5c51b. val3 (the AD00 service) calls GetCharacteristic(literal) and stores the result in characteristicAmbientValue, which is subscribed with ChangeNotificationAsync(true); its notifications carry the ambient light level.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Gateway.cs:205-208 enables notifications, and the parser at 532-549 (ReadUInt16BigEndian) raises the AmbientLightMeasurement event. Birg.Droid LuxMeasurementActivity.OnLightValueChanged displays '{Level}lx'. The firmware table entry has length 2 and is notify-only. It is registered only when the firmware's light-sensor check passes.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "eu.niko.universalrc",
+                "version_code": 133,
+                "version_name": "2.0.2",
+                "package_path": "AndroZoo/apks/23/eu.niko.universalrc_232234010C8C0B45FC3B71591374101D24B89A834FE025C13CADDA5E0F0F8478.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`."
+            }
+        ],
+        "parent_UUID": "0000ad00-0200-11e4-984a-0002a5d5c51b"
+    },
+    {
+        "UUID": "0000ad0a-0200-11e4-984a-0002a5d5c51b",
+        "company": "M. Züblin AG",
+        "UUID_name": "IRGate Ambient Fab Calibration",
+        "UUID_purpose": "Reads and writes the factory calibration factor (16-bit, big-endian) of the gateway's lux sensor. A write must be preceded by the 0xA0 0xD1 unlock command on the IRGate Control Point.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `UniversalRemoteControlLibrary.Android.dll` of eu.niko.universalrc v2.0.2 (versionCode 133), source `Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`, binding `direct literal in Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`. Managed no-hit audit: UUID literal at `Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs:197` (`characteristicAmbientFabCalibration = val3.GetCharacteristic(\"0000AD0A-0200-11E4-984A-0002A5D5C51B\".ToLower());`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, IAdapter, ICharacteristic, IDescriptor, ParcelUuid). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of eu.niko.universalrc v2.0.2: used as a GATT Characteristic of service 0000ad00-0200-11e4-984a-0002a5d5c51b. val3 (the AD00 service) calls GetCharacteristic(literal) and stores the result in characteristicAmbientFabCalibration, which is read and written as a big-endian uint16 calibration factor.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Gateway.cs:391-422 Get/SetAmbientLightFabCalibration. The firmware table entry has length 2, read+write, and control-point 0xA0 0xD1 calls the firmware's calibration-unlock routine (0x1c972). The shipped app never calls these methods; only the library and a mock define them.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "eu.niko.universalrc",
+                "version_code": 133,
+                "version_name": "2.0.2",
+                "package_path": "AndroZoo/apks/23/eu.niko.universalrc_232234010C8C0B45FC3B71591374101D24B89A834FE025C13CADDA5E0F0F8478.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`."
+            }
+        ],
+        "parent_UUID": "0000ad00-0200-11e4-984a-0002a5d5c51b"
+    },
+    {
+        "UUID": "0000ad0b-0200-11e4-984a-0002a5d5c51b",
+        "company": "M. Züblin AG",
+        "UUID_name": "IRGate Ambient User Calibration",
+        "UUID_purpose": "Reads and writes the user correction of the gateway's lux meter. The app's -30 % to +30 % slider is sent as 1000 + 10 x percent (16-bit, big-endian) and read back as (value - 1000) / 10.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `UniversalRemoteControlLibrary.Android.dll` of eu.niko.universalrc v2.0.2 (versionCode 133), source `Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`, binding `direct literal in Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`. Managed no-hit audit: UUID literal at `Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs:198` (`characteristicAmbientUserCalibration = val3.GetCharacteristic(\"0000AD0B-0200-11E4-984A-0002A5D5C51B\".ToLower());`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, IAdapter, ICharacteristic, IDescriptor, ParcelUuid). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of eu.niko.universalrc v2.0.2: used as a GATT Characteristic of service 0000ad00-0200-11e4-984a-0002a5d5c51b. val3 (the AD00 service) calls GetCharacteristic(literal) and stores the result in characteristicAmbientUserCalibration, which is read and written as a big-endian uint16 calibration factor.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Gateway.cs:360-389 Get/SetAmbientLightUserCalibration. The callers are Birg.Droid LuxMeasurementActivity.Get/SetAmbientCalibration, using Converter.FromAndroidToBle to map the slider to -30..+30. The firmware table entry has length 2, read+write.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "eu.niko.universalrc",
+                "version_code": 133,
+                "version_name": "2.0.2",
+                "package_path": "AndroZoo/apks/23/eu.niko.universalrc_232234010C8C0B45FC3B71591374101D24B89A834FE025C13CADDA5E0F0F8478.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in Arendi.UniversalRemoteControlLibrary.Ble/Gateway.cs`."
+            }
+        ],
+        "parent_UUID": "0000ad00-0200-11e4-984a-0002a5d5c51b"
+    },
+    {
         "UUID": "00ff",
         "company": "M2M Services Ltd; SimpliSafe",
         "UUID_name": "Access control and device configuration",
@@ -230944,6 +231999,235 @@
                 "version_code": 1000500,
                 "version_name": "1.0.5-production",
                 "package_path": "AndroZoo/apks/15/com.prismaelectronics.app_1587F3C2A56DBAAFDF9A35EEF969844D2C22C99E7CB45F9A08FCC6771D10E34F.apk"
+            }
+        ]
+    },
+    {
+        "UUID": "00010001-0000-1000-8000-af83a6e0cf4d",
+        "company": "Promovec A/S",
+        "UUID_name": "guid",
+        "UUID_purpose": "Bike-to-mobile data service on the Promovec e-bike display: the app reads and subscribes to its characteristics for controller status and error codes, battery charge, health and remaining capacity, current draw, speed, bike mode, display status (brake, walk assist, light), wheel size, cadence, torque, assist levels and the controller firmware version.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `EBike.dll` of com.ektos.e.bike.client v1.2.1 (versionCode 119), source `EBike.ViewModels/BaseViewModel.cs`, binding `guid`. Typed C# GATT lookup with a named Guid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.ektos.e.bike.client v1.2.1: used as a GATT Service. Passed to Plugin.BLE IDevice.GetServiceAsync, which picks the discovered service with exactly this Id; the result is stored as ServiceBtoM (const GUID_BtoM) and is also read on connect via…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: com.ektos.e.bike.client 1.2.1, Xamarin EBike.dll (review_src_xam2/.../_managed_csharp/001_EBike.dll). This UUID is not in the unit's Unknown list. It is included to give the staged record (UUID_name 'guid') a purpose. Services.cs:33,90 GetServiceAsync(00010001) -> ServiceBtoM. Its characteristics are read once (Services.cs:201-276 via BaseViewModel.cs:1547-1549), subscribed with StartUpdatesAsync (Services.cs:314-338), and routed by exact UUID (Services.cs:388-458). BaseViewModel.cs:694-695 reads its first characteristic right after connecting. ListOfDevicesViewModel.cs:249 passes it to GetSystemConnectedOrPairedDevices. The status bytes are split in cControllerStatus/cDisplayStatus (error code in the high nibble), and cLastErrorCode's table (1 Motor, 2 Controller, 6 Speed sensor, 7 Battery, 9 Communication, 11 Display, 13 Pedal sensor...) matches the error list in Promovec's D700 manual. The staged UUID_name 'guid' is the Phase-1 local-variable name from BaseViewModel.cs:694. apply_uuid_name_resolution.py never replaces a non-Unknown name, so a curator must rename it to ServiceBtoM.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ektos.e.bike.client",
+                "version_code": 119,
+                "version_name": "1.2.1",
+                "package_path": "AndroZoo/apks/22/com.ektos.e.bike.client_22A43161A70F13C7D9A20FF99E1D37A34C95D96C0B2E98EFE5E01648615700E9.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `guid`."
+            }
+        ]
+    },
+    {
+        "UUID": "00010116-0000-1000-8000-af83a6e0cf4d",
+        "company": "Promovec A/S",
+        "UUID_name": "FWversion",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `EBike.dll` of com.ektos.e.bike.client v1.2.1 (versionCode 119), source `EBike.Model/ServiceBtoMModel.cs`, binding `direct literal in EBike.Model/ServiceBtoMModel.cs`. Managed no-hit audit: UUID literal at `EBike.Model/ServiceBtoMModel.cs:374` (`listBtoM.Add(new CharacteristicModel(CharacteristicsBtoM.FWversion.ToString(), Guid.Parse(\"00010116-0000-1000-8000-AF83A6E0CF4D\")));`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, BluetoothLe, GetServiceAsync, IAdapter, ICharacteristic, IDescriptor). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.ektos.e.bike.client v1.2.1: used as a GATT Characteristic of service 00010001-0000-1000-8000-af83a6e0cf4d. Stored as listBtoM[14] (the CharacteristicModel constructor puts the Guid in UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: com.ektos.e.bike.client 1.2.1, Xamarin EBike.dll (review_src_xam2/.../_managed_csharp/001_EBike.dll). Bound as CharacteristicsBtoM.FWversion = listBtoM[14] (ServiceBtoMModel.cs:374). The parent is ServiceBtoM 00010001 (Services.cs:90,105, exact-Id match at :230). The DataThread loop reads it once after connecting (BaseViewModel.cs:1547-1549 -> Services.cs:236 ReadAsync), but no code parses or shows the value. The app's firmware-version field (ServiceBtoMModel.FWversion, :346-356, shown as 'Bike Controller Firmware Version') reads listBtoM[17] = 00010131, not this one, and StartUpdates skips notification position 14 (Services.cs:323). The enum label suggests a firmware version, but nothing confirms what the display returns here, so the purpose is left unknown. Identical in the Cortina E-Lett build. No public source found.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ektos.e.bike.client",
+                "version_code": 119,
+                "version_name": "1.2.1",
+                "package_path": "AndroZoo/apks/22/com.ektos.e.bike.client_22A43161A70F13C7D9A20FF99E1D37A34C95D96C0B2E98EFE5E01648615700E9.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in EBike.Model/ServiceBtoMModel.cs`."
+            }
+        ],
+        "parent_UUID": "00010001-0000-1000-8000-af83a6e0cf4d"
+    },
+    {
+        "UUID": "00010121-0000-1000-8000-af83a6e0cf4d",
+        "company": "Promovec A/S",
+        "UUID_name": "Partnumber",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `EBike.dll` of com.ektos.e.bike.client v1.2.1 (versionCode 119), source `EBike.Model/ServiceBtoMModel.cs`, binding `direct literal in EBike.Model/ServiceBtoMModel.cs`. Managed no-hit audit: UUID literal at `EBike.Model/ServiceBtoMModel.cs:375` (`listBtoM.Add(new CharacteristicModel(CharacteristicsBtoM.Partnumber.ToString(), Guid.Parse(\"00010121-0000-1000-8000-AF83A6E0CF4D\")));`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, BluetoothLe, GetServiceAsync, IAdapter, ICharacteristic, IDescriptor). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.ektos.e.bike.client v1.2.1: used as a GATT Characteristic of service 00010001-0000-1000-8000-af83a6e0cf4d. Stored as listBtoM[15] and read by the same DataThread loop, which matches this exact UUID among ServiceBtoM (00010001) characteristics and calls ReadAsync.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: com.ektos.e.bike.client 1.2.1, Xamarin EBike.dll (review_src_xam2/.../_managed_csharp/001_EBike.dll). Bound as CharacteristicsBtoM.Partnumber = listBtoM[15] under ServiceBtoM 00010001 (ServiceBtoMModel.cs:375). The DataThread loop reads it once (BaseViewModel.cs:1547-1549, Services.cs:236) and discards the value. SettingsViewModel.PartNumber is the hard-coded string \"987654321\" (SettingsViewModel.cs:556), and no page binds it, so the app never shows this characteristic. The label suggests a part number, but that is unconfirmed. Identical in the Cortina E-Lett build. No public source found.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ektos.e.bike.client",
+                "version_code": 119,
+                "version_name": "1.2.1",
+                "package_path": "AndroZoo/apks/22/com.ektos.e.bike.client_22A43161A70F13C7D9A20FF99E1D37A34C95D96C0B2E98EFE5E01648615700E9.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in EBike.Model/ServiceBtoMModel.cs`."
+            }
+        ],
+        "parent_UUID": "00010001-0000-1000-8000-af83a6e0cf4d"
+    },
+    {
+        "UUID": "00010126-0000-1000-8000-af83a6e0cf4d",
+        "company": "Promovec A/S",
+        "UUID_name": "Reserv",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `EBike.dll` of com.ektos.e.bike.client v1.2.1 (versionCode 119), source `EBike.Model/ServiceBtoMModel.cs`, binding `direct literal in EBike.Model/ServiceBtoMModel.cs`. Managed no-hit audit: UUID literal at `EBike.Model/ServiceBtoMModel.cs:376` (`listBtoM.Add(new CharacteristicModel(CharacteristicsBtoM.Reserv.ToString(), Guid.Parse(\"00010126-0000-1000-8000-AF83A6E0CF4D\")));`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, BluetoothLe, GetServiceAsync, IAdapter, ICharacteristic, IDescriptor). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.ektos.e.bike.client v1.2.1: used as a GATT Characteristic of service 00010001-0000-1000-8000-af83a6e0cf4d. Stored as listBtoM[16] and read by the same DataThread loop, which matches this exact UUID among ServiceBtoM (00010001) characteristics and calls ReadAsync; nothing else uses the value.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: com.ektos.e.bike.client 1.2.1, Xamarin EBike.dll (review_src_xam2/.../_managed_csharp/001_EBike.dll). Bound as CharacteristicsBtoM.Reserv = listBtoM[16] under ServiceBtoM 00010001 (ServiceBtoMModel.cs:376). It is read once in the DataThread loop (BaseViewModel.cs:1547-1549) and the value is never used. StartUpdates also skips notification position 16 (Services.cs:323). 'Reserv' reads as a reserved slot. Identical in the Cortina E-Lett build. No public source found.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ektos.e.bike.client",
+                "version_code": 119,
+                "version_name": "1.2.1",
+                "package_path": "AndroZoo/apks/22/com.ektos.e.bike.client_22A43161A70F13C7D9A20FF99E1D37A34C95D96C0B2E98EFE5E01648615700E9.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in EBike.Model/ServiceBtoMModel.cs`."
+            }
+        ],
+        "parent_UUID": "00010001-0000-1000-8000-af83a6e0cf4d"
+    },
+    {
+        "UUID": "00010131-0000-1000-8000-af83a6e0cf4d",
+        "company": "Promovec A/S",
+        "UUID_name": "FWversionReserv",
+        "UUID_purpose": "Reports the bike controller's firmware version: the app shows its first byte as a number under 'Bike Controller Firmware Version' on the Settings Service tab, or 'N/A' when the byte is 0xFF.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `EBike.dll` of com.ektos.e.bike.client v1.2.1 (versionCode 119), source `EBike.Model/ServiceBtoMModel.cs`, binding `direct literal in EBike.Model/ServiceBtoMModel.cs`. Managed no-hit audit: UUID literal at `EBike.Model/ServiceBtoMModel.cs:377` (`listBtoM.Add(new CharacteristicModel(CharacteristicsBtoM.FWversionReserv.ToString(), Guid.Parse(\"00010131-0000-1000-8000-AF83A6E0CF4D\")));`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, BluetoothLe, GetServiceAsync, IAdapter, ICharacteristic, IDescriptor). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.ektos.e.bike.client v1.2.1: used as a GATT Characteristic of service 00010001-0000-1000-8000-af83a6e0cf4d. Stored as listBtoM[17] and read by the same exact-UUID ReadAsync loop on ServiceBtoM (00010001) characteristics.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: com.ektos.e.bike.client 1.2.1, Xamarin EBike.dll (review_src_xam2/.../_managed_csharp/001_EBike.dll). Bound as CharacteristicsBtoM.FWversionReserv = listBtoM[17] under ServiceBtoM 00010001 (ServiceBtoMModel.cs:377). It is read in the DataThread loop and refreshed by notifications matched on the exact UUID (Services.cs:388-417). ServiceBtoMModel.FWversion (:346-356) returns $\"{Value[0]}\", or \"N/A\" when unread or 0xFF. SettingsViewModel.cs:554 and MainBikeViewModel.cs:946 expose it as FirmwareVersion. SettingsPage.cs:6713 binds it beside the label Service_string10 = 'Bike Controller Firmware Version' (SettingsPage.cs:6681, EBike.Resources.resx:73). The enum label says 'Reserv', but this is the value the app shows as the firmware version; 00010116 ('FWversion') is not used. Identical in Cortina E-Lett 1.0.1.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ektos.e.bike.client",
+                "version_code": 119,
+                "version_name": "1.2.1",
+                "package_path": "AndroZoo/apks/22/com.ektos.e.bike.client_22A43161A70F13C7D9A20FF99E1D37A34C95D96C0B2E98EFE5E01648615700E9.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in EBike.Model/ServiceBtoMModel.cs`."
+            }
+        ],
+        "parent_UUID": "00010001-0000-1000-8000-af83a6e0cf4d"
+    },
+    {
+        "UUID": "00010136-0000-1000-8000-af83a6e0cf4d",
+        "company": "Promovec A/S",
+        "UUID_name": "Torque",
+        "UUID_purpose": "Reports whether Torque assist mode is available: when its first byte is non-zero, the app adds 'Torque' next to 'Normal' in the driving-mode menus for torque-sensor bikes.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `EBike.dll` of com.ektos.e.bike.client v1.2.1 (versionCode 119), source `EBike.Model/ServiceBtoMModel.cs`, binding `direct literal in EBike.Model/ServiceBtoMModel.cs`. Managed no-hit audit: UUID literal at `EBike.Model/ServiceBtoMModel.cs:378` (`listBtoM.Add(new CharacteristicModel(CharacteristicsBtoM.Torque.ToString(), Guid.Parse(\"00010136-0000-1000-8000-AF83A6E0CF4D\")));`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, BluetoothLe, GetServiceAsync, IAdapter, ICharacteristic, IDescriptor). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.ektos.e.bike.client v1.2.1: used as a GATT Characteristic of service 00010001-0000-1000-8000-af83a6e0cf4d. Stored as listBtoM[18] and read by the same exact-UUID ReadAsync loop on ServiceBtoM (00010001) characteristics.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: com.ektos.e.bike.client 1.2.1, Xamarin EBike.dll (review_src_xam2/.../_managed_csharp/001_EBike.dll). Bound as CharacteristicsBtoM.Torque = listBtoM[18] under ServiceBtoM 00010001 (ServiceBtoMModel.cs:378). ServiceBtoMModel.IsTorgue (:176-186) returns Value[0], and BaseViewModel.IsTorgueEnable = IsTorgue > 0 (:394). When the bike-mode characteristic 00010031 reports 3 or 4 (Normal/Torque, BaseViewModel.cs:389), the mode pickers always offer Normal and add Torque only if IsTorgue (MainBikePage.cs:254-260, SettingsPage.cs:7231-7235). Choosing Torque calls SetTorque, which writes mode 4 (BaseViewModel.cs:1629-1640). Promovec's D700 Slim manual (terratrike.com PDF, p.12) lists Normal/Torque/Take me home for 'pedal torque sensor systems' and Speed/ECO/Take me home for 'pedal speed sensor systems'. Whether the byte encodes torque-sensor presence or is only a feature flag is not documented. Identical in the Cortina E-Lett build.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ektos.e.bike.client",
+                "version_code": 119,
+                "version_name": "1.2.1",
+                "package_path": "AndroZoo/apks/22/com.ektos.e.bike.client_22A43161A70F13C7D9A20FF99E1D37A34C95D96C0B2E98EFE5E01648615700E9.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in EBike.Model/ServiceBtoMModel.cs`."
+            }
+        ],
+        "parent_UUID": "00010001-0000-1000-8000-af83a6e0cf4d"
+    },
+    {
+        "UUID": "00010002-0000-1000-8000-af83a6e0cf4d",
+        "company": "Promovec A/S",
+        "UUID_name": "ServiceMtoB",
+        "UUID_purpose": "Mobile-to-bike control service on the Promovec e-bike display: the app writes its characteristics to set the bike mode (Speed, ECO, Normal or Torque), switch the front light on or off, set the wheel size, and set the assist-level speed and current values.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `EBike.dll` of com.ektos.e.bike.client v1.2.1 (versionCode 119), source `EBike.ViewModels/Services.cs`, binding `direct call GetServiceAsync`. Typed C# GATT lookup with inline Guid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.ektos.e.bike.client v1.2.1: used as a GATT Service. Passed to IDevice.GetServiceAsync and stored as ServiceMtoB (const GUID_MtoB); its characteristics are fetched and then written with WriteAsync.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: com.ektos.e.bike.client 1.2.1, Xamarin EBike.dll (review_src_xam2/.../_managed_csharp/001_EBike.dll). Services.cs:35 const GUID_MtoB; :91 GetServiceAsync(00010002) -> ServiceMtoB; :106 GetCharacteristicsAsync; :278-312 SetCharacteristicMtoB calls WriteAsync on Characteristics_MtoB[index] (:295). Callers: BaseViewModel.cs:2085 index 0 = bike mode 1-4, confirmed by reading BtoM 00010031; BaseViewModel.cs:1503-1504/1724/1739 and MainBikeViewModel.cs:421 index 6 = light 0/1; SettingsViewModel.cs:983 index 7 = wheel size in cm; BaseViewModel.cs:2011/2048 index 8/9 = assist-level speed/current percent, confirmed via 00010106/00010111. ServiceMtoBModel.cs:52-61 labels those positions BikeMode 00010211, ActivateLight 00010241, WheelSize 00010246, AssistLevelSpeed 00010251 and AssistLevelCurrent 00010256 (Throttle 00010216, ActivateRegeneration 00010221, ActivateBrake 00010226, ActivateMotor 00010231 and ActivateWalkAssit 00010236 are never written). Writes go by list position, so which child UUID gets each write depends on the display's characteristic order. 'MtoB' is read as mobile-to-bike because the app only writes here and reads the BtoM service. The GATT server is the Promovec Bluetooth display (Connect+ / Graphic Slim D700+). Sibling com.ektos.e.bike.cortina.client 1.0.1 has identical code. No public source found (search audit in notes).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ektos.e.bike.client",
+                "version_code": 119,
+                "version_name": "1.2.1",
+                "package_path": "AndroZoo/apks/22/com.ektos.e.bike.client_22A43161A70F13C7D9A20FF99E1D37A34C95D96C0B2E98EFE5E01648615700E9.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `direct call GetServiceAsync`."
             }
         ]
     },
@@ -253813,6 +255097,14 @@
             {
                 "description": "Source review of fl.HoursOfService v253.1: used as a GATT Characteristic of service fefb. During service discovery it is matched with an exact equals inside the 0xFEFB service and stored as mRxCharacteristic, which receives command writes (UART data RX); the AK driver does the same.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Solari.Applications.Common.Xamarin.BLE.dll` of it.solari.solaric.inout v2.1.10 (versionCode 87), source `Solari.Applications.Common.Xamarin.BLE.Constants/Characteristics.cs`, binding `DATA_RX`. Managed no-hit audit: UUID literal at `Solari.Applications.Common.Xamarin.BLE.Constants/Characteristics.cs:7` (`public static readonly Guid DATA_RX = Guid.Parse(\"00000001-0000-1000-8000-008025000000\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetServiceAsync, IAdapter, ICharacteristic, Plugin.BLE, ScanFilter). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of it.solari.solaric.inout v2.1.10: used as a GATT Characteristic of service fefb. Characteristics.DATA_RX is matched exactly (==) in the FEFB service's GetCharacteristicsAsync list.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -254045,6 +255337,13 @@
                 "version_name": "253.1",
                 "package_path": "AndroZoo/apks/2a/fl.HoursOfService_2A2E2AC027A617529632FB5A9F1482349135452442325E1E23A034097226D7D0.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UART_RX_UUID`."
+            },
+            {
+                "package_id": "it.solari.solaric.inout",
+                "version_code": 87,
+                "version_name": "2.1.10",
+                "package_path": "AndroZoo/apks/1a/it.solari.solaric.inout_1A4B66C491552F7A5A10240B97D264B9C9954317F90CCB5719FDD9A9AA2F4701.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `DATA_RX`."
             }
         ],
         "parent_UUID": "fefb"
@@ -254226,6 +255525,14 @@
             },
             {
                 "description": "Source review of fl.HoursOfService v253.1: used as a GATT Characteristic of service fefb. Matched exactly inside the 0xFEFB service and stored as mTxCharacteristic, which is subscribed with setCharacteristicNotification and a CCCD notify write.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Solari.Applications.Common.Xamarin.BLE.dll` of it.solari.solaric.inout v2.1.10 (versionCode 87), source `Solari.Applications.Common.Xamarin.BLE.Constants/Characteristics.cs`, binding `DATA_TX`. Managed no-hit audit: UUID literal at `Solari.Applications.Common.Xamarin.BLE.Constants/Characteristics.cs:9` (`public static readonly Guid DATA_TX = Guid.Parse(\"00000002-0000-1000-8000-008025000000\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetServiceAsync, IAdapter, ICharacteristic, Plugin.BLE, ScanFilter). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of it.solari.solaric.inout v2.1.10: used as a GATT Characteristic of service fefb. Characteristics.DATA_TX is matched exactly in the FEFB service's characteristic list and subscribed with StartUpdatesAsync.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -254466,6 +255773,13 @@
                 "version_name": "253.1",
                 "package_path": "AndroZoo/apks/2a/fl.HoursOfService_2A2E2AC027A617529632FB5A9F1482349135452442325E1E23A034097226D7D0.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UART_TX_UUID`."
+            },
+            {
+                "package_id": "it.solari.solaric.inout",
+                "version_code": 87,
+                "version_name": "2.1.10",
+                "package_path": "AndroZoo/apks/1a/it.solari.solaric.inout_1A4B66C491552F7A5A10240B97D264B9C9954317F90CCB5719FDD9A9AA2F4701.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `DATA_TX`."
             }
         ],
         "parent_UUID": "fefb"
@@ -254630,6 +255944,14 @@
             },
             {
                 "description": "Source review of fl.HoursOfService v253.1: used as a GATT Characteristic of service fefb. Matched exactly inside the 0xFEFB service and stored as mRxCreditsCharacteristic, which grantLocalCredits writes.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Solari.Applications.Common.Xamarin.BLE.dll` of it.solari.solaric.inout v2.1.10 (versionCode 87), source `Solari.Applications.Common.Xamarin.BLE.Constants/Characteristics.cs`, binding `CREDITS_RX`. Managed no-hit audit: UUID literal at `Solari.Applications.Common.Xamarin.BLE.Constants/Characteristics.cs:11` (`public static readonly Guid CREDITS_RX = Guid.Parse(\"00000003-0000-1000-8000-008025000000\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetServiceAsync, IAdapter, ICharacteristic, Plugin.BLE, ScanFilter). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of it.solari.solaric.inout v2.1.10: used as a GATT Characteristic of service fefb. Characteristics.CREDITS_RX is matched exactly in the FEFB service's characteristic list.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -254856,6 +256178,13 @@
                 "version_name": "253.1",
                 "package_path": "AndroZoo/apks/2a/fl.HoursOfService_2A2E2AC027A617529632FB5A9F1482349135452442325E1E23A034097226D7D0.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UART_RX_CREDITS_UUID`."
+            },
+            {
+                "package_id": "it.solari.solaric.inout",
+                "version_code": 87,
+                "version_name": "2.1.10",
+                "package_path": "AndroZoo/apks/1a/it.solari.solaric.inout_1A4B66C491552F7A5A10240B97D264B9C9954317F90CCB5719FDD9A9AA2F4701.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `CREDITS_RX`."
             }
         ],
         "parent_UUID": "fefb"
@@ -255041,6 +256370,14 @@
             },
             {
                 "description": "Source review of fl.HoursOfService v253.1: used as a GATT Characteristic of service fefb. Matched exactly inside the 0xFEFB service and stored as mTxCreditsCharacteristic, which is subscribed with setCharacteristicNotification and a CCCD indication write.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Solari.Applications.Common.Xamarin.BLE.dll` of it.solari.solaric.inout v2.1.10 (versionCode 87), source `Solari.Applications.Common.Xamarin.BLE.Constants/Characteristics.cs`, binding `CREDITS_TX`. Managed no-hit audit: UUID literal at `Solari.Applications.Common.Xamarin.BLE.Constants/Characteristics.cs:13` (`public static readonly Guid CREDITS_TX = Guid.Parse(\"00000004-0000-1000-8000-008025000000\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetServiceAsync, IAdapter, ICharacteristic, Plugin.BLE, ScanFilter). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of it.solari.solaric.inout v2.1.10: used as a GATT Characteristic of service fefb. Characteristics.CREDITS_TX is matched exactly in the FEFB service's characteristic list and subscribed with StartUpdatesAsync.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -255288,6 +256625,13 @@
                 "version_name": "253.1",
                 "package_path": "AndroZoo/apks/2a/fl.HoursOfService_2A2E2AC027A617529632FB5A9F1482349135452442325E1E23A034097226D7D0.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UART_TX_CREDITS_UUID`."
+            },
+            {
+                "package_id": "it.solari.solaric.inout",
+                "version_code": 87,
+                "version_name": "2.1.10",
+                "package_path": "AndroZoo/apks/1a/it.solari.solaric.inout_1A4B66C491552F7A5A10240B97D264B9C9954317F90CCB5719FDD9A9AA2F4701.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `CREDITS_TX`."
             }
         ],
         "parent_UUID": "fefb"
@@ -259967,6 +261311,38 @@
         "parent_UUID": "26d91a37-c279-4d0f-96a1-532ce41ce0f6"
     },
     {
+        "UUID": "00000000-0000-1000-8001-bbbd00000100",
+        "company": "The LaMotte Chemical Products Company",
+        "UUID_name": "CQ_SERVICE",
+        "UUID_purpose": "Sends test results from a LaMotte ColorQ 2X Bluetooth photometer (advertised name 'Color-Q-2') to the app. The app subscribes to the test-ID characteristic. When notified, it reads the float result value and its decimal precision from the service's other two characteristics.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `WaterLinkConnect.Core.dll` of com.lamotte.waterlinkconnect v4.11.0.1 (versionCode 51), source `WaterLinkConnect.Core.Api/Constants.cs`, binding `CQ_SERVICE`. Managed no-hit audit: UUID literal at `WaterLinkConnect.Core.Api/Constants.cs:247` (`public static Guid CQ_SERVICE = new Guid(\"00000000-0000-1000-8001-BBBD00000100\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLE, BluetoothLe, IAdapter, ScanFilter, UUID.FromString). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.lamotte.waterlinkconnect v4.11.0.1: used as a GATT Service. In OnServicesDiscovered (DeviceType.ColorQ branch, for devices named 'Color-Q-2'), a discovered BluetoothGattService is checked for an exact UUID match against Constants.CQ_SERVICE.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source: Constants.cs:247 (CQ_SERVICE; COLOR_Q = 'Color-Q-2'). In AndroidBLEService.cs, OnServicesDiscovered (ColorQ branch, used when the scan name contains 'Color-Q-2') binds three characteristics. 8001-bbbd00000110 CQ_TEST_ID: notifications enabled. 8001-bbbd00000111 CQ_TEST_AVAIL: read as a float. 8001-bbbd00000112 CQ_TEST_VALUE_PRECISION: read as the number of decimal places. If the device exposes only CQ_TEST_ID, the 16-byte notification itself packs test ID (uint16 LE), precision, unit code (ppm/ppb/ppt/gpg/dKH/dGH) and the float value (ColorQStructure.cs). The link from 'Color-Q-2' to the ColorQ 2X model rests on the app's own 'ColorQ 2X' string resource and on LaMotte marketing the ColorQ 2X as its Bluetooth ColorQ. No LaMotte document names the BLE advertised name. The UUID is vendor-specific and not a SIG-base alias.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.lamotte.waterlinkconnect",
+                "version_code": 51,
+                "version_name": "4.11.0.1",
+                "package_path": "AndroZoo/apks/29/com.lamotte.waterlinkconnect_292E9E25533164C4530BB100058BE1E6A45DFFA8537071B93EC3E8B4608BACA3.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `CQ_SERVICE`."
+            }
+        ]
+    },
+    {
         "UUID": "00000002-8916-87c7-1571-826f81d82a49",
         "company": "Third-party SDK code (declared in Java package `F5` — distinct from host com.evenflo.sensorsafe; Phase-4 identification needed)",
         "UUID_name": "Unknown",
@@ -264611,6 +265987,39 @@
             }
         ],
         "parent_UUID": "00005500-d102-11e1-9b23-00025b00a5a5"
+    },
+    {
+        "UUID": "01020304-0506-0708-0900-0a0b0c0d0e00",
+        "company": "Trovan Ltd",
+        "UUID_name": "LID710 CHARACTERISTIC_P0",
+        "UUID_purpose": "Receives the phone's commands for the Trovan LID-710 handheld RFID tag reader. The commands are one-letter opcodes. 'T' sets the reader clock and 'M' switches between pass-through and redlist mode. 'Z' turns keep-alive on or off, and 'I' and 'P' put the reader into sleep or shipping mode. 'R', 'W', 'B' and 'C' read, write or erase the tag, staff, redlist and location lists stored on the reader. Integrator apps also send 'f' followed by a 16-character status text (for example 'Press To Scan'), and 'a' to make the reader beep.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `ComputersUnlimited.MobileCore.BarcodeScanner.dll` of net.computersunlimited.delivery.xamforms v6.0.30.240551 (versionCode 156), source `ComputersUnlimited.MobileCore.BarcodeScanner/TrovanScannerService.cs`, binding `direct literal in ComputersUnlimited.MobileCore.BarcodeScanner/TrovanScannerService.cs`. Managed no-hit audit: UUID literal at `ComputersUnlimited.MobileCore.BarcodeScanner/TrovanScannerService.cs:281` (`CustomServiceP00Characteristic = await ProcessApiTaskFunction(() => customService.GetCharacteristicAsync(new Guid(\"01020304-0506-0708-0900-0a0b0c0d0e0`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, IAdapter, ICharacteristic, Plugin.BLE, ScanFilter). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of net.computersunlimited.delivery.xamforms v6.0.30.240551: used as a GATT Characteristic of service 11223344-5566-7788-9900-aabbccddeeff. The app gets this UUID with customService.GetCharacteristicAsync, where customService is the discovered service with Id 11223344-5566-7788-9900-aabbccddeeff.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source in this APK (v6.0.30.240551): ComputersUnlimited.MobileCore.BarcodeScanner/TrovanScannerService.cs. Lines 278-290 and 384-393: WriteCommand writes ASCII 'f'+text and 'a' (const BEEP_COMMAND, line 45) to CustomServiceP00Characteristic. Lines 176-196: it writes keep-alive {0x5A,0x01} and pass-through {0x4D,0x00} (CoreConstants.cs:796-798). CoreConstants.cs:487 names the UUID TROVAN_710_CUSTOM_SERVICE_P00_CHARACTERISTIC_UUID, and the enum value is SupportedTrovanScannerType.TrovanLid710. Every 'f' string is exactly 16 characters ('TeD connected   ', 'Press To Scan   '), so it is probably a display line. I did not confirm that the reader has a display. Trovan's own app, com.trovan.bleapp.app v1.1.5, is in the corpus at apks/75/com.trovan.bleapp.app_7542FFC9…apk. It is signed CN=Matt Houldsworth and links to http://trovan.com/. Its bt/BluetoothUUID.java declares CHARACTERISTIC_P0 under LID710_SERVICE. BluetoothServiceTwo.writeData() writes the command queue built in BluetoothUtils to P0: 0x54 clock YYMMDDhhmmss, 0x4D mode, 0x5A keep-alive, 0x49 sleep, 0x50 shipping, 0x52 read / 0x57 write + 3-byte address, 0x42 erase block, 0x43 clear tags, 0x47 custom names. The reader replies by notification on P1 (01020304-0506-0708-0900-0a0b0c0d0e01). Scanned tag IDs arrive on the SIG New Alert characteristic 2A46. The UUID value comes from Microchip's RN4020 User's Guide (DS70005191B, Example 3-1, p. 88): it is the example characteristic 0x010203040506070809000A0B0C0D0E0F with the last byte replaced by an index (P0/P1/P2 = 0e00/01/02). RN4020 private UUIDs are user-defined, so this value belongs to Trovan's LID-710 firmware, not to Computers Unlimited or Microchip. Another RN4020 product could still reuse it. Search record: Chrome tools are not available here. Sourcegraph answered the Nordic UART control and its retry with HTTP 429 and a Cloudflare challenge (2026-12-10 about 15:03 UTC). The dashed, undashed, byte-reversed undashed (000E0D0C0B0A00090807060504030201) and both reversed C-array forms (with and without spaces) are therefore BLOCKED, not negative. WebSearch on every form, plus a github.com-only search on the dashed form, returned only unrelated hex dumps and UUID-library test vectors. No UUID16 short form applies because this is not a Bluetooth Base UUID. A product search ('Trovan LID710' + LID710_SERVICE / CHARACTERISTIC_P0 / 0x0304) found nothing.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "net.computersunlimited.delivery.xamforms",
+                "version_code": 156,
+                "version_name": "6.0.30.240551",
+                "package_path": "AndroZoo/apks/26/net.computersunlimited.delivery.xamforms_26177D8246DCB6E82594A8A54A43575AA1326C759716E812953C696FFC45E022.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `direct literal in ComputersUnlimited.MobileCore.BarcodeScanner/TrovanScannerService.cs`."
+            }
+        ],
+        "parent_UUID": "11223344-5566-7788-9900-aabbccddeeff"
     },
     {
         "UUID": "00001fdb-0000-0000-0000-000000000000",

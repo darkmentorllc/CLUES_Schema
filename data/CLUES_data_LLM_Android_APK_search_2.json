@@ -3820,6 +3820,14 @@
                 "URL": "https://s3.amazonaws.com/actigraphcorp.com/wp-content/uploads/2020/08/27094318/ActiGraph_CentrePoint_UserGuide_04232018_Revision0.1_FINAL.pdf",
                 "description": "Managed source in SHA-256 07409a39d5b3163c3ddeb3f85b9515207455a0f32c4881e5a154d84edda8d9d9 (package com.actigraph.virtualhub.droid v2.4.8, versionCode 2358): source_001/AGBTLEService/Consts.cs:9; archive com.actigraph.virtualhub.droid_07409A39D5B3163C3DDEB3F85B9515207455A0F32C4881E5A154D84EDDA8D9D9.apk.source_literals.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `AGBTLEService.dll` of samobile.droid v2.6.1 (versionCode 50), source `AGBTLEService/Consts.cs`, binding `TAS_WRITE_UUID`. Managed no-hit audit: UUID literal at `AGBTLEService/Consts.cs:9` (`public const string TAS_WRITE_UUID = \"29FBB4F5-453E-4682-8DE3-E3D7D14E9D10\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLE, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of samobile.droid v2.6.1: used as a GATT Characteristic of service b5e6d69e-7caa-91bd-1747-c53f2dfe1d34. Assigned to Device.Write_UUID in the TAS branch; PhoneWriteDataToDevice looks it up through GetCharacteristic under the current Service_UUID and calls WriteCharacteristic when sendToBuffer is false (CommandSystem sends…",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -3829,8 +3837,16 @@
                 "version_name": "2.4.8",
                 "package_path": "AndroZoo/apks/07/com.actigraph.virtualhub.droid_07409A39D5B3163C3DDEB3F85B9515207455A0F32C4881E5A154D84EDDA8D9D9.apk",
                 "description": "Managed GATT source: source_001/AGBTLEService/Consts.cs:9; verified APK SHA-256 07409a39d5b3163c3ddeb3f85b9515207455a0f32c4881e5a154d84edda8d9d9."
+            },
+            {
+                "package_id": "samobile.droid",
+                "version_code": 50,
+                "version_name": "2.6.1",
+                "package_path": "AndroZoo/apks/1d/samobile.droid_1DE36FE8A6A45C39C3FB942FC83311F02853AE9C1FA7BA4D36ADB0C78132F664.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `TAS_WRITE_UUID`."
             }
-        ]
+        ],
+        "parent_UUID": "b5e6d69e-7caa-91bd-1747-c53f2dfe1d34"
     },
     {
         "UUID": "207cc77d-67c4-e0b1-184f-16f14f2678eb",
@@ -8763,6 +8779,72 @@
         "parent_UUID": "00001523-1212-efde-1523-785feabcd123"
     },
     {
+        "UUID": "234ef2b2-8a5f-484b-bc9d-9deb5db3fe92",
+        "company": "InstroTek, Inc.",
+        "UUID_name": "CONB",
+        "UUID_purpose": "Reports the gauge's density calibration constants A, B and C for the 11-inch source-rod depth, which the app uses to convert the density count ratio into wet density at that position.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Xplorer2-BLE.dll` of xplorer2_BLE.xplorer2_BLE v3.2 (versionCode 32), source `Xplorer2_BLE/MainActivity.cs`, binding `direct literal in Xplorer2_BLE/MainActivity.cs`. Managed no-hit audit: UUID literal at `Xplorer2_BLE/MainActivity.cs:401` (`Guid.TryParse(\"234EF2B2-8A5F-484B-BC9D-9DEB5DB3FE92\", out result);`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, IDescriptor). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of xplorer2_BLE.xplorer2_BLE v3.2: used as a GATT Characteristic of service 0003cdd0-0000-1000-8000-00805f9b0131. XplorerGuids[14] (enum XPGUIDS.CONB; ParseValues case 14 -> parseDepths(value,10)) is read through GetCharacteristicAsync on the 0003cdd0 service in ReadAllCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: _managed_csharp/002_Xplorer2-BLE.dll/Xplorer2_BLE/MainActivity.cs:401 adds it as XplorerGuids[14] = XPGUIDS.CONB; case 14 -> parseDepths(value,10) (:1594-1612) stores Depths[10].A/B/C. calculateMoisture and calculateMoistureMc3 use Depths[depth-1] in the wet-density formula (:1135-1169, :1006-1052), and depth 11 is shown as '11 in.' (:1462-1466). The CSV export calls these 'Const A/B/C' (:2248). Read-only on service 0003cdd0 via ReadAllCharacteristic (:1250-1293). Web searches found no public reference; code search was blocked (see unit notes).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "xplorer2_BLE.xplorer2_BLE",
+                "version_code": 32,
+                "version_name": "3.2",
+                "package_path": "AndroZoo/apks/1a/xplorer2_BLE.xplorer2_BLE_1AC7F43E1712620A3AEDD94279B6C5AA218CD2481F50613FF16846BDA58DB4A2.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in Xplorer2_BLE/MainActivity.cs`."
+            }
+        ],
+        "parent_UUID": "0003cdd0-0000-1000-8000-00805f9b0131"
+    },
+    {
+        "UUID": "2d033ba1-72e6-4982-8c3e-c96704b0eaea",
+        "company": "InstroTek, Inc.",
+        "UUID_name": "CON5",
+        "UUID_purpose": "Reports the gauge's density calibration constants A, B and C for the 5-inch source-rod depth, which the app uses to convert the density count ratio into wet density at that position.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Xplorer2-BLE.dll` of xplorer2_BLE.xplorer2_BLE v3.2 (versionCode 32), source `Xplorer2_BLE/MainActivity.cs`, binding `direct literal in Xplorer2_BLE/MainActivity.cs`. Managed no-hit audit: UUID literal at `Xplorer2_BLE/MainActivity.cs:389` (`Guid.TryParse(\"2D033BA1-72E6-4982-8C3E-C96704B0EAEA\", out result);`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, IDescriptor). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of xplorer2_BLE.xplorer2_BLE v3.2: used as a GATT Characteristic of service 0003cdd0-0000-1000-8000-00805f9b0131. XplorerGuids[8] (enum XPGUIDS.CON5; ParseValues case 8 -> parseDepths(value,4)) is read through GetCharacteristicAsync on the 0003cdd0 service in ReadAllCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: _managed_csharp/002_Xplorer2-BLE.dll/Xplorer2_BLE/MainActivity.cs:389 adds it as XplorerGuids[8] = XPGUIDS.CON5; case 8 -> parseDepths(value,4) (:1594-1612) stores Depths[4].A/B/C. calculateMoisture and calculateMoistureMc3 use Depths[depth-1] in the wet-density formula (:1135-1169, :1006-1052), and depth 5 is shown as '5 in.' (:1462-1466). The CSV export calls these 'Const A/B/C' (:2248). Read-only on service 0003cdd0 via ReadAllCharacteristic (:1250-1293). Web searches found no public reference; code search was blocked (see unit notes).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "xplorer2_BLE.xplorer2_BLE",
+                "version_code": 32,
+                "version_name": "3.2",
+                "package_path": "AndroZoo/apks/1a/xplorer2_BLE.xplorer2_BLE_1AC7F43E1712620A3AEDD94279B6C5AA218CD2481F50613FF16846BDA58DB4A2.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in Xplorer2_BLE/MainActivity.cs`."
+            }
+        ],
+        "parent_UUID": "0003cdd0-0000-1000-8000-00805f9b0131"
+    },
+    {
         "UUID": "2235675f-1137-4615-b501-efb9b3da8480",
         "company": "Blast Motion Inc.",
         "UUID_name": "WHATS_NEW_ID",
@@ -10058,6 +10140,589 @@
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `RingerSettingsServiceUUID`."
             }
         ]
+    },
+    {
+        "UUID": "25e56bd1-c324-4023-b875-1e723288c470",
+        "company": "BrainLit AB",
+        "UUID_name": "BluetoothServiceId",
+        "UUID_purpose": "Custom control service on the BrainLit Alven lamp. The app scans for this service UUID to find Alven lamps, then exchanges JSON commands through the service's characteristics. Those commands dim and switch the light, list recipes and set scenes, set the lamp's clock and time zone, register the owner, read zone status and system info, toggle Bluetooth pairing, keypad and PIR-sensor features, provision Wi-Fi, and configure presence detection.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `BrainLit.Mobile.dll` of com.brainlit.bclapp v1.8 (versionCode 168), source `BrainLit.Mobile.Services.Devices/BluetoothCommunicator.cs`, binding `direct literal in BrainLit.Mobile.Services.Devices/BluetoothCommunicator.cs`. Managed no-hit audit: UUID literal at `BrainLit.Mobile.Services.Devices/BluetoothCommunicator.cs:328` (`_logService.LogInformationToConsole(string.Format(\"Service {0} not found for Bluetooth device {1}, attempt {2} to reconnect the device...\", \"25e56bd1-`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, GattService, Shiny.). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.brainlit.bclapp v1.8: used as a GATT Service. The literal goes to Shiny IPeripheral.GetKnownService, which matches the exact UUID against DiscoverServices results.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source is the managed C# of com.brainlit.bclapp v1.8 (BrainLit.Mobile.dll). Constants.BluetoothServiceId holds this UUID (BrainLit.Mobile.Helpers/Constants.cs:115). BluetoothConnectionService.Scan sets ScanConfig.ServiceUuids=[this UUID] and calls GetConnectedPeripherals(this UUID) (BluetoothConnectionService.cs:205,217). BluetoothCommunicator.GetService calls Shiny GetKnownService(this UUID) (BluetoothCommunicator.cs:367), and every characteristic the app uses is fetched from that service: 18 in BluetoothDeviceService.Characteristics plus LastCommandStatus ...c487, all with JSON payloads. AppResources.resx labels the device 'Alven Lamp' and says the app controls the 'BrainLit Alven BioCentric Lighting system'. It is a genuine GATT service UUID. Structurally it is an RFC 4122 v4 random UUID, not Bluetooth-base-derived, and the sibling characteristics increment the last byte (...c473 to ...c493). UUID_name is the app's own constant name, which is generic; no public name was found. No public code or document contains the UUID in any searched form.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.brainlit.bclapp",
+                "version_code": 168,
+                "version_name": "1.8",
+                "package_path": "AndroZoo/apks/28/com.brainlit.bclapp_28F99109C021B33ECE6BA7F852112AF95A34242D047E0775B8820BC3A3FC9F74.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `direct literal in BrainLit.Mobile.Services.Devices/BluetoothCommunicator.cs`."
+            }
+        ]
+    },
+    {
+        "UUID": "25e56bd1-c324-4023-b875-1e723288c473",
+        "company": "BrainLit AB",
+        "UUID_name": "DimLight",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `BrainLit.Mobile.dll` of com.brainlit.bclapp v1.8 (versionCode 168), source `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs`, binding `DimLight`. Managed no-hit audit: UUID literal at `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs:21` (`public const string DimLight = \"25e56bd1-c324-4023-b875-1e723288c473\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, GattService, Shiny.). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.brainlit.bclapp v1.8: used as a GATT Characteristic of service 25e56bd1-c324-4023-b875-1e723288c470. SetLightControlLevel, DimUpLightIntensity and DimDownLightIntensity write JSON to it with IBluetoothCommunicator.WriteObject.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.brainlit.bclapp",
+                "version_code": 168,
+                "version_name": "1.8",
+                "package_path": "AndroZoo/apks/28/com.brainlit.bclapp_28F99109C021B33ECE6BA7F852112AF95A34242D047E0775B8820BC3A3FC9F74.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `DimLight`."
+            }
+        ],
+        "parent_UUID": "25e56bd1-c324-4023-b875-1e723288c470"
+    },
+    {
+        "UUID": "25e56bd1-c324-4023-b875-1e723288c475",
+        "company": "BrainLit AB",
+        "UUID_name": "LightOnOff",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `BrainLit.Mobile.dll` of com.brainlit.bclapp v1.8 (versionCode 168), source `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs`, binding `LightOnOff`. Managed no-hit audit: UUID literal at `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs:23` (`public const string LightOnOff = \"25e56bd1-c324-4023-b875-1e723288c475\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, GattService, Shiny.). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.brainlit.bclapp v1.8: used as a GATT Characteristic of service 25e56bd1-c324-4023-b875-1e723288c470. SwitchLight writes {operation:on/off} to it with WriteObject.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.brainlit.bclapp",
+                "version_code": 168,
+                "version_name": "1.8",
+                "package_path": "AndroZoo/apks/28/com.brainlit.bclapp_28F99109C021B33ECE6BA7F852112AF95A34242D047E0775B8820BC3A3FC9F74.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `LightOnOff`."
+            }
+        ],
+        "parent_UUID": "25e56bd1-c324-4023-b875-1e723288c470"
+    },
+    {
+        "UUID": "25e56bd1-c324-4023-b875-1e723288c476",
+        "company": "BrainLit AB",
+        "UUID_name": "Recipe",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `BrainLit.Mobile.dll` of com.brainlit.bclapp v1.8 (versionCode 168), source `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs`, binding `Recipe`. Managed no-hit audit: UUID literal at `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs:25` (`public const string Recipe = \"25e56bd1-c324-4023-b875-1e723288c476\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, GattService, Shiny.). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.brainlit.bclapp v1.8: used as a GATT Characteristic of service 25e56bd1-c324-4023-b875-1e723288c470. GetRecipes reads it with ReadObject.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.brainlit.bclapp",
+                "version_code": 168,
+                "version_name": "1.8",
+                "package_path": "AndroZoo/apks/28/com.brainlit.bclapp_28F99109C021B33ECE6BA7F852112AF95A34242D047E0775B8820BC3A3FC9F74.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `Recipe`."
+            }
+        ],
+        "parent_UUID": "25e56bd1-c324-4023-b875-1e723288c470"
+    },
+    {
+        "UUID": "25e56bd1-c324-4023-b875-1e723288c477",
+        "company": "BrainLit AB",
+        "UUID_name": "Time",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `BrainLit.Mobile.dll` of com.brainlit.bclapp v1.8 (versionCode 168), source `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs`, binding `Time`. Managed no-hit audit: UUID literal at `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs:27` (`public const string Time = \"25e56bd1-c324-4023-b875-1e723288c477\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, GattService, Shiny.). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.brainlit.bclapp v1.8: used as a GATT Characteristic of service 25e56bd1-c324-4023-b875-1e723288c470. GetTime reads it with ReadObject and SetTime writes it with WriteObject (line 464).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.brainlit.bclapp",
+                "version_code": 168,
+                "version_name": "1.8",
+                "package_path": "AndroZoo/apks/28/com.brainlit.bclapp_28F99109C021B33ECE6BA7F852112AF95A34242D047E0775B8820BC3A3FC9F74.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `Time`."
+            }
+        ],
+        "parent_UUID": "25e56bd1-c324-4023-b875-1e723288c470"
+    },
+    {
+        "UUID": "25e56bd1-c324-4023-b875-1e723288c478",
+        "company": "BrainLit AB",
+        "UUID_name": "Scene",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `BrainLit.Mobile.dll` of com.brainlit.bclapp v1.8 (versionCode 168), source `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs`, binding `Scene`. Managed no-hit audit: UUID literal at `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs:29` (`public const string Scene = \"25e56bd1-c324-4023-b875-1e723288c478\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, GattService, Shiny.). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.brainlit.bclapp v1.8: used as a GATT Characteristic of service 25e56bd1-c324-4023-b875-1e723288c470. GetScenes reads it with ReadObject and SetScene writes it with WriteObject (line 450).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.brainlit.bclapp",
+                "version_code": 168,
+                "version_name": "1.8",
+                "package_path": "AndroZoo/apks/28/com.brainlit.bclapp_28F99109C021B33ECE6BA7F852112AF95A34242D047E0775B8820BC3A3FC9F74.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `Scene`."
+            }
+        ],
+        "parent_UUID": "25e56bd1-c324-4023-b875-1e723288c470"
+    },
+    {
+        "UUID": "25e56bd1-c324-4023-b875-1e723288c479",
+        "company": "BrainLit AB",
+        "UUID_name": "SetOwner",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `BrainLit.Mobile.dll` of com.brainlit.bclapp v1.8 (versionCode 168), source `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs`, binding `SetOwner`. Managed no-hit audit: UUID literal at `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs:31` (`public const string SetOwner = \"25e56bd1-c324-4023-b875-1e723288c479\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, GattService, Shiny.). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.brainlit.bclapp v1.8: used as a GATT Characteristic of service 25e56bd1-c324-4023-b875-1e723288c470. SetOwner writes zoneid/userid/appreference JSON to it with WriteObject.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.brainlit.bclapp",
+                "version_code": 168,
+                "version_name": "1.8",
+                "package_path": "AndroZoo/apks/28/com.brainlit.bclapp_28F99109C021B33ECE6BA7F852112AF95A34242D047E0775B8820BC3A3FC9F74.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `SetOwner`."
+            }
+        ],
+        "parent_UUID": "25e56bd1-c324-4023-b875-1e723288c470"
+    },
+    {
+        "UUID": "25e56bd1-c324-4023-b875-1e723288c481",
+        "company": "BrainLit AB",
+        "UUID_name": "DeviceName",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `BrainLit.Mobile.dll` of com.brainlit.bclapp v1.8 (versionCode 168), source `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs`, binding `DeviceName`. Managed no-hit audit: UUID literal at `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs:33` (`public const string DeviceName = \"25e56bd1-c324-4023-b875-1e723288c481\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, GattService, Shiny.). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.brainlit.bclapp v1.8: used as a GATT Characteristic of service 25e56bd1-c324-4023-b875-1e723288c470. GetDeviceName reads it.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.brainlit.bclapp",
+                "version_code": 168,
+                "version_name": "1.8",
+                "package_path": "AndroZoo/apks/28/com.brainlit.bclapp_28F99109C021B33ECE6BA7F852112AF95A34242D047E0775B8820BC3A3FC9F74.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `DeviceName`."
+            }
+        ],
+        "parent_UUID": "25e56bd1-c324-4023-b875-1e723288c470"
+    },
+    {
+        "UUID": "25e56bd1-c324-4023-b875-1e723288c482",
+        "company": "BrainLit AB",
+        "UUID_name": "GetZoneStatus",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `BrainLit.Mobile.dll` of com.brainlit.bclapp v1.8 (versionCode 168), source `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs`, binding `GetZoneStatus`. Managed no-hit audit: UUID literal at `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs:35` (`public const string GetZoneStatus = \"25e56bd1-c324-4023-b875-1e723288c482\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, GattService, Shiny.). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.brainlit.bclapp v1.8: used as a GATT Characteristic of service 25e56bd1-c324-4023-b875-1e723288c470. GetZoneStatus reads it.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.brainlit.bclapp",
+                "version_code": 168,
+                "version_name": "1.8",
+                "package_path": "AndroZoo/apks/28/com.brainlit.bclapp_28F99109C021B33ECE6BA7F852112AF95A34242D047E0775B8820BC3A3FC9F74.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `GetZoneStatus`."
+            }
+        ],
+        "parent_UUID": "25e56bd1-c324-4023-b875-1e723288c470"
+    },
+    {
+        "UUID": "25e56bd1-c324-4023-b875-1e723288c483",
+        "company": "BrainLit AB",
+        "UUID_name": "Features",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `BrainLit.Mobile.dll` of com.brainlit.bclapp v1.8 (versionCode 168), source `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs`, binding `Features`. Managed no-hit audit: UUID literal at `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs:37` (`public const string Features = \"25e56bd1-c324-4023-b875-1e723288c483\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, GattService, Shiny.). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.brainlit.bclapp v1.8: used as a GATT Characteristic of service 25e56bd1-c324-4023-b875-1e723288c470. GetFeatures reads it.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.brainlit.bclapp",
+                "version_code": 168,
+                "version_name": "1.8",
+                "package_path": "AndroZoo/apks/28/com.brainlit.bclapp_28F99109C021B33ECE6BA7F852112AF95A34242D047E0775B8820BC3A3FC9F74.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `Features`."
+            }
+        ],
+        "parent_UUID": "25e56bd1-c324-4023-b875-1e723288c470"
+    },
+    {
+        "UUID": "25e56bd1-c324-4023-b875-1e723288c484",
+        "company": "BrainLit AB",
+        "UUID_name": "SystemInfo",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `BrainLit.Mobile.dll` of com.brainlit.bclapp v1.8 (versionCode 168), source `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs`, binding `SystemInfo`. Managed no-hit audit: UUID literal at `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs:39` (`public const string SystemInfo = \"25e56bd1-c324-4023-b875-1e723288c484\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, GattService, Shiny.). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.brainlit.bclapp v1.8: used as a GATT Characteristic of service 25e56bd1-c324-4023-b875-1e723288c470. GetSystemInfo reads it with ReadObject.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.brainlit.bclapp",
+                "version_code": 168,
+                "version_name": "1.8",
+                "package_path": "AndroZoo/apks/28/com.brainlit.bclapp_28F99109C021B33ECE6BA7F852112AF95A34242D047E0775B8820BC3A3FC9F74.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `SystemInfo`."
+            }
+        ],
+        "parent_UUID": "25e56bd1-c324-4023-b875-1e723288c470"
+    },
+    {
+        "UUID": "25e56bd1-c324-4023-b875-1e723288c485",
+        "company": "BrainLit AB",
+        "UUID_name": "Pairing",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `BrainLit.Mobile.dll` of com.brainlit.bclapp v1.8 (versionCode 168), source `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs`, binding `Pairing`. Managed no-hit audit: UUID literal at `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs:41` (`public const string Pairing = \"25e56bd1-c324-4023-b875-1e723288c485\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, GattService, Shiny.). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.brainlit.bclapp v1.8: used as a GATT Characteristic of service 25e56bd1-c324-4023-b875-1e723288c470. SwitchPairing writes {operation:on/off} to it with WriteObject.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.brainlit.bclapp",
+                "version_code": 168,
+                "version_name": "1.8",
+                "package_path": "AndroZoo/apks/28/com.brainlit.bclapp_28F99109C021B33ECE6BA7F852112AF95A34242D047E0775B8820BC3A3FC9F74.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `Pairing`."
+            }
+        ],
+        "parent_UUID": "25e56bd1-c324-4023-b875-1e723288c470"
+    },
+    {
+        "UUID": "25e56bd1-c324-4023-b875-1e723288c486",
+        "company": "BrainLit AB",
+        "UUID_name": "DeviceRegistration",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `BrainLit.Mobile.dll` of com.brainlit.bclapp v1.8 (versionCode 168), source `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs`, binding `DeviceRegistration`. Managed no-hit audit: UUID literal at `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs:43` (`public const string DeviceRegistration = \"25e56bd1-c324-4023-b875-1e723288c486\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, GattService, Shiny.). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.brainlit.bclapp v1.8: used as a GATT Characteristic of service 25e56bd1-c324-4023-b875-1e723288c470. StartDeviceRegistrationNotifications and StopDeviceRegistrationNotifications turn its notifications on and off with StartNotification and StopNotifications (line 561).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.brainlit.bclapp",
+                "version_code": 168,
+                "version_name": "1.8",
+                "package_path": "AndroZoo/apks/28/com.brainlit.bclapp_28F99109C021B33ECE6BA7F852112AF95A34242D047E0775B8820BC3A3FC9F74.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `DeviceRegistration`."
+            }
+        ],
+        "parent_UUID": "25e56bd1-c324-4023-b875-1e723288c470"
+    },
+    {
+        "UUID": "25e56bd1-c324-4023-b875-1e723288c487",
+        "company": "BrainLit AB",
+        "UUID_name": "LastCommandStatus",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `BrainLit.Mobile.dll` of com.brainlit.bclapp v1.8 (versionCode 168), source `BrainLit.Mobile.Services.Devices/BluetoothCommunicator.cs`, binding `LastCommandStatus`. Managed no-hit audit: UUID literal at `BrainLit.Mobile.Services.Devices/BluetoothCommunicator.cs:57` (`private const string LastCommandStatus = \"25e56bd1-c324-4023-b875-1e723288c487\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, GattService, Shiny.). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.brainlit.bclapp v1.8: used as a GATT Characteristic of service 25e56bd1-c324-4023-b875-1e723288c470. HandleLastCommandStatus passes the literal to GetCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.brainlit.bclapp",
+                "version_code": 168,
+                "version_name": "1.8",
+                "package_path": "AndroZoo/apks/28/com.brainlit.bclapp_28F99109C021B33ECE6BA7F852112AF95A34242D047E0775B8820BC3A3FC9F74.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `LastCommandStatus`."
+            }
+        ],
+        "parent_UUID": "25e56bd1-c324-4023-b875-1e723288c470"
+    },
+    {
+        "UUID": "25e56bd1-c324-4023-b875-1e723288c488",
+        "company": "BrainLit AB",
+        "UUID_name": "WiFiNetworks",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `BrainLit.Mobile.dll` of com.brainlit.bclapp v1.8 (versionCode 168), source `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs`, binding `WiFiNetworks`. Managed no-hit audit: UUID literal at `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs:45` (`public const string WiFiNetworks = \"25e56bd1-c324-4023-b875-1e723288c488\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, GattService, Shiny.). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.brainlit.bclapp v1.8: used as a GATT Characteristic of service 25e56bd1-c324-4023-b875-1e723288c470. GetWiFiNetworks reads it.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.brainlit.bclapp",
+                "version_code": 168,
+                "version_name": "1.8",
+                "package_path": "AndroZoo/apks/28/com.brainlit.bclapp_28F99109C021B33ECE6BA7F852112AF95A34242D047E0775B8820BC3A3FC9F74.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `WiFiNetworks`."
+            }
+        ],
+        "parent_UUID": "25e56bd1-c324-4023-b875-1e723288c470"
+    },
+    {
+        "UUID": "25e56bd1-c324-4023-b875-1e723288c489",
+        "company": "BrainLit AB",
+        "UUID_name": "WiFiNetworkStatus",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `BrainLit.Mobile.dll` of com.brainlit.bclapp v1.8 (versionCode 168), source `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs`, binding `WiFiNetworkStatus`. Managed no-hit audit: UUID literal at `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs:47` (`public const string WiFiNetworkStatus = \"25e56bd1-c324-4023-b875-1e723288c489\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, GattService, Shiny.). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.brainlit.bclapp v1.8: used as a GATT Characteristic of service 25e56bd1-c324-4023-b875-1e723288c470. GetNetworkStatus reads it with ReadObject.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.brainlit.bclapp",
+                "version_code": 168,
+                "version_name": "1.8",
+                "package_path": "AndroZoo/apks/28/com.brainlit.bclapp_28F99109C021B33ECE6BA7F852112AF95A34242D047E0775B8820BC3A3FC9F74.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `WiFiNetworkStatus`."
+            }
+        ],
+        "parent_UUID": "25e56bd1-c324-4023-b875-1e723288c470"
+    },
+    {
+        "UUID": "25e56bd1-c324-4023-b875-1e723288c490",
+        "company": "BrainLit AB",
+        "UUID_name": "LcsBleVersion",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `BrainLit.Mobile.dll` of com.brainlit.bclapp v1.8 (versionCode 168), source `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs`, binding `LcsBleVersion`. Managed no-hit audit: UUID literal at `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs:53` (`public const string LcsBleVersion = \"25e56bd1-c324-4023-b875-1e723288c490\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, GattService, Shiny.). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.brainlit.bclapp v1.8: used as a GATT Characteristic of service 25e56bd1-c324-4023-b875-1e723288c470. GetLcsBleVersion reads it with ReadObject<Version>, and LoadState calls GetLcsBleVersion.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.brainlit.bclapp",
+                "version_code": 168,
+                "version_name": "1.8",
+                "package_path": "AndroZoo/apks/28/com.brainlit.bclapp_28F99109C021B33ECE6BA7F852112AF95A34242D047E0775B8820BC3A3FC9F74.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `LcsBleVersion`."
+            }
+        ],
+        "parent_UUID": "25e56bd1-c324-4023-b875-1e723288c470"
+    },
+    {
+        "UUID": "25e56bd1-c324-4023-b875-1e723288c491",
+        "company": "BrainLit AB",
+        "UUID_name": "ApprovalStatus",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `BrainLit.Mobile.dll` of com.brainlit.bclapp v1.8 (versionCode 168), source `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs`, binding `ApprovalStatus`. Managed no-hit audit: UUID literal at `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs:49` (`public const string ApprovalStatus = \"25e56bd1-c324-4023-b875-1e723288c491\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, GattService, Shiny.). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.brainlit.bclapp v1.8: used as a GATT Characteristic of service 25e56bd1-c324-4023-b875-1e723288c470. GetApprovalStatus reads it with ReadObject.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.brainlit.bclapp",
+                "version_code": 168,
+                "version_name": "1.8",
+                "package_path": "AndroZoo/apks/28/com.brainlit.bclapp_28F99109C021B33ECE6BA7F852112AF95A34242D047E0775B8820BC3A3FC9F74.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `ApprovalStatus`."
+            }
+        ],
+        "parent_UUID": "25e56bd1-c324-4023-b875-1e723288c470"
+    },
+    {
+        "UUID": "25e56bd1-c324-4023-b875-1e723288c492",
+        "company": "BrainLit AB",
+        "UUID_name": "PresenceDetection",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `BrainLit.Mobile.dll` of com.brainlit.bclapp v1.8 (versionCode 168), source `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs`, binding `PresenceDetection`. Managed no-hit audit: UUID literal at `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs:51` (`public const string PresenceDetection = \"25e56bd1-c324-4023-b875-1e723288c492\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, GattService, Shiny.). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.brainlit.bclapp v1.8: used as a GATT Characteristic of service 25e56bd1-c324-4023-b875-1e723288c470. GetPresenceDetection reads it with ReadObject and SetPresenceDetection writes it with WriteObject (line 438).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.brainlit.bclapp",
+                "version_code": 168,
+                "version_name": "1.8",
+                "package_path": "AndroZoo/apks/28/com.brainlit.bclapp_28F99109C021B33ECE6BA7F852112AF95A34242D047E0775B8820BC3A3FC9F74.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `PresenceDetection`."
+            }
+        ],
+        "parent_UUID": "25e56bd1-c324-4023-b875-1e723288c470"
+    },
+    {
+        "UUID": "25e56bd1-c324-4023-b875-1e723288c493",
+        "company": "BrainLit AB",
+        "UUID_name": "ForgetNetwork",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `BrainLit.Mobile.dll` of com.brainlit.bclapp v1.8 (versionCode 168), source `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs`, binding `ForgetNetwork`. Managed no-hit audit: UUID literal at `BrainLit.Mobile.Services.Devices/BluetoothDeviceService.cs:55` (`public const string ForgetNetwork = \"25e56bd1-c324-4023-b875-1e723288c493\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, GattService, Shiny.). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.brainlit.bclapp v1.8: used as a GATT Characteristic of service 25e56bd1-c324-4023-b875-1e723288c470. ForgetNetwork writes {ssid} to it with WriteObject.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.brainlit.bclapp",
+                "version_code": 168,
+                "version_name": "1.8",
+                "package_path": "AndroZoo/apks/28/com.brainlit.bclapp_28F99109C021B33ECE6BA7F852112AF95A34242D047E0775B8820BC3A3FC9F74.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `ForgetNetwork`."
+            }
+        ],
+        "parent_UUID": "25e56bd1-c324-4023-b875-1e723288c470"
     },
     {
         "UUID": "2f4ce2a3-fcbb-4f3a-b561-b9d78b5aae00",
@@ -57757,6 +58422,14 @@
             {
                 "description": "Found in decompiled DEX of com.sensopia.magicplan v2023.18.0 (versionCode 23180001), in Java field `F1_WIRELESS_WIFI_SERVICE_UUID`, declared in Java package `com.flir.thermalsdk.androidsdk.live.discovery.ble` (third-party SDK). Classification source: cross-file usage:getService(F1_WIRELESS_WIFI_SERVICE_UUID).",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.efficiencymatrix.eir.android v3.6.16 (versionCode 1655), in Java field `F1_WIRELESS_WIFI_SERVICE_UUID`, declared in Java package `com.flir.thermalsdk.androidsdk.live.discovery.ble` (third-party SDK). Classification source: cross-file usage:getService(F1_WIRELESS_WIFI_SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.efficiencymatrix.eir.android v3.6.16: used as a GATT Service. The UUID is passed directly to BluetoothGatt.getService.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -57772,6 +58445,13 @@
                 "version_code": 23180001,
                 "version_name": "2023.18.0",
                 "package_path": "BLUUID_APKS/0642/5fdaea220126a5c361951d35aef3f3f7cfdb5a13e4046f6d98cabf69ee5a968f/5fdaea220126a5c361951d35aef3f3f7cfdb5a13e4046f6d98cabf69ee5a968f.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `F1_WIRELESS_WIFI_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.efficiencymatrix.eir.android",
+                "version_code": 1655,
+                "version_name": "3.6.16",
+                "package_path": "AndroZoo/apks/25/com.efficiencymatrix.eir.android_257AD0DB71B2A8EC1140962A3BBD41CE767E20F9A6A7D32587B9E3611FFD7111.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `F1_WIRELESS_WIFI_SERVICE_UUID`."
             }
         ]
@@ -58803,6 +59483,18 @@
                 "URL": "https://mobile.va.gov/app/gaitlab",
                 "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattCharacteristicId.cs:31; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `FreedomInnovations.dll` of com.freedom_innovations.freedom v3.6.0 (versionCode 74), source `FreedomInnovations/GattCharacteristicId.cs`, binding `KeypadButtonEvent`. Managed no-hit audit: UUID literal at `FreedomInnovations/GattCharacteristicId.cs:31` (`public static string KeypadButtonEvent => \"24B96243-6B51-4790-A0BF-FD4D260DB663\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, GattCharacteristic, GattService, ScanFilter, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.freedom_innovations.freedom v3.6.0: used as a GATT Characteristic of service 730aede3-de22-4e15-9eab-323e18fbe489. Passed to FindOrCreateCharacteristic('KeypadButtonEventChar'..., ProductInfoService) in the uncalled StartUpProductInfoService; BleDevice resolves characteristics registered this way with gattService.GetCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Literal in GattCharacteristicId.cs; registered with FindOrCreateCharacteristic in StartUpProductInfoService (parent Product Info 730aede3) (_managed_csharp/004_FreedomInnovations.dll/FreedomInnovations/GattServices.cs:556), which has no caller in v3.6.0. No read, write or notification handler uses it, so only the identifier name suggests a function.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -58812,8 +59504,16 @@
                 "version_name": "3.6.0",
                 "package_path": "AndroZoo/apks/01/com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk",
                 "description": "Managed GATT source: source_002/FreedomInnovations/GattCharacteristicId.cs:31; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
+            },
+            {
+                "package_id": "com.freedom_innovations.freedom",
+                "version_code": 74,
+                "version_name": "3.6.0",
+                "package_path": "AndroZoo/apks/24/com.freedom_innovations.freedom_245928706D559A8E1C64CC47D353A730BD949FFE25DBA2694ED91B04727CD9A4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `KeypadButtonEvent`."
             }
-        ]
+        ],
+        "parent_UUID": "730aede3-de22-4e15-9eab-323e18fbe489"
     },
     {
         "UUID": "2bb3a8d0-ac5c-4b7f-b852-9511a181c310",

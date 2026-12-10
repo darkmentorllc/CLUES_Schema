@@ -37794,6 +37794,105 @@
         ]
     },
     {
+        "UUID": "52d17718-0d64-4cbd-a97e-f6ae03247171",
+        "company": "InstroTek, Inc.",
+        "UUID_name": "BOTTOM_DEN",
+        "UUID_purpose": "Reports the bottom-layer density that the app uses in the nomograph calculation of the top-layer density (DT) for thin overlays.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Xplorer2-BLE.dll` of xplorer2_BLE.xplorer2_BLE v3.2 (versionCode 32), source `Xplorer2_BLE/MainActivity.cs`, binding `direct literal in Xplorer2_BLE/MainActivity.cs`. Managed no-hit audit: UUID literal at `Xplorer2_BLE/MainActivity.cs:419` (`Guid.TryParse(\"52D17718-0D64-4CBD-A97E-F6AE03247171\", out result);`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, IDescriptor). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of xplorer2_BLE.xplorer2_BLE v3.2: used as a GATT Characteristic of service 0003cdd0-0000-1000-8000-00805f9b0131. XplorerGuids[23] (enum XPGUIDS.BOTTOM_DEN; ParseValues case 23 -> ParseBOTTOM_DEN) is read through GetCharacteristicAsync on the 0003cdd0 service in ReadAllCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: _managed_csharp/002_Xplorer2-BLE.dll/Xplorer2_BLE/MainActivity.cs:419 adds it as XplorerGuids[23] = XPGUIDS.BOTTOM_DEN; case 23 -> ParseBOTTOM_DEN (:1751-1754) stores Settings.bottom_den. It is used in DT = (WD - nomoOff x bottom_den)/(1 - nomoOff) (:1073, :1193) and exported as 'Bottom Density' (:2283). Read-only on service 0003cdd0 via ReadAllCharacteristic (:1250-1293). Web searches found no public reference; code search was blocked (see unit notes).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "xplorer2_BLE.xplorer2_BLE",
+                "version_code": 32,
+                "version_name": "3.2",
+                "package_path": "AndroZoo/apks/1a/xplorer2_BLE.xplorer2_BLE_1AC7F43E1712620A3AEDD94279B6C5AA218CD2481F50613FF16846BDA58DB4A2.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in Xplorer2_BLE/MainActivity.cs`."
+            }
+        ],
+        "parent_UUID": "0003cdd0-0000-1000-8000-00805f9b0131"
+    },
+    {
+        "UUID": "58d3681e-7907-40b8-a135-da683182ebae",
+        "company": "InstroTek, Inc.",
+        "UUID_name": "CONC",
+        "UUID_purpose": "Reports the gauge's density calibration constants A, B and C for the 12-inch source-rod depth, which the app uses to convert the density count ratio into wet density at that position.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Xplorer2-BLE.dll` of xplorer2_BLE.xplorer2_BLE v3.2 (versionCode 32), source `Xplorer2_BLE/MainActivity.cs`, binding `direct literal in Xplorer2_BLE/MainActivity.cs`. Managed no-hit audit: UUID literal at `Xplorer2_BLE/MainActivity.cs:403` (`Guid.TryParse(\"58D3681E-7907-40B8-A135-DA683182EBAE\", out result);`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, IDescriptor). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of xplorer2_BLE.xplorer2_BLE v3.2: used as a GATT Characteristic of service 0003cdd0-0000-1000-8000-00805f9b0131. XplorerGuids[15] (enum XPGUIDS.CONC; ParseValues case 15 -> parseDepths(value,11)) is read through GetCharacteristicAsync on the 0003cdd0 service in ReadAllCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: _managed_csharp/002_Xplorer2-BLE.dll/Xplorer2_BLE/MainActivity.cs:403 adds it as XplorerGuids[15] = XPGUIDS.CONC; case 15 -> parseDepths(value,11) (:1594-1612) stores Depths[11].A/B/C. calculateMoisture and calculateMoistureMc3 use Depths[depth-1] in the wet-density formula (:1135-1169, :1006-1052), and depth 12 is shown as '12 in.' (:1462-1466). The CSV export calls these 'Const A/B/C' (:2248). Read-only on service 0003cdd0 via ReadAllCharacteristic (:1250-1293). Web searches found no public reference; code search was blocked (see unit notes).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "xplorer2_BLE.xplorer2_BLE",
+                "version_code": 32,
+                "version_name": "3.2",
+                "package_path": "AndroZoo/apks/1a/xplorer2_BLE.xplorer2_BLE_1AC7F43E1712620A3AEDD94279B6C5AA218CD2481F50613FF16846BDA58DB4A2.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in Xplorer2_BLE/MainActivity.cs`."
+            }
+        ],
+        "parent_UUID": "0003cdd0-0000-1000-8000-00805f9b0131"
+    },
+    {
+        "UUID": "5d807854-8e23-43ab-b067-f9f3c3033140",
+        "company": "InstroTek, Inc.",
+        "UUID_name": "PR_MA",
+        "UUID_purpose": "Reports the PR and MA target densities that the app uses to compute percent compaction (%PR of dry density) and %MA and %Voids of the measured density.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Xplorer2-BLE.dll` of xplorer2_BLE.xplorer2_BLE v3.2 (versionCode 32), source `Xplorer2_BLE/MainActivity.cs`, binding `direct literal in Xplorer2_BLE/MainActivity.cs`. Managed no-hit audit: UUID literal at `Xplorer2_BLE/MainActivity.cs:409` (`Guid.TryParse(\"5D807854-8E23-43AB-B067-F9F3C3033140\", out result);`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, IDescriptor). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of xplorer2_BLE.xplorer2_BLE v3.2: used as a GATT Characteristic of service 0003cdd0-0000-1000-8000-00805f9b0131. XplorerGuids[18] (enum XPGUIDS.PR_MA; ParseValues case 18 -> ParsePR_MA) is read through GetCharacteristicAsync on the 0003cdd0 service in ReadAllCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: _managed_csharp/002_Xplorer2-BLE.dll/Xplorer2_BLE/MainActivity.cs:409 adds it as XplorerGuids[18] = XPGUIDS.PR_MA; case 18 -> ParsePR_MA (:1683-1691) sets Settings.PR and Settings.MA; pr_percent = dry density/PR x 100, per_MA = WD (or DT)/MA x 100, voids = 100 - per_MA (:1190-1203, :1228). The same values also arrive in the TXP packet (:1486-1487). Read-only on service 0003cdd0 via ReadAllCharacteristic (:1250-1293). Web searches found no public reference; code search was blocked (see unit notes).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "xplorer2_BLE.xplorer2_BLE",
+                "version_code": 32,
+                "version_name": "3.2",
+                "package_path": "AndroZoo/apks/1a/xplorer2_BLE.xplorer2_BLE_1AC7F43E1712620A3AEDD94279B6C5AA218CD2481F50613FF16846BDA58DB4A2.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in Xplorer2_BLE/MainActivity.cs`."
+            }
+        ],
+        "parent_UUID": "0003cdd0-0000-1000-8000-00805f9b0131"
+    },
+    {
         "UUID": "50c912a2-4cb8-4c84-b745-0e58a0280cd6",
         "company": "BlazePod",
         "UUID_name": "BlazePod LED Colour Write Characteristic",
@@ -64323,6 +64422,38 @@
         ]
     },
     {
+        "UUID": "569a1101-b87f-490c-92cb-11ba5ea5167c",
+        "company": "Laird",
+        "UUID_name": "_bluetoothServiceId",
+        "UUID_purpose": "Provides the serial data link between the Dillon Tower app and the Dillon Quick Check-T guy-wire tension meter. The app writes ASCII commands through this service to read live and stable tension readings, device information, the calibration due date and GPS position, and to zero the meter and set its wire size, anchor, guy level, temperature and target tension. The meter's replies arrive as notifications.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `AWTCommunication.dll` of com.dillon.tower v1.1.111 (versionCode 111), source `AWTCommunication.BluetoothCommunications/AveryDeviceBluetoothCommunication.cs`, binding `_bluetoothServiceId`. Managed no-hit audit: UUID literal at `AWTCommunication.BluetoothCommunications/AveryDeviceBluetoothCommunication.cs:14` (`private const string _bluetoothServiceId = \"569a1101-b87f-490c-92cb-11ba5ea5167c\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, ICharacteristic, IDescriptor, Plugin.BLE, ScanFilter). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.dillon.tower v1.1.111: used as a GATT Service. The const _bluetoothServiceId is inlined into Connect, which selects the discovered service via _device.GetServicesAsync.Single(s => s.Id == new Guid(\"569a1101-...\")) and then calls _service.GetCharacteristicsAsync;…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: This is a real GATT service UUID, not a catalog or analytics ID. It appears only in the Xamarin assembly AWTCommunication.dll (review_src_xam2/com.dillon.tower_282AD01B...apk.jadx/sources/_managed_csharp/000_AWTCommunication.dll/AWTCommunication.BluetoothCommunications/AveryDeviceBluetoothCommunication.cs). Line 14 declares const _bluetoothServiceId = \"569a1101-b87f-490c-92cb-11ba5ea5167c\". At line 141, Connect() selects the service with Plugin.BLE GetServicesAsync().Single(s => s.Id == new Guid(\"569a1101-...\")). Lines 143-150 take the characteristics by index: [0] notify (replies), [1] write (commands), [2] status notify, [3] status write. The app writes 0x01 (HEX_READY_TO_RECIEVE) to [3], starts notifications on [2], and requires byte 0 of [2]'s first descriptor to be 1. It then subscribes to [0]. SendOutputBufferToDevice (line 80) writes each command to [1], framed by AveryDeviceCommunication.cs:588-594 as line feed + command + optional ':'parameter + carriage return. _notifyCharacteristic_ValueUpdated reassembles CR-terminated replies, which are parsed as SMA-style fields (SMA:, MFG, MOD, REV, SN). Callers in Walkman.dll: TowerWireTensionViewModel.cs:358 polls GetStandardResolutionWeight (SMA 'W'). TowerWireSettingsTemplateViewModel.cs:766/830 stores GetStandardResolutionWeightAfterStability ('P') results as PreTension/PostTension. Other callers use RequestDeviceToZero ('Z'), GetDeviceInformation ('I'), GetCalibrationDueDate, and the XVG/XVS commands for GPS latitude/longitude (XVG1007/XVG1008), wire selection (XVS1009), anchor (XVS1004), guy level (XVS1005), temperature (XVS1006) and target tension (XVS1001) in ExtendedAveryDeviceCommunication.cs. The scanner keeps only devices whose name contains 'Dill' (AddBluetoothDeviceViewModel.cs:267). Owner: Laird's 'Laird custom BLE serial port service' Application Note v1.0 (08 Jan 2019, (c) 2019 Laird) states 'Service UUID 569a1101-b87f-490c-92cb-11ba5ea5167c'. Its characteristics are TX_FIFO 569a2000 (server-to-client data, notify), RX_FIFO 569a2001 (client-written data), MODEM_OUT 569a2002 (one byte, notified; 0x01 = server ready to accept data, like RTS) and MODEM_IN 569a2003 (one byte, written by the client; 0x01 = client ready, like CTS). Source: https://connectivity-staging.s3.us-east-2.amazonaws.com/s3fs-public/2019-01/Application%20Note%20-%20Laird%20BLE%20Serial%20Port%20Service%20v1_0_0.pdf, archived at http://web.archive.org/web/20240702193309/https://connectivity-staging.s3.us-east-2.amazonaws.com/s3fs-public/2019-01/Application%20Note%20-%20Laird%20BLE%20Serial%20Port%20Service%20v1_0_0.pdf. Two GitHub files agree. https://github.com/don/BluetoothSerial/blob/master/src/ios/BLEDefines.h has '// Laird Virtual Serial Port (vSP) service for BL600' and LAIRD_SERVICE_UUID = this UUID, with TX 569a2000 and RX 569a2001. https://github.com/opengisch/QField/blob/master/src/core/positioning/qfbluetoothlowenergyreceiver.cpp has '// Laird Virtual Serial Port (VSP)' with the same service/TX/RX UUIDs. Laird Connectivity is now Ezurio. Name and company match the existing CLUES_data_human_verified.json record (Laird, 'Virtual serial port'). Uncertainty: the app never names the characteristic UUIDs. The mapping of [0]-[3] to 569a2000-569a2003 therefore rests on discovery order, though it is consistent with Laird's layout: the 0x01 ready write goes to [3] (MODEM_IN) and the status notify is [2] (MODEM_OUT). Which radio module the Quick Check-T uses was not identified. That does not change who defined this UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.dillon.tower",
+                "version_code": 111,
+                "version_name": "1.1.111",
+                "package_path": "AndroZoo/apks/28/com.dillon.tower_282AD01B5F3478EDB4497A6DBCC82C1C88B2AEEB11F6B329F77F4C15FDEFBE55.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `_bluetoothServiceId`."
+            }
+        ]
+    },
+    {
         "UUID": "5cfefeab-cdc1-4a6d-b1af-6f18294c1002",
         "company": "Leedarson IoT Technology",
         "UUID_name": "IOTSOLUTION_OUTPUT_NOTIFY_CHARACTERISTIC",
@@ -65469,6 +65600,38 @@
                 "version_name": "2.5.2",
                 "package_path": "BLUUID_APKS/0963/c690acda9e82a1d028200e25983c7e0cfe27414729e007dc0f2cc239c094a304/c690acda9e82a1d028200e25983c7e0cfe27414729e007dc0f2cc239c094a304.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SENSOR`."
+            }
+        ]
+    },
+    {
+        "UUID": "590b1001-f63e-4175-8ff7-81338429982c",
+        "company": "Mobilock B.V.",
+        "UUID_name": "LockServiceGuid",
+        "UUID_purpose": "Hosts the bike lock's encrypted control characteristics. Through this service the app sets up an encrypted session with the lock, receives the lock's timestamp, sends the encrypted unlock command, and reads or is notified of the lock status and security errors.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Mobilock.Shared.LockManager.dll` of nl.mobilock.csa2 v2.8.5 (versionCode 101673), source `Mobilock.Shared.LockManager.Bluetooth.Models/LockConstants.cs`, binding `LockServiceGuid`. Managed no-hit audit: UUID literal at `Mobilock.Shared.LockManager.Bluetooth.Models/LockConstants.cs:31` (`public static readonly Guid LockServiceGuid = new Guid(\"590b1001-f63e-4175-8ff7-81338429982c\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, Plugin.BLE). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of nl.mobilock.csa2 v2.8.5: used as a GATT Service. LockConstants.LockServiceGuid is passed directly to Plugin.BLE IDevice.GetServiceAsync, which matches the exact Guid among discovered services; the returned IService is stored in _lockService and every lock…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: This is a real BLE GATT service, not an analytics or catalog id. LockConstants.LockServiceGuid (Mobilock.Shared.LockManager.dll, Mobilock.Shared.LockManager.Bluetooth.Models/LockConstants.cs:31) is passed to Plugin.BLE IDevice.GetServiceAsync in LockConnection.GetLockServiceAsync (Bluetooth.Connection/LockConnection.cs:97). Every lock reader, writer and notification listener is built on that IService. The UUID is the base of a family built at runtime from the template '590b{0}-f63e-4175-8ff7-81338429982c' (CreateBleGuid): 1002 session key, 1008 session-key nonce, 1003 unlock command, 1007 unlock nonce, 1004 timestamp notification, 1005 lock status (read and notify), 1009 lock-status nonce, 1006 security-error notification and 100A security-error nonce. SendUnlockCommandAsync waits for a timestamp notification on 1004. It then encrypts the 8-byte unlock command with the session key, lock ID and timestamp (LockEncryption.CreateEncryptedData) and writes it to 1003. The app accepts only devices whose name starts with 'mobilock' and whose manufacturer data starts 59 00 (LockFactory.cs). Owner: Mobilock B.V. makes and rents out the Mobilock bike lock and its app. The archived T&C names 'MobiLock BV', Chamber of Commerce no. 61331945, trading as Mobilock and ConnectBike. The APK signer is O=\"Mobilock, C=NL\". The UUID is a random version-4 base. No public page, repo or spec quoting it was found, so the name comes from the C# binding LockServiceGuid.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "nl.mobilock.csa2",
+                "version_code": 101673,
+                "version_name": "2.8.5",
+                "package_path": "AndroZoo/apks/1b/nl.mobilock.csa2_1BC0CE31691841163D6E6AD6EE79C45E9F3F461772F7E4DC9AA248E2A5B9693D.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `LockServiceGuid`."
             }
         ]
     },

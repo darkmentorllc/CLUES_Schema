@@ -2064,18 +2064,26 @@
         "parent_UUID": "1d14d6ee-fd63-4fa1-bfa4-8f47b42119f0"
     },
     {
-        "UUID": "ba31d701-b479-49d2-b540-56d6868bb756",
+        "UUID": "ba314169-b479-49d2-b540-56d6868bb756",
         "company": "ActiGraph",
-        "UUID_name": "LEAP Write",
-        "UUID_purpose": "Accepts writes for the ActiGraph LEAP profile.",
+        "UUID_name": "LEAP",
+        "UUID_purpose": "The purpose is unknown.",
         "UUID_usage_array": [
-            "GATT Characteristic"
+            "GATT Service"
         ],
         "evidence_array": [
             {
                 "URL": "https://s3.amazonaws.com/actigraphcorp.com/wp-content/uploads/2020/08/27094318/ActiGraph_CentrePoint_UserGuide_04232018_Revision0.1_FINAL.pdf",
-                "description": "Managed source in SHA-256 07409a39d5b3163c3ddeb3f85b9515207455a0f32c4881e5a154d84edda8d9d9 (package com.actigraph.virtualhub.droid v2.4.8, versionCode 2358): source_001/AGBTLEService/Consts.cs:29; archive com.actigraph.virtualhub.droid_07409A39D5B3163C3DDEB3F85B9515207455A0F32C4881E5A154D84EDDA8D9D9.apk.source_literals.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
+                "description": "Managed source in SHA-256 07409a39d5b3163c3ddeb3f85b9515207455a0f32c4881e5a154d84edda8d9d9 (package com.actigraph.virtualhub.droid v2.4.8, versionCode 2358): source_000/ActiGraph.PlatformClient.Core/AndroidPhone.cs:772; archive com.actigraph.virtualhub.droid_07409A39D5B3163C3DDEB3F85B9515207455A0F32C4881E5A154D84EDDA8D9D9.apk.source_literals.tar.xz. Source establishes this UUID as GATT Service; the linked product source supports the company/product association but may not document this exact UUID.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `AGBTLEService.dll` of samobile.droid v2.6.1 (versionCode 50), source `AGBTLEService/Consts.cs`, binding `LEAP_SERVICE_UUID`. Managed no-hit audit: UUID literal at `AGBTLEService/Consts.cs:25` (`public const string LEAP_SERVICE_UUID = \"BA314169-B479-49D2-B540-56D6868BB756\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLE, UUID.FromString). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of samobile.droid v2.6.1: used as a GATT Service. Assigned to Device.Service_UUID in the DeviceType.STM (0x4000, serial prefix 'STM', a LEAP device) branch; GetCharacteristic matches discovered BluetoothGattService.Uuid against CurrentDevice.Service_UUID.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -2084,7 +2092,14 @@
                 "version_code": 2358,
                 "version_name": "2.4.8",
                 "package_path": "AndroZoo/apks/07/com.actigraph.virtualhub.droid_07409A39D5B3163C3DDEB3F85B9515207455A0F32C4881E5A154D84EDDA8D9D9.apk",
-                "description": "Managed GATT source: source_001/AGBTLEService/Consts.cs:29; verified APK SHA-256 07409a39d5b3163c3ddeb3f85b9515207455a0f32c4881e5a154d84edda8d9d9."
+                "description": "Managed GATT source: source_000/ActiGraph.PlatformClient.Core/AndroidPhone.cs:772; verified APK SHA-256 07409a39d5b3163c3ddeb3f85b9515207455a0f32c4881e5a154d84edda8d9d9."
+            },
+            {
+                "package_id": "samobile.droid",
+                "version_code": 50,
+                "version_name": "2.6.1",
+                "package_path": "AndroZoo/apks/1d/samobile.droid_1DE36FE8A6A45C39C3FB942FC83311F02853AE9C1FA7BA4D36ADB0C78132F664.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `LEAP_SERVICE_UUID`."
             }
         ]
     },
@@ -2101,6 +2116,14 @@
                 "URL": "https://s3.amazonaws.com/actigraphcorp.com/wp-content/uploads/2020/08/27094318/ActiGraph_CentrePoint_UserGuide_04232018_Revision0.1_FINAL.pdf",
                 "description": "Managed source in SHA-256 07409a39d5b3163c3ddeb3f85b9515207455a0f32c4881e5a154d84edda8d9d9 (package com.actigraph.virtualhub.droid v2.4.8, versionCode 2358): source_001/AGBTLEService/Consts.cs:31; archive com.actigraph.virtualhub.droid_07409A39D5B3163C3DDEB3F85B9515207455A0F32C4881E5A154D84EDDA8D9D9.apk.source_literals.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `AGBTLEService.dll` of samobile.droid v2.6.1 (versionCode 50), source `AGBTLEService/Consts.cs`, binding `LEAP_RSSI_UUID`. Managed no-hit audit: UUID literal at `AGBTLEService/Consts.cs:31` (`public const string LEAP_RSSI_UUID = \"BA315500-B479-49D2-B540-56D6868BB756\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLE, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of samobile.droid v2.6.1: used as a GATT Characteristic of service ba314169-b479-49d2-b540-56d6868bb756. Assigned to Device.Rssi_UUID in the STM/LEAP branch; it is read through GetCharacteristic and ReadCharacteristic, and OnCharacteristicRead matches characteristic.Uuid exactly against Rssi_UUID to parse RSSI.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -2110,8 +2133,16 @@
                 "version_name": "2.4.8",
                 "package_path": "AndroZoo/apks/07/com.actigraph.virtualhub.droid_07409A39D5B3163C3DDEB3F85B9515207455A0F32C4881E5A154D84EDDA8D9D9.apk",
                 "description": "Managed GATT source: source_001/AGBTLEService/Consts.cs:31; verified APK SHA-256 07409a39d5b3163c3ddeb3f85b9515207455a0f32c4881e5a154d84edda8d9d9."
+            },
+            {
+                "package_id": "samobile.droid",
+                "version_code": 50,
+                "version_name": "2.6.1",
+                "package_path": "AndroZoo/apks/1d/samobile.droid_1DE36FE8A6A45C39C3FB942FC83311F02853AE9C1FA7BA4D36ADB0C78132F664.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `LEAP_RSSI_UUID`."
             }
-        ]
+        ],
+        "parent_UUID": "ba314169-b479-49d2-b540-56d6868bb756"
     },
     {
         "UUID": "ba31d700-b479-49d2-b540-56d6868bb756",
@@ -2126,6 +2157,14 @@
                 "URL": "https://s3.amazonaws.com/actigraphcorp.com/wp-content/uploads/2020/08/27094318/ActiGraph_CentrePoint_UserGuide_04232018_Revision0.1_FINAL.pdf",
                 "description": "Managed source in SHA-256 07409a39d5b3163c3ddeb3f85b9515207455a0f32c4881e5a154d84edda8d9d9 (package com.actigraph.virtualhub.droid v2.4.8, versionCode 2358): source_001/AGBTLEService/Consts.cs:27; archive com.actigraph.virtualhub.droid_07409A39D5B3163C3DDEB3F85B9515207455A0F32C4881E5A154D84EDDA8D9D9.apk.source_literals.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `AGBTLEService.dll` of samobile.droid v2.6.1 (versionCode 50), source `AGBTLEService/Consts.cs`, binding `LEAP_NOTIFY_UUID`. Managed no-hit audit: UUID literal at `AGBTLEService/Consts.cs:27` (`public const string LEAP_NOTIFY_UUID = \"BA31D700-B479-49D2-B540-56D6868BB756\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLE, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of samobile.droid v2.6.1: used as a GATT Characteristic of service ba314169-b479-49d2-b540-56d6868bb756. Assigned to Device.Notify_UUID in the same STM/LEAP branch as LEAP_SERVICE; OnServicesDiscovered looks it up through GetCharacteristic, which is limited to services equal to Service_UUID, and enables notifications and…",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -2135,8 +2174,57 @@
                 "version_name": "2.4.8",
                 "package_path": "AndroZoo/apks/07/com.actigraph.virtualhub.droid_07409A39D5B3163C3DDEB3F85B9515207455A0F32C4881E5A154D84EDDA8D9D9.apk",
                 "description": "Managed GATT source: source_001/AGBTLEService/Consts.cs:27; verified APK SHA-256 07409a39d5b3163c3ddeb3f85b9515207455a0f32c4881e5a154d84edda8d9d9."
+            },
+            {
+                "package_id": "samobile.droid",
+                "version_code": 50,
+                "version_name": "2.6.1",
+                "package_path": "AndroZoo/apks/1d/samobile.droid_1DE36FE8A6A45C39C3FB942FC83311F02853AE9C1FA7BA4D36ADB0C78132F664.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `LEAP_NOTIFY_UUID`."
             }
-        ]
+        ],
+        "parent_UUID": "ba314169-b479-49d2-b540-56d6868bb756"
+    },
+    {
+        "UUID": "ba31d701-b479-49d2-b540-56d6868bb756",
+        "company": "ActiGraph",
+        "UUID_name": "LEAP Write",
+        "UUID_purpose": "Accepts writes for the ActiGraph LEAP profile.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "URL": "https://s3.amazonaws.com/actigraphcorp.com/wp-content/uploads/2020/08/27094318/ActiGraph_CentrePoint_UserGuide_04232018_Revision0.1_FINAL.pdf",
+                "description": "Managed source in SHA-256 07409a39d5b3163c3ddeb3f85b9515207455a0f32c4881e5a154d84edda8d9d9 (package com.actigraph.virtualhub.droid v2.4.8, versionCode 2358): source_001/AGBTLEService/Consts.cs:29; archive com.actigraph.virtualhub.droid_07409A39D5B3163C3DDEB3F85B9515207455A0F32C4881E5A154D84EDDA8D9D9.apk.source_literals.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
+                "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `AGBTLEService.dll` of samobile.droid v2.6.1 (versionCode 50), source `AGBTLEService/Consts.cs`, binding `LEAP_WRITE_UUID`. Managed no-hit audit: UUID literal at `AGBTLEService/Consts.cs:29` (`public const string LEAP_WRITE_UUID = \"BA31D701-B479-49D2-B540-56D6868BB756\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLE, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of samobile.droid v2.6.1: used as a GATT Characteristic of service ba314169-b479-49d2-b540-56d6868bb756. Assigned to Device.Write_UUID in the STM/LEAP branch; PhoneWriteDataToDevice looks it up through GetCharacteristic under the current Service_UUID and calls WriteCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.actigraph.virtualhub.droid",
+                "version_code": 2358,
+                "version_name": "2.4.8",
+                "package_path": "AndroZoo/apks/07/com.actigraph.virtualhub.droid_07409A39D5B3163C3DDEB3F85B9515207455A0F32C4881E5A154D84EDDA8D9D9.apk",
+                "description": "Managed GATT source: source_001/AGBTLEService/Consts.cs:29; verified APK SHA-256 07409a39d5b3163c3ddeb3f85b9515207455a0f32c4881e5a154d84edda8d9d9."
+            },
+            {
+                "package_id": "samobile.droid",
+                "version_code": 50,
+                "version_name": "2.6.1",
+                "package_path": "AndroZoo/apks/1d/samobile.droid_1DE36FE8A6A45C39C3FB942FC83311F02853AE9C1FA7BA4D36ADB0C78132F664.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `LEAP_WRITE_UUID`."
+            }
+        ],
+        "parent_UUID": "ba314169-b479-49d2-b540-56d6868bb756"
     },
     {
         "UUID": "b5e6d69e-7caa-91bd-1747-c53f2dfe1d34",
@@ -2151,6 +2239,14 @@
                 "URL": "https://s3.amazonaws.com/actigraphcorp.com/wp-content/uploads/2020/08/27094318/ActiGraph_CentrePoint_UserGuide_04232018_Revision0.1_FINAL.pdf",
                 "description": "Managed source in SHA-256 07409a39d5b3163c3ddeb3f85b9515207455a0f32c4881e5a154d84edda8d9d9 (package com.actigraph.virtualhub.droid v2.4.8, versionCode 2358): source_000/ActiGraph.PlatformClient.Core/AndroidPhone.cs:763; archive com.actigraph.virtualhub.droid_07409A39D5B3163C3DDEB3F85B9515207455A0F32C4881E5A154D84EDDA8D9D9.apk.source_literals.tar.xz. Source establishes this UUID as GATT Service; the linked product source supports the company/product association but may not document this exact UUID.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `AGBTLEService.dll` of samobile.droid v2.6.1 (versionCode 50), source `AGBTLEService/Consts.cs`, binding `TAS_SERVICE_UUID`. Managed no-hit audit: UUID literal at `AGBTLEService/Consts.cs:5` (`public const string TAS_SERVICE_UUID = \"B5E6D69E-7CAA-91BD-1747-C53F2DFE1D34\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLE, UUID.FromString). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of samobile.droid v2.6.1: used as a GATT Service. Assigned to Device.Service_UUID in the default (TAS/Link) branch of DetermineUUIDSet; AndroidPhone.GetCharacteristic compares each discovered BluetoothGattService.Uuid with CurrentDevice.Service_UUID before it searches…",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -2160,31 +2256,13 @@
                 "version_name": "2.4.8",
                 "package_path": "AndroZoo/apks/07/com.actigraph.virtualhub.droid_07409A39D5B3163C3DDEB3F85B9515207455A0F32C4881E5A154D84EDDA8D9D9.apk",
                 "description": "Managed GATT source: source_000/ActiGraph.PlatformClient.Core/AndroidPhone.cs:763; verified APK SHA-256 07409a39d5b3163c3ddeb3f85b9515207455a0f32c4881e5a154d84edda8d9d9."
-            }
-        ]
-    },
-    {
-        "UUID": "ba314169-b479-49d2-b540-56d6868bb756",
-        "company": "ActiGraph",
-        "UUID_name": "LEAP",
-        "UUID_purpose": "The purpose is unknown.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
+            },
             {
-                "URL": "https://s3.amazonaws.com/actigraphcorp.com/wp-content/uploads/2020/08/27094318/ActiGraph_CentrePoint_UserGuide_04232018_Revision0.1_FINAL.pdf",
-                "description": "Managed source in SHA-256 07409a39d5b3163c3ddeb3f85b9515207455a0f32c4881e5a154d84edda8d9d9 (package com.actigraph.virtualhub.droid v2.4.8, versionCode 2358): source_000/ActiGraph.PlatformClient.Core/AndroidPhone.cs:772; archive com.actigraph.virtualhub.droid_07409A39D5B3163C3DDEB3F85B9515207455A0F32C4881E5A154D84EDDA8D9D9.apk.source_literals.tar.xz. Source establishes this UUID as GATT Service; the linked product source supports the company/product association but may not document this exact UUID.",
-                "submitter": "OpenAI Codex"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.actigraph.virtualhub.droid",
-                "version_code": 2358,
-                "version_name": "2.4.8",
-                "package_path": "AndroZoo/apks/07/com.actigraph.virtualhub.droid_07409A39D5B3163C3DDEB3F85B9515207455A0F32C4881E5A154D84EDDA8D9D9.apk",
-                "description": "Managed GATT source: source_000/ActiGraph.PlatformClient.Core/AndroidPhone.cs:772; verified APK SHA-256 07409a39d5b3163c3ddeb3f85b9515207455a0f32c4881e5a154d84edda8d9d9."
+                "package_id": "samobile.droid",
+                "version_code": 50,
+                "version_name": "2.6.1",
+                "package_path": "AndroZoo/apks/1d/samobile.droid_1DE36FE8A6A45C39C3FB942FC83311F02853AE9C1FA7BA4D36ADB0C78132F664.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `TAS_SERVICE_UUID`."
             }
         ]
     },
@@ -5530,6 +5608,105 @@
                 "URL": "https://biostrap.com/academy/category/academy/article/human-performance/"
             }
         ]
+    },
+    {
+        "UUID": "b0c4cfb1-2db4-4717-9e40-fabfa2a4f668",
+        "company": "InstroTek, Inc.",
+        "UUID_name": "CON1",
+        "UUID_purpose": "Reports the gauge's density calibration constants A, B and C for the backscatter source position, which the app uses to convert the density count ratio into wet density at that position.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Xplorer2-BLE.dll` of xplorer2_BLE.xplorer2_BLE v3.2 (versionCode 32), source `Xplorer2_BLE/MainActivity.cs`, binding `direct literal in Xplorer2_BLE/MainActivity.cs`. Managed no-hit audit: UUID literal at `Xplorer2_BLE/MainActivity.cs:381` (`Guid.TryParse(\"B0C4CFB1-2DB4-4717-9E40-FABFA2A4F668\", out result);`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, IDescriptor). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of xplorer2_BLE.xplorer2_BLE v3.2: used as a GATT Characteristic of service 0003cdd0-0000-1000-8000-00805f9b0131. XplorerGuids[4] (enum XPGUIDS.CON1; ParseValues case 4 -> parseDepths(value,0), depth calibration A/B/C) is read through GetCharacteristicAsync on the 0003cdd0 service in ReadAllCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: _managed_csharp/002_Xplorer2-BLE.dll/Xplorer2_BLE/MainActivity.cs:381 adds it as XplorerGuids[4] = XPGUIDS.CON1; case 4 -> parseDepths(value,0) (:1594-1612) stores Depths[0].A/B/C. calculateMoisture and calculateMoistureMc3 use Depths[depth-1] in the wet-density formula (:1135-1169, :1006-1052), and depth 1 is labelled 'Back Scatter' (:1462-1466). The CSV export calls these 'Const A/B/C' (:2248). Read-only on service 0003cdd0 via ReadAllCharacteristic (:1250-1293). Web searches found no public reference; code search was blocked (see unit notes).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "xplorer2_BLE.xplorer2_BLE",
+                "version_code": 32,
+                "version_name": "3.2",
+                "package_path": "AndroZoo/apks/1a/xplorer2_BLE.xplorer2_BLE_1AC7F43E1712620A3AEDD94279B6C5AA218CD2481F50613FF16846BDA58DB4A2.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in Xplorer2_BLE/MainActivity.cs`."
+            }
+        ],
+        "parent_UUID": "0003cdd0-0000-1000-8000-00805f9b0131"
+    },
+    {
+        "UUID": "b83eb67a-c309-4b5d-88d6-73b73668cc81",
+        "company": "InstroTek, Inc.",
+        "UUID_name": "STD",
+        "UUID_purpose": "Reports the gauge's moisture and density standard counts, which the app uses as the denominators of the moisture and density count ratios.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Xplorer2-BLE.dll` of xplorer2_BLE.xplorer2_BLE v3.2 (versionCode 32), source `Xplorer2_BLE/MainActivity.cs`, binding `direct literal in Xplorer2_BLE/MainActivity.cs`. Managed no-hit audit: UUID literal at `Xplorer2_BLE/MainActivity.cs:377` (`Guid.TryParse(\"B83EB67A-C309-4B5D-88D6-73B73668CC81\", out result);`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, IDescriptor). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of xplorer2_BLE.xplorer2_BLE v3.2: used as a GATT Characteristic of service 0003cdd0-0000-1000-8000-00805f9b0131. XplorerGuids[2] (enum XPGUIDS.STD; ParseValues case 2 -> ParseSTD) is read through s.GetCharacteristicAsync(XplorerGuids[tag]) on s = GetServiceAsync(0003cdd0...) in the ReadAllCharacteristic loop.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: _managed_csharp/002_Xplorer2-BLE.dll/Xplorer2_BLE/MainActivity.cs:377 adds it as XplorerGuids[2] = XPGUIDS.STD; case 2 -> ParseSTD (:1660-1670) sets moisture_stand and density_stand; calculateMoisture divides the counts by them (:1162, :1168). Read-only on service 0003cdd0 via ReadAllCharacteristic (:1250-1293). Web searches found no public reference; code search was blocked (see unit notes).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "xplorer2_BLE.xplorer2_BLE",
+                "version_code": 32,
+                "version_name": "3.2",
+                "package_path": "AndroZoo/apks/1a/xplorer2_BLE.xplorer2_BLE_1AC7F43E1712620A3AEDD94279B6C5AA218CD2481F50613FF16846BDA58DB4A2.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in Xplorer2_BLE/MainActivity.cs`."
+            }
+        ],
+        "parent_UUID": "0003cdd0-0000-1000-8000-00805f9b0131"
+    },
+    {
+        "UUID": "b9a2343e-63f9-4869-b575-7042e00f6915",
+        "company": "InstroTek, Inc.",
+        "UUID_name": "SN",
+        "UUID_purpose": "Reports the gauge's serial number, which the app displays with the gauge model and saves with each reading.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Xplorer2-BLE.dll` of xplorer2_BLE.xplorer2_BLE v3.2 (versionCode 32), source `Xplorer2_BLE/MainActivity.cs`, binding `direct literal in Xplorer2_BLE/MainActivity.cs`. Managed no-hit audit: UUID literal at `Xplorer2_BLE/MainActivity.cs:407` (`Guid.TryParse(\"B9A2343E-63F9-4869-B575-7042E00F6915\", out result);`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, IDescriptor). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of xplorer2_BLE.xplorer2_BLE v3.2: used as a GATT Characteristic of service 0003cdd0-0000-1000-8000-00805f9b0131. XplorerGuids[17] (enum XPGUIDS.SN; ParseValues case 17 -> ParseSN) is read through GetCharacteristicAsync on the 0003cdd0 service in ReadAllCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: _managed_csharp/002_Xplorer2-BLE.dll/Xplorer2_BLE/MainActivity.cs:407 adds it as XplorerGuids[17] = XPGUIDS.SN; case 17 -> ParseSN (:1672-1681) sets Settings.SerialNumber and shows 'SN: ...' plus the gauge type; reading export writes it to the 'Serial Number' column (:2278). Read-only on service 0003cdd0 via ReadAllCharacteristic (:1250-1293). Web searches found no public reference; code search was blocked (see unit notes).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "xplorer2_BLE.xplorer2_BLE",
+                "version_code": 32,
+                "version_name": "3.2",
+                "package_path": "AndroZoo/apks/1a/xplorer2_BLE.xplorer2_BLE_1AC7F43E1712620A3AEDD94279B6C5AA218CD2481F50613FF16846BDA58DB4A2.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in Xplorer2_BLE/MainActivity.cs`."
+            }
+        ],
+        "parent_UUID": "0003cdd0-0000-1000-8000-00805f9b0131"
     },
     {
         "UUID": "b455b6b7-adb0-496d-8591-1d404187be58",
@@ -115701,7 +115878,7 @@
     },
     {
         "UUID": "be940003-7333-be46-b7ae-689e71722bd5",
-        "company": "Third-party SDK code (declared in Java package `com.yucheng.ycbtsdk.core` — distinct from host com.domethics.simplo01; Phase-4 identification needed)",
+        "company": "Shenzhen Yucheng Innovation Technology Co., Ltd.",
         "UUID_name": "UUID_C_3",
         "UUID_purpose": "GATT Characteristic observed in Android app com.domethics.simplo01 but declared in third-party SDK package `com.yucheng.ycbtsdk.core` as Java field `UUID_C_3`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: cross-file usage:getCharacteristic(UUID_C_3).",
         "UUID_usage_array": [
@@ -115769,6 +115946,18 @@
                 "URL": "https://play.google.com/store/apps/details?id=com.naturalphone.sosclickiduam",
                 "description": "Verified current Google Play listing for com.naturalphone.sosclickiduam. This listing does not establish that archived APK version 0.25.81 is available to download.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `iTech.MDDM.Core.dll` of com.iacer.itechLife v1.0.18 (versionCode 2503), source `iTech.MDDM.MobileApp.Helpers/BLETrackerManager.cs`, binding `char3`. Managed no-hit audit: UUID literal at `iTech.MDDM.MobileApp.Helpers/BLETrackerManager.cs:70` (`string char3 = \"BE940003-7333-BE46-B7AE-689E71722BD5\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, IAdapter, ICharacteristic, Plugin.BLE). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.iacer.itechLife v1.0.18: used as a GATT Characteristic of service be940000-7333-be46-b7ae-689e71722bd5. Inside the loop over the service matching mainService (BE940000), each characteristic is compared with Guid.Parse(char3).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: iTech app: BLETrackerManager.cs:97-106 matches Guid.Parse(char3), calls StartUpdatesAsync and feeds every value to _lastCommand.Receive(value, 3). The ManualResetEvent is set only when the command reports IsFinished; for history (BaseSyncCommand) that means all blocks were received. In the Yucheng SDK, BleHelper.mOnServicesDiscovered enables indications on UUID_C_3 first. YCBTClientImpl.bleDataResponse parses the frames from both characteristics in the same way. Yucheng's own SmartHealth app (sources/b/a.java:156-158) does the same.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -115827,6 +116016,13 @@
                 "version_name": "1.0.7",
                 "package_path": "AndroZoo/apks/05/com.mydayda.myhk_05D778B829D41FEE921B442C52034181C228669771909B633099E19DC61E6A4D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_C_3`."
+            },
+            {
+                "package_id": "com.iacer.itechLife",
+                "version_code": 2503,
+                "version_name": "1.0.18",
+                "package_path": "AndroZoo/apks/1c/com.iacer.itechLife_1CACFF5CD7F16BD4B6B12EA5565E8567277A56144191F8CF4C0DCE167D134ADA.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `char3`."
             }
         ],
         "parent_UUID": "00010203-0405-0607-0809-0a0b0c0d1912"
@@ -192919,6 +193115,14 @@
             {
                 "description": "Found in decompiled DEX of com.sensopia.magicplan v2023.18.0 (versionCode 23180001), in Java field `F1_WIRELESS_WIFI_CHARACTERISTIC_PASSWORD_UUID`, declared in Java package `com.flir.thermalsdk.androidsdk.live.discovery.ble` (third-party SDK). Classification source: field-name:F1_WIRELESS_WIFI_CHARACTERISTIC_PASSWORD_UUID.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.efficiencymatrix.eir.android v3.6.16 (versionCode 1655), in Java field `F1_WIRELESS_WIFI_CHARACTERISTIC_PASSWORD_UUID`, declared in Java package `com.flir.thermalsdk.androidsdk.live.discovery.ble` (third-party SDK). Classification source: field-name:F1_WIRELESS_WIFI_CHARACTERISTIC_PASSWORD_UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.efficiencymatrix.eir.android v3.6.16: used as a GATT Characteristic of service 275df042-9054-44b3-b320-fec87105c858. The UUID is queued in BleServiceWrapperWifiDetails.pendingRequests.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -192934,6 +193138,13 @@
                 "version_code": 23180001,
                 "version_name": "2023.18.0",
                 "package_path": "BLUUID_APKS/0642/5fdaea220126a5c361951d35aef3f3f7cfdb5a13e4046f6d98cabf69ee5a968f/5fdaea220126a5c361951d35aef3f3f7cfdb5a13e4046f6d98cabf69ee5a968f.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `F1_WIRELESS_WIFI_CHARACTERISTIC_PASSWORD_UUID`."
+            },
+            {
+                "package_id": "com.efficiencymatrix.eir.android",
+                "version_code": 1655,
+                "version_name": "3.6.16",
+                "package_path": "AndroZoo/apks/25/com.efficiencymatrix.eir.android_257AD0DB71B2A8EC1140962A3BBD41CE767E20F9A6A7D32587B9E3611FFD7111.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `F1_WIRELESS_WIFI_CHARACTERISTIC_PASSWORD_UUID`."
             }
         ],
@@ -193280,6 +193491,18 @@
                 "URL": "https://mobile.va.gov/app/gaitlab",
                 "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattCharacteristicId.cs:11; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `FreedomInnovations.dll` of com.freedom_innovations.freedom v3.6.0 (versionCode 74), source `FreedomInnovations/GattCharacteristicId.cs`, binding `GattVersion`. Managed no-hit audit: UUID literal at `FreedomInnovations/GattCharacteristicId.cs:11` (`public static string GattVersion => \"BD0443E3-56D7-49E4-B43B-BD37BCA1B56E\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, GattCharacteristic, GattService, ScanFilter, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.freedom_innovations.freedom v3.6.0: used as a GATT Characteristic of service 730aede3-de22-4e15-9eab-323e18fbe489. Passed to FindOrCreateCharacteristic('GattVersionChar'..., ProductInfoService) in the uncalled StartUpProductInfoService; on Discovered it is read with FetchAsync (which calls ReadCharacteristic) and parsed as an…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: OnGattVersionDiscovered (_managed_csharp/004_FreedomInnovations.dll/FreedomInnovations/GattServices.cs:273-301) reads the value with FetchAsync, requires 8 characters starting with 'FI-', and parses the two 2-digit fields. It is registered in StartUpProductInfoService (_managed_csharp/004_FreedomInnovations.dll/FreedomInnovations/GattServices.cs:546), which has no caller in v3.6.0.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -193289,8 +193512,16 @@
                 "version_name": "3.6.0",
                 "package_path": "AndroZoo/apks/01/com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk",
                 "description": "Managed GATT source: source_002/FreedomInnovations/GattCharacteristicId.cs:11; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
+            },
+            {
+                "package_id": "com.freedom_innovations.freedom",
+                "version_code": 74,
+                "version_name": "3.6.0",
+                "package_path": "AndroZoo/apks/24/com.freedom_innovations.freedom_245928706D559A8E1C64CC47D353A730BD949FFE25DBA2694ED91B04727CD9A4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `GattVersion`."
             }
-        ]
+        ],
+        "parent_UUID": "730aede3-de22-4e15-9eab-323e18fbe489"
     },
     {
         "UUID": "b39b7234-beec-d4a8-f443-418843535349",
@@ -204581,6 +204812,36 @@
             }
         ],
         "parent_UUID": "bebc4000-c4ba-e4a6-4422-dbb176d3a537"
+    },
+    {
+        "UUID": "b3d23eb7-6bbd-4e79-ab9f-0ab614bbf78c",
+        "company": "Third-party SDK code (declared in Java package `tech.primal.analytics.umami` — distinct from host fr.attentive_technologies.patv_myattentive; Phase-4 identification needed)",
+        "UUID_name": "DEFAULT_WEBSITE_ID",
+        "UUID_purpose": "GATT Characteristic observed in Android app fr.attentive_technologies.patv_myattentive but declared in third-party SDK package `tech.primal.analytics.umami` as Java field `DEFAULT_WEBSITE_ID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:DEFAULT_WEBSITE_ID.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of fr.attentive_technologies.patv_myattentive v4.5-Production (versionCode 4050011), in Java field `DEFAULT_WEBSITE_ID`, declared in Java package `tech.primal.analytics.umami` (third-party SDK). Classification source: field-name:DEFAULT_WEBSITE_ID.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=fr.attentive_technologies.patv_myattentive",
+                "description": "Verified current Google Play listing for fr.attentive_technologies.patv_myattentive. This listing does not establish that archived APK version 4.5-Production is available to download.",
+                "submitter": "GPT-6 Luna"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "fr.attentive_technologies.patv_myattentive",
+                "version_code": 4050011,
+                "version_name": "4.5-Production",
+                "package_path": "AndroZoo/apks/0d/fr.attentive_technologies.patv_myattentive_0D4A459104A94D1B7D45AE2CE0089F3334B52101DBE79DD9B3969AB2DDBC1C18.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `DEFAULT_WEBSITE_ID`."
+            }
+        ],
+        "parent_UUID": "fe59"
     },
     {
         "UUID": "bfc97056-1a2b-4a29-af15-90c1c6256774",
@@ -248213,6 +248474,156 @@
         "parent_UUID": "b1d9000a-a3d8-4591-906c-67b2a7d6c215"
     },
     {
+        "UUID": "be940000-7333-be46-b7ae-689e71722bd5",
+        "company": "Shenzhen Yucheng Innovation Technology Co., Ltd.",
+        "UUID_name": "UUID_S",
+        "UUID_purpose": "GATT Service observed in Android app com.domethics.simplo01 but declared in third-party SDK package `com.yucheng.ycbtsdk.core` as Java field `UUID_S`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.domethics.simplo01 v2.2.54 (versionCode 19542), in Java field `UUID_S`, declared in Java package `com.yucheng.ycbtsdk.core` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of com.drkumo.android v3.93.1.700 (versionCode 700), in Java field `UUID_S`. Classification source: file-level-default.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of com.drkumo.cyberhealth.android v3.86.0.686 (versionCode 686), in Java field `UUID_S`. Classification source: file-level-default.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of com.habitsv2 v12.0.5 (versionCode 212), in Java field `UUID_S`, declared in Java package `com.yucheng.ycbtsdk.core` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of com.idlogiq.drkumo v3.89.1.499 (versionCode 499), in Java field `UUID_S`. Classification source: file-level-default.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of com.innova.flutter_checkmed v1.5.86 (versionCode 586), in Java field `UUID_S`, declared in Java package `com.yucheng.ycbtsdk.core` (third-party SDK). Classification source: cross-file usage:getService(UUID_S).",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of com.naturalphone.sosclickiduam v0.25.81 (versionCode 74), in Java field `char0`, declared in Java package `com.zhuoting.health` (third-party SDK). Classification source: field-name:char0.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of com.mydayda.myhk v1.0.7 (versionCode 43), in Java field `UUID_S`, declared in Java package `com.yucheng.ycbtsdk.core` (third-party SDK). Classification source: cross-file usage:getService(UUID_S).",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.domethics.simplo01",
+                "description": "Verified current Google Play listing for com.domethics.simplo01. This listing does not establish that archived APK version 2.2.54 is available to download.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.drkumo.android",
+                "description": "Verified current Google Play listing for com.drkumo.android. This listing does not establish that archived APK version 3.93.1.700 is available to download.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.drkumo.cyberhealth.android",
+                "description": "Verified current Google Play listing for com.drkumo.cyberhealth.android. This listing does not establish that archived APK version 3.86.0.686 is available to download.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.habitsv2",
+                "description": "Verified current Google Play listing for com.habitsv2. This listing does not establish that archived APK version 12.0.5 is available to download.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.innova.flutter_checkmed",
+                "description": "Verified current Google Play listing for com.innova.flutter_checkmed. This listing does not establish that archived APK version 1.5.86 is available to download.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.naturalphone.sosclickiduam",
+                "description": "Verified current Google Play listing for com.naturalphone.sosclickiduam. This listing does not establish that archived APK version 0.25.81 is available to download.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `iTech.MDDM.Core.dll` of com.iacer.itechLife v1.0.18 (versionCode 2503), source `iTech.MDDM.MobileApp.Data.BLE/SmartTrackerHeartRateDataTools.cs`, binding `ServiceId`. Managed no-hit audit: UUID literal at `iTech.MDDM.MobileApp.Data.BLE/SmartTrackerHeartRateDataTools.cs:14` (`public string ServiceId => \"be940000-7333-be46-b7ae-689e71722bd5\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, IAdapter, ICharacteristic, Plugin.BLE). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.iacer.itechLife v1.0.18: used as a GATT Service. BLETrackerManager.Start compares each IService.Id from GetServicesAsync with Guid.Parse(mainService) and lists that service's characteristics to find char1/char3.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: In this app, BLETrackerManager.cs:68-75 matches Guid.Parse(mainService) against Plugin.BLE services. It runs only for devices named 'smartwatch quadrant' or 'smartwatch sportpix' (ReadBleDataPage.cs:206-263; both names are in App.GimaDeviceNames). DeviceCommand.GetCommand builds group, key, len (2 bytes), data, CRC16, which is the YCBT frame. The group/key pairs match the SDK tables: Get=2 (14 RealTemp, 17 RealBloodOxygen, 12 NowStep) and Health=5 (2 HistorySport, 6 HistoryHeart, 8 HistoryBlood). Owner: the Simplo app com.domethics.simplo01 v2.2.54 ships com.yucheng.ycbtsdk.core.CMD with UUID_S = this UUID; the publisher says Simplo serves the Quadrant and SportPix watches. Yucheng's own app com.yucheng.smarthealthpro v1.1.1 uses the same four be94 UUIDs (sources/b/a.java:149-160). Its App Store seller is 'Shenzhen Yucheng Innovation Technology Co., Ltd.', © 深圳市玉成创新科技有限公司 (https://apps.apple.com/us/app/smarthealth/id1450500729). The Gitee repo https://gitee.com/mohan-slack/android-sdk is titled '玉成安卓SDK' and ships ycbtsdk-release.aar. SmartTrackerHeartRateDataTools and SmartTrackerTemperatureDataTools also declare this UUID, but they only reach the name-only IsDeviceOnline scan.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.domethics.simplo01",
+                "version_code": 19542,
+                "version_name": "2.2.54",
+                "package_path": "AndroZoo/apks/3a/com.domethics.simplo01_3AAE78247D35043B025C92D2D94415B3ED5FCFF2726101BBEAB031E4F6976934.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_S`."
+            },
+            {
+                "package_id": "com.drkumo.android",
+                "version_code": 700,
+                "version_name": "3.93.1.700",
+                "package_path": "AndroZoo/apks/ab/com.drkumo.android_AB8F246B0A3E8525B8ACCC4F8A09CA67BAC3DB4E89C07B56F130C7CD5D9F2A33.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_S`."
+            },
+            {
+                "package_id": "com.drkumo.cyberhealth.android",
+                "version_code": 686,
+                "version_name": "3.86.0.686",
+                "package_path": "AndroZoo/apks/b5/com.drkumo.cyberhealth.android_B5DE349EF1063CC99BC4F6178318E7DCE4718343D6C4B3665982E5E6E65F4AE8.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_S`."
+            },
+            {
+                "package_id": "com.habitsv2",
+                "version_code": 212,
+                "version_name": "12.0.5",
+                "package_path": "AndroZoo/apks/64/com.habitsv2_640C0E73423A50D2350EE6C5E2D9904F48033A5BB9D14AD70843F8BA0B794962.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_S`."
+            },
+            {
+                "package_id": "com.idlogiq.drkumo",
+                "version_code": 499,
+                "version_name": "3.89.1.499",
+                "package_path": "AndroZoo/apks/a1/com.idlogiq.drkumo_A19AA3ABCEADA45CDB0A3EC444E1A235D8834B4A3177E4600B70083E6C6ABEC6.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_S`."
+            },
+            {
+                "package_id": "com.innova.flutter_checkmed",
+                "version_code": 586,
+                "version_name": "1.5.86",
+                "package_path": "AndroZoo/apks/73/com.innova.flutter_checkmed_73985FBD81B281D5ED645A588413A61CF1455D439DCD9B2FECF57EC92B124FF0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_S`."
+            },
+            {
+                "package_id": "com.naturalphone.sosclickiduam",
+                "version_code": 74,
+                "version_name": "0.25.81",
+                "package_path": "AndroZoo/apks/5f/com.naturalphone.sosclickiduam_5F6D3DCA1ABA1B5C5798EC6604D32592D4B0D06BEE99293EAA14DC245503C407.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `char0`."
+            },
+            {
+                "package_id": "com.mydayda.myhk",
+                "version_code": 43,
+                "version_name": "1.0.7",
+                "package_path": "AndroZoo/apks/05/com.mydayda.myhk_05D778B829D41FEE921B442C52034181C228669771909B633099E19DC61E6A4D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_S`."
+            },
+            {
+                "package_id": "com.iacer.itechLife",
+                "version_code": 2503,
+                "version_name": "1.0.18",
+                "package_path": "AndroZoo/apks/1c/com.iacer.itechLife_1CACFF5CD7F16BD4B6B12EA5565E8567277A56144191F8CF4C0DCE167D134ADA.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `ServiceId`."
+            }
+        ]
+    },
+    {
         "UUID": "b8a5c2f4-4f80-4939-869b-44dcc620c1a1",
         "company": "Signify Netherlands B.V.",
         "UUID_name": "aVar2",
@@ -259213,137 +259624,6 @@
         "parent_UUID": "31c0932c-2705-4bc4-9f68-03bb08021cd5"
     },
     {
-        "UUID": "be940000-7333-be46-b7ae-689e71722bd5",
-        "company": "Third-party SDK code (declared in Java package `com.yucheng.ycbtsdk.core` — distinct from host com.domethics.simplo01; Phase-4 identification needed)",
-        "UUID_name": "UUID_S",
-        "UUID_purpose": "GATT Service observed in Android app com.domethics.simplo01 but declared in third-party SDK package `com.yucheng.ycbtsdk.core` as Java field `UUID_S`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.domethics.simplo01 v2.2.54 (versionCode 19542), in Java field `UUID_S`, declared in Java package `com.yucheng.ycbtsdk.core` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "description": "Found in decompiled DEX of com.drkumo.android v3.93.1.700 (versionCode 700), in Java field `UUID_S`. Classification source: file-level-default.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "description": "Found in decompiled DEX of com.drkumo.cyberhealth.android v3.86.0.686 (versionCode 686), in Java field `UUID_S`. Classification source: file-level-default.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "description": "Found in decompiled DEX of com.habitsv2 v12.0.5 (versionCode 212), in Java field `UUID_S`, declared in Java package `com.yucheng.ycbtsdk.core` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "description": "Found in decompiled DEX of com.idlogiq.drkumo v3.89.1.499 (versionCode 499), in Java field `UUID_S`. Classification source: file-level-default.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "description": "Found in decompiled DEX of com.innova.flutter_checkmed v1.5.86 (versionCode 586), in Java field `UUID_S`, declared in Java package `com.yucheng.ycbtsdk.core` (third-party SDK). Classification source: cross-file usage:getService(UUID_S).",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "description": "Found in decompiled DEX of com.naturalphone.sosclickiduam v0.25.81 (versionCode 74), in Java field `char0`, declared in Java package `com.zhuoting.health` (third-party SDK). Classification source: field-name:char0.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "description": "Found in decompiled DEX of com.mydayda.myhk v1.0.7 (versionCode 43), in Java field `UUID_S`, declared in Java package `com.yucheng.ycbtsdk.core` (third-party SDK). Classification source: cross-file usage:getService(UUID_S).",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=com.domethics.simplo01",
-                "description": "Verified current Google Play listing for com.domethics.simplo01. This listing does not establish that archived APK version 2.2.54 is available to download.",
-                "submitter": "GPT-6 Luna"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=com.drkumo.android",
-                "description": "Verified current Google Play listing for com.drkumo.android. This listing does not establish that archived APK version 3.93.1.700 is available to download.",
-                "submitter": "GPT-6 Luna"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=com.drkumo.cyberhealth.android",
-                "description": "Verified current Google Play listing for com.drkumo.cyberhealth.android. This listing does not establish that archived APK version 3.86.0.686 is available to download.",
-                "submitter": "GPT-6 Luna"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=com.habitsv2",
-                "description": "Verified current Google Play listing for com.habitsv2. This listing does not establish that archived APK version 12.0.5 is available to download.",
-                "submitter": "GPT-6 Luna"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=com.innova.flutter_checkmed",
-                "description": "Verified current Google Play listing for com.innova.flutter_checkmed. This listing does not establish that archived APK version 1.5.86 is available to download.",
-                "submitter": "GPT-6 Luna"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=com.naturalphone.sosclickiduam",
-                "description": "Verified current Google Play listing for com.naturalphone.sosclickiduam. This listing does not establish that archived APK version 0.25.81 is available to download.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.domethics.simplo01",
-                "version_code": 19542,
-                "version_name": "2.2.54",
-                "package_path": "AndroZoo/apks/3a/com.domethics.simplo01_3AAE78247D35043B025C92D2D94415B3ED5FCFF2726101BBEAB031E4F6976934.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_S`."
-            },
-            {
-                "package_id": "com.drkumo.android",
-                "version_code": 700,
-                "version_name": "3.93.1.700",
-                "package_path": "AndroZoo/apks/ab/com.drkumo.android_AB8F246B0A3E8525B8ACCC4F8A09CA67BAC3DB4E89C07B56F130C7CD5D9F2A33.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_S`."
-            },
-            {
-                "package_id": "com.drkumo.cyberhealth.android",
-                "version_code": 686,
-                "version_name": "3.86.0.686",
-                "package_path": "AndroZoo/apks/b5/com.drkumo.cyberhealth.android_B5DE349EF1063CC99BC4F6178318E7DCE4718343D6C4B3665982E5E6E65F4AE8.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_S`."
-            },
-            {
-                "package_id": "com.habitsv2",
-                "version_code": 212,
-                "version_name": "12.0.5",
-                "package_path": "AndroZoo/apks/64/com.habitsv2_640C0E73423A50D2350EE6C5E2D9904F48033A5BB9D14AD70843F8BA0B794962.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_S`."
-            },
-            {
-                "package_id": "com.idlogiq.drkumo",
-                "version_code": 499,
-                "version_name": "3.89.1.499",
-                "package_path": "AndroZoo/apks/a1/com.idlogiq.drkumo_A19AA3ABCEADA45CDB0A3EC444E1A235D8834B4A3177E4600B70083E6C6ABEC6.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_S`."
-            },
-            {
-                "package_id": "com.innova.flutter_checkmed",
-                "version_code": 586,
-                "version_name": "1.5.86",
-                "package_path": "AndroZoo/apks/73/com.innova.flutter_checkmed_73985FBD81B281D5ED645A588413A61CF1455D439DCD9B2FECF57EC92B124FF0.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_S`."
-            },
-            {
-                "package_id": "com.naturalphone.sosclickiduam",
-                "version_code": 74,
-                "version_name": "0.25.81",
-                "package_path": "AndroZoo/apks/5f/com.naturalphone.sosclickiduam_5F6D3DCA1ABA1B5C5798EC6604D32592D4B0D06BEE99293EAA14DC245503C407.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `char0`."
-            },
-            {
-                "package_id": "com.mydayda.myhk",
-                "version_code": 43,
-                "version_name": "1.0.7",
-                "package_path": "AndroZoo/apks/05/com.mydayda.myhk_05D778B829D41FEE921B442C52034181C228669771909B633099E19DC61E6A4D.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_S`."
-            }
-        ]
-    },
-    {
         "UUID": "bd7e15c7-4389-4834-9568-bf9997c6ccaa",
         "company": "Third-party SDK code (declared in Java package `d.a.a.P0` — distinct from host uk.rock7.connect.ybconnect; Phase-4 identification needed)",
         "UUID_name": "Unknown",
@@ -263457,36 +263737,6 @@
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CRADLE_CHARACTERISTIC`."
             }
         ]
-    },
-    {
-        "UUID": "b3d23eb7-6bbd-4e79-ab9f-0ab614bbf78c",
-        "company": "Third-party SDK code (declared in Java package `tech.primal.analytics.umami` — distinct from host fr.attentive_technologies.patv_myattentive; Phase-4 identification needed)",
-        "UUID_name": "DEFAULT_WEBSITE_ID",
-        "UUID_purpose": "GATT Characteristic observed in Android app fr.attentive_technologies.patv_myattentive but declared in third-party SDK package `tech.primal.analytics.umami` as Java field `DEFAULT_WEBSITE_ID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: field-name:DEFAULT_WEBSITE_ID.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of fr.attentive_technologies.patv_myattentive v4.5-Production (versionCode 4050011), in Java field `DEFAULT_WEBSITE_ID`, declared in Java package `tech.primal.analytics.umami` (third-party SDK). Classification source: field-name:DEFAULT_WEBSITE_ID.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=fr.attentive_technologies.patv_myattentive",
-                "description": "Verified current Google Play listing for fr.attentive_technologies.patv_myattentive. This listing does not establish that archived APK version 4.5-Production is available to download.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "fr.attentive_technologies.patv_myattentive",
-                "version_code": 4050011,
-                "version_name": "4.5-Production",
-                "package_path": "AndroZoo/apks/0d/fr.attentive_technologies.patv_myattentive_0D4A459104A94D1B7D45AE2CE0089F3334B52101DBE79DD9B3969AB2DDBC1C18.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `DEFAULT_WEBSITE_ID`."
-            }
-        ],
-        "parent_UUID": "fe59"
     },
     {
         "UUID": "baad",
@@ -267724,6 +267974,14 @@
                 "URL": "https://github.com/nimish/rsl15_cmake/blob/master/firmware/source/lib/fota/include/sys_fota.h",
                 "description": "Vendor SDK source defines DFU as a GATT service. UUID bytes and role checked against the profile implementation; SDK lineage is not proof of the physical chip.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled DEX of com.personamedical.sombra v1.6.0 (versionCode 24219501), in Java field `ServiceUuidDefault`, declared in Java package `ca.unitcircle.androidble` (third-party SDK). Classification source: cross-file usage:getService(ServiceUuidDefault).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.personamedical.sombra v1.6.0: used as a GATT Service. The code calls bluetoothGatt.getService(ServiceUuidDefault) when the COBLE service is missing, and sets fota=true if it is found.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -267732,6 +267990,13 @@
                 "version_code": 50,
                 "version_name": "1.4.3.928",
                 "package_path": "BLUUID_APKS/0494/5399a1cf2529d5e4058d287d3139a0d6384033a1999c31f559b76bd1266f8361/5399a1cf2529d5e4058d287d3139a0d6384033a1999c31f559b76bd1266f8361.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `ServiceUuidDefault`."
+            },
+            {
+                "package_id": "com.personamedical.sombra",
+                "version_code": 24219501,
+                "version_name": "1.6.0",
+                "package_path": "AndroZoo/apks/27/com.personamedical.sombra_27DF7129E2B5A461C9E59CABC023FB462A771E6A627356946693B937B5EE745D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `ServiceUuidDefault`."
             }
         ]
@@ -267753,6 +268018,14 @@
                 "URL": "https://github.com/nimish/rsl15_cmake/blob/master/firmware/source/lib/fota/include/sys_fota.h",
                 "description": "Vendor SDK source defines DFU data as a GATT characteristic. UUID bytes and role checked against the profile implementation; SDK lineage is not proof of the physical chip.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled DEX of com.personamedical.sombra v1.6.0 (versionCode 24219501), in Java field `DataCharacteristicUuid`, declared in Java package `ca.unitcircle.androidble` (third-party SDK). Classification source: cross-file usage:getCharacteristic(DataCharacteristicUuid).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.personamedical.sombra v1.6.0: used as a GATT Characteristic of service b2152466-d600-11e8-9f8b-f2801f1b9fd1. In the fota=true branch, service = getService(ServiceUuidDefault).",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -267761,6 +268034,13 @@
                 "version_code": 50,
                 "version_name": "1.4.3.928",
                 "package_path": "BLUUID_APKS/0494/5399a1cf2529d5e4058d287d3139a0d6384033a1999c31f559b76bd1266f8361/5399a1cf2529d5e4058d287d3139a0d6384033a1999c31f559b76bd1266f8361.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `DataCharacteristicUuid`."
+            },
+            {
+                "package_id": "com.personamedical.sombra",
+                "version_code": 24219501,
+                "version_name": "1.6.0",
+                "package_path": "AndroZoo/apks/27/com.personamedical.sombra_27DF7129E2B5A461C9E59CABC023FB462A771E6A627356946693B937B5EE745D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `DataCharacteristicUuid`."
             }
         ],
@@ -267783,6 +268063,14 @@
                 "URL": "https://github.com/nimish/rsl15_cmake/blob/master/firmware/source/lib/fota/include/sys_fota.h",
                 "description": "Vendor SDK source defines DFU device ID as a GATT characteristic. UUID bytes and role checked against the profile implementation; SDK lineage is not proof of the physical chip.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled DEX of com.personamedical.sombra v1.6.0 (versionCode 24219501), in Java field `DeviceIdCharacteristicUuid`, declared in Java package `ca.unitcircle.androidble` (third-party SDK). Classification source: cross-file usage:getCharacteristic(DeviceIdCharacteristicUuid).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.personamedical.sombra v1.6.0: used as a GATT Characteristic of service b2152466-d600-11e8-9f8b-f2801f1b9fd1. service.getCharacteristic(DeviceIdCharacteristicUuid) runs in the fota=true branch on the getService(ServiceUuidDefault) result.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -267791,6 +268079,13 @@
                 "version_code": 50,
                 "version_name": "1.4.3.928",
                 "package_path": "BLUUID_APKS/0494/5399a1cf2529d5e4058d287d3139a0d6384033a1999c31f559b76bd1266f8361/5399a1cf2529d5e4058d287d3139a0d6384033a1999c31f559b76bd1266f8361.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `DeviceIdCharacteristicUuid`."
+            },
+            {
+                "package_id": "com.personamedical.sombra",
+                "version_code": 24219501,
+                "version_name": "1.6.0",
+                "package_path": "AndroZoo/apks/27/com.personamedical.sombra_27DF7129E2B5A461C9E59CABC023FB462A771E6A627356946693B937B5EE745D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `DeviceIdCharacteristicUuid`."
             }
         ],
@@ -267813,6 +268108,14 @@
                 "URL": "https://github.com/nimish/rsl15_cmake/blob/master/firmware/source/lib/fota/include/sys_fota.h",
                 "description": "Vendor SDK source defines DFU bootloader version as a GATT characteristic. UUID bytes and role checked against the profile implementation; SDK lineage is not proof of the physical chip.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled DEX of com.personamedical.sombra v1.6.0 (versionCode 24219501), in Java field `BootloaderVersionCharacteristicUuid`, declared in Java package `ca.unitcircle.androidble` (third-party SDK). Classification source: cross-file usage:getCharacteristic(BootloaderVersionCharacteristicUuid).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.personamedical.sombra v1.6.0: used as a GATT Characteristic of service b2152466-d600-11e8-9f8b-f2801f1b9fd1. service.getCharacteristic(BootloaderVersionCharacteristicUuid) runs in the fota=true branch on the getService(ServiceUuidDefault) result.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -267821,6 +268124,13 @@
                 "version_code": 50,
                 "version_name": "1.4.3.928",
                 "package_path": "BLUUID_APKS/0494/5399a1cf2529d5e4058d287d3139a0d6384033a1999c31f559b76bd1266f8361/5399a1cf2529d5e4058d287d3139a0d6384033a1999c31f559b76bd1266f8361.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BootloaderVersionCharacteristicUuid`."
+            },
+            {
+                "package_id": "com.personamedical.sombra",
+                "version_code": 24219501,
+                "version_name": "1.6.0",
+                "package_path": "AndroZoo/apks/27/com.personamedical.sombra_27DF7129E2B5A461C9E59CABC023FB462A771E6A627356946693B937B5EE745D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BootloaderVersionCharacteristicUuid`."
             }
         ],
@@ -267843,6 +268153,14 @@
                 "URL": "https://github.com/nimish/rsl15_cmake/blob/master/firmware/source/lib/fota/include/sys_fota.h",
                 "description": "Vendor SDK source defines DFU BLE stack version as a GATT characteristic. UUID bytes and role checked against the profile implementation; SDK lineage is not proof of the physical chip.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled DEX of com.personamedical.sombra v1.6.0 (versionCode 24219501), in Java field `BleStackVersionCharacteristicUuid`, declared in Java package `ca.unitcircle.androidble` (third-party SDK). Classification source: cross-file usage:getCharacteristic(BleStackVersionCharacteristicUuid).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.personamedical.sombra v1.6.0: used as a GATT Characteristic of service b2152466-d600-11e8-9f8b-f2801f1b9fd1. service.getCharacteristic(BleStackVersionCharacteristicUuid) runs in the fota=true branch on the getService(ServiceUuidDefault) result.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -267851,6 +268169,13 @@
                 "version_code": 50,
                 "version_name": "1.4.3.928",
                 "package_path": "BLUUID_APKS/0494/5399a1cf2529d5e4058d287d3139a0d6384033a1999c31f559b76bd1266f8361/5399a1cf2529d5e4058d287d3139a0d6384033a1999c31f559b76bd1266f8361.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BleStackVersionCharacteristicUuid`."
+            },
+            {
+                "package_id": "com.personamedical.sombra",
+                "version_code": 24219501,
+                "version_name": "1.6.0",
+                "package_path": "AndroZoo/apks/27/com.personamedical.sombra_27DF7129E2B5A461C9E59CABC023FB462A771E6A627356946693B937B5EE745D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BleStackVersionCharacteristicUuid`."
             }
         ],
@@ -267873,6 +268198,14 @@
                 "URL": "https://github.com/nimish/rsl15_cmake/blob/master/firmware/source/lib/fota/include/sys_fota.h",
                 "description": "Vendor SDK source defines DFU application version as a GATT characteristic. UUID bytes and role checked against the profile implementation; SDK lineage is not proof of the physical chip.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled DEX of com.personamedical.sombra v1.6.0 (versionCode 24219501), in Java field `ApplicationVersionCharacteristicUuid`, declared in Java package `ca.unitcircle.androidble` (third-party SDK). Classification source: cross-file usage:getCharacteristic(ApplicationVersionCharacteristicUuid).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.personamedical.sombra v1.6.0: used as a GATT Characteristic of service b2152466-d600-11e8-9f8b-f2801f1b9fd1. service.getCharacteristic(ApplicationVersionCharacteristicUuid) runs in the fota=true branch on the getService(ServiceUuidDefault) result.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -267881,6 +268214,13 @@
                 "version_code": 50,
                 "version_name": "1.4.3.928",
                 "package_path": "BLUUID_APKS/0494/5399a1cf2529d5e4058d287d3139a0d6384033a1999c31f559b76bd1266f8361/5399a1cf2529d5e4058d287d3139a0d6384033a1999c31f559b76bd1266f8361.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `ApplicationVersionCharacteristicUuid`."
+            },
+            {
+                "package_id": "com.personamedical.sombra",
+                "version_code": 24219501,
+                "version_name": "1.6.0",
+                "package_path": "AndroZoo/apks/27/com.personamedical.sombra_27DF7129E2B5A461C9E59CABC023FB462A771E6A627356946693B937B5EE745D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `ApplicationVersionCharacteristicUuid`."
             }
         ],
@@ -267903,6 +268243,14 @@
                 "URL": "https://github.com/nimish/rsl15_cmake/blob/master/firmware/source/lib/fota/include/sys_fota.h",
                 "description": "Vendor SDK source defines DFU build ID as a GATT characteristic. UUID bytes and role checked against the profile implementation; SDK lineage is not proof of the physical chip.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled DEX of com.personamedical.sombra v1.6.0 (versionCode 24219501), in Java field `BleStackBuildIdCharacteristicUuid`, declared in Java package `ca.unitcircle.androidble` (third-party SDK). Classification source: cross-file usage:getCharacteristic(BleStackBuildIdCharacteristicUuid).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.personamedical.sombra v1.6.0: used as a GATT Characteristic of service b2152466-d600-11e8-9f8b-f2801f1b9fd1. service.getCharacteristic(BleStackBuildIdCharacteristicUuid) runs in the fota=true branch on the getService(ServiceUuidDefault) result.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -267911,6 +268259,13 @@
                 "version_code": 50,
                 "version_name": "1.4.3.928",
                 "package_path": "BLUUID_APKS/0494/5399a1cf2529d5e4058d287d3139a0d6384033a1999c31f559b76bd1266f8361/5399a1cf2529d5e4058d287d3139a0d6384033a1999c31f559b76bd1266f8361.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BleStackBuildIdCharacteristicUuid`."
+            },
+            {
+                "package_id": "com.personamedical.sombra",
+                "version_code": 24219501,
+                "version_name": "1.6.0",
+                "package_path": "AndroZoo/apks/27/com.personamedical.sombra_27DF7129E2B5A461C9E59CABC023FB462A771E6A627356946693B937B5EE745D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BleStackBuildIdCharacteristicUuid`."
             }
         ],
@@ -267933,6 +268288,14 @@
                 "URL": "https://github.com/nimish/rsl15_cmake/blob/master/firmware/source/lib/fota/include/sys_fota.h",
                 "description": "Vendor SDK source defines DFU enter FOTA as a GATT characteristic. UUID bytes and role checked against the profile implementation; SDK lineage is not proof of the physical chip.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled DEX of com.personamedical.sombra v1.6.0 (versionCode 24219501), in Java field `EnterFotaCharacteristicUuid`, declared in Java package `ca.unitcircle.androidble` (third-party SDK). Classification source: cross-file usage:getCharacteristic(EnterFotaCharacteristicUuid).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.personamedical.sombra v1.6.0: used as a GATT Characteristic of service b2152466-d600-11e8-9f8b-f2801f1b9fd1. service.getCharacteristic(EnterFotaCharacteristicUuid) runs in the fota=true branch on the getService(ServiceUuidDefault) result.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -267941,6 +268304,13 @@
                 "version_code": 50,
                 "version_name": "1.4.3.928",
                 "package_path": "BLUUID_APKS/0494/5399a1cf2529d5e4058d287d3139a0d6384033a1999c31f559b76bd1266f8361/5399a1cf2529d5e4058d287d3139a0d6384033a1999c31f559b76bd1266f8361.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `EnterFotaCharacteristicUuid`."
+            },
+            {
+                "package_id": "com.personamedical.sombra",
+                "version_code": 24219501,
+                "version_name": "1.6.0",
+                "package_path": "AndroZoo/apks/27/com.personamedical.sombra_27DF7129E2B5A461C9E59CABC023FB462A771E6A627356946693B937B5EE745D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `EnterFotaCharacteristicUuid`."
             }
         ],

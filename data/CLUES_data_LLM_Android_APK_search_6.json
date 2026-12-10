@@ -15826,6 +15826,14 @@
                 "URL": "https://s3.amazonaws.com/actigraphcorp.com/wp-content/uploads/2020/08/27094318/ActiGraph_CentrePoint_UserGuide_04232018_Revision0.1_FINAL.pdf",
                 "description": "Managed source in SHA-256 07409a39d5b3163c3ddeb3f85b9515207455a0f32c4881e5a154d84edda8d9d9 (package com.actigraph.virtualhub.droid v2.4.8, versionCode 2358): source_001/AGBTLEService/Consts.cs:7; archive com.actigraph.virtualhub.droid_07409A39D5B3163C3DDEB3F85B9515207455A0F32C4881E5A154D84EDDA8D9D9.apk.source_literals.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `AGBTLEService.dll` of samobile.droid v2.6.1 (versionCode 50), source `AGBTLEService/Consts.cs`, binding `TAS_NOTIFY_UUID`. Managed no-hit audit: UUID literal at `AGBTLEService/Consts.cs:7` (`public const string TAS_NOTIFY_UUID = \"6CA1AC51-9386-4575-A6E3-4644F90E43A0\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLE, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of samobile.droid v2.6.1: used as a GATT Characteristic of service b5e6d69e-7caa-91bd-1747-c53f2dfe1d34. Assigned to Device.Notify_UUID in the same TAS branch as TAS_SERVICE; OnServicesDiscovered passes it to GetCharacteristic, which only searches services equal to Service_UUID, then calls SetCharacteristicNotification and…",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -15835,8 +15843,16 @@
                 "version_name": "2.4.8",
                 "package_path": "AndroZoo/apks/07/com.actigraph.virtualhub.droid_07409A39D5B3163C3DDEB3F85B9515207455A0F32C4881E5A154D84EDDA8D9D9.apk",
                 "description": "Managed GATT source: source_001/AGBTLEService/Consts.cs:7; verified APK SHA-256 07409a39d5b3163c3ddeb3f85b9515207455a0f32c4881e5a154d84edda8d9d9."
+            },
+            {
+                "package_id": "samobile.droid",
+                "version_code": 50,
+                "version_name": "2.6.1",
+                "package_path": "AndroZoo/apks/1d/samobile.droid_1DE36FE8A6A45C39C3FB942FC83311F02853AE9C1FA7BA4D36ADB0C78132F664.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `TAS_NOTIFY_UUID`."
             }
-        ]
+        ],
+        "parent_UUID": "b5e6d69e-7caa-91bd-1747-c53f2dfe1d34"
     },
     {
         "UUID": "62e5a5c4-68eb-21af-504e-17d514ffb454",
@@ -22843,6 +22859,72 @@
         ]
     },
     {
+        "UUID": "65bec96f-4a29-45d1-92a2-41bd9f339ae3",
+        "company": "InstroTek, Inc.",
+        "UUID_name": "CNT",
+        "UUID_purpose": "Reports the gauge's moisture count, density count, source-rod depth position, gauge serial number and test date/time for the current reading.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Xplorer2-BLE.dll` of xplorer2_BLE.xplorer2_BLE v3.2 (versionCode 32), source `Xplorer2_BLE/MainActivity.cs`, binding `direct literal in Xplorer2_BLE/MainActivity.cs`. Managed no-hit audit: UUID literal at `Xplorer2_BLE/MainActivity.cs:375` (`Guid.TryParse(\"65BEC96F-4A29-45D1-92A2-41BD9F339AE3\", out result);`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, IDescriptor). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of xplorer2_BLE.xplorer2_BLE v3.2: used as a GATT Characteristic of service 0003cdd0-0000-1000-8000-00805f9b0131. XplorerGuids[1] (enum XPGUIDS.CNT; ParseValues case 1 -> ParseCounts) is read through GetCharacteristicAsync on the 0003cdd0 service (ReadAllCharacteristic and ReadOneCharacteristic(1)); DeviceConnected also subscribes…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: _managed_csharp/002_Xplorer2-BLE.dll/Xplorer2_BLE/MainActivity.cs:375 adds it as XplorerGuids[1] = enum XPGUIDS.CNT (XPGUIDS.cs); ParseValues case 1 -> ParseCounts (:1512-1513, :1615-1658) splits the ASCII value into moisture_count, density_count, depth, SerialNumber and date and shows them. Read on service 0003cdd0 (:1250-1293), re-read after every TXP packet (:1403), and subscribed for notifications with a CCCD write in DeviceConnected (:1817-1850). Web searches found no public reference; code search was blocked (see unit notes).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "xplorer2_BLE.xplorer2_BLE",
+                "version_code": 32,
+                "version_name": "3.2",
+                "package_path": "AndroZoo/apks/1a/xplorer2_BLE.xplorer2_BLE_1AC7F43E1712620A3AEDD94279B6C5AA218CD2481F50613FF16846BDA58DB4A2.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in Xplorer2_BLE/MainActivity.cs`."
+            }
+        ],
+        "parent_UUID": "0003cdd0-0000-1000-8000-00805f9b0131"
+    },
+    {
+        "UUID": "6f6ff539-2300-4ddd-93e7-a811636bc7d5",
+        "company": "InstroTek, Inc.",
+        "UUID_name": "CON7",
+        "UUID_purpose": "Reports the gauge's density calibration constants A, B and C for the 7-inch source-rod depth, which the app uses to convert the density count ratio into wet density at that position.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Xplorer2-BLE.dll` of xplorer2_BLE.xplorer2_BLE v3.2 (versionCode 32), source `Xplorer2_BLE/MainActivity.cs`, binding `direct literal in Xplorer2_BLE/MainActivity.cs`. Managed no-hit audit: UUID literal at `Xplorer2_BLE/MainActivity.cs:393` (`Guid.TryParse(\"6F6FF539-2300-4DDD-93E7-A811636BC7D5\", out result);`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, IDescriptor). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of xplorer2_BLE.xplorer2_BLE v3.2: used as a GATT Characteristic of service 0003cdd0-0000-1000-8000-00805f9b0131. XplorerGuids[10] (enum XPGUIDS.CON7; ParseValues case 10 -> parseDepths(value,6)) is read through GetCharacteristicAsync on the 0003cdd0 service in ReadAllCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: _managed_csharp/002_Xplorer2-BLE.dll/Xplorer2_BLE/MainActivity.cs:393 adds it as XplorerGuids[10] = XPGUIDS.CON7; case 10 -> parseDepths(value,6) (:1594-1612) stores Depths[6].A/B/C. calculateMoisture and calculateMoistureMc3 use Depths[depth-1] in the wet-density formula (:1135-1169, :1006-1052), and depth 7 is shown as '7 in.' (:1462-1466). The CSV export calls these 'Const A/B/C' (:2248). Read-only on service 0003cdd0 via ReadAllCharacteristic (:1250-1293). Web searches found no public reference; code search was blocked (see unit notes).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "xplorer2_BLE.xplorer2_BLE",
+                "version_code": 32,
+                "version_name": "3.2",
+                "package_path": "AndroZoo/apks/1a/xplorer2_BLE.xplorer2_BLE_1AC7F43E1712620A3AEDD94279B6C5AA218CD2481F50613FF16846BDA58DB4A2.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in Xplorer2_BLE/MainActivity.cs`."
+            }
+        ],
+        "parent_UUID": "0003cdd0-0000-1000-8000-00805f9b0131"
+    },
+    {
         "UUID": "60000003-0000-1000-8000-00805f9b34fb",
         "company": "Blue Jay Transit Inc.",
         "UUID_name": "Unknown",
@@ -24626,6 +24708,38 @@
             {
                 "description": "Phase-5 UUID-name resolution: Nordic UART Service, documented by Nordic (for example https://developer.nordicsemi.com/nRF_Connect_SDK/doc/2.1.4/nrf/libraries/bluetooth_services/services/nus.html). Already in CLUES_data_human_verified.json as Nordic. The Kiturami app uses it as a scan filter and in NRFService, a hand-written GATT client rather than Nordic's Android-BLE-Library. That path serves mat controllers built on Raytac nRF UART modules; the device-name filter in DeviceList.java includes 'Raytac AT-UART'.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `localiza.dll` of com.companyname.localiza v19.3.11 (versionCode 361), source `localiza.Static/BluetoothArchitecture.cs`, binding `ServiceUId`. Managed no-hit audit: UUID literal at `localiza.Static/BluetoothArchitecture.cs:17` (`ServiceUId = new Guid(\"6e400001-b5a3-f393-e0a9-e50e24dcca9e\")`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, Plugin.BLE). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.companyname.localiza v19.3.11: used as a GATT Service. The literal is passed to connectedDevice.GetServiceAsync, and ArchitectureBL.ServiceUId (same value) is passed to ConnectedDevice.GetServiceAsync.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `HaglofCommunications.dll` of com.haglofsweden.android.apps.link v4.1 (versionCode 25071509), source `HaglofCommunications/HaglofCommunications.cs`, binding `UART_SERVICE_UUID`. Managed no-hit audit: UUID literal at `HaglofCommunications/HaglofCommunications.cs:28` (`private static readonly string UART_SERVICE_UUID = \"6e400001-b5a3-f393-e0a9-e50e24dcca9e\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, Plugin.BLE). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.haglofsweden.android.apps.link v4.1: used as a GATT Service. UART_SERVICE_UUID is passed to Plugin.BLE IDevice.GetServiceAsync(Guid.Parse(...)) in both StartReceivingAsync and InitGattAsync, and the IService it returns is used to look up the RX/TX characteristics; Plugin.BLE…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `KeyPlus.dll` of com.spone.keyplus2 v1.0.157 (versionCode 173), source `KeyPlus/Constants.cs`, binding `ServiceGuid`. Managed no-hit audit: UUID literal at `KeyPlus/Constants.cs:10` (`public static readonly Guid ServiceGuid = Guid.Parse(\"6e400001-b5a3-f393-e0a9-e50e24dcca9e\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.spone.keyplus2 v1.0.157: used as a GATT Service. In the V1/V2/default branches, GetGatt passes Constants.Ble.ServiceGuid as InternalGetGatt's serviceUuid, which calls Plugin.BLE car.Device.GetServiceAsync(serviceUuid); that method matches discovered services by Id,…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Core.dll` of com.bluelightanalytics.checkUP v5.2 (versionCode 103), source `appsCore.DataAccess/BtleService.cs`, binding `dataServiceGuid`. Managed no-hit audit: UUID literal at `appsCore.DataAccess/BtleService.cs:18` (`private readonly Guid dataServiceGuid = Guid.Parse(\"6e400001-b5a3-f393-e0a9-e50e24dcca9e\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, Plugin.BLE). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bluelightanalytics.checkUP v5.2: used as a GATT Service. dataServiceGuid is passed to Plugin.BLE IDevice.GetServiceAsync, which matches the exact Id against discovered GATT services.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -24845,6 +24959,34 @@
                 "version_name": "3.26.3",
                 "package_path": "AndroZoo/apks/28/org.xploreeld_289327806CC1D0CC78710873647977D8F72256C752A27448D87E6DC19DDF8B8D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `RX_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.companyname.localiza",
+                "version_code": 361,
+                "version_name": "19.3.11",
+                "package_path": "AndroZoo/apks/24/com.companyname.localiza_24F061B4A4D9133C77D053E4BDAACB08EECA1C4C048A5871C1877F7208774D83.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `ServiceUId`."
+            },
+            {
+                "package_id": "com.haglofsweden.android.apps.link",
+                "version_code": 25071509,
+                "version_name": "4.1",
+                "package_path": "AndroZoo/apks/26/com.haglofsweden.android.apps.link_26CFFCC7CA34EB8A07A625F10C9D41E0C97F72119AEB79984C42E7D73250341D.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `UART_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.spone.keyplus2",
+                "version_code": 173,
+                "version_name": "1.0.157",
+                "package_path": "AndroZoo/apks/1b/com.spone.keyplus2_1BF865926D49DA09D79F43F6AA9CC5EA0E0FD9F59A6617E1D938E2E8ED631F01.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `ServiceGuid`."
+            },
+            {
+                "package_id": "com.bluelightanalytics.checkUP",
+                "version_code": 103,
+                "version_name": "5.2",
+                "package_path": "AndroZoo/apks/21/com.bluelightanalytics.checkUP_216D40232D127E9A2633C294369C6209A75FD72FA8DF382A7337A104AFEB256B.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `dataServiceGuid`."
             }
         ]
     },
@@ -25142,6 +25284,30 @@
             {
                 "description": "Phase-5 UUID-name resolution: Nordic calls this the RX Characteristic. The Kiturami app names it NRF_RX_CHAR_UUID, and NRFService.writeRXCharacteristic writes the mat command packets to it. KNOWN_SDK_UUIDS currently names this UUID NUS_TX_CHARACTERISTIC, which is reversed; see notes.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `localiza.dll` of com.companyname.localiza v19.3.11 (versionCode 361), source `localiza.Static/BluetoothArchitecture.cs`, binding `CharacteristicUId`. Managed no-hit audit: UUID literal at `localiza.Static/BluetoothArchitecture.cs:14` (`CharacteristicUId = new Guid(\"6e400002-b5a3-f393-e0a9-e50e24dcca9e\"),`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, Plugin.BLE). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.companyname.localiza v19.3.11: used as a GATT Characteristic of service 6e400001-b5a3-f393-e0a9-e50e24dcca9e. The literal is passed to Plugin.BLE service.GetCharacteristicAsync on the service returned by GetServiceAsync(6E400001), and the result (characteristicRX) is then written with WriteAsync.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `HaglofCommunications.dll` of com.haglofsweden.android.apps.link v4.1 (versionCode 25071509), source `HaglofCommunications/HaglofCommunications.cs`, binding `UART_CHARACTERISTIC_TX_UUID`. Managed no-hit audit: UUID literal at `HaglofCommunications/HaglofCommunications.cs:32` (`private static readonly string UART_CHARACTERISTIC_TX_UUID = \"6e400002-b5a3-f393-e0a9-e50e24dcca9e\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, Plugin.BLE). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.haglofsweden.android.apps.link v4.1: used as a GATT Characteristic of service 6e400001-b5a3-f393-e0a9-e50e24dcca9e. uartService.GetCharacteristicAsync(Guid.Parse(UART_CHARACTERISTIC_TX_UUID)) is stored in uartTXCharacteristic, and all outgoing UART and file-transfer data is sent through its WriteAsync.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Core.dll` of com.bluelightanalytics.checkUP v5.2 (versionCode 103), source `appsCore.DataAccess/BtleService.cs`, binding `dataWriteCharacteristicGuid`. Managed no-hit audit: UUID literal at `appsCore.DataAccess/BtleService.cs:22` (`private readonly Guid dataWriteCharacteristicGuid = Guid.Parse(\"6e400002-b5a3-f393-e0a9-e50e24dcca9e\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, Plugin.BLE). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bluelightanalytics.checkUP v5.2: used as a GATT Characteristic of service 6e400001-b5a3-f393-e0a9-e50e24dcca9e. In WriteMessageToDevice, the app gets the service from GetServiceAsync(dataServiceGuid), looks up dataWriteCharacteristicGuid with GetCharacteristicAsync, and calls WriteAsync(message), so this is the outgoing data…",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -25361,6 +25527,27 @@
                 "version_name": "3.26.3",
                 "package_path": "AndroZoo/apks/28/org.xploreeld_289327806CC1D0CC78710873647977D8F72256C752A27448D87E6DC19DDF8B8D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `RX_CHAR_UUID`."
+            },
+            {
+                "package_id": "com.companyname.localiza",
+                "version_code": 361,
+                "version_name": "19.3.11",
+                "package_path": "AndroZoo/apks/24/com.companyname.localiza_24F061B4A4D9133C77D053E4BDAACB08EECA1C4C048A5871C1877F7208774D83.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `CharacteristicUId`."
+            },
+            {
+                "package_id": "com.haglofsweden.android.apps.link",
+                "version_code": 25071509,
+                "version_name": "4.1",
+                "package_path": "AndroZoo/apks/26/com.haglofsweden.android.apps.link_26CFFCC7CA34EB8A07A625F10C9D41E0C97F72119AEB79984C42E7D73250341D.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `UART_CHARACTERISTIC_TX_UUID`."
+            },
+            {
+                "package_id": "com.bluelightanalytics.checkUP",
+                "version_code": 103,
+                "version_name": "5.2",
+                "package_path": "AndroZoo/apks/21/com.bluelightanalytics.checkUP_216D40232D127E9A2633C294369C6209A75FD72FA8DF382A7337A104AFEB256B.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `dataWriteCharacteristicGuid`."
             }
         ],
         "parent_UUID": "6e400001-b5a3-f393-e0a9-e50e24dcca9e"
@@ -25625,6 +25812,30 @@
             {
                 "description": "Phase-5 UUID-name resolution: Nordic calls this the TX Characteristic. The Kiturami app names it NRF_TX_CHAR_UUID. NRFService enables notifications through the 0x2902 descriptor and passes each value to CommandBuffer for status parsing. KNOWN_SDK_UUIDS currently names this UUID NUS_RX_CHARACTERISTIC, which is reversed; see notes.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `localiza.dll` of com.companyname.localiza v19.3.11 (versionCode 361), source `localiza.Services/BlueToothServiceSerialPort.cs`, binding `direct literal in localiza.Services/BlueToothServiceSerialPort.cs`. Managed no-hit audit: UUID literal at `localiza.Services/BlueToothServiceSerialPort.cs:54` (`ICharacteristic val = (await service.GetCharacteristicAsync(new Guid(\"6E400003-B5A3-F393-E0A9-E50E24DCCA9E\"))) ?? throw new Exception();`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, Plugin.BLE). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.companyname.localiza v19.3.11: used as a GATT Characteristic of service 6e400001-b5a3-f393-e0a9-e50e24dcca9e. The literal is passed to service.GetCharacteristicAsync on the GetServiceAsync(6E400001) service.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `HaglofCommunications.dll` of com.haglofsweden.android.apps.link v4.1 (versionCode 25071509), source `HaglofCommunications/HaglofCommunications.cs`, binding `UART_CHARACTERISTIC_RX_UUID`. Managed no-hit audit: UUID literal at `HaglofCommunications/HaglofCommunications.cs:30` (`private static readonly string UART_CHARACTERISTIC_RX_UUID = \"6e400003-b5a3-f393-e0a9-e50e24dcca9e\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, Plugin.BLE). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.haglofsweden.android.apps.link v4.1: used as a GATT Characteristic of service 6e400001-b5a3-f393-e0a9-e50e24dcca9e. uartService (from GetServiceAsync(UART_SERVICE_UUID)).GetCharacteristicAsync(Guid.Parse(UART_CHARACTERISTIC_RX_UUID)) is stored in uartRXCharacteristic, which gets StartUpdatesAsync and a ValueUpdated handler to receive…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Core.dll` of com.bluelightanalytics.checkUP v5.2 (versionCode 103), source `appsCore.DataAccess/BtleService.cs`, binding `dataReadCharacteristicGuid`. Managed no-hit audit: UUID literal at `appsCore.DataAccess/BtleService.cs:20` (`private readonly Guid dataReadCharacteristicGuid = Guid.Parse(\"6e400003-b5a3-f393-e0a9-e50e24dcca9e\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, Plugin.BLE). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bluelightanalytics.checkUP v5.2: used as a GATT Characteristic of service 6e400001-b5a3-f393-e0a9-e50e24dcca9e. dataReadCharacteristicGuid is passed to GetCharacteristicAsync on the dataServiceGuid service, and the result is stored as sensorReadCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -25844,6 +26055,27 @@
                 "version_name": "3.26.3",
                 "package_path": "AndroZoo/apks/28/org.xploreeld_289327806CC1D0CC78710873647977D8F72256C752A27448D87E6DC19DDF8B8D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `TX_CHAR_UUID`."
+            },
+            {
+                "package_id": "com.companyname.localiza",
+                "version_code": 361,
+                "version_name": "19.3.11",
+                "package_path": "AndroZoo/apks/24/com.companyname.localiza_24F061B4A4D9133C77D053E4BDAACB08EECA1C4C048A5871C1877F7208774D83.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `direct literal in localiza.Services/BlueToothServiceSerialPort.cs`."
+            },
+            {
+                "package_id": "com.haglofsweden.android.apps.link",
+                "version_code": 25071509,
+                "version_name": "4.1",
+                "package_path": "AndroZoo/apks/26/com.haglofsweden.android.apps.link_26CFFCC7CA34EB8A07A625F10C9D41E0C97F72119AEB79984C42E7D73250341D.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `UART_CHARACTERISTIC_RX_UUID`."
+            },
+            {
+                "package_id": "com.bluelightanalytics.checkUP",
+                "version_code": 103,
+                "version_name": "5.2",
+                "package_path": "AndroZoo/apks/21/com.bluelightanalytics.checkUP_216D40232D127E9A2633C294369C6209A75FD72FA8DF382A7337A104AFEB256B.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `dataReadCharacteristicGuid`."
             }
         ],
         "parent_UUID": "6e400001-b5a3-f393-e0a9-e50e24dcca9e"
@@ -26247,6 +26479,14 @@
             },
             {
                 "description": "Source review of v4.app.sketchon.b2b v4.18.2: used as a GATT Characteristic of service 6e400001-b5a3-f393-e0a9-e50e24dcca9e. wa.g.f19415d is exact-matched (Intrinsics.areEqual on UUID.toString) against the characteristics returned by getCharacteristics on the service matched to 6E400001, and stored in f19391p.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Core.dll` of com.bluelightanalytics.checkUP v5.2 (versionCode 103), source `appsCore.DataAccess/BtleService.cs`, binding `protocolReadCharacteristicGuid`. Typed C# GATT lookup with a named Guid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bluelightanalytics.checkUP v5.2: used as a GATT Characteristic of service 6e400001-b5a3-f393-e0a9-e50e24dcca9e. In ConnectToDeviceById, protocolReadCharacteristicGuid is passed to service.GetCharacteristicAsync on the service from connectedDevice.GetServiceAsync(dataServiceGuid).",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -26719,6 +26959,13 @@
                 "version_name": "4.18.2",
                 "package_path": "AndroZoo/apks/2a/v4.app.sketchon.b2b_2A419E3F8A2E695913732C5C9BEAB6FAD63C0A8649070468DC328CFB9DD9EB3E.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f19415d`."
+            },
+            {
+                "package_id": "com.bluelightanalytics.checkUP",
+                "version_code": 103,
+                "version_name": "5.2",
+                "package_path": "AndroZoo/apks/21/com.bluelightanalytics.checkUP_216D40232D127E9A2633C294369C6209A75FD72FA8DF382A7337A104AFEB256B.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `protocolReadCharacteristicGuid`."
             }
         ],
         "parent_UUID": "6e400001-b5a3-f393-e0a9-e50e24dcca9e"
@@ -29781,6 +30028,200 @@
         "parent_UUID": "11a7a236-d841-42d1-a99c-061c6e909bf9"
     },
     {
+        "UUID": "60732856-19e0-43f6-8636-7317571c0000",
+        "company": "Davey Water Products",
+        "UUID_name": "ServiceAccessUUID",
+        "UUID_purpose": "Access service through which the app authorises itself with the pump right after connecting and sends the pump's factory-reset command.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Davey.PumpController.App.dll` of au.com.davey.poolpump.android v1.1.3 (versionCode 887), source `Davey.PumpController/DaveyUUID.cs`, binding `ServiceAccessUUID`. Managed no-hit audit: UUID literal at `Davey.PumpController/DaveyUUID.cs:51` (`public static readonly Guid ServiceAccessUUID = Guid.Parse(\"60732856-19e0-43f6-8636-7317571c0000\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, ICharacteristic, Plugin.BLE, ScanFilter). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of au.com.davey.poolpump.android v1.1.3: used as a GATT Service. It is the first (serviceUUID) argument of WriteBytesAsync for the auth and factory-reset writes.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: DaveyUUID.ServiceAccessUUID (DaveyUUID.cs:51). Hosts DeviceAccessUUID ...1c0001 and FactoryResetUUID ...1c0002; both are written through WriteBytesAsync(ServiceAccessUUID, ...), whose first argument goes to Plugin.BLE GetServiceAsync (PumpCharacteristic.cs:204-243, 368-398). Public corroboration: an ESPHome config for a Davey SilensorPro (Home Assistant forum, post #5 by ed_fr, 2026-04-25, https://community.home-assistant.io/t/control-the-pool-with-ha-bluetooth-pump-315mhz-ph-redox/977920) writes its authentication token through this service on connect.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "au.com.davey.poolpump.android",
+                "version_code": 887,
+                "version_name": "1.1.3",
+                "package_path": "AndroZoo/apks/1c/au.com.davey.poolpump.android_1C847858E9CB1A1764FF2E601B0828DE54EA471F84C95146614215B4ADB60B17.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `ServiceAccessUUID`."
+            }
+        ]
+    },
+    {
+        "UUID": "60732856-19e0-43f6-8636-7317571c0001",
+        "company": "Davey Water Products",
+        "UUID_name": "DeviceAccessUUID",
+        "UUID_purpose": "Authorises the phone to control the pump: after connecting, the app writes its stored random 6-byte app ID and reads back the pump's reply, continuing only when the pump returns the accepted value and otherwise disconnecting and forgetting the pump.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Davey.PumpController.App.dll` of au.com.davey.poolpump.android v1.1.3 (versionCode 887), source `Davey.PumpController/DaveyUUID.cs`, binding `DeviceAccessUUID`. Managed no-hit audit: UUID literal at `Davey.PumpController/DaveyUUID.cs:53` (`public static readonly Guid DeviceAccessUUID = Guid.Parse(\"60732856-19e0-43f6-8636-7317571c0001\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, ICharacteristic, Plugin.BLE, ScanFilter). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of au.com.davey.poolpump.android v1.1.3: used as a GATT Characteristic of service 60732856-19e0-43f6-8636-7317571c0000. WriteBytesAsync(ServiceAccessUUID, DeviceAccessUUID, Settings.AppUniqueId, 'Bluetooth Auth'...) passes it as characteristicUUID.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: WriteAuthorisationBytesAsync (PumpCharacteristic.cs:368-384) writes Settings.AppUniqueId (6 random bytes persisted as 'BluetoothId', Settings.cs:176-195) and requires the byte-reversed read-back to equal 01 00 00 00 00 00; on failure it calls DisconnectFromDavey(resetPumpGuid: true). Called from ScanController.cs:437 right after ScanForDavey connects to the device named 'DaveyPBC'. Davey's SilensorPRO BT manual: pairing = turn the dial to 'Bluetooth' and press connect in the app (2-minute limit the first time); only one device can control the pump at a time. Public corroboration: the same ESPHome config (https://community.home-assistant.io/t/control-the-pool-with-ha-bluetooth-pump-315mhz-ph-redox/977920, post #5) writes a 6-byte token [0xa0,0x77,0x58,0x91,0x5d,0xb6] captured from the Davey app to this characteristic on connect ('envoi du token d'authentification').",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "au.com.davey.poolpump.android",
+                "version_code": 887,
+                "version_name": "1.1.3",
+                "package_path": "AndroZoo/apks/1c/au.com.davey.poolpump.android_1C847858E9CB1A1764FF2E601B0828DE54EA471F84C95146614215B4ADB60B17.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `DeviceAccessUUID`."
+            }
+        ],
+        "parent_UUID": "60732856-19e0-43f6-8636-7317571c0000"
+    },
+    {
+        "UUID": "60732856-19e0-43f6-8636-7317571c0002",
+        "company": "Davey Water Products",
+        "UUID_name": "FactoryResetUUID",
+        "UUID_purpose": "Takes the factory-reset command (bytes 0xAA 0x55) that the app writes from its 'reset pump' setting to return the pump to factory configuration; the app then disconnects and clears its saved pump and schedule data so the phone can be paired again.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Davey.PumpController.App.dll` of au.com.davey.poolpump.android v1.1.3 (versionCode 887), source `Davey.PumpController/DaveyUUID.cs`, binding `FactoryResetUUID`. Managed no-hit audit: UUID literal at `Davey.PumpController/DaveyUUID.cs:55` (`public static readonly Guid FactoryResetUUID = Guid.Parse(\"60732856-19e0-43f6-8636-7317571c0002\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, ICharacteristic, Plugin.BLE, ScanFilter). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of au.com.davey.poolpump.android v1.1.3: used as a GATT Characteristic of service 60732856-19e0-43f6-8636-7317571c0000. WriteBytesAsync(ServiceAccessUUID, FactoryResetUUID, {0xAA,0x55}, 'Factory Reset', null, 5) passes it as characteristicUUID.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: WriteFactoryResetAsync (PumpCharacteristic.cs:386-398) writes {0xAA,0x55} to this characteristic of ServiceAccessUUID; called from SettingsController.cs:849 after a confirmation alert, then HeartbeatTimer.Stop, DisconnectFromDavey(resetPumpGuid: true), Schedule.DisposeSingletonData, PumpSettings.Reset. Davey's SilensorPRO BT manual: 'Factory reset - This will reset the pump back to factory configurations and allows you to start the setup process again' (select 'reset pump', turn dial off then to 'Bluetooth', re-pair).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "au.com.davey.poolpump.android",
+                "version_code": 887,
+                "version_name": "1.1.3",
+                "package_path": "AndroZoo/apks/1c/au.com.davey.poolpump.android_1C847858E9CB1A1764FF2E601B0828DE54EA471F84C95146614215B4ADB60B17.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `FactoryResetUUID`."
+            }
+        ],
+        "parent_UUID": "60732856-19e0-43f6-8636-7317571c0000"
+    },
+    {
+        "UUID": "60732856-19e0-43f6-8636-7317571a0000",
+        "company": "Davey Water Products",
+        "UUID_name": "ServiceAutoScheduler",
+        "UUID_purpose": "Auto-scheduler service through which the app switches the pump between schedule and manual mode, sets the pump's clock, and reads and writes the pump's run schedule as 20 schedule banks (bank select plus schedule data).",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Davey.PumpController.App.dll` of au.com.davey.poolpump.android v1.1.3 (versionCode 887), source `Davey.PumpController/DaveyUUID.cs`, binding `ServiceAutoScheduler`. Managed no-hit audit: UUID literal at `Davey.PumpController/DaveyUUID.cs:39` (`public static readonly Guid ServiceAutoScheduler = Guid.Parse(\"60732856-19e0-43f6-8636-7317571a0000\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, ICharacteristic, Plugin.BLE, ScanFilter). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of au.com.davey.poolpump.android v1.1.3: used as a GATT Service. Pump.GetServiceAsync(DaveyUUID.ServiceAutoScheduler) returns the service whose GetCharacteristicAsync gives ScheduleBankSelect and ScheduleData.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: DaveyUUID.ServiceAutoScheduler (DaveyUUID.cs:39). Characteristics used: ScheduleOrManual ...1a0001 (mode read/write, PumpCharacteristic.cs:145, :346), SetDateTime ...1a0002 (8-byte date/time write verified by reading CurrentDateTime, :546-638), ScheduleBankSelect ...1a0004 (bank index write) and ScheduleData ...1a0005 (56-byte bank read, up to 54-byte write) (PumpSchedule.cs:12-130). SummerWinterDates ...1a0003 is declared but unused. Matches the app's daily/weekly schedule feature in the Play listing and manual. Public corroboration: https://community.home-assistant.io/t/control-the-pool-with-ha-bluetooth-pump-315mhz-ph-redox/977920 (post #5) writes 0x01/0x00 to ...1a0001 under this service to switch between the pump's internal program and external (Home Assistant) control.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "au.com.davey.poolpump.android",
+                "version_code": 887,
+                "version_name": "1.1.3",
+                "package_path": "AndroZoo/apks/1c/au.com.davey.poolpump.android_1C847858E9CB1A1764FF2E601B0828DE54EA471F84C95146614215B4ADB60B17.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `ServiceAutoScheduler`."
+            }
+        ]
+    },
+    {
+        "UUID": "60732856-19e0-43f6-8636-731757150000",
+        "company": "Davey Water Products",
+        "UUID_name": "ServiceStatusInformation",
+        "UUID_purpose": "Pump status-information service from which the app reads the pump controller's hardware and firmware version numbers and the pump clock's current date, weekday and time.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Davey.PumpController.App.dll` of au.com.davey.poolpump.android v1.1.3 (versionCode 887), source `Davey.PumpController/DaveyUUID.cs`, binding `ServiceStatusInformation`. Managed no-hit audit: UUID literal at `Davey.PumpController/DaveyUUID.cs:7` (`public static readonly Guid ServiceStatusInformation = Guid.Parse(\"60732856-19e0-43f6-8636-731757150000\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, ICharacteristic, Plugin.BLE, ScanFilter). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of au.com.davey.poolpump.android v1.1.3: used as a GATT Service. DaveyUUID.ServiceStatusInformation is passed straight to Plugin.BLE Pump.GetServiceAsync.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: DaveyUUID.ServiceStatusInformation (DaveyUUID.cs:7). GetVersionInfoAsync reads VersionInfo ...150003 from this service as 4 bytes = hardware major.minor and firmware major.minor (PumpCharacteristic.cs:155-172); GetPumpDateTimeBytesAsync reads CurrentDateTime ...150002 as day, month, year LSB/MSB, weekday, hour, minute, second (PumpCharacteristic.cs:447-528). Sibling OperatingStatus ...150001 is declared but never used. Owner: Davey pump GATT family (DaveyUUID class, device name 'DaveyPBC'); publisher Davey Water Products per Google Play.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "au.com.davey.poolpump.android",
+                "version_code": 887,
+                "version_name": "1.1.3",
+                "package_path": "AndroZoo/apks/1c/au.com.davey.poolpump.android_1C847858E9CB1A1764FF2E601B0828DE54EA471F84C95146614215B4ADB60B17.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `ServiceStatusInformation`."
+            }
+        ]
+    },
+    {
+        "UUID": "60732856-19e0-43f6-8636-7317571d0000",
+        "company": "Davey Water Products",
+        "UUID_name": "ServicePumpControl",
+        "UUID_purpose": "Pump-control service through which the app reads the pump model, serial number, current dial-equivalent speed and active motor-fault status (subscribed for fault notifications), and reads and sets the app-controlled running speed, the backwash minimum and maximum speeds and the priming speed.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Davey.PumpController.App.dll` of au.com.davey.poolpump.android v1.1.3 (versionCode 887), source `Davey.PumpController/DaveyUUID.cs`, binding `ServicePumpControl`. Managed no-hit audit: UUID literal at `Davey.PumpController/DaveyUUID.cs:15` (`public static readonly Guid ServicePumpControl = Guid.Parse(\"60732856-19e0-43f6-8636-7317571d0000\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, ICharacteristic, Plugin.BLE, ScanFilter). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of au.com.davey.poolpump.android v1.1.3: used as a GATT Service. It is the inner GetServiceAsync(DaveyUUID.ServicePumpControl) argument.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: DaveyUUID.ServicePumpControl (DaveyUUID.cs:15). Characteristics used on it in v1.1.3: PumpTypeFromModBus ...1d2046 (value 200/400 mapped to ProMaster PM200BT/PM400BT in AU/NZ, SilensorPro SP200BT(P)/SP400BT elsewhere), SerialNumber ...1d2041, ActiveFaultStatus ...1d2042 (StartUpdatesAsync in BluetoothManager.cs:333-334; ValueUpdated handled by PumpFaultEventHandler; drive fault codes in MotorFault.cs), DialEquivalentSpeed ...1d2043 (heartbeat speed poll), WiFiControlSpeed ...1d2045 (speed x10 written by WritePumpSpeedAsync), MinBackwashSpeed ...1d2047, MaxBackwashSpeed ...1d2048, PrimeSpeed ...1d2050 (PumpCharacteristic.cs:101-201, 317-445). The suffixes match drive register numbers (log label 'Model (ID2046)'). Davey's SilensorPRO BT manual describes the same app settings: speed 1-10, backwash pulse min/max, priming speed 5-10, fault display. Public corroboration: https://community.home-assistant.io/t/control-the-pool-with-ha-bluetooth-pump-315mhz-ph-redox/977920 (post #5) sets the speed by writing [0x5a,0x00] (90%) to ...1d2045 under this service.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "au.com.davey.poolpump.android",
+                "version_code": 887,
+                "version_name": "1.1.3",
+                "package_path": "AndroZoo/apks/1c/au.com.davey.poolpump.android_1C847858E9CB1A1764FF2E601B0828DE54EA471F84C95146614215B4ADB60B17.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `ServicePumpControl`."
+            }
+        ]
+    },
+    {
         "UUID": "680c21d9-c946-4c1f-9c11-baa1c21329e7",
         "company": "Decawave",
         "UUID_name": "Decawave DWM1001 Network Node Service",
@@ -30086,6 +30527,14 @@
             {
                 "description": "Source review of com.eti.haccpleeti v3.1.0: used as a GATT Characteristic of service 71712a7e-bc95-4e65-a522-ea125ba4ac47. UUIDDish.UUID_ClEAR_MM is matched exactly against the dish service's characteristics and stored as mClearCharacteristic.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `CmateMobile.Core.dll` of com.orderite.pan v5.3.52 (versionCode 2693), source `CmateMobile.Core.Configurations.Bluetooth/DishTempBlue.cs`, binding `direct literal in CmateMobile.Core.Configurations.Bluetooth/DishTempBlue.cs`. Managed no-hit audit: UUID literal at `CmateMobile.Core.Configurations.Bluetooth/DishTempBlue.cs:81` (`Guid.Parse(\"6699A41C-FC5B-4277-AA1B-9DBDB7347013\"),`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, IAdapter, ICharacteristic, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.orderite.pan v5.3.52: used as a GATT Characteristic. Maps to PropertyType.ResetMax, which is not Unknown, so a matching discovered characteristic gets RegisterAndNotify if it supports notify.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -30123,6 +30572,13 @@
                 "version_name": "3.1.0",
                 "package_path": "AndroZoo/apks/29/com.eti.haccpleeti_299C96D477666E276240E9526920E2F8D747619B49B78541257C87A23E5A174D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CLEAR_MM_CHAR`."
+            },
+            {
+                "package_id": "com.orderite.pan",
+                "version_code": 2693,
+                "version_name": "5.3.52",
+                "package_path": "AndroZoo/apks/22/com.orderite.pan_22997BB93E5EE722E97043E4F3AB28280E156928597E0CE533754558C9FC082D.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in CmateMobile.Core.Configurations.Bluetooth/DishTempBlue.cs`."
             }
         ],
         "parent_UUID": "28ef0770-3640-4565-a99b-d07cf6a9103f"
@@ -56446,6 +56902,14 @@
             {
                 "description": "Found in decompiled DEX of com.sensopia.magicplan v2023.18.0 (versionCode 23180001), in Java field `F1_WIRELESS_BATTERY_CHARACTERISTIC_UUID`, declared in Java package `com.flir.thermalsdk.androidsdk.live.discovery.ble` (third-party SDK). Classification source: field-name:F1_WIRELESS_BATTERY_CHARACTERISTIC_UUID.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.efficiencymatrix.eir.android v3.6.16 (versionCode 1655), in Java field `F1_WIRELESS_BATTERY_CHARACTERISTIC_UUID`, declared in Java package `com.flir.thermalsdk.androidsdk.live.discovery.ble` (third-party SDK). Classification source: field-name:F1_WIRELESS_BATTERY_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.efficiencymatrix.eir.android v3.6.16: used as a GATT Characteristic of service 275df042-9054-44b3-b320-fec87105c858. The UUID is queued in the WiFi wrapper's pendingRequests, so pollData gets it with getCharacteristic from the WiFi service (275DF042), reads it and calls setCharacteristicNotification.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -56461,6 +56925,13 @@
                 "version_code": 23180001,
                 "version_name": "2023.18.0",
                 "package_path": "BLUUID_APKS/0642/5fdaea220126a5c361951d35aef3f3f7cfdb5a13e4046f6d98cabf69ee5a968f/5fdaea220126a5c361951d35aef3f3f7cfdb5a13e4046f6d98cabf69ee5a968f.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `F1_WIRELESS_BATTERY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "com.efficiencymatrix.eir.android",
+                "version_code": 1655,
+                "version_name": "3.6.16",
+                "package_path": "AndroZoo/apks/25/com.efficiencymatrix.eir.android_257AD0DB71B2A8EC1140962A3BBD41CE767E20F9A6A7D32587B9E3611FFD7111.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `F1_WIRELESS_BATTERY_CHARACTERISTIC_UUID`."
             }
         ],
@@ -56971,6 +57442,18 @@
                 "URL": "https://mobile.va.gov/app/gaitlab",
                 "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattCharacteristicId.cs:23; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `FreedomInnovations.dll` of com.freedom_innovations.freedom v3.6.0 (versionCode 74), source `FreedomInnovations/GattCharacteristicId.cs`, binding `FeatureFlags`. Managed no-hit audit: UUID literal at `FreedomInnovations/GattCharacteristicId.cs:23` (`public static string FeatureFlags => \"69EC86DD-99C8-4619-B6A3-AADA8DA9E79A\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, GattCharacteristic, GattService, ScanFilter, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.freedom_innovations.freedom v3.6.0: used as a GATT Characteristic of service 730aede3-de22-4e15-9eab-323e18fbe489. Passed to FindOrCreateCharacteristic('FeatureFlagsChar'..., ProductInfoService) in the uncalled StartUpProductInfoService; BleDevice resolves characteristics registered this way with gattService.GetCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Literal in GattCharacteristicId.cs; registered with FindOrCreateCharacteristic in StartUpProductInfoService (parent Product Info 730aede3) (_managed_csharp/004_FreedomInnovations.dll/FreedomInnovations/GattServices.cs:552), which has no caller in v3.6.0. No read, write or notification handler uses it, so only the identifier name suggests a function. ShutDownProductInfoService detaches the GATT-feature-flags handler from this characteristic by mistake, but nothing ever reads it.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -56980,8 +57463,16 @@
                 "version_name": "3.6.0",
                 "package_path": "AndroZoo/apks/01/com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk",
                 "description": "Managed GATT source: source_002/FreedomInnovations/GattCharacteristicId.cs:23; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
+            },
+            {
+                "package_id": "com.freedom_innovations.freedom",
+                "version_code": 74,
+                "version_name": "3.6.0",
+                "package_path": "AndroZoo/apks/24/com.freedom_innovations.freedom_245928706D559A8E1C64CC47D353A730BD949FFE25DBA2694ED91B04727CD9A4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `FeatureFlags`."
             }
-        ]
+        ],
+        "parent_UUID": "730aede3-de22-4e15-9eab-323e18fbe489"
     },
     {
         "UUID": "64b4e8b5-0de5-401b-a21d-acc8db3b913a",
@@ -67092,6 +67583,38 @@
             }
         ],
         "parent_UUID": "0ae12b00-aee8-11e1-a192-0002a5d5c51b"
+    },
+    {
+        "UUID": "646687fb-033f-9393-6ca2-0e9401adeb32",
+        "company": "I.A.C.E.R. Srl",
+        "UUID_name": "ServiceId",
+        "UUID_purpose": "Holds the single characteristic (646687fb-033f-9393-6ca2-0e9401ad2a60) that the I-Tech Life app uses to download stored therapy-session logs from I-Tech Physio TENS/EMS electrostimulators and LaMagneto PEMF magnetotherapy units, and to set the LaMagneto clock.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `iTech.MDDM.Core.dll` of com.iacer.itechLife v1.0.18 (versionCode 2503), source `iTech.MDDM.MobileApp.Data.BLE.Physio/PhysioWholeDataTools.cs`, binding `ServiceId`. Managed no-hit audit: UUID literal at `iTech.MDDM.MobileApp.Data.BLE.Physio/PhysioWholeDataTools.cs:9` (`public string ServiceId => \"646687fb-033f-9393-6ca2-0e9401adeb32\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, IAdapter, ICharacteristic, Plugin.BLE). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.iacer.itechLife v1.0.18: used as a GATT Service. PhysioWholeDataTools.ServiceId (the same value is used by PhysioDataTools and the LaMagneto* tools) goes through BLEHelper.GetData into SubscribeService(serviceId), which picks the IService from device.GetServicesAsync…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: This is a real GATT service, not a catalog or analytics ID. Source: review_src_xam2/com.iacer.itechLife_1CACFF5C…apk.jadx/sources/_managed_csharp/004_iTech.MDDM.Core.dll. It is declared as ServiceId in Data.BLE.Physio/PhysioWholeDataTools.cs:9 and Data.BLE/PhysioDataTools.cs:24 (DeviceName 'LT3016CDEF' = I-Tech Physio), and in LaMagnetoEditTimeDataTools, LaMagnetoTreatmentRecordDataTools and LaMagnetoWholeTreatmentRecordDataTools (DeviceName 'MA5041' = LaMagneto). BLEHelper.SubscribeService selects it at BLEHelper.cs:98 by matching Plugin.BLE IService.Id.ToString() against it. Callers: PathologyCalendarPage.cs:248-295 and DailyTreatmentSessionsPage.cs:344-386. Owner reasoning: both devices are manufactured by I.A.C.E.R. Srl, Via Enzo Ferrari 2, 30037 Scorzè (VE), Italy (LaMagneto X manual MNPG429 'Manufacturer I.A.C.E.R. S.r.l.', https://itechmedicaldivision.com/wp-content/uploads/LaMagneto-X-users-manual.pdf, and the I-Tech Physio manual https://itechmedicaldivision.com/wp-content/uploads/I-Tech-Physio-users-manual.pdf). The base 646687fb-033f-9393-6ca2-0e9401adXXXX appears in no other APK of this run and in no CLUES data file. The BLE names LT3016 and MA5041 match no known third-party BLE module. Confidence is medium: an unnamed firmware contractor could have generated the UUID. No public page names it. The existing UUID_name 'ServiceId' is only a C# property binding. No vendor name exists, so none is proposed here.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.iacer.itechLife",
+                "version_code": 2503,
+                "version_name": "1.0.18",
+                "package_path": "AndroZoo/apks/1c/com.iacer.itechLife_1CACFF5CD7F16BD4B6B12EA5565E8567277A56144191F8CF4C0DCE167D134ADA.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `ServiceId`."
+            }
+        ]
     },
     {
         "UUID": "6fa90bce-a8ef-48b0-b6b3-842b6e80f317",
@@ -112139,6 +112662,104 @@
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `NAMESPACE_X500`."
             }
         ]
+    },
+    {
+        "UUID": "64b91101-b564-4ee5-b05c-0b72adb263ba",
+        "company": "RST Instruments Ltd.",
+        "UUID_name": "DLSerialServiceUuid",
+        "UUID_purpose": "Serial-link service of RST Instruments' Affinity-family data loggers (Affinity, vibrating-wire, tilt and single-board logger types). The app recognises a logger by this UUID in its advertisement, then opens the service to reach the read and write characteristics it uses to send configuration, read status and sensors, provision LoRa gateway pairing, download data files and upload firmware.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `FieldUtilityApp.dll` of com.rstinstruments.affinity v1.33.15 (versionCode 35), source `TerraInsights.FieldUtilityApp.BLE/BluetoothDriver.cs`, binding `DLSerialServiceUuid`. Managed no-hit audit: UUID literal at `TerraInsights.FieldUtilityApp.BLE/BluetoothDriver.cs:26` (`public static readonly string DLSerialServiceUuid = \"64b91101-b564-4ee5-b05c-0b72adb263ba\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, Shiny.). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.rstinstruments.affinity v1.33.15: used as a GATT Service. The app passes this UUID as serviceUuid to Shiny IPeripheral.GetCharacteristics, which reaches Android Gatt.GetService through Peripheral.GetNativeService.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Code: review_src_xam2/com.rstinstruments.affinity_1CAE7342…apk.jadx/sources/_managed_csharp/005_FieldUtilityApp.dll/TerraInsights.FieldUtilityApp.BLE/BluetoothDriver.cs:26 `DLSerialServiceUuid`. ScanForDataLoggers (~:180) accepts a connectable advertiser whose advertised service UUIDs include this one, or the Laird vSP 569A1101 'OLD' UUID. GetSerialCharacteristic (:316) calls dataLogger.GetCharacteristics(DLSerialServiceUuid) through Shiny, reaching Gatt.GetService, and keeps 64b92000/64b92001. Source review: GATT Service, sdk_wrapper_flow, high. Owner: the 64b9xxxx-b564-4ee5-b05c-0b72adb263ba base occurs only in this app. It is absent from all other xam_recheck candidate and stage records and from CLUES master, and web searches find nothing. The app is RST's: package id, iOS twin 'Affinity+ Field Utility' sold by 'R.S.T. Instruments Ltd' (https://apps.apple.com/app/id1613603019), support site support.rstinstruments.com. The service/read/write numbering 1101/2000/2001 mirrors Laird's vSP layout and replaced the Laird defaults kept as *OLD fields. That fits an RST-chosen random (v4) base on a vSP-style serial service. Which BLE module or firmware implements it is not established.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.rstinstruments.affinity",
+                "version_code": 35,
+                "version_name": "1.33.15",
+                "package_path": "AndroZoo/apks/1c/com.rstinstruments.affinity_1CAE734217FCD27ADA37EA3F5C2E97FC3677BB9EED8C632E4B47371723276325.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `DLSerialServiceUuid`."
+            }
+        ]
+    },
+    {
+        "UUID": "64b92000-b564-4ee5-b05c-0b72adb263ba",
+        "company": "RST Instruments Ltd.",
+        "UUID_name": "SerialReadCharacteristicUuid",
+        "UUID_purpose": "Returns the data logger's replies to the app, by notification or by read. Each reply starts with a 2-byte little-endian length followed by response and status codes and CBOR status, configuration or sensor data. In file-transfer mode it streams raw YMODEM bytes: downloaded telemetry, diagnostic and system-log files, and the logger's acknowledgements during firmware upload.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `FieldUtilityApp.dll` of com.rstinstruments.affinity v1.33.15 (versionCode 35), source `TerraInsights.FieldUtilityApp.BLE/BluetoothDriver.cs`, binding `SerialReadCharacteristicUuid`. Managed no-hit audit: UUID literal at `TerraInsights.FieldUtilityApp.BLE/BluetoothDriver.cs:28` (`public static readonly string SerialReadCharacteristicUuid = \"64b92000-b564-4ee5-b05c-0b72adb263ba\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, Shiny.). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.rstinstruments.affinity v1.33.15: used as a GATT Characteristic of service 64b91101-b564-4ee5-b05c-0b72adb263ba. The app compares this full UUID for equality against the characteristics returned by GetCharacteristics(DLSerialServiceUuid) and saves the match as _savedReadCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BluetoothDriver.cs:28 `SerialReadCharacteristicUuid`, matched in GetSerialCharacteristic (:325) as _savedReadCharacteristic. If it can notify but not be read, NotifyCharacteristic is subscribed (:341) and HandeNotify reassembles frames that start with a uint16 LE length. Otherwise Read() polls ReadCharacteristicAsync and checks bytes 2-3 against the expected response code. Replies are parsed as status codes and CBOR (BLEUtil.ReadInstrumentCmd and ReadAndCheckResponse). The status map includes gateway region, sub-band, key and pair-fail codes, file-corrupt and GUID errors. After EnableRawQueue the bytes feed BLEYmodem.Download (LoggerVw/LoggerAffinity telemetry, diagnostics and system-log downloads) and the ACKs that BLEYmodem.Upload waits for. Source review: GATT Characteristic of 64b91101, sdk_wrapper_flow, high. Ownership reasoning as for 64b91101.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.rstinstruments.affinity",
+                "version_code": 35,
+                "version_name": "1.33.15",
+                "package_path": "AndroZoo/apks/1c/com.rstinstruments.affinity_1CAE734217FCD27ADA37EA3F5C2E97FC3677BB9EED8C632E4B47371723276325.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `SerialReadCharacteristicUuid`."
+            }
+        ],
+        "parent_UUID": "64b91101-b564-4ee5-b05c-0b72adb263ba"
+    },
+    {
+        "UUID": "64b92001-b564-4ee5-b05c-0b72adb263ba",
+        "company": "RST Instruments Ltd.",
+        "UUID_name": "SerialWriteCharacteristicUuid",
+        "UUID_purpose": "Sends the app's commands to the data logger. Each message is a 2-byte little-endian length, a command byte, an instruction byte and an optional CBOR payload, split into MTU-sized writes. Commands include configuration upload, instrument reads, LoRa gateway pairing (gateway ID, app key, region, sub-band), gateway messages, firmware and battery commands, and data-download requests. During file transfers it also carries the YMODEM firmware blocks and control bytes.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `FieldUtilityApp.dll` of com.rstinstruments.affinity v1.33.15 (versionCode 35), source `TerraInsights.FieldUtilityApp.BLE/BluetoothDriver.cs`, binding `SerialWriteCharacteristicUuid`. Managed no-hit audit: UUID literal at `TerraInsights.FieldUtilityApp.BLE/BluetoothDriver.cs:30` (`public static readonly string SerialWriteCharacteristicUuid = \"64b92001-b564-4ee5-b05c-0b72adb263ba\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, Shiny.). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.rstinstruments.affinity v1.33.15: used as a GATT Characteristic of service 64b91101-b564-4ee5-b05c-0b72adb263ba. The app compares this full UUID for equality against the characteristics returned by GetCharacteristics(DLSerialServiceUuid) and saves the match as _savedWriteCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BluetoothDriver.cs:30 `SerialWriteCharacteristicUuid`, matched at :329. Write(sys,msg,data) builds [uint16 LE len][sys][msg][payload] and sends MTU-sized chunks via WriteCharacteristicAsync(DLSerialServiceUuid, …) (:729). Literal callers include: (32,40) CBOR config upload with site/logger GUIDs, read interval and accelerometer thresholds (LoggerTilt.OpenedBleSendConfigToLogger); (0,8) CBOR instrument read (BLEUtil.ReadInstrumentCmd); (192,193) LoRa pairing with CBOR type 'lora', gwid, akey, reg, subb (LoggerAffinity.PairGateway); (192,195) gateway message; (192,200) the constant named FTP upload; (224,226) firmware; (224,227) battery; (0,4/5) download requests. BLEYmodem.Upload sends 'newfirmware.bin' from FirmwareUpdateVM, plus YMODEM ACK/NAK/'C' bytes during downloads. Source review: GATT Characteristic of 64b91101, sdk_wrapper_flow, high.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.rstinstruments.affinity",
+                "version_code": 35,
+                "version_name": "1.33.15",
+                "package_path": "AndroZoo/apks/1c/com.rstinstruments.affinity_1CAE734217FCD27ADA37EA3F5C2E97FC3677BB9EED8C632E4B47371723276325.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `SerialWriteCharacteristicUuid`."
+            }
+        ],
+        "parent_UUID": "64b91101-b564-4ee5-b05c-0b72adb263ba"
     },
     {
         "UUID": "6c3f1c61-249a-4d9a-ace8-5f0e4fc77581",

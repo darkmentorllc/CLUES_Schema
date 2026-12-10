@@ -6903,6 +6903,14 @@
                 "URL": "https://s3.amazonaws.com/actigraphcorp.com/wp-content/uploads/2020/08/27094318/ActiGraph_CentrePoint_UserGuide_04232018_Revision0.1_FINAL.pdf",
                 "description": "Managed source in SHA-256 07409a39d5b3163c3ddeb3f85b9515207455a0f32c4881e5a154d84edda8d9d9 (package com.actigraph.virtualhub.droid v2.4.8, versionCode 2358): source_001/AGBTLEService/Consts.cs:11; archive com.actigraph.virtualhub.droid_07409A39D5B3163C3DDEB3F85B9515207455A0F32C4881E5A154D84EDDA8D9D9.apk.source_literals.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `AGBTLEService.dll` of samobile.droid v2.6.1 (versionCode 50), source `AGBTLEService/Consts.cs`, binding `TAS_BUFFER_UUID`. Managed no-hit audit: UUID literal at `AGBTLEService/Consts.cs:11` (`public const string TAS_BUFFER_UUID = \"4F0F2267-0A14-40FA-A989-0F15A4866247\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLE, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of samobile.droid v2.6.1: used as a GATT Characteristic of service b5e6d69e-7caa-91bd-1747-c53f2dfe1d34. Assigned to Device.Buffer_UUID in the TAS branch; it is looked up through GetCharacteristic under the current Service_UUID, then written with WriteCharacteristic when sendToBuffer is true and read with…",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -6912,8 +6920,16 @@
                 "version_name": "2.4.8",
                 "package_path": "AndroZoo/apks/07/com.actigraph.virtualhub.droid_07409A39D5B3163C3DDEB3F85B9515207455A0F32C4881E5A154D84EDDA8D9D9.apk",
                 "description": "Managed GATT source: source_001/AGBTLEService/Consts.cs:11; verified APK SHA-256 07409a39d5b3163c3ddeb3f85b9515207455a0f32c4881e5a154d84edda8d9d9."
+            },
+            {
+                "package_id": "samobile.droid",
+                "version_code": 50,
+                "version_name": "2.6.1",
+                "package_path": "AndroZoo/apks/1d/samobile.droid_1DE36FE8A6A45C39C3FB942FC83311F02853AE9C1FA7BA4D36ADB0C78132F664.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `TAS_BUFFER_UUID`."
             }
-        ]
+        ],
+        "parent_UUID": "b5e6d69e-7caa-91bd-1747-c53f2dfe1d34"
     },
     {
         "UUID": "438b0591-f772-4e90-9f78-888ed191ce3a",
@@ -25626,6 +25642,14 @@
             {
                 "description": "Phase-5 UUID-name resolution: Defined as a C# property in Telematics.Guru.Mobile.Core.dll BleDriverIdProvider.cs:30. BleDriverIdActivity.cs:466 connects to the device whose name contains 'DM:'+DeviceSerial. Line 273 loops over the services from IDevice.GetServicesAsync and keeps only the one whose Id equals this UUID, then gets its characteristics. Bytes 0-13 are ASCII 'Digital Matter', followed by 0x0A and the index byte 0x00. The app also checks for the Digital Matter company ID 0x064F in scan data (BlePayloads.cs:9, BleListAdapter.cs:90); the SIG company list assigns 0x064F to Digital Matter Pty Ltd. Digital Matter's guide describes the BLE Driver ID feature (G70-4G-BLE and DART3-4G-BLE trackers, organisation-key cryptography, buzzer use case, '(asset name) accepted Driver' message) at https://support.digitalmatter.com/ble-driver-id-setup-guide. The guide does not list UUIDs.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Telematics.Guru.Mobile.Core.dll` of guru.telematics.mobile.droid.tract.v2 v2.37.2 (versionCode 156), source `Telematics.Guru.Mobile.Core.Providers/BleDriverIdProvider.cs`, binding `DmServiceBleDriverIdUuid`. Managed no-hit audit: UUID literal at `Telematics.Guru.Mobile.Core.Providers/BleDriverIdProvider.cs:30` (`public string DmServiceBleDriverIdUuid => \"44696769-7461-6c20-4d61-747465720a00\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, IAdapter, ICharacteristic, Plugin.BLE, ScanFilter). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of guru.telematics.mobile.droid.tract.v2 v2.37.2: used as a GATT Service. The app gets its IBleDriverIdProvider from the Unity container, which maps it to Core.Providers.BleDriverIdProvider.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -25634,6 +25658,13 @@
                 "version_code": 152,
                 "version_name": "2.33.3",
                 "package_path": "AndroZoo/apks/2a/guru.telematics.mobile.droid.cabcar.v2_2ACE63A46D322A6D69436E16F1F5CE6A26E1727C34357FE01217837B89A2B097.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `DmServiceBleDriverIdUuid`."
+            },
+            {
+                "package_id": "guru.telematics.mobile.droid.tract.v2",
+                "version_code": 156,
+                "version_name": "2.37.2",
+                "package_path": "AndroZoo/apks/1e/guru.telematics.mobile.droid.tract.v2_1E7C507B266BA031B3AD4645E5B561D762FAEFFA799AC82312FF49BAA41E2A09.apk",
                 "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `DmServiceBleDriverIdUuid`."
             }
         ]
@@ -25658,6 +25689,14 @@
             {
                 "description": "Phase-5 UUID-name resolution: Child of service 0a00. BleDriverIdActivity.cs:287-291 picks this characteristic, reads it with ReadAsync and copies the first 8 bytes to _deviceNonce. SendNonce at line 353 writes _sessionNonce, which is the device nonce plus a random phone nonce. BleDriverIdProvider.Encrypt (lines 128-147) uses this session nonce as the AES input for the 0a02 write.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Telematics.Guru.Mobile.Core.dll` of guru.telematics.mobile.droid.tract.v2 v2.37.2 (versionCode 156), source `Telematics.Guru.Mobile.Core.Providers/BleDriverIdProvider.cs`, binding `DmCharNonceUuid`. Managed no-hit audit: UUID literal at `Telematics.Guru.Mobile.Core.Providers/BleDriverIdProvider.cs:32` (`public string DmCharNonceUuid => \"44696769-7461-6c20-4d61-747465720a01\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, IAdapter, ICharacteristic, Plugin.BLE, ScanFilter). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of guru.telematics.mobile.droid.tract.v2 v2.37.2: used as a GATT Characteristic of service 44696769-7461-6c20-4d61-747465720a00. This characteristic comes from GetCharacteristicsAsync on the matched 0a00 service and is selected when its full UUID string contains DmCharNonceUuid.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -25666,6 +25705,13 @@
                 "version_code": 152,
                 "version_name": "2.33.3",
                 "package_path": "AndroZoo/apks/2a/guru.telematics.mobile.droid.cabcar.v2_2ACE63A46D322A6D69436E16F1F5CE6A26E1727C34357FE01217837B89A2B097.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `DmCharNonceUuid`."
+            },
+            {
+                "package_id": "guru.telematics.mobile.droid.tract.v2",
+                "version_code": 156,
+                "version_name": "2.37.2",
+                "package_path": "AndroZoo/apks/1e/guru.telematics.mobile.droid.tract.v2_1E7C507B266BA031B3AD4645E5B561D762FAEFFA799AC82312FF49BAA41E2A09.apk",
                 "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `DmCharNonceUuid`."
             }
         ],
@@ -25691,6 +25737,14 @@
             {
                 "description": "Phase-5 UUID-name resolution: Child of service 0a00. SendDriver (BleDriverIdActivity.cs:370) writes BleDriverIdProvider.Encrypt(_driverID, _sessionNonce) when the 0a03 status is 0x01. The record layout comes from BuildPayload (BleDriverIdProvider.cs:93-126). The origin values come from Enums.cs:116 (None, AssetList, Checklists), set at BaseAssetsFragment.cs:340 and ChecklistInformYesNoActivity.cs:603. GetPSK builds the 32-byte key from the hex OrganisationKey.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Telematics.Guru.Mobile.Core.dll` of guru.telematics.mobile.droid.tract.v2 v2.37.2 (versionCode 156), source `Telematics.Guru.Mobile.Core.Providers/BleDriverIdProvider.cs`, binding `DmCharIdUuid`. Managed no-hit audit: UUID literal at `Telematics.Guru.Mobile.Core.Providers/BleDriverIdProvider.cs:34` (`public string DmCharIdUuid => \"44696769-7461-6c20-4d61-747465720a02\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, IAdapter, ICharacteristic, Plugin.BLE, ScanFilter). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of guru.telematics.mobile.droid.tract.v2 v2.37.2: used as a GATT Characteristic of service 44696769-7461-6c20-4d61-747465720a00. This characteristic is in the same 0a00 service loop and is selected when its full UUID string contains DmCharIdUuid.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -25699,6 +25753,13 @@
                 "version_code": 152,
                 "version_name": "2.33.3",
                 "package_path": "AndroZoo/apks/2a/guru.telematics.mobile.droid.cabcar.v2_2ACE63A46D322A6D69436E16F1F5CE6A26E1727C34357FE01217837B89A2B097.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `DmCharIdUuid`."
+            },
+            {
+                "package_id": "guru.telematics.mobile.droid.tract.v2",
+                "version_code": 156,
+                "version_name": "2.37.2",
+                "package_path": "AndroZoo/apks/1e/guru.telematics.mobile.droid.tract.v2_1E7C507B266BA031B3AD4645E5B561D762FAEFFA799AC82312FF49BAA41E2A09.apk",
                 "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `DmCharIdUuid`."
             }
         ],
@@ -25724,6 +25785,14 @@
             {
                 "description": "Phase-5 UUID-name resolution: Child of service 0a00. BleDriverIdActivity.cs:298-301 reads it and subscribes with StartUpdatesAsync (line 334). Line 306 calls SendDriver when Value[0] is 1. OnCharacteristicUpdated (lines 491-512) shows '<asset> accepted Driver' for 0x10 (_statusSuccess = 16), resends on 0x01 (_statusWait), and otherwise shows '<asset> declined Driver'. The code calls it 'Indicator'; it does not show whether the tracker uses notify or indicate.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Telematics.Guru.Mobile.Core.dll` of guru.telematics.mobile.droid.tract.v2 v2.37.2 (versionCode 156), source `Telematics.Guru.Mobile.Core.Providers/BleDriverIdProvider.cs`, binding `DmCharIndicatorUuid`. Managed no-hit audit: UUID literal at `Telematics.Guru.Mobile.Core.Providers/BleDriverIdProvider.cs:36` (`public string DmCharIndicatorUuid => \"44696769-7461-6c20-4d61-747465720a03\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, IAdapter, ICharacteristic, Plugin.BLE, ScanFilter). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of guru.telematics.mobile.droid.tract.v2 v2.37.2: used as a GATT Characteristic of service 44696769-7461-6c20-4d61-747465720a00. This characteristic is in the same 0a00 service loop and is selected when its full UUID string contains DmCharIndicatorUuid.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -25732,6 +25801,13 @@
                 "version_code": 152,
                 "version_name": "2.33.3",
                 "package_path": "AndroZoo/apks/2a/guru.telematics.mobile.droid.cabcar.v2_2ACE63A46D322A6D69436E16F1F5CE6A26E1727C34357FE01217837B89A2B097.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `DmCharIndicatorUuid`."
+            },
+            {
+                "package_id": "guru.telematics.mobile.droid.tract.v2",
+                "version_code": 156,
+                "version_name": "2.37.2",
+                "package_path": "AndroZoo/apks/1e/guru.telematics.mobile.droid.tract.v2_1E7C507B266BA031B3AD4645E5B561D762FAEFFA799AC82312FF49BAA41E2A09.apk",
                 "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `DmCharIndicatorUuid`."
             }
         ],
@@ -26270,6 +26346,14 @@
             {
                 "description": "Source review of com.eti.haccpleeti v3.1.0: used as a GATT Characteristic of service 45544942-4c55-4554-4845-524db87ad700. This is the characteristic UUID (b.b) bound under the ETI Private Service in every reachable protocol binder (h, f or g, chosen by hardware revision in d.a(int)).",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `CmateMobile.Core.dll` of com.orderite.pan v5.3.52 (versionCode 2693), source `CmateMobile.Core.Configurations.Bluetooth/TempTestBlue.cs`, binding `direct literal in CmateMobile.Core.Configurations.Bluetooth/TempTestBlue.cs`. Managed no-hit audit: UUID literal at `CmateMobile.Core.Configurations.Bluetooth/TempTestBlue.cs:76` (`Guid.Parse(\"45544942-4c55-4554-4845-524db87ad701\"),`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, IAdapter, ICharacteristic, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.orderite.pan v5.3.52: used as a GATT Characteristic. Maps to PropertyType.Temperature in all three ETI configs.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -26370,6 +26454,13 @@
                 "version_name": "3.1.0",
                 "package_path": "AndroZoo/apks/29/com.eti.haccpleeti_299C96D477666E276240E9526920E2F8D747619B49B78541257C87A23E5A174D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.orderite.pan",
+                "version_code": 2693,
+                "version_name": "5.3.52",
+                "package_path": "AndroZoo/apks/22/com.orderite.pan_22997BB93E5EE722E97043E4F3AB28280E156928597E0CE533754558C9FC082D.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in CmateMobile.Core.Configurations.Bluetooth/TempTestBlue.cs`."
             }
         ],
         "parent_UUID": "28ef0770-3640-4565-a99b-d07cf6a9103f"
@@ -26451,6 +26542,14 @@
             },
             {
                 "description": "Source review of com.eti.haccpleeti v3.1.0: used as a GATT Characteristic of service 45544942-4c55-4554-4845-524db87ad700. This follows the same pattern as ad701 for sensor index 1.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `CmateMobile.Core.dll` of com.orderite.pan v5.3.52 (versionCode 2693), source `CmateMobile.Core.Configurations.Bluetooth/TempTestBlue.cs`, binding `direct literal in CmateMobile.Core.Configurations.Bluetooth/TempTestBlue.cs`. Managed no-hit audit: UUID literal at `CmateMobile.Core.Configurations.Bluetooth/TempTestBlue.cs:84` (`Guid.Parse(\"45544942-4c55-4554-4845-524db87ad703\"),`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, IAdapter, ICharacteristic, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.orderite.pan v5.3.52: used as a GATT Characteristic. Maps to PropertyType.MaxTemperature (IRTemperature in ThermaPenIRBlue).",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -26545,6 +26644,13 @@
                 "version_name": "3.1.0",
                 "package_path": "AndroZoo/apks/29/com.eti.haccpleeti_299C96D477666E276240E9526920E2F8D747619B49B78541257C87A23E5A174D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.orderite.pan",
+                "version_code": 2693,
+                "version_name": "5.3.52",
+                "package_path": "AndroZoo/apks/22/com.orderite.pan_22997BB93E5EE722E97043E4F3AB28280E156928597E0CE533754558C9FC082D.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in CmateMobile.Core.Configurations.Bluetooth/TempTestBlue.cs`."
             }
         ],
         "parent_UUID": "28ef0770-3640-4565-a99b-d07cf6a9103f"
@@ -26630,6 +26736,14 @@
             },
             {
                 "description": "Source review of com.eti.haccpleeti v3.1.0: used as a GATT Characteristic of service 45544942-4c55-4554-4845-524db87ad700. This is bound under the ETI Private Service in h, f and g as the command characteristic (field q in f and g).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `CmateMobile.Core.dll` of com.orderite.pan v5.3.52 (versionCode 2693), source `CmateMobile.Core.Configurations.Bluetooth/TempTestBlue.cs`, binding `direct literal in CmateMobile.Core.Configurations.Bluetooth/TempTestBlue.cs`. Managed no-hit audit: UUID literal at `CmateMobile.Core.Configurations.Bluetooth/TempTestBlue.cs:92` (`Guid.Parse(\"45544942-4c55-4554-4845-524db87ad705\"),`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, IAdapter, ICharacteristic, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.orderite.pan v5.3.52: used as a GATT Characteristic. Maps to PropertyType.ButtonPressed.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -26731,6 +26845,13 @@
                 "version_name": "3.1.0",
                 "package_path": "AndroZoo/apks/29/com.eti.haccpleeti_299C96D477666E276240E9526920E2F8D747619B49B78541257C87A23E5A174D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.orderite.pan",
+                "version_code": 2693,
+                "version_name": "5.3.52",
+                "package_path": "AndroZoo/apks/22/com.orderite.pan_22997BB93E5EE722E97043E4F3AB28280E156928597E0CE533754558C9FC082D.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in CmateMobile.Core.Configurations.Bluetooth/TempTestBlue.cs`."
             }
         ],
         "parent_UUID": "28ef0770-3640-4565-a99b-d07cf6a9103f"
@@ -27145,6 +27266,14 @@
             {
                 "description": "Source review of com.eti.haccpleeti v3.1.0: used as a GATT Characteristic of service 45544942-4c55-4554-4845-524db87ad700. This is bound under the ETI Private Service in h, f and g as the instrument-settings characteristic (field o in f and g).",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `CmateMobile.Core.dll` of com.orderite.pan v5.3.52 (versionCode 2693), source `CmateMobile.Core.Configurations.Bluetooth/TempTestBlue.cs`, binding `InstrumentSettingsCharacteristicId`. Managed no-hit audit: UUID literal at `CmateMobile.Core.Configurations.Bluetooth/TempTestBlue.cs:24` (`public override Guid InstrumentSettingsCharacteristicId => new Guid(\"45544942-4c55-4554-4845-524db87ad709\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, IAdapter, ICharacteristic, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.orderite.pan v5.3.52: used as a GATT Characteristic of service 45544942-4c55-4554-4845-524db87ad700. The characteristics map labels it InstrumentSettings, which is its own PropertyType.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -27245,6 +27374,13 @@
                 "version_name": "3.1.0",
                 "package_path": "AndroZoo/apks/29/com.eti.haccpleeti_299C96D477666E276240E9526920E2F8D747619B49B78541257C87A23E5A174D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.orderite.pan",
+                "version_code": 2693,
+                "version_name": "5.3.52",
+                "package_path": "AndroZoo/apks/22/com.orderite.pan_22997BB93E5EE722E97043E4F3AB28280E156928597E0CE533754558C9FC082D.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `InstrumentSettingsCharacteristicId`."
             }
         ],
         "parent_UUID": "28ef0770-3640-4565-a99b-d07cf6a9103f"
@@ -27414,6 +27550,38 @@
         "parent_UUID": "28ef0770-3640-4565-a99b-d07cf6a9103f"
     },
     {
+        "UUID": "45544942-4c55-4554-4845-524db87ad702",
+        "company": "Electronic Temperature Instruments Ltd",
+        "UUID_name": "Sensor1Notify",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `CmateMobile.Core.dll` of com.orderite.pan v5.3.52 (versionCode 2693), source `CmateMobile.Core.Configurations.Bluetooth/TempTestBlue.cs`, binding `direct literal in CmateMobile.Core.Configurations.Bluetooth/TempTestBlue.cs`. Managed no-hit audit: UUID literal at `CmateMobile.Core.Configurations.Bluetooth/TempTestBlue.cs:80` (`Guid.Parse(\"45544942-4c55-4554-4845-524db87ad702\"),`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, IAdapter, ICharacteristic, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.orderite.pan v5.3.52: used as a GATT Characteristic. Maps to PropertyType.Temperature, so a matching discovered characteristic is subscribed with RegisterAndNotify and its data is read as temperature.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: The base 45544942-4c55-4554-4845-524d is ASCII 'ETIBLUETHERM', ETI's private range (service …ad700), so the company comes from the namespace. 'Sensor1Notify' is ComplianceMate's label (TempTestBlue.cs:80, ThermaPenBlue.cs:84, ThermaPenIRBlue.cs:81), not ETI's. ComplianceMate maps it to PropertyType.Temperature, the same as 701 (TempTestBluePropertyExtension.cs:27). It subscribes only if a discovered characteristic with this UUID can notify (ProbeGatt.OnCharacteristicDiscovered), and it decodes 4 bytes as a little-endian float in °C (TempTestBlue.TranslateTemperature). ETI's own ThermaLib, in com.eti.haccpleeti, uk.co.etiltd.thermapenupdate and uk.co.etiltd.etiblefirmware, never defines 702. ETI's Sensor 1 Reading is 701, flagged read+notify. ETI devices may therefore not expose this characteristic, so no device function is claimed. Exact-string web searches found nothing, and code search was blocked.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.orderite.pan",
+                "version_code": 2693,
+                "version_name": "5.3.52",
+                "package_path": "AndroZoo/apks/22/com.orderite.pan_22997BB93E5EE722E97043E4F3AB28280E156928597E0CE533754558C9FC082D.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in CmateMobile.Core.Configurations.Bluetooth/TempTestBlue.cs`."
+            }
+        ]
+    },
+    {
         "UUID": "45544942-4c55-4554-4845-524db87ad700",
         "company": "Electronic Temperature Instruments Ltd (ETI)",
         "UUID_name": "ETI_PRIVATE_SERVICE",
@@ -27490,6 +27658,14 @@
             },
             {
                 "description": "Source review of com.eti.haccpleeti v3.1.0: used as a GATT Service. Thermalib field BLEProtocolDelegate.a ('ETI Private Service'; its leading bytes spell ASCII 'ETIBLUETHERM') is the service argument of every private binding (b constructor, returned by b.a).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `CmateMobile.Core.dll` of com.orderite.pan v5.3.52 (versionCode 2693), source `CmateMobile.Core.Configurations.Bluetooth/TempTestBlue.cs`, binding `InstrumentSettingsServiceId`. Managed no-hit audit: UUID literal at `CmateMobile.Core.Configurations.Bluetooth/TempTestBlue.cs:22` (`public override Guid InstrumentSettingsServiceId => new Guid(\"45544942-4c55-4554-4845-524db87ad700\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, IAdapter, ICharacteristic, UUID.FromString). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.orderite.pan v5.3.52: used as a GATT Service. InstrumentSettingsServiceId is passed to Plugin.BluetoothLE GetCharacteristicsForService(device, serviceUuid), which calls GetKnownService to pick the discovered service with this Uuid.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -27584,6 +27760,13 @@
                 "version_name": "3.1.0",
                 "package_path": "AndroZoo/apks/29/com.eti.haccpleeti_299C96D477666E276240E9526920E2F8D747619B49B78541257C87A23E5A174D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            },
+            {
+                "package_id": "com.orderite.pan",
+                "version_code": 2693,
+                "version_name": "5.3.52",
+                "package_path": "AndroZoo/apks/22/com.orderite.pan_22997BB93E5EE722E97043E4F3AB28280E156928597E0CE533754558C9FC082D.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `InstrumentSettingsServiceId`."
             }
         ]
     },
@@ -27707,6 +27890,38 @@
             {
                 "description": "Source review of com.helyxon.ivital v1.1.39: used as a GATT Service. The app matches this UUID against discovered GATT services; Contec helper c.c also returns it for TYPE_49 and passes it to getService.",
                 "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `ARB.LINX.FridgeModule.Android.dll` of au.com.arb.fridgeconnect.android v2.0.0 (versionCode 321), source `ARB.LINX.FridgeModule.FridgeComms/FridgeBleManager.cs`, binding `UUID_FRIDGE_SERVICE`. Managed no-hit audit: UUID literal at `ARB.LINX.FridgeModule.FridgeComms/FridgeBleManager.cs:36` (`private static string UUID_FRIDGE_SERVICE = \"49535343-fe7d-4ae5-8fa9-9fafd205e455\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, ICharacteristic, Plugin.BLE, ScanFilter). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of au.com.arb.fridgeconnect.android v2.0.0: used as a GATT Service. UUID_FRIDGE_SERVICE is parsed into UUID_SERVICE and passed to Fridge.GetServiceAsync for both the notify subscription and the write path, where Plugin.BLE matches the Guid exactly against the discovered GATT services.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `myCompanee.Android.dll` of com.myc.mycompanee v1.1.7 (versionCode 19), source `myCompanee.Classes/BLE.cs`, binding `direct literal in myCompanee.Classes/BLE.cs`. Managed no-hit audit: UUID literal at `myCompanee.Classes/BLE.cs:224` (`LogBLEConsole(\"Get Service 49535343-fe7d-4ae5-8fa9-9fafd205e455 from \" + deviceName + \" ...\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, Plugin.BLE). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.myc.mycompanee v1.1.7: used as a GATT Service. The app passes this Guid as the id argument of Plugin.BLE IDevice.GetServiceAsync on the connected MaxiPlate device.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `BulletSeeker.Android.dll` of com.advantages.bulletseekerHs v0.0.45 (versionCode 45), source `BulletSeeker.Droid.Dependencies/BleServiceAndroid.cs`, binding `direct literal in BulletSeeker.Droid.Dependencies/BleServiceAndroid.cs`. Managed no-hit audit: UUID literal at `BulletSeeker.Droid.Dependencies/BleServiceAndroid.cs:79` (`deviceInfo = new DeviceInfo(writeCharacteristicsId: WriteCharacteristicsId, notifyCharacteristicsId: NotifyCharacteristicsId, serviceId: Guid.Parse(\"4`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLE, BluetoothLe, GetCharacteristicAsync, GetServiceAsync, IAdapter). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.advantages.bulletseekerHs v0.0.45: used as a GATT Service. The value is passed as the named argument serviceId into DeviceInfo.ServiceId.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Mobisoins.dll` of com.dicsit.android.mobisoins v1.7.3 (versionCode 122), source `Mobisoins/BluetoothDevices.cs`, binding `OXIMETER_SERVICE_UUID`. Managed no-hit audit: UUID literal at `Mobisoins/BluetoothDevices.cs:11` (`public static readonly Guid OXIMETER_SERVICE_UUID = Guid.Parse(\"49535343-fe7d-4ae5-8fa9-9fafd205e455\");`) in an assembly bundled in libmonodroid_bundle_app.so; the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, Region(, Shiny.). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.dicsit.android.mobisoins v1.7.3: used as a GATT Service. OXIMETER_SERVICE_UUID is the service argument of Extensions.GetKnownCharacteristic(_peripheral, OXIMETER_SERVICE_UUID, OXIMETER_CHARACTERISTIC_UUID, false) in StartOximeter, which runs for device type 2.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -27807,6 +28022,34 @@
                 "version_name": "1.1.39",
                 "package_path": "AndroZoo/apks/28/com.helyxon.ivital_28E5175211C2F8E24E91BBACDE213081F05F4933639359FA127BD64605733E81.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE_DATA`."
+            },
+            {
+                "package_id": "au.com.arb.fridgeconnect.android",
+                "version_code": 321,
+                "version_name": "2.0.0",
+                "package_path": "AndroZoo/apks/23/au.com.arb.fridgeconnect.android_23F89998AB71A120A98AE10CD5E1298ED1918953384600A142E23E54835FBFE4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `UUID_FRIDGE_SERVICE`."
+            },
+            {
+                "package_id": "com.myc.mycompanee",
+                "version_code": 19,
+                "version_name": "1.1.7",
+                "package_path": "AndroZoo/apks/1f/com.myc.mycompanee_1F59045528472AAF8FECAED0996C4D615AB3D8978A9E17CFC3D9C13D10D0D0B2.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `direct literal in myCompanee.Classes/BLE.cs`."
+            },
+            {
+                "package_id": "com.advantages.bulletseekerHs",
+                "version_code": 45,
+                "version_name": "0.0.45",
+                "package_path": "AndroZoo/apks/23/com.advantages.bulletseekerHs_237554CEF682AE9F5B9340B6A6D5F55825EF70AC8B98E4846CF17C790765AEDF.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `direct literal in BulletSeeker.Droid.Dependencies/BleServiceAndroid.cs`."
+            },
+            {
+                "package_id": "com.dicsit.android.mobisoins",
+                "version_code": 122,
+                "version_name": "1.7.3",
+                "package_path": "AndroZoo/apks/21/com.dicsit.android.mobisoins_211DE15DE12F3768418A0C0F05F24ECBF448C36DEA2930CE7E37169585CE0D64.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `OXIMETER_SERVICE_UUID`."
             }
         ]
     },
@@ -27961,6 +28204,38 @@
             {
                 "description": "Source review of com.helyxon.ivital v1.1.39: used as a GATT Characteristic of service 49535343-fe7d-4ae5-8fa9-9fafd205e455. The app matches this UUID among characteristics of the matched data service, then enables notifications and consumes the received characteristic value.",
                 "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `ARB.LINX.FridgeModule.Android.dll` of au.com.arb.fridgeconnect.android v2.0.0 (versionCode 321), source `ARB.LINX.FridgeModule.FridgeComms/FridgeBleManager.cs`, binding `UUID_FRIDGE_CHAR_NOTIFY`. Managed no-hit audit: UUID literal at `ARB.LINX.FridgeModule.FridgeComms/FridgeBleManager.cs:38` (`private static string UUID_FRIDGE_CHAR_NOTIFY = \"49535343-1e4d-4bd9-ba61-23c647249616\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, ICharacteristic, Plugin.BLE, ScanFilter). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of au.com.arb.fridgeconnect.android v2.0.0: used as a GATT Characteristic of service 49535343-fe7d-4ae5-8fa9-9fafd205e455. UUID_FRIDGE_CHAR_NOTIFY is parsed into UUID_CHAR_NOTIFY, fetched with GetServiceAsync(UUID_SERVICE).GetCharacteristicAsync(UUID_CHAR_NOTIFY), and subscribed with StartUpdatesAsync, which calls…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `myCompanee.Android.dll` of com.myc.mycompanee v1.1.7 (versionCode 19), source `myCompanee.Classes/BLE.cs`, binding `direct literal in myCompanee.Classes/BLE.cs`. Managed no-hit audit: UUID literal at `myCompanee.Classes/BLE.cs:227` (`LogBLEConsole(\"Get READ, NOTIFY Characteristic 49535343-1e4d-4bd9-ba61-23c647249616 from \" + deviceName + \" ...\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, Plugin.BLE). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.myc.mycompanee v1.1.7: used as a GATT Characteristic of service 49535343-fe7d-4ae5-8fa9-9fafd205e455. It is passed to IService.GetCharacteristicAsync on the service object returned for 49535343-fe7d-…, which matches c.Id == id.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `BulletSeeker.Android.dll` of com.advantages.bulletseekerHs v0.0.45 (versionCode 45), source `BulletSeeker.Droid.Dependencies/BleServiceAndroid.cs`, binding `NotifyCharacteristicsId`. Managed no-hit audit: UUID literal at `BulletSeeker.Droid.Dependencies/BleServiceAndroid.cs:35` (`internal static readonly UUID NotifyCharacteristicsId = UUID.FromString(\"49535343-1E4D-4BD9-BA61-23C647249616\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLE, BluetoothLe, GetCharacteristicAsync, GetServiceAsync, IAdapter). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.advantages.bulletseekerHs v0.0.45: used as a GATT Characteristic of service 49535343-fe7d-4ae5-8fa9-9fafd205e455. The value is passed as the named argument notifyCharacteristicsId into DeviceInfo.NotifyCharacteristicsId.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Mobisoins.dll` of com.dicsit.android.mobisoins v1.7.3 (versionCode 122), source `Mobisoins/BluetoothDevices.cs`, binding `OXIMETER_CHARACTERISTIC_UUID`. Managed no-hit audit: UUID literal at `Mobisoins/BluetoothDevices.cs:13` (`public static readonly Guid OXIMETER_CHARACTERISTIC_UUID = Guid.Parse(\"49535343-1e4d-4bd9-ba61-23c647249616\");`) in an assembly bundled in libmonodroid_bundle_app.so; the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, Region(, Shiny.). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.dicsit.android.mobisoins v1.7.3: used as a GATT Characteristic of service 49535343-fe7d-4ae5-8fa9-9fafd205e455. OXIMETER_CHARACTERISTIC_UUID is the characteristic argument of the same GetKnownCharacteristic call.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -28068,6 +28343,34 @@
                 "version_name": "1.1.39",
                 "package_path": "AndroZoo/apks/28/com.helyxon.ivital_28E5175211C2F8E24E91BBACDE213081F05F4933639359FA127BD64605733E81.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_CHARACTER_RECEIVE`."
+            },
+            {
+                "package_id": "au.com.arb.fridgeconnect.android",
+                "version_code": 321,
+                "version_name": "2.0.0",
+                "package_path": "AndroZoo/apks/23/au.com.arb.fridgeconnect.android_23F89998AB71A120A98AE10CD5E1298ED1918953384600A142E23E54835FBFE4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `UUID_FRIDGE_CHAR_NOTIFY`."
+            },
+            {
+                "package_id": "com.myc.mycompanee",
+                "version_code": 19,
+                "version_name": "1.1.7",
+                "package_path": "AndroZoo/apks/1f/com.myc.mycompanee_1F59045528472AAF8FECAED0996C4D615AB3D8978A9E17CFC3D9C13D10D0D0B2.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in myCompanee.Classes/BLE.cs`."
+            },
+            {
+                "package_id": "com.advantages.bulletseekerHs",
+                "version_code": 45,
+                "version_name": "0.0.45",
+                "package_path": "AndroZoo/apks/23/com.advantages.bulletseekerHs_237554CEF682AE9F5B9340B6A6D5F55825EF70AC8B98E4846CF17C790765AEDF.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `NotifyCharacteristicsId`."
+            },
+            {
+                "package_id": "com.dicsit.android.mobisoins",
+                "version_code": 122,
+                "version_name": "1.7.3",
+                "package_path": "AndroZoo/apks/21/com.dicsit.android.mobisoins_211DE15DE12F3768418A0C0F05F24ECBF448C36DEA2930CE7E37169585CE0D64.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `OXIMETER_CHARACTERISTIC_UUID`."
             }
         ],
         "parent_UUID": "49535343-fe7d-4ae5-8fa9-9fafd205e455"
@@ -33674,6 +33977,30 @@
             {
                 "description": "Source review of com.helyxon.ivital v1.1.39: used as a GATT Characteristic of service 49535343-fe7d-4ae5-8fa9-9fafd205e455. For selector TYPE_49, helper c.a returns this UUID; the Contec connection callback passes c.a to getCharacteristic on the service returned by c.c.",
                 "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `ARB.LINX.FridgeModule.Android.dll` of au.com.arb.fridgeconnect.android v2.0.0 (versionCode 321), source `ARB.LINX.FridgeModule.FridgeComms/FridgeBleManager.cs`, binding `UUID_FRIDGE_CHAR_WRITE`. Managed no-hit audit: UUID literal at `ARB.LINX.FridgeModule.FridgeComms/FridgeBleManager.cs:40` (`private static string UUID_FRIDGE_CHAR_WRITE = \"49535343-8841-43f4-a8d4-ecbe34729bb3\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, ICharacteristic, Plugin.BLE, ScanFilter). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of au.com.arb.fridgeconnect.android v2.0.0: used as a GATT Characteristic of service 49535343-fe7d-4ae5-8fa9-9fafd205e455. In WriteDataToFridgeAsync, UUID_CHAR_WRITE (parsed from UUID_FRIDGE_CHAR_WRITE) is fetched from the IService returned by GetServiceAsync(UUID_SERVICE) and written with WriteAsync, which calls…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `myCompanee.Android.dll` of com.myc.mycompanee v1.1.7 (versionCode 19), source `myCompanee.Classes/BLE.cs`, binding `direct literal in myCompanee.Classes/BLE.cs`. Managed no-hit audit: UUID literal at `myCompanee.Classes/BLE.cs:231` (`LogBLEConsole(\"Get WRITE Characteristic 49535343-8841-43F4-A8D4-ECBE34729BB3 from \" + deviceName + \" ...\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, Plugin.BLE). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.myc.mycompanee v1.1.7: used as a GATT Characteristic of service 49535343-fe7d-4ae5-8fa9-9fafd205e455. It is passed to IService.GetCharacteristicAsync on the same 49535343-fe7d-… service object and stored in the field `writeCharacteristic`.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `BulletSeeker.Android.dll` of com.advantages.bulletseekerHs v0.0.45 (versionCode 45), source `BulletSeeker.Droid.Dependencies/BleServiceAndroid.cs`, binding `WriteCharacteristicsId`. Managed no-hit audit: UUID literal at `BulletSeeker.Droid.Dependencies/BleServiceAndroid.cs:33` (`internal static readonly UUID WriteCharacteristicsId = UUID.FromString(\"49535343-8841-43F4-A8D4-ECBE34729BB3\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLE, BluetoothLe, GetCharacteristicAsync, GetServiceAsync, IAdapter). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.advantages.bulletseekerHs v0.0.45: used as a GATT Characteristic of service 49535343-fe7d-4ae5-8fa9-9fafd205e455. The value is passed as the named argument writeCharacteristicsId into BulletSeeker.Droid.Dependencies.DeviceInfo.WriteCharacteristicsId.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -33753,6 +34080,27 @@
                 "version_name": "1.1.39",
                 "package_path": "AndroZoo/apks/28/com.helyxon.ivital_28E5175211C2F8E24E91BBACDE213081F05F4933639359FA127BD64605733E81.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f`."
+            },
+            {
+                "package_id": "au.com.arb.fridgeconnect.android",
+                "version_code": 321,
+                "version_name": "2.0.0",
+                "package_path": "AndroZoo/apks/23/au.com.arb.fridgeconnect.android_23F89998AB71A120A98AE10CD5E1298ED1918953384600A142E23E54835FBFE4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `UUID_FRIDGE_CHAR_WRITE`."
+            },
+            {
+                "package_id": "com.myc.mycompanee",
+                "version_code": 19,
+                "version_name": "1.1.7",
+                "package_path": "AndroZoo/apks/1f/com.myc.mycompanee_1F59045528472AAF8FECAED0996C4D615AB3D8978A9E17CFC3D9C13D10D0D0B2.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in myCompanee.Classes/BLE.cs`."
+            },
+            {
+                "package_id": "com.advantages.bulletseekerHs",
+                "version_code": 45,
+                "version_name": "0.0.45",
+                "package_path": "AndroZoo/apks/23/com.advantages.bulletseekerHs_237554CEF682AE9F5B9340B6A6D5F55825EF70AC8B98E4846CF17C790765AEDF.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `WriteCharacteristicsId`."
             }
         ],
         "parent_UUID": "49535343-fe7d-4ae5-8fa9-9fafd205e455"
@@ -34342,6 +34690,14 @@
                 "URL": "None",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (FTSafe security token BLE SDK; UUID base ASCII embeds FTSAFE)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.omnicasa.mobile v1.6.12 (versionCode 1000015354), in Java field `m`, declared in Java package `be.zetes.zseidlib.internal` (third-party SDK). Classification source: cross-file usage:getCharacteristic(m).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.omnicasa.mobile v1.6.12: used as a GATT Characteristic of service 46540001-0002-00c4-0000-465453414645. Bound as getService(l).getCharacteristic(m), then setValue and writeCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -34379,6 +34735,13 @@
                 "version_name": "5.4.0",
                 "package_path": "BLUUID_APKS/0987/eff927b95c8eaa0e2a3bdad94420e4b7bc43ccdb3ef520c4bf4209877937b3b4/eff927b95c8eaa0e2a3bdad94420e4b7bc43ccdb3ef520c4bf4209877937b3b4.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_CHAR_WRITE_C4`."
+            },
+            {
+                "package_id": "com.omnicasa.mobile",
+                "version_code": 1000015354,
+                "version_name": "1.6.12",
+                "package_path": "AndroZoo/apks/27/com.omnicasa.mobile_27DE4EF68232F8F4936BA37B6F3027E88DAFC9518CA17053956166038BB2FD7F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `m`."
             }
         ],
         "parent_UUID": "46540001-0002-00c4-0000-000000000001"
@@ -34503,6 +34866,14 @@
                 "URL": "None",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (FTSafe security token BLE SDK; UUID base ASCII embeds FTSAFE)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.omnicasa.mobile v1.6.12 (versionCode 1000015354), in Java field `n`, declared in Java package `be.zetes.zseidlib.internal` (third-party SDK). Classification source: cross-file usage:getCharacteristic(n).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.omnicasa.mobile v1.6.12: used as a GATT Characteristic of service 46540001-0002-00c4-0000-465453414645. Bound as getService(l).getCharacteristic(n), followed by setCharacteristicNotification and a CCCD enable write.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -34540,6 +34911,13 @@
                 "version_name": "5.4.0",
                 "package_path": "BLUUID_APKS/0987/eff927b95c8eaa0e2a3bdad94420e4b7bc43ccdb3ef520c4bf4209877937b3b4/eff927b95c8eaa0e2a3bdad94420e4b7bc43ccdb3ef520c4bf4209877937b3b4.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_CHAR_NOTIF_C4`."
+            },
+            {
+                "package_id": "com.omnicasa.mobile",
+                "version_code": 1000015354,
+                "version_name": "1.6.12",
+                "package_path": "AndroZoo/apks/27/com.omnicasa.mobile_27DE4EF68232F8F4936BA37B6F3027E88DAFC9518CA17053956166038BB2FD7F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `n`."
             }
         ],
         "parent_UUID": "46540001-0002-00c4-0000-000000000001"
@@ -34744,6 +35122,14 @@
                 "URL": "None",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (FTSafe security token BLE SDK; UUID base ASCII embeds FTSAFE)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.omnicasa.mobile v1.6.12 (versionCode 1000015354), in Java field `l`, declared in Java package `be.zetes.zseidlib.internal` (third-party SDK). Classification source: cross-file usage:getService(l).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.omnicasa.mobile v1.6.12: used as a GATT Service. Field l (contains ASCII 'FT' and 'FTSAFE') is the first service tried with BluetoothGatt.getService(l) in the notify-enable and write helpers, and is also matched against advertised service UUIDs.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -34781,6 +35167,13 @@
                 "version_name": "5.4.0",
                 "package_path": "BLUUID_APKS/0987/eff927b95c8eaa0e2a3bdad94420e4b7bc43ccdb3ef520c4bf4209877937b3b4/eff927b95c8eaa0e2a3bdad94420e4b7bc43ccdb3ef520c4bf4209877937b3b4.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE_C4`."
+            },
+            {
+                "package_id": "com.omnicasa.mobile",
+                "version_code": 1000015354,
+                "version_name": "1.6.12",
+                "package_path": "AndroZoo/apks/27/com.omnicasa.mobile_27DE4EF68232F8F4936BA37B6F3027E88DAFC9518CA17053956166038BB2FD7F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `l`."
             }
         ]
     },
@@ -35243,6 +35636,18 @@
                 "URL": "https://mobile.va.gov/app/gaitlab",
                 "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattCharacteristicId.cs:71; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `FreedomInnovations.dll` of com.freedom_innovations.freedom v3.6.0 (versionCode 74), source `FreedomInnovations/GattCharacteristicId.cs`, binding `VariableValue`. Managed no-hit audit: UUID literal at `FreedomInnovations/GattCharacteristicId.cs:71` (`public static string VariableValue => \"4BBEA80D-5583-4D7E-8EF1-51D877AFAAC5\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, GattCharacteristic, GattService, ScanFilter, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.freedom_innovations.freedom v3.6.0: used as a GATT Characteristic of service dff387ba-e081-4a9b-8b89-62930dcb61e2. Passed to FindOrCreateCharacteristic('VariableValueChar'..., VariablesService) in the uncalled StartUpVariablesService; BleDevice resolves characteristics registered this way with gattService.GetCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Literal in GattCharacteristicId.cs; registered with FindOrCreateCharacteristic in StartUpVariablesService (parent Variables dff387ba) (_managed_csharp/004_FreedomInnovations.dll/FreedomInnovations/GattServices.cs:717), which has no caller in v3.6.0. No read, write or notification handler uses it, so only the identifier name suggests a function.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -35252,8 +35657,16 @@
                 "version_name": "3.6.0",
                 "package_path": "AndroZoo/apks/01/com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk",
                 "description": "Managed GATT source: source_002/FreedomInnovations/GattCharacteristicId.cs:71; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
+            },
+            {
+                "package_id": "com.freedom_innovations.freedom",
+                "version_code": 74,
+                "version_name": "3.6.0",
+                "package_path": "AndroZoo/apks/24/com.freedom_innovations.freedom_245928706D559A8E1C64CC47D353A730BD949FFE25DBA2694ED91B04727CD9A4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `VariableValue`."
             }
-        ]
+        ],
+        "parent_UUID": "dff387ba-e081-4a9b-8b89-62930dcb61e2"
     },
     {
         "UUID": "4c185852-cd52-4ca7-acaa-8d416314b2ab",
@@ -35268,6 +35681,18 @@
                 "URL": "https://mobile.va.gov/app/gaitlab",
                 "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattCharacteristicId.cs:17; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `FreedomInnovations.dll` of com.freedom_innovations.freedom v3.6.0 (versionCode 74), source `FreedomInnovations/GattCharacteristicId.cs`, binding `ProductId`. Managed no-hit audit: UUID literal at `FreedomInnovations/GattCharacteristicId.cs:17` (`public static string ProductId => \"4C185852-CD52-4CA7-ACAA-8D416314B2AB\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, GattCharacteristic, GattService, ScanFilter, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.freedom_innovations.freedom v3.6.0: used as a GATT Characteristic of service 730aede3-de22-4e15-9eab-323e18fbe489. Passed to FindOrCreateCharacteristic('ProductIdChar'..., ProductInfoService) in the uncalled StartUpProductInfoService; BleDevice resolves characteristics registered this way with gattService.GetCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Literal in GattCharacteristicId.cs; registered with FindOrCreateCharacteristic in StartUpProductInfoService (parent Product Info 730aede3) (_managed_csharp/004_FreedomInnovations.dll/FreedomInnovations/GattServices.cs:549), which has no caller in v3.6.0. No read, write or notification handler uses it, so only the identifier name suggests a function.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -35277,6 +35702,58 @@
                 "version_name": "3.6.0",
                 "package_path": "AndroZoo/apks/01/com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk",
                 "description": "Managed GATT source: source_002/FreedomInnovations/GattCharacteristicId.cs:17; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
+            },
+            {
+                "package_id": "com.freedom_innovations.freedom",
+                "version_code": 74,
+                "version_name": "3.6.0",
+                "package_path": "AndroZoo/apks/24/com.freedom_innovations.freedom_245928706D559A8E1C64CC47D353A730BD949FFE25DBA2694ED91B04727CD9A4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `ProductId`."
+            }
+        ],
+        "parent_UUID": "730aede3-de22-4e15-9eab-323e18fbe489"
+    },
+    {
+        "UUID": "4cf2f7c9-bde0-4ff8-b52c-85589682c424",
+        "company": "Freedom Innovations",
+        "UUID_name": "Hermes Alpha Stream",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "URL": "https://mobile.va.gov/app/gaitlab",
+                "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattServiceId.cs:13; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Service; the linked product source supports the company/product association but may not document this exact UUID.",
+                "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `FreedomInnovations.dll` of com.freedom_innovations.freedom v3.6.0 (versionCode 74), source `FreedomInnovations/GattServiceId.cs`, binding `HermesAlphaStream`. Managed no-hit audit: UUID literal at `FreedomInnovations/GattServiceId.cs:13` (`public static string HermesAlphaStream => \"4CF2F7C9-BDE0-4FF8-B52C-85589682C424\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, GattCharacteristic, GattService, ScanFilter, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.freedom_innovations.freedom v3.6.0: used as a GATT Service. Passed to FindOrCreateService('HermiesAlphaStreamService') in StartUpHermesAlphaStreamService, which has no caller in this build; BleDevice matches the wrapper's service Id against discovered BluetoothGattService UUIDs.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: StartUpHermesAlphaStreamService (_managed_csharp/004_FreedomInnovations.dll/FreedomInnovations/GattServices.cs:574) has no caller in v3.6.0. Send() falls back to this service only when it is operational and Hermes Stream is not (_managed_csharp/004_FreedomInnovations.dll/FreedomInnovations/GattServices.cs:371-391). Packet format is in LegacyPacket.cs: 7-bit sequence, header bit 7 set while more packets follow, XOR checksum. The service label is misspelled 'HermiesAlphaStreamService'.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.freedom_innovations.gaitlab",
+                "version_code": 74,
+                "version_name": "3.6.0",
+                "package_path": "AndroZoo/apks/01/com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk",
+                "description": "Managed GATT source: source_002/FreedomInnovations/GattServiceId.cs:13; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
+            },
+            {
+                "package_id": "com.freedom_innovations.freedom",
+                "version_code": 74,
+                "version_name": "3.6.0",
+                "package_path": "AndroZoo/apks/24/com.freedom_innovations.freedom_245928706D559A8E1C64CC47D353A730BD949FFE25DBA2694ED91B04727CD9A4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `HermesAlphaStream`."
             }
         ]
     },
@@ -35293,6 +35770,18 @@
                 "URL": "https://mobile.va.gov/app/gaitlab",
                 "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattCharacteristicId.cs:37; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `FreedomInnovations.dll` of com.freedom_innovations.freedom v3.6.0 (versionCode 74), source `FreedomInnovations/GattCharacteristicId.cs`, binding `HermesAlphaStreamOutcoing`. Managed no-hit audit: UUID literal at `FreedomInnovations/GattCharacteristicId.cs:37` (`public static string HermesAlphaStreamOutcoing => \"450885D3-EB38-4CE8-B049-93C9FD1D3BA2\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, GattCharacteristic, GattService, ScanFilter, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.freedom_innovations.freedom v3.6.0: used as a GATT Characteristic of service 4cf2f7c9-bde0-4ff8-b52c-85589682c424. The misspelled constant HermesAlphaStreamOutcoing is passed to FindOrCreateCharacteristic('HermesAlphaStreamOutgoingChar'..., HermiesAlphaStreamService) in the uncalled StartUpHermesAlphaStreamService; Send writes…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Send() calls LegacyPacket.Enpacket and then HermesAlphaStreamOutgoingChar.WriteAsync (_managed_csharp/004_FreedomInnovations.dll/FreedomInnovations/GattServices.cs:371-391). This path is used only when the Hermes Alpha service is operational and Hermes Stream is not. It is registered in StartUpHermesAlphaStreamService (_managed_csharp/004_FreedomInnovations.dll/FreedomInnovations/GattServices.cs:576), which has no caller in v3.6.0. The source constant is misspelled 'HermesAlphaStreamOutcoing'.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -35302,8 +35791,16 @@
                 "version_name": "3.6.0",
                 "package_path": "AndroZoo/apks/01/com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk",
                 "description": "Managed GATT source: source_002/FreedomInnovations/GattCharacteristicId.cs:37; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
+            },
+            {
+                "package_id": "com.freedom_innovations.freedom",
+                "version_code": 74,
+                "version_name": "3.6.0",
+                "package_path": "AndroZoo/apks/24/com.freedom_innovations.freedom_245928706D559A8E1C64CC47D353A730BD949FFE25DBA2694ED91B04727CD9A4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `HermesAlphaStreamOutcoing`."
             }
-        ]
+        ],
+        "parent_UUID": "4cf2f7c9-bde0-4ff8-b52c-85589682c424"
     },
     {
         "UUID": "478e0e19-e348-471e-b535-a654c6e99a2e",
@@ -35318,6 +35815,18 @@
                 "URL": "https://mobile.va.gov/app/gaitlab",
                 "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattCharacteristicId.cs:45; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `FreedomInnovations.dll` of com.freedom_innovations.freedom v3.6.0 (versionCode 74), source `FreedomInnovations/GattCharacteristicId.cs`, binding `HermesStreamOutgoingLast`. Managed no-hit audit: UUID literal at `FreedomInnovations/GattCharacteristicId.cs:45` (`public static string HermesStreamOutgoingLast => \"478E0E19-E348-471E-B535-A654C6E99A2E\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, GattCharacteristic, GattService, ScanFilter, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.freedom_innovations.freedom v3.6.0: used as a GATT Characteristic of service feba9ea9-1c74-47ac-8093-cf2eb222c634. Registered under HermesStreamService in the reachable StartUpHermesStreamService; SendPacket writes the last slice of each frame to it with WriteAsync.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Reachable on Android. SendPacket(last: true) writes the last slice of every frame (_managed_csharp/004_FreedomInnovations.dll/FreedomInnovations/GattServices.cs:359-401).",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -35327,33 +35836,16 @@
                 "version_name": "3.6.0",
                 "package_path": "AndroZoo/apks/01/com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk",
                 "description": "Managed GATT source: source_002/FreedomInnovations/GattCharacteristicId.cs:45; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
-            }
-        ]
-    },
-    {
-        "UUID": "4cf2f7c9-bde0-4ff8-b52c-85589682c424",
-        "company": "Freedom Innovations",
-        "UUID_name": "Hermes Alpha Stream",
-        "UUID_purpose": "The purpose is unknown.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
+            },
             {
-                "URL": "https://mobile.va.gov/app/gaitlab",
-                "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattServiceId.cs:13; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Service; the linked product source supports the company/product association but may not document this exact UUID.",
-                "submitter": "OpenAI Codex"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.freedom_innovations.gaitlab",
+                "package_id": "com.freedom_innovations.freedom",
                 "version_code": 74,
                 "version_name": "3.6.0",
-                "package_path": "AndroZoo/apks/01/com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk",
-                "description": "Managed GATT source: source_002/FreedomInnovations/GattServiceId.cs:13; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
+                "package_path": "AndroZoo/apks/24/com.freedom_innovations.freedom_245928706D559A8E1C64CC47D353A730BD949FFE25DBA2694ED91B04727CD9A4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `HermesStreamOutgoingLast`."
             }
-        ]
+        ],
+        "parent_UUID": "feba9ea9-1c74-47ac-8093-cf2eb222c634"
     },
     {
         "UUID": "42c3dfdd-77be-4d9c-8454-8f875267fb3b",
@@ -52236,6 +52728,38 @@
                 "version_code": 48,
                 "version_name": "1.3-release",
                 "package_path": "AndroZoo/apks/14/com.smt_elektronik.nfc_demo_1415749C51890A2991F0C4274C5D0271C84C19F1644AC91BAF7E2BF6792A9785.apk"
+            }
+        ]
+    },
+    {
+        "UUID": "4880c12c-fdcb-4077-8920-a450d7f9b907",
+        "company": "Silicon Labs",
+        "UUID_name": "sppServiceBT121UUID",
+        "UUID_purpose": "Hosts Silicon Labs' SPP-over-BLE serial link, where a single SPP Data characteristic carries serial data in both directions. TPI Bridge falls back to this service when a TPI 9080/9085-series vibration analyser has no FFF0 service. It then uses the link to load measurement routes onto the meter and to pull back the meter's stored vibration readings.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `TPIBridge.dll` of com.tpi.tpicloudbridge v2.03 (versionCode 9), source `TPIBridge.COMMS/VM908x.cs`, binding `sppServiceBT121UUID`. Managed no-hit audit: UUID literal at `TPIBridge.COMMS/VM908x.cs:398` (`public static readonly Guid sppServiceBT121UUID = new Guid(\"4880c12c-fdcb-4077-8920-a450d7f9b907\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLE, BluetoothLe, GattCharacteristic, GattDescriptor, GattService). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.tpi.tpicloudbridge v2.03: used as a GATT Service. When the fff0 service is missing (bTryBT121), the app passes sppServiceBT121UUID to IDevice.GetServiceAsync and gets fec26ec4 from the service it returns; the name refers to the BT121 module, and the value matches…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Silicon Labs names this UUID 'SPP Service' in its public SPP example: https://github.com/SiliconLabsSoftware/bluetooth_applications/blob/master/bluetooth_serial_port_profile/bt_spp_server/config/btconf/gatt_configuration.btconf (the same UUID appears in bluetooth_secure_spp_over_ble). The prose description is at https://docs.silabs.com/bluetooth/2.13/bluetooth-code-examples-applications/ under 'SPP (Serial Port Profile) over BLE'. CLUES_data_human_verified.json already holds this UUID as Silicon Labs 'Serial Port Profile (SPP)'. In the APK, VM908x.cs:398 declares it as sppServiceBT121UUID. OpenCOMBLE calls GetServiceAsync on it (VM908x.cs:1073) only after GetServiceAsync(fff0) at line 1053 returns null (bTryBT121). The 'BT121' identifier points to the Silicon Labs (formerly Bluegiga) BT121 module. The code does not show which TPI hardware revision carries that module. iOS release note 2.03 says 'now working with all versions of the 9085'.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.tpi.tpicloudbridge",
+                "version_code": 9,
+                "version_name": "2.03",
+                "package_path": "AndroZoo/apks/20/com.tpi.tpicloudbridge_204710D40FCFA705B65A1102D105D6465B03EA97E924B923F348C4BE72DDF157.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `sppServiceBT121UUID`."
             }
         ]
     },

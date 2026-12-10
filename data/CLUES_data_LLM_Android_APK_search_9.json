@@ -7733,6 +7733,39 @@
         "parent_UUID": "530aa649-17e6-4d62-9f20-9e393b177e63"
     },
     {
+        "UUID": "9b75a1b4-158e-4ae7-a438-d79ecbad1408",
+        "company": "InstroTek, Inc.",
+        "UUID_name": "CON3",
+        "UUID_purpose": "Reports the gauge's density calibration constants A, B and C for the 3-inch source-rod depth, which the app uses to convert the density count ratio into wet density at that position.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Xplorer2-BLE.dll` of xplorer2_BLE.xplorer2_BLE v3.2 (versionCode 32), source `Xplorer2_BLE/MainActivity.cs`, binding `direct literal in Xplorer2_BLE/MainActivity.cs`. Managed no-hit audit: UUID literal at `Xplorer2_BLE/MainActivity.cs:385` (`Guid.TryParse(\"9B75A1B4-158E-4AE7-A438-D79ECBAD1408\", out result);`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, IDescriptor). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of xplorer2_BLE.xplorer2_BLE v3.2: used as a GATT Characteristic of service 0003cdd0-0000-1000-8000-00805f9b0131. XplorerGuids[6] (enum XPGUIDS.CON3; ParseValues case 6 -> parseDepths(value,2)) is read through GetCharacteristicAsync on the 0003cdd0 service in ReadAllCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: _managed_csharp/002_Xplorer2-BLE.dll/Xplorer2_BLE/MainActivity.cs:385 adds it as XplorerGuids[6] = XPGUIDS.CON3; case 6 -> parseDepths(value,2) (:1594-1612) stores Depths[2].A/B/C. calculateMoisture and calculateMoistureMc3 use Depths[depth-1] in the wet-density formula (:1135-1169, :1006-1052), and depth 3 is shown as '3 in.' (:1462-1466). The CSV export calls these 'Const A/B/C' (:2248). Read-only on service 0003cdd0 via ReadAllCharacteristic (:1250-1293). Web searches found no public reference; code search was blocked (see unit notes).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "xplorer2_BLE.xplorer2_BLE",
+                "version_code": 32,
+                "version_name": "3.2",
+                "package_path": "AndroZoo/apks/1a/xplorer2_BLE.xplorer2_BLE_1AC7F43E1712620A3AEDD94279B6C5AA218CD2481F50613FF16846BDA58DB4A2.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in Xplorer2_BLE/MainActivity.cs`."
+            }
+        ],
+        "parent_UUID": "0003cdd0-0000-1000-8000-00805f9b0131"
+    },
+    {
         "UUID": "9231",
         "company": "Third-party SDK code (declared in Java package `welink_a.welink_a.welink_a.welink_a.welink_c` — distinct from host com.transsion.healthlife; Phase-4 identification needed)",
         "UUID_name": "Unknown",
@@ -8789,6 +8822,38 @@
             }
         ],
         "parent_UUID": "91148689-2149-4874-aa26-208e0e07e26b"
+    },
+    {
+        "UUID": "965d5ba9-e309-4de6-9ed6-2f10c79e6c9a",
+        "company": "CCEI",
+        "UUID_name": "CCEI_PRIVATE_SERVICE (BrioRcPlusWifi)",
+        "UUID_purpose": "Hosts the status characteristic (12341111-…) that the app polls after sending a Wi-Fi SSID and password over BLE, to learn whether the controller accepted the Wi-Fi password.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Library_Wifi_Xamarin.dll` of com.ccei.meteor_s v3.05 (versionCode 305), source `Library_Wifi_Xamarin.Components/SecretDebugMenu.cs`, binding `direct call GetServiceAsync`. Typed C# GATT lookup with inline Guid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.ccei.meteor_s v3.05: used as a GATT Service. The literal is passed to IDevice.GetServiceAsync, then GetCharacteristicAsync(12341111-...) and ReadAsync.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: ConfigurationController.CCEI_PRIVATE_SERVICE returns this value for Hardwares.BrioRcPlusWifi (ConfigurationController.cs:45), whose DeviceTitle is 'Brio WiL'. Brio WiL is CCEI's Wi-Fi/Bluetooth wall controller for BRiO pool lights (https://www.poolplanet.com/en/products/controleur-wifi-brio-wil-pilotage-des-projecteurs-ccei). A manual excerpt in search results says it uses the Bluetooth connection to set up Wi-Fi (https://manualedistruzioni.it/ccei/controllers/brio-wil/owners-manual/15hf0; fetching the page returned 403, so only the excerpt was seen). The only GATT uses are InfoWifiPopup.GetSSIDStateAsync (InfoWifiPopup.cs:253-279) and SecretDebugMenu.GetSSIDStateAsync (SecretDebugMenu.cs:1648). After WriteToDeviceCCEI('ssid:…','pwd:…') (InfoWifiPopup.cs:194) and a reconnect, the app reads 12341111-… in this service (also declared as TEST_SSID_UUID_STRING, ConfigurationController.cs:57) until it returns 'aa000000' (password accepted) or '0f000000' (refused). Neither path can run in this Meteor build. InfoWifiPopup gates it on DebugController.enable_features_in_development (InfoWifiPopup.cs:180), which is never assigned, and the SecretDebugMenu method has no callers. The other references (DeviceWifiListViewModel.cs:277, 345) are string comparisons that pick the Wi-Fi JSON message format. This is a random v4 UUID. The corpus scan found it only in CCEI's Xamarin builds (meteor_s 3.05, orpheo_2_xamarin 1.69, briorcplus 3.2). The current Brio WiL app (fr.ccei.briorcpluswifi 4.35, native Kotlin) does not contain it; that app uses BLP_SERVICE_UUID 730baaa9-d3b5-4cd4-855d-b64202977ff9 instead (ManagerBluetooth.java:41). This may therefore be a legacy or prototype Brio WiL service. Curator: the purpose comes from development-gated code, not a live path. No web or code-search hits.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ccei.meteor_s",
+                "version_code": 305,
+                "version_name": "3.05",
+                "package_path": "AndroZoo/apks/1f/com.ccei.meteor_s_1F7C54EF0AA824049679D707EA0E3DCD85231A0E5C4AA273926905488F8CAFB4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `direct call GetServiceAsync`."
+            }
+        ]
     },
     {
         "UUID": "9c6f00fc-0420-41c1-bd98-7a015c45dc5a",
@@ -194039,6 +194104,18 @@
                 "URL": "https://mobile.va.gov/app/gaitlab",
                 "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattCharacteristicId.cs:59; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `FreedomInnovations.dll` of com.freedom_innovations.freedom v3.6.0 (versionCode 74), source `FreedomInnovations/GattCharacteristicId.cs`, binding `PresetName`. Managed no-hit audit: UUID literal at `FreedomInnovations/GattCharacteristicId.cs:59` (`public static string PresetName => \"907B2D34-9C00-4D48-843B-6BA4529769EF\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, GattCharacteristic, GattService, ScanFilter, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.freedom_innovations.freedom v3.6.0: used as a GATT Characteristic of service 7b586edf-69a6-4383-9496-ab1a6b772628. Passed to FindOrCreateCharacteristic('PresetNameChar'..., PresetsService) in the uncalled StartUpPresetsService; BleDevice resolves characteristics registered this way with gattService.GetCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Literal in GattCharacteristicId.cs; registered with FindOrCreateCharacteristic in StartUpPresetsService (parent Presets 7b586edf) (_managed_csharp/004_FreedomInnovations.dll/FreedomInnovations/GattServices.cs:698), which has no caller in v3.6.0. No read, write or notification handler uses it, so only the identifier name suggests a function.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -194048,8 +194125,16 @@
                 "version_name": "3.6.0",
                 "package_path": "AndroZoo/apks/01/com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk",
                 "description": "Managed GATT source: source_002/FreedomInnovations/GattCharacteristicId.cs:59; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
+            },
+            {
+                "package_id": "com.freedom_innovations.freedom",
+                "version_code": 74,
+                "version_name": "3.6.0",
+                "package_path": "AndroZoo/apks/24/com.freedom_innovations.freedom_245928706D559A8E1C64CC47D353A730BD949FFE25DBA2694ED91B04727CD9A4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `PresetName`."
             }
-        ]
+        ],
+        "parent_UUID": "7b586edf-69a6-4383-9496-ab1a6b772628"
     },
     {
         "UUID": "93bbf853-2182-4511-83c7-7cc7f5cfc5e0",
@@ -194064,6 +194149,18 @@
                 "URL": "https://mobile.va.gov/app/gaitlab",
                 "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattCharacteristicId.cs:53; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `FreedomInnovations.dll` of com.freedom_innovations.freedom v3.6.0 (versionCode 74), source `FreedomInnovations/GattCharacteristicId.cs`, binding `PresetCount`. Managed no-hit audit: UUID literal at `FreedomInnovations/GattCharacteristicId.cs:53` (`public static string PresetCount => \"93BBF853-2182-4511-83C7-7CC7F5CFC5E0\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, GattCharacteristic, GattService, ScanFilter, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.freedom_innovations.freedom v3.6.0: used as a GATT Characteristic of service 7b586edf-69a6-4383-9496-ab1a6b772628. Passed to FindOrCreateCharacteristic('PresetCountChar'..., PresetsService) in the uncalled StartUpPresetsService; BleDevice resolves characteristics registered this way with gattService.GetCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Literal in GattCharacteristicId.cs; registered with FindOrCreateCharacteristic in StartUpPresetsService (parent Presets 7b586edf) (_managed_csharp/004_FreedomInnovations.dll/FreedomInnovations/GattServices.cs:695), which has no caller in v3.6.0. No read, write or notification handler uses it, so only the identifier name suggests a function.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -194073,58 +194170,16 @@
                 "version_name": "3.6.0",
                 "package_path": "AndroZoo/apks/01/com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk",
                 "description": "Managed GATT source: source_002/FreedomInnovations/GattCharacteristicId.cs:53; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
-            }
-        ]
-    },
-    {
-        "UUID": "93605509-fed5-4889-a365-9088a5556aee",
-        "company": "Freedom Innovations",
-        "UUID_name": "Step Count",
-        "UUID_purpose": "Carries the prosthetic component step count.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
+            },
             {
-                "URL": "https://mobile.va.gov/app/gaitlab",
-                "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattCharacteristicId.cs:25; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
-                "submitter": "OpenAI Codex"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.freedom_innovations.gaitlab",
+                "package_id": "com.freedom_innovations.freedom",
                 "version_code": 74,
                 "version_name": "3.6.0",
-                "package_path": "AndroZoo/apks/01/com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk",
-                "description": "Managed GATT source: source_002/FreedomInnovations/GattCharacteristicId.cs:25; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
-            }
-        ]
-    },
-    {
-        "UUID": "95163f0a-9254-4b7e-ba0e-ab73229c80e6",
-        "company": "Freedom Innovations",
-        "UUID_name": "Variable ID",
-        "UUID_purpose": "Identifies a prosthetic component variable.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "URL": "https://mobile.va.gov/app/gaitlab",
-                "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattCharacteristicId.cs:69; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
-                "submitter": "OpenAI Codex"
+                "package_path": "AndroZoo/apks/24/com.freedom_innovations.freedom_245928706D559A8E1C64CC47D353A730BD949FFE25DBA2694ED91B04727CD9A4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `PresetCount`."
             }
         ],
-        "android_info_array": [
-            {
-                "package_id": "com.freedom_innovations.gaitlab",
-                "version_code": 74,
-                "version_name": "3.6.0",
-                "package_path": "AndroZoo/apks/01/com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk",
-                "description": "Managed GATT source: source_002/FreedomInnovations/GattCharacteristicId.cs:69; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
-            }
-        ]
+        "parent_UUID": "7b586edf-69a6-4383-9496-ab1a6b772628"
     },
     {
         "UUID": "9c4ce900-657c-42cd-9612-4b65b139ce20",
@@ -194139,6 +194194,18 @@
                 "URL": "https://mobile.va.gov/app/gaitlab",
                 "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattCharacteristicId.cs:51; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `FreedomInnovations.dll` of com.freedom_innovations.freedom v3.6.0 (versionCode 74), source `FreedomInnovations/GattCharacteristicId.cs`, binding `PresetsAlternateId`. Managed no-hit audit: UUID literal at `FreedomInnovations/GattCharacteristicId.cs:51` (`public static string PresetsAlternateId => \"9C4CE900-657C-42CD-9612-4B65B139CE20\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, GattCharacteristic, GattService, ScanFilter, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.freedom_innovations.freedom v3.6.0: used as a GATT Characteristic of service 7b586edf-69a6-4383-9496-ab1a6b772628. Passed to FindOrCreateCharacteristic('PresetAlternateIdChar'..., PresetsService) with notify and indicate enabled, in the uncalled StartUpPresetsService; BleDevice would call GetCharacteristic and…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Literal in GattCharacteristicId.cs; registered with FindOrCreateCharacteristic in StartUpPresetsService (parent Presets 7b586edf) (_managed_csharp/004_FreedomInnovations.dll/FreedomInnovations/GattServices.cs:694), which has no caller in v3.6.0. No read, write or notification handler uses it, so only the identifier name suggests a function. Notifications and indications are requested at registration, but no handler exists.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -194148,22 +194215,42 @@
                 "version_name": "3.6.0",
                 "package_path": "AndroZoo/apks/01/com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk",
                 "description": "Managed GATT source: source_002/FreedomInnovations/GattCharacteristicId.cs:51; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
+            },
+            {
+                "package_id": "com.freedom_innovations.freedom",
+                "version_code": 74,
+                "version_name": "3.6.0",
+                "package_path": "AndroZoo/apks/24/com.freedom_innovations.freedom_245928706D559A8E1C64CC47D353A730BD949FFE25DBA2694ED91B04727CD9A4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `PresetsAlternateId`."
             }
-        ]
+        ],
+        "parent_UUID": "7b586edf-69a6-4383-9496-ab1a6b772628"
     },
     {
-        "UUID": "9a744b43-1628-48f0-8eeb-fc91a5e57bf5",
+        "UUID": "95163f0a-9254-4b7e-ba0e-ab73229c80e6",
         "company": "Freedom Innovations",
-        "UUID_name": "Quattro",
-        "UUID_purpose": "The purpose is unknown.",
+        "UUID_name": "Variable ID",
+        "UUID_purpose": "Identifies a prosthetic component variable.",
         "UUID_usage_array": [
-            "GATT Service"
+            "GATT Characteristic"
         ],
         "evidence_array": [
             {
                 "URL": "https://mobile.va.gov/app/gaitlab",
-                "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattServiceId.cs:21; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Service; the linked product source supports the company/product association but may not document this exact UUID.",
+                "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattCharacteristicId.cs:69; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `FreedomInnovations.dll` of com.freedom_innovations.freedom v3.6.0 (versionCode 74), source `FreedomInnovations/GattCharacteristicId.cs`, binding `VaraibleId`. Managed no-hit audit: UUID literal at `FreedomInnovations/GattCharacteristicId.cs:69` (`public static string VaraibleId => \"95163F0A-9254-4B7E-BA0E-AB73229C80E6\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, GattCharacteristic, GattService, ScanFilter, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.freedom_innovations.freedom v3.6.0: used as a GATT Characteristic of service dff387ba-e081-4a9b-8b89-62930dcb61e2. The misspelled constant VaraibleId is passed to FindOrCreateCharacteristic('VariableIdChar'..., VariablesService) in the uncalled StartUpVariablesService; BleDevice resolves characteristics registered this way with…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Literal in GattCharacteristicId.cs; registered with FindOrCreateCharacteristic in StartUpVariablesService (parent Variables dff387ba) (_managed_csharp/004_FreedomInnovations.dll/FreedomInnovations/GattServices.cs:716), which has no caller in v3.6.0. No read, write or notification handler uses it, so only the identifier name suggests a function. The source constant is misspelled 'VaraibleId'.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -194172,9 +194259,62 @@
                 "version_code": 74,
                 "version_name": "3.6.0",
                 "package_path": "AndroZoo/apks/01/com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk",
-                "description": "Managed GATT source: source_002/FreedomInnovations/GattServiceId.cs:21; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
+                "description": "Managed GATT source: source_002/FreedomInnovations/GattCharacteristicId.cs:69; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
+            },
+            {
+                "package_id": "com.freedom_innovations.freedom",
+                "version_code": 74,
+                "version_name": "3.6.0",
+                "package_path": "AndroZoo/apks/24/com.freedom_innovations.freedom_245928706D559A8E1C64CC47D353A730BD949FFE25DBA2694ED91B04727CD9A4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `VaraibleId`."
             }
-        ]
+        ],
+        "parent_UUID": "dff387ba-e081-4a9b-8b89-62930dcb61e2"
+    },
+    {
+        "UUID": "93605509-fed5-4889-a365-9088a5556aee",
+        "company": "Freedom Innovations",
+        "UUID_name": "Step Count",
+        "UUID_purpose": "Carries the prosthetic component step count.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "URL": "https://mobile.va.gov/app/gaitlab",
+                "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattCharacteristicId.cs:25; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
+                "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `FreedomInnovations.dll` of com.freedom_innovations.freedom v3.6.0 (versionCode 74), source `FreedomInnovations/GattCharacteristicId.cs`, binding `StepCount`. Managed no-hit audit: UUID literal at `FreedomInnovations/GattCharacteristicId.cs:25` (`public static string StepCount => \"93605509-FED5-4889-A365-9088A5556AEE\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, GattCharacteristic, GattService, ScanFilter, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.freedom_innovations.freedom v3.6.0: used as a GATT Characteristic of service 730aede3-de22-4e15-9eab-323e18fbe489. Passed to FindOrCreateCharacteristic('StepCountChar'..., ProductInfoService) with notify and indicate enabled, in the uncalled StartUpProductInfoService; BleDevice would call GetCharacteristic and…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Literal in GattCharacteristicId.cs; registered with FindOrCreateCharacteristic in StartUpProductInfoService (parent Product Info 730aede3) (_managed_csharp/004_FreedomInnovations.dll/FreedomInnovations/GattServices.cs:553), which has no caller in v3.6.0. No read, write or notification handler uses it, so only the identifier name suggests a function. Notifications and indications are requested at registration, but no Received handler exists.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.freedom_innovations.gaitlab",
+                "version_code": 74,
+                "version_name": "3.6.0",
+                "package_path": "AndroZoo/apks/01/com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk",
+                "description": "Managed GATT source: source_002/FreedomInnovations/GattCharacteristicId.cs:25; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
+            },
+            {
+                "package_id": "com.freedom_innovations.freedom",
+                "version_code": 74,
+                "version_name": "3.6.0",
+                "package_path": "AndroZoo/apks/24/com.freedom_innovations.freedom_245928706D559A8E1C64CC47D353A730BD949FFE25DBA2694ED91B04727CD9A4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `StepCount`."
+            }
+        ],
+        "parent_UUID": "730aede3-de22-4e15-9eab-323e18fbe489"
     },
     {
         "UUID": "9cbca9df-5cb8-47ec-b315-550e535255de",
@@ -194189,6 +194329,18 @@
                 "URL": "https://mobile.va.gov/app/gaitlab",
                 "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattCharacteristicId.cs:33; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `FreedomInnovations.dll` of com.freedom_innovations.freedom v3.6.0 (versionCode 74), source `FreedomInnovations/GattCharacteristicId.cs`, binding `ChallengeResponse`. Managed no-hit audit: UUID literal at `FreedomInnovations/GattCharacteristicId.cs:33` (`public static string ChallengeResponse => \"9CBCA9DF-5CB8-47EC-B315-550E535255DE\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, GattCharacteristic, GattService, ScanFilter, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.freedom_innovations.freedom v3.6.0: used as a GATT Characteristic of service 730aede3-de22-4e15-9eab-323e18fbe489. Passed to FindOrCreateCharacteristic('ChallengeResponseChar'..., ProductInfoService) in the uncalled StartUpProductInfoService; BleDevice resolves characteristics registered this way with gattService.GetCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Literal in GattCharacteristicId.cs; registered with FindOrCreateCharacteristic in StartUpProductInfoService (parent Product Info 730aede3) (_managed_csharp/004_FreedomInnovations.dll/FreedomInnovations/GattServices.cs:557), which has no caller in v3.6.0. No read, write or notification handler uses it, so only the identifier name suggests a function.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -194198,6 +194350,58 @@
                 "version_name": "3.6.0",
                 "package_path": "AndroZoo/apks/01/com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk",
                 "description": "Managed GATT source: source_002/FreedomInnovations/GattCharacteristicId.cs:33; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
+            },
+            {
+                "package_id": "com.freedom_innovations.freedom",
+                "version_code": 74,
+                "version_name": "3.6.0",
+                "package_path": "AndroZoo/apks/24/com.freedom_innovations.freedom_245928706D559A8E1C64CC47D353A730BD949FFE25DBA2694ED91B04727CD9A4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `ChallengeResponse`."
+            }
+        ],
+        "parent_UUID": "730aede3-de22-4e15-9eab-323e18fbe489"
+    },
+    {
+        "UUID": "9a744b43-1628-48f0-8eeb-fc91a5e57bf5",
+        "company": "Freedom Innovations",
+        "UUID_name": "Quattro",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "URL": "https://mobile.va.gov/app/gaitlab",
+                "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattServiceId.cs:21; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Service; the linked product source supports the company/product association but may not document this exact UUID.",
+                "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `FreedomInnovations.dll` of com.freedom_innovations.freedom v3.6.0 (versionCode 74), source `FreedomInnovations/GattServiceId.cs`, binding `Quattro`. Managed no-hit audit: UUID literal at `FreedomInnovations/GattServiceId.cs:21` (`public static string Quattro => \"9A744B43-1628-48F0-8EEB-FC91A5E57BF5\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, GattCharacteristic, GattService, ScanFilter, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.freedom_innovations.freedom v3.6.0: used as a GATT Service. Passed to FindOrCreateService('QuattroService') in StartUpQuattroService, which has no caller in this build; BleDevice matches registered service Ids against discovered BluetoothGattService UUIDs.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Registered only, in StartUpQuattroService (_managed_csharp/004_FreedomInnovations.dll/FreedomInnovations/GattServices.cs:730), which has no caller in v3.6.0. Its two characteristics request notifications but have no Received handler. The name refers to the PROTEOR QUATTRO microprocessor knee (FreedomProductCode.Quattro = 2).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.freedom_innovations.gaitlab",
+                "version_code": 74,
+                "version_name": "3.6.0",
+                "package_path": "AndroZoo/apks/01/com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk",
+                "description": "Managed GATT source: source_002/FreedomInnovations/GattServiceId.cs:21; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
+            },
+            {
+                "package_id": "com.freedom_innovations.freedom",
+                "version_code": 74,
+                "version_name": "3.6.0",
+                "package_path": "AndroZoo/apks/24/com.freedom_innovations.freedom_245928706D559A8E1C64CC47D353A730BD949FFE25DBA2694ED91B04727CD9A4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `Quattro`."
             }
         ]
     },
@@ -198900,6 +199104,35 @@
             }
         ],
         "parent_UUID": "c9282723-4680-491b-a904-c066fa81061f"
+    },
+    {
+        "UUID": "9c099460-a0fb-46b5-b717-5a4873f913e5",
+        "company": "Indra Renewable Technologies",
+        "UUID_name": "ReadSSIDCharacteristicUuid",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `IndraInstallerApp.dll` of co.agileapp.indrainstallerapp v1.6 (versionCode 21), source `IndraInstallerApp.BluetoothLE/BleConfiguration.cs`, binding `ReadSSIDCharacteristicUuid`. Managed no-hit audit: UUID literal at `IndraInstallerApp.BluetoothLE/BleConfiguration.cs:13` (`public const string ReadSSIDCharacteristicUuid = \"9c099460-a0fb-46b5-b717-5a4873f913e5\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLE, BluetoothLe, GattCharacteristic, GattDescriptor, GattService). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of co.agileapp.indrainstallerapp v1.6: used as a GATT Characteristic of service 0a4b7471-21dd-4acd-a4c6-191fec072157. Hosted as a readable SSID characteristic in both BuildService builders passed to AddService(0a4b7471...).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "co.agileapp.indrainstallerapp",
+                "version_code": 21,
+                "version_name": "1.6",
+                "package_path": "AndroZoo/apks/25/co.agileapp.indrainstallerapp_259AEA92452AAB3AA929E6F418497A5DCE7F790E237B08BB7B4C3C7FF7CF9E36.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `ReadSSIDCharacteristicUuid`."
+            }
+        ],
+        "parent_UUID": "0a4b7471-21dd-4acd-a4c6-191fec072157"
     },
     {
         "UUID": "9fa748f0-31c1-43ea-a799-ef290eabc2a3",
@@ -222487,6 +222720,170 @@
         ]
     },
     {
+        "UUID": "9d9f1000-0788-411a-baf5-4b0ebb6454bd",
+        "company": "Vulture Systems, LLC",
+        "UUID_name": "Vulture Handheld Alert Service",
+        "UUID_purpose": "Holds the Vulture handheld's alarm, poll, sensor-light and handheld-battery characteristics. Through this service the handheld relays tip-up sensor strike alerts to the phone and passes the app's poll and light commands on to the sensors.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `IceVultureApp.dll` of com.icevulture.icevulture v1.5.2 (versionCode 1059), source `IceVultureApp/MainPage.cs`, binding `direct call GetServiceAsync`. Typed C# GATT lookup with inline Guid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.icevulture.icevulture v1.5.2: used as a GATT Service. The app passes this Guid to Plugin.BLE IDevice.GetServiceAsync when the device connects.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: In the app's own Xamarin code (001_IceVultureApp.dll, IceVultureApp/MainPage.cs:1462), OnDeviceConnected calls Plugin.BLE GetServiceAsync(9d9f1000) on the handheld. The app finds the handheld by an advertised name containing 'Vulture', with no UUID scan filter. It passes the service to registerCharacteristics(IService alertService) at MainPage.cs:1492, which binds 9d9f2000-2003. Every poll and light action fetches the service again (MainPage.cs:2028, 2064, 2109, 2150, 2218). The name comes from the code's 'alertService' parameter. The vendor's Mobile App User Guide (https://www.vulturesystems.com/wp-content/uploads/manual/MobileAppUserGuide150.pdf, v1.6) says the handheld talks to the sensors over long-range radio and relays to the phone over Bluetooth LE. The base 9d9fXXXX-0788-411a-baf5-4b0ebb6454bd is a random version-4 value with a 16-bit slot: 0x1000 for the service and 0x2000-0x2003 for the characteristics. This is the usual vendor-base layout. It is a real GATT UUID, not a catalog or analytics ID. The handheld firmware is not in the APK; it is downloaded at runtime and was not fetched. So the device side was not checked. No public web hits were found; see notes for the search record.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.icevulture.icevulture",
+                "version_code": 1059,
+                "version_name": "1.5.2",
+                "package_path": "AndroZoo/apks/29/com.icevulture.icevulture_29C1740AA9C537E6C138B69C57850242862E6B076694DE66788383F189E20065.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `direct call GetServiceAsync`."
+            }
+        ]
+    },
+    {
+        "UUID": "9d9f2000-0788-411a-baf5-4b0ebb6454bd",
+        "company": "Vulture Systems, LLC",
+        "UUID_name": "Vulture Sensor Alarm",
+        "UUID_purpose": "Tells the phone when a tip-up sensor goes into alarm (a fish strike) or when that alarm is cleared at the handheld. The byte gives the sensor number and a reset flag. The app then plays the sensor's sound or spoken name, vibrates and shows a 'Vulture Strike!' notification, or stops the alert.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `IceVultureApp.dll` of com.icevulture.icevulture v1.5.2 (versionCode 1059), source `IceVultureApp/MainPage.cs`, binding `direct call GetCharacteristicAsync`. Typed C# GATT lookup with inline Guid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.icevulture.icevulture v1.5.2: used as a GATT Characteristic of service 9d9f1000-0788-411a-baf5-4b0ebb6454bd. The app calls alertService.GetCharacteristicAsync(9d9f2000), where alertService is the 9d9f1000 service passed in at line 1465.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: MainPage.cs:1495 binds this as alarmCharacteristic. registerAlarmCharacteristic (MainPage.cs:1507-1516) subscribes to it with StartUpdatesAsync. processAlertMessage (MainPage.cs:1522-1694) reads byte b: sensor number = b & 0x07 and status = b & 0x80. A status of 0x80 or more is logged as 'Processing Reset Message': sound and vibration stop and the sensor item goes back to green. Anything else is 'Processing Alarm': the item turns red, a fish icon appears, the per-sensor sound or text-to-speech plays, the phone vibrates and a notification fires. The user guide says an alert can be reset with the matching handheld button, which signals the app. This app only subscribes to it and never writes it. The name comes from the field name and the log text 'Registered Alarm Characteristic'.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.icevulture.icevulture",
+                "version_code": 1059,
+                "version_name": "1.5.2",
+                "package_path": "AndroZoo/apks/29/com.icevulture.icevulture_29C1740AA9C537E6C138B69C57850242862E6B076694DE66788383F189E20065.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct call GetCharacteristicAsync`."
+            }
+        ],
+        "parent_UUID": "9d9f1000-0788-411a-baf5-4b0ebb6454bd"
+    },
+    {
+        "UUID": "9d9f2001-0788-411a-baf5-4b0ebb6454bd",
+        "company": "Vulture Systems, LLC",
+        "UUID_name": "Vulture Sensor Poll",
+        "UUID_purpose": "Takes a sensor number so the handheld polls that sensor, then sends back the poll reply with the sensor's acknowledgement and low-battery flag. The app also writes a sensor number here to turn that sensor's white light off.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `IceVultureApp.dll` of com.icevulture.icevulture v1.5.2 (versionCode 1059), source `IceVultureApp/MainPage.cs`, binding `direct call GetCharacteristicAsync`. Typed C# GATT lookup with inline Guid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.icevulture.icevulture v1.5.2: used as a GATT Characteristic of service 9d9f1000-0788-411a-baf5-4b0ebb6454bd. The app gets the 9d9f1000 service, then calls GetCharacteristicAsync(9d9f2001) on it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: MainPage.cs:1497 binds this as pollCharacteristic. pollSensor (MainPage.cs:2242-2260) writes one byte, the sensor number (SensorId+1), logs 'Send Polling Message to Sensor' and marks the item yellow. processPollMessage (MainPage.cs:1785-1845) reads sensor = b & 0x07, ack = b & 0x80 and low battery = b & 0x40. The reply sets IsLowBattery and turns a polling item back to green. setAllLightsOff (MainPage.cs:2061-2095) and the light-off branch of OnLight (MainPage.cs:2168-2175) write the sensor number here with the log text 'Send Turn Light Off Message'. The user guide says a polled sensor flashes its white light and replies through the handheld, and its battery is checked during the poll. That light-off is done through the poll write comes only from the app code, because the firmware behaviour is not public.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.icevulture.icevulture",
+                "version_code": 1059,
+                "version_name": "1.5.2",
+                "package_path": "AndroZoo/apks/29/com.icevulture.icevulture_29C1740AA9C537E6C138B69C57850242862E6B076694DE66788383F189E20065.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct call GetCharacteristicAsync`."
+            }
+        ],
+        "parent_UUID": "9d9f1000-0788-411a-baf5-4b0ebb6454bd"
+    },
+    {
+        "UUID": "9d9f2002-0788-411a-baf5-4b0ebb6454bd",
+        "company": "Vulture Systems, LLC",
+        "UUID_name": "Vulture Sensor Night Light",
+        "UUID_purpose": "Takes a sensor number so the handheld turns that sensor's white light on, then sends back the sensor's acknowledgement and current light state.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `IceVultureApp.dll` of com.icevulture.icevulture v1.5.2 (versionCode 1059), source `IceVultureApp/MainPage.cs`, binding `direct call GetCharacteristicAsync`. Typed C# GATT lookup with inline Guid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.icevulture.icevulture v1.5.2: used as a GATT Characteristic of service 9d9f1000-0788-411a-baf5-4b0ebb6454bd. The app gets the 9d9f1000 service, then calls GetCharacteristicAsync(9d9f2002) on it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: MainPage.cs:1496 binds this as nightLightCharacteristic; the log text calls it 'White light Characteristic'. setAllLightsOn (MainPage.cs:2025-2059) and OnLight (MainPage.cs:2153-2163) write one byte, the sensor number, with the log text 'Send Turn Light On Message'. processNightLightMessage (MainPage.cs:1713-1766) reads sensor = b & 0x07, ack = b & 0x80 and light = b & 0x40, and sets IsNightLightActive and the 'Light On'/'Light Off' button label. The user guide sections 'Turn on Sensor White Light' and 'All Sensor Lights On' say the handheld relays the message to the sensor and beeps once the light is on. The lights are for finding the equipment at the end of the day.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.icevulture.icevulture",
+                "version_code": 1059,
+                "version_name": "1.5.2",
+                "package_path": "AndroZoo/apks/29/com.icevulture.icevulture_29C1740AA9C537E6C138B69C57850242862E6B076694DE66788383F189E20065.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct call GetCharacteristicAsync`."
+            }
+        ],
+        "parent_UUID": "9d9f1000-0788-411a-baf5-4b0ebb6454bd"
+    },
+    {
+        "UUID": "9d9f2003-0788-411a-baf5-4b0ebb6454bd",
+        "company": "Vulture Systems, LLC",
+        "UUID_name": "Vulture Handheld Battery Status",
+        "UUID_purpose": "Reports the handheld's own low-battery state, which the app shows as a red 'HANDHELD BATTERY IS LOW!' warning.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `IceVultureApp.dll` of com.icevulture.icevulture v1.5.2 (versionCode 1059), source `IceVultureApp/MainPage.cs`, binding `direct call GetCharacteristicAsync`. Typed C# GATT lookup with inline Guid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.icevulture.icevulture v1.5.2: used as a GATT Characteristic of service 9d9f1000-0788-411a-baf5-4b0ebb6454bd. The app calls alertService.GetCharacteristicAsync(9d9f2003), where alertService is the 9d9f1000 service from the connect handler.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: MainPage.cs:1498 binds this as handheldCharacteristic, and registerHandHeldCharacteristic (MainPage.cs:1847-1862) subscribes to it. In processHandheldMessage (MainPage.cs:1864-1913), value[0] of 1 or more shows the red 'HANDHELD BATTERY IS LOW!' banner, and 0 restores the normal instruction text. This matches the user guide section 'Handheld Low Battery'. Build 1.5.2 parses only this flag. The code's own name is the generic 'handheld', so other firmware versions may carry more handheld status here, but none was seen.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.icevulture.icevulture",
+                "version_code": 1059,
+                "version_name": "1.5.2",
+                "package_path": "AndroZoo/apks/29/com.icevulture.icevulture_29C1740AA9C537E6C138B69C57850242862E6B076694DE66788383F189E20065.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct call GetCharacteristicAsync`."
+            }
+        ],
+        "parent_UUID": "9d9f1000-0788-411a-baf5-4b0ebb6454bd"
+    },
+    {
         "UUID": "97f3f33b-fd70-4acc-89c3-9a7d68e67978",
         "company": "Véritable",
         "UUID_name": "Manual-mode value",
@@ -223224,6 +223621,104 @@
             }
         ],
         "parent_UUID": "9306178b-5184-4582-99bf-cbe33e8c8381"
+    },
+    {
+        "UUID": "9c33c9c7-ca1e-435e-93b0-a2ec64c13963",
+        "company": "Zuidberg Frontline Systems B.V.",
+        "UUID_name": "NXP_SERVICE",
+        "UUID_purpose": "Bridges the ISP serial bootloader of the PTO Controller's redundant NXP LPC microcontroller over BLE, so the app can flash the redundant controller's firmware.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `app.vwa.zuidberg.dll` of nu.vwa.zuidberg v2024.07.12 (versionCode 54), source `App.Vwa.Zuidberg.Models/Constants.cs`, binding `NXP_SERVICE_UUID`. Managed no-hit audit: UUID literal at `App.Vwa.Zuidberg.Models/Constants.cs:40` (`public static Guid NXP_SERVICE_UUID = new Guid(\"9C33C9C7-CA1E-435E-93B0-A2EC64C13963\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic). Role \"GATT Service\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of nu.vwa.zuidberg v2024.07.12: used as a GATT Service. fpto_nxp_prog calls BLEServiceSmall.StartListening(device, NXP_SERVICE_UUID, NXP_RX_CHAR_UUID, NXP_TX_CHAR_UUID); the serviceUUID parameter flows through Initialize to device.GetServiceAsync(serviceUUID).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Constants.cs:40. RedundantInstallation.fpto_nxp_prog calls BLEServiceSmall.StartListening(device, NXP_SERVICE_UUID, NXP_RX_CHAR_UUID, NXP_TX_CHAR_UUID), which runs device.GetServiceAsync(serviceUUID) (RedundantInstallation.cs:611-613, BLEServiceSmall.cs:26-40). This path runs from BLEController._updateRedundantFirmware when the server offers newer firmware for the version read at INFO address 0108 (BLEController.cs:1916-1953, 2226-2247). The image is an Intel HEX file (RedundantInstallation.cs:781-785). The NXP_ prefix names the target MCU. These are not NXP-published UUIDs, so NXP should not be credited.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "nu.vwa.zuidberg",
+                "version_code": 54,
+                "version_name": "2024.07.12",
+                "package_path": "AndroZoo/apks/1d/nu.vwa.zuidberg_1D55ED5E503CBF89EE8F4B12AE0183CA14803998E12F8EC750C522B2AD8302D5.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `NXP_SERVICE_UUID`."
+            }
+        ]
+    },
+    {
+        "UUID": "9c33c9c8-ca1e-435e-93b0-a2ec64c13963",
+        "company": "Zuidberg Frontline Systems B.V.",
+        "UUID_name": "NXP_RX_CHAR",
+        "UUID_purpose": "Receives the NXP LPC ISP bootloader commands from the app (sync, part ID, unlock, prepare and erase sectors, write to RAM, copy to flash, go) that flash the redundant controller's firmware.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `app.vwa.zuidberg.dll` of nu.vwa.zuidberg v2024.07.12 (versionCode 54), source `App.Vwa.Zuidberg.Models/Constants.cs`, binding `NXP_RX_CHAR_UUID`. Managed no-hit audit: UUID literal at `App.Vwa.Zuidberg.Models/Constants.cs:42` (`public static Guid NXP_RX_CHAR_UUID = new Guid(\"9C33C9C8-CA1E-435E-93B0-A2EC64C13963\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of nu.vwa.zuidberg v2024.07.12: used as a GATT Characteristic of service 9c33c9c7-ca1e-435e-93b0-a2ec64c13963. The third StartListening argument (charisticsUUID) must exactly match a characteristic of GetServiceAsync(NXP_SERVICE_UUID) (a.Id == charisticsUUID); the match becomes characteristicRx and is written with WriteAsync.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Constants.cs:42. The app matches it exactly against the service's characteristics and writes to it with WriteAsync (BLEServiceSmall.cs:37, 59-64, 91-93). The commands are ASCII LPC ISP strings: '?', 'Synchronized', '12000' (clock in kHz), 'J', 'U 23130', 'P 0 31', 'E 0 31', 'W', 'C' and 'G 268439552 T' (RedundantInstallation.cs:21-55, 75-128, 330, 541, 588).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "nu.vwa.zuidberg",
+                "version_code": 54,
+                "version_name": "2024.07.12",
+                "package_path": "AndroZoo/apks/1d/nu.vwa.zuidberg_1D55ED5E503CBF89EE8F4B12AE0183CA14803998E12F8EC750C522B2AD8302D5.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `NXP_RX_CHAR_UUID`."
+            }
+        ],
+        "parent_UUID": "9c33c9c7-ca1e-435e-93b0-a2ec64c13963"
+    },
+    {
+        "UUID": "9c33c9c9-ca1e-435e-93b0-a2ec64c13963",
+        "company": "Zuidberg Frontline Systems B.V.",
+        "UUID_name": "NXP_TX_CHAR",
+        "UUID_purpose": "Notifies the NXP LPC ISP bootloader's replies (Synchronized/OK echoes, return codes, part ID) to the app while the redundant controller's firmware is flashed.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `app.vwa.zuidberg.dll` of nu.vwa.zuidberg v2024.07.12 (versionCode 54), source `App.Vwa.Zuidberg.Models/Constants.cs`, binding `NXP_TX_CHAR_UUID`. Managed no-hit audit: UUID literal at `App.Vwa.Zuidberg.Models/Constants.cs:44` (`public static Guid NXP_TX_CHAR_UUID = new Guid(\"9C33C9C9-CA1E-435E-93B0-A2EC64C13963\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of nu.vwa.zuidberg v2024.07.12: used as a GATT Characteristic of service 9c33c9c7-ca1e-435e-93b0-a2ec64c13963. The fourth StartListening argument (charisticsTXUUID) must exactly match a characteristic of the same NXP service; the match becomes characteristicTx and is subscribed with StartUpdatesAsync and ValueUpdated.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Constants.cs:44. The app matches it exactly and subscribes with StartUpdatesAsync and a ValueUpdated handler (BLEServiceSmall.cs:38-39, 47, 74-80). Replies are split on CRLF and checked for the expected echo, 'OK' or return code '0' (RedundantInstallation.cs:79-127).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "nu.vwa.zuidberg",
+                "version_code": 54,
+                "version_name": "2024.07.12",
+                "package_path": "AndroZoo/apks/1d/nu.vwa.zuidberg_1D55ED5E503CBF89EE8F4B12AE0183CA14803998E12F8EC750C522B2AD8302D5.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `NXP_TX_CHAR_UUID`."
+            }
+        ],
+        "parent_UUID": "9c33c9c7-ca1e-435e-93b0-a2ec64c13963"
     },
     {
         "UUID": "95c512d7-97be-499b-ab25-0d9c3a29ff82",

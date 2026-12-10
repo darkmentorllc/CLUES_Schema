@@ -6761,6 +6761,72 @@
         "parent_UUID": "00001523-1212-efde-1523-785feabcd123"
     },
     {
+        "UUID": "16c2bec1-d43b-4f39-b9c1-39393a436c57",
+        "company": "InstroTek, Inc.",
+        "UUID_name": "MCR_DT",
+        "UUID_purpose": "Reports the gauge's MCR (moisture count ratio) and DT (thin-layer top-layer density) values.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Xplorer2-BLE.dll` of xplorer2_BLE.xplorer2_BLE v3.2 (versionCode 32), source `Xplorer2_BLE/MainActivity.cs`, binding `direct literal in Xplorer2_BLE/MainActivity.cs`. Managed no-hit audit: UUID literal at `Xplorer2_BLE/MainActivity.cs:411` (`Guid.TryParse(\"16C2BEC1-D43B-4F39-B9C1-39393A436C57\", out result);`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, IDescriptor). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of xplorer2_BLE.xplorer2_BLE v3.2: used as a GATT Characteristic of service 0003cdd0-0000-1000-8000-00805f9b0131. XplorerGuids[19] (enum XPGUIDS.MCR_DT; ParseValues case 19 -> ParseMCR_DT) is read through GetCharacteristicAsync on the 0003cdd0 service in ReadAllCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: _managed_csharp/002_Xplorer2-BLE.dll/Xplorer2_BLE/MainActivity.cs:411 adds it as XplorerGuids[19] = XPGUIDS.MCR_DT; case 19 -> ParseMCR_DT (:1693-1701) stores Settings.MCR and Settings.DT. The expansions are inferred from the app: it computes MCR as moisture count / moisture standard count (CSV column 'MCR'), and DT as (WD - nomograph offset x bottom density)/(1 - offset), shown as 'DT:' (:1162, :1191-1197). The app never reads Settings.MCR again and recomputes DT, so the values read here are effectively unused. Read-only on service 0003cdd0 via ReadAllCharacteristic (:1250-1293). Web searches found no public reference; code search was blocked (see unit notes).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "xplorer2_BLE.xplorer2_BLE",
+                "version_code": 32,
+                "version_name": "3.2",
+                "package_path": "AndroZoo/apks/1a/xplorer2_BLE.xplorer2_BLE_1AC7F43E1712620A3AEDD94279B6C5AA218CD2481F50613FF16846BDA58DB4A2.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in Xplorer2_BLE/MainActivity.cs`."
+            }
+        ],
+        "parent_UUID": "0003cdd0-0000-1000-8000-00805f9b0131"
+    },
+    {
+        "UUID": "17211685-6620-466b-8cfa-149a8dd5b564",
+        "company": "InstroTek, Inc.",
+        "UUID_name": "CON9",
+        "UUID_purpose": "Reports the gauge's density calibration constants A, B and C for the 9-inch source-rod depth, which the app uses to convert the density count ratio into wet density at that position.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Xplorer2-BLE.dll` of xplorer2_BLE.xplorer2_BLE v3.2 (versionCode 32), source `Xplorer2_BLE/MainActivity.cs`, binding `direct literal in Xplorer2_BLE/MainActivity.cs`. Managed no-hit audit: UUID literal at `Xplorer2_BLE/MainActivity.cs:397` (`Guid.TryParse(\"17211685-6620-466B-8CFA-149A8DD5B564\", out result);`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, IDescriptor). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of xplorer2_BLE.xplorer2_BLE v3.2: used as a GATT Characteristic of service 0003cdd0-0000-1000-8000-00805f9b0131. XplorerGuids[12] (enum XPGUIDS.CON9; ParseValues case 12 -> parseDepths(value,8)) is read through GetCharacteristicAsync on the 0003cdd0 service in ReadAllCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: _managed_csharp/002_Xplorer2-BLE.dll/Xplorer2_BLE/MainActivity.cs:397 adds it as XplorerGuids[12] = XPGUIDS.CON9; case 12 -> parseDepths(value,8) (:1594-1612) stores Depths[8].A/B/C. calculateMoisture and calculateMoistureMc3 use Depths[depth-1] in the wet-density formula (:1135-1169, :1006-1052), and depth 9 is shown as '9 in.' (:1462-1466). The CSV export calls these 'Const A/B/C' (:2248). Read-only on service 0003cdd0 via ReadAllCharacteristic (:1250-1293). Web searches found no public reference; code search was blocked (see unit notes).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "xplorer2_BLE.xplorer2_BLE",
+                "version_code": 32,
+                "version_name": "3.2",
+                "package_path": "AndroZoo/apks/1a/xplorer2_BLE.xplorer2_BLE_1AC7F43E1712620A3AEDD94279B6C5AA218CD2481F50613FF16846BDA58DB4A2.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in Xplorer2_BLE/MainActivity.cs`."
+            }
+        ],
+        "parent_UUID": "0003cdd0-0000-1000-8000-00805f9b0131"
+    },
+    {
         "UUID": "1335",
         "company": "Blue Jay Transit Inc.",
         "UUID_name": "LOCK",
@@ -8701,6 +8767,14 @@
             {
                 "description": "Found in decompiled DEX of fr.ccei.briorcpluswifi v4.21 (versionCode 421), in Java field `WIL_CHARACTERISTIC1`. Classification source: field-name:WIL_CHARACTERISTIC1.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Library_Wifi_Xamarin.dll` of com.ccei.meteor_s v3.05 (versionCode 305), source `Library_Wifi_Xamarin.Components/SecretDebugMenu.cs`, binding `direct call GetCharacteristicAsync`. Typed C# GATT lookup with inline Guid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.ccei.meteor_s v3.05: used as a GATT Characteristic. CCEI_CHARACTERISTIC_ONE_UUID_STRING (also declared as TEST_SSID_UUID_STRING) is exact-matched against service.GetCharacteristicsAsync results in SubscribeCharacteristicsCCEI and then read with ReadAsync and subscribed…",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -8717,6 +8791,13 @@
                 "version_name": "4.21",
                 "package_path": "BLUUID_APKS/0492/bbed4baf51af12fc90e05ae2a3d7d3ba98aa61c2ce804d2915ce6b6ecce3c874/bbed4baf51af12fc90e05ae2a3d7d3ba98aa61c2ce804d2915ce6b6ecce3c874.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WIL_CHARACTERISTIC1`."
+            },
+            {
+                "package_id": "com.ccei.meteor_s",
+                "version_code": 305,
+                "version_name": "3.05",
+                "package_path": "AndroZoo/apks/1f/com.ccei.meteor_s_1F7C54EF0AA824049679D707EA0E3DCD85231A0E5C4AA273926905488F8CAFB4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct call GetCharacteristicAsync`."
             }
         ],
         "parent_UUID": "00035b03-58e6-07dd-021a-08123a000300"
@@ -8737,6 +8818,14 @@
             {
                 "description": "Found in decompiled DEX of fr.ccei.briorcpluswifi v4.21 (versionCode 421), in Java field `WIL_CHARACTERISTIC2`. Classification source: field-name:WIL_CHARACTERISTIC2.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Library_Wifi_Xamarin.dll` of com.ccei.meteor_s v3.05 (versionCode 305), source `Library_Wifi_Xamarin.Controllers/ConfigurationController.cs`, binding `CCEI_CHARACTERISTIC_TWO_UUID_STRING`. Managed no-hit audit: UUID literal at `Library_Wifi_Xamarin.Controllers/ConfigurationController.cs:61` (`public static string CCEI_CHARACTERISTIC_TWO_UUID_STRING => \"12342222-9012-3456-7890-123456789022\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, BluetoothLe, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.ccei.meteor_s v3.05: used as a GATT Characteristic. CCEI_CHARACTERISTIC_TWO_UUID_STRING is exact-matched against service.GetCharacteristicsAsync results in SubscribeCharacteristicsCCEI, then read and subscribed through Characteristic2ViewModel.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -8753,6 +8842,13 @@
                 "version_name": "4.21",
                 "package_path": "BLUUID_APKS/0492/bbed4baf51af12fc90e05ae2a3d7d3ba98aa61c2ce804d2915ce6b6ecce3c874/bbed4baf51af12fc90e05ae2a3d7d3ba98aa61c2ce804d2915ce6b6ecce3c874.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WIL_CHARACTERISTIC2`."
+            },
+            {
+                "package_id": "com.ccei.meteor_s",
+                "version_code": 305,
+                "version_name": "3.05",
+                "package_path": "AndroZoo/apks/1f/com.ccei.meteor_s_1F7C54EF0AA824049679D707EA0E3DCD85231A0E5C4AA273926905488F8CAFB4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `CCEI_CHARACTERISTIC_TWO_UUID_STRING`."
             }
         ],
         "parent_UUID": "00035b03-58e6-07dd-021a-08123a000300"
@@ -8773,6 +8869,14 @@
             {
                 "description": "Found in decompiled DEX of fr.ccei.briorcpluswifi v4.21 (versionCode 421), in Java field `WIL_CHARACTERISTIC3`. Classification source: field-name:WIL_CHARACTERISTIC3.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Library_Wifi_Xamarin.dll` of com.ccei.meteor_s v3.05 (versionCode 305), source `Library_Wifi_Xamarin.Controllers/ConfigurationController.cs`, binding `CCEI_CHARACTERISTIC_THREE_UUID_STRING`. Managed no-hit audit: UUID literal at `Library_Wifi_Xamarin.Controllers/ConfigurationController.cs:63` (`public static string CCEI_CHARACTERISTIC_THREE_UUID_STRING => \"12343333-9012-3456-7890-123456789011\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, BluetoothLe, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.ccei.meteor_s v3.05: used as a GATT Characteristic. CCEI_CHARACTERISTIC_THREE_UUID_STRING is exact-matched in SubscribeCharacteristicsCCEI, then read and subscribed.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -8789,6 +8893,13 @@
                 "version_name": "4.21",
                 "package_path": "BLUUID_APKS/0492/bbed4baf51af12fc90e05ae2a3d7d3ba98aa61c2ce804d2915ce6b6ecce3c874/bbed4baf51af12fc90e05ae2a3d7d3ba98aa61c2ce804d2915ce6b6ecce3c874.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `WIL_CHARACTERISTIC3`."
+            },
+            {
+                "package_id": "com.ccei.meteor_s",
+                "version_code": 305,
+                "version_name": "3.05",
+                "package_path": "AndroZoo/apks/1f/com.ccei.meteor_s_1F7C54EF0AA824049679D707EA0E3DCD85231A0E5C4AA273926905488F8CAFB4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `CCEI_CHARACTERISTIC_THREE_UUID_STRING`."
             }
         ],
         "parent_UUID": "00035b03-58e6-07dd-021a-08123a000300"
@@ -8796,7 +8907,7 @@
     {
         "UUID": "12344444-1234-1234-1234-123412341234",
         "company": "CCEI",
-        "UUID_name": "Unknown",
+        "UUID_name": "CCEI_CHARACTERISTIC_FOUR",
         "UUID_purpose": "Custom GATT Characteristic observed in Android app com.ccei.tild, declared as Java field `CHARACTERISTIC4`. Classification determined by field-name:CHARACTERISTIC4.",
         "UUID_usage_array": [
             "GATT Characteristic"
@@ -8805,6 +8916,18 @@
             {
                 "description": "Found in decompiled DEX of com.ccei.tild v1.55 (versionCode 155), in Java field `CHARACTERISTIC4`. Classification source: field-name:CHARACTERISTIC4.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Library_Wifi_Xamarin.dll` of com.ccei.meteor_s v3.05 (versionCode 305), source `Library_Wifi_Xamarin.Components/SecretDebugMenu.cs`, binding `direct call GetCharacteristicAsync`. Typed C# GATT lookup with inline Guid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.ccei.meteor_s v3.05: used as a GATT Characteristic. The debug menu calls GetServiceAsync(e5b2805f-...).GetCharacteristicAsync(12344444-...) with literal GUIDs and then StartUpdatesAsync or StringValue.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source: com.ccei.meteor_s 3.05, Library_Wifi_Xamarin.dll (decompiled C#). The name comes from ConfigurationController.CCEI_CHARACTERISTIC_FOUR_UUID_STRING (ConfigurationController.cs:65). ServiceDetailViewModel.SubscribeCharacteristicsCCEI (ServiceDetailViewModel.cs:119-127) matches it among the characteristics of the Meteor private service e5b2805f-…, reads it, and subscribes to value updates. The Meteor build wires Characteristic4MeteorViewModel (ServiceDetailMeteorViewModel.cs:420). Its UpdateValues calls Characteristic4ViewModel.GetValuesFromReturn (Characteristic4ViewModel.cs:172-704), which decodes the M2B_CONF1-4 bytes into these fields: M2B_PRJ (Mono/ToggleSwitch/RCplus), EL_LUM and EL_SPD (light brightness 0-3, speed 0-2), M2B_AX1 (Aux1/Treatment/Heater/Cleaner), M2B_NIV (None/Security/Filling/Overflow), ELB_XLC and ELB_CELL (electrolyser cell type and size 60/100/120/160) and the ORP/pH option bits. It also decodes the Phileo pH setpoint ph_c, which is copied to Characteristic1.ph_set. When the first six bytes are zero, the app flags the box as a Meteor XC. Two further fields, el_poolv and cnt_prod, are only forwarded to AppCenter diagnostics, so their meaning is not established. Commands travel the other way, over Microchip MLDP 00035b03-…0301, not this characteristic. The debug menu also reads and subscribes to it directly (SecretDebugMenu.cs:1404, 1417, 1454). This value is a hand-typed pattern, not an RFC 4122 random UUID (version nibble 1, NCS variant), so unrelated firmware could reuse it. Within CCEI, com.ccei.tild 1.56 (native Kotlin) uses the same UUID as CHARACTERISTIC4 but with a different payload (clock, date, latitude/longitude, dusk time; ManagerWebservicesDataProtocol.java:722+), so the layout is product-specific. Brio WiL v2 (fr.ccei.briorcpluswifi 4.35) uses a different char-4 UUID, 12344444-9012-3456-7890-123456789044. No public web or code page establishes it; see unit notes for the search log.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -8814,6 +8937,13 @@
                 "version_name": "1.55",
                 "package_path": "BLUUID_APKS/0373/88da40d62d7e8cfdb8594335ecb800d3c81f73047e92b848f13abc5f8c6b5d96/88da40d62d7e8cfdb8594335ecb800d3c81f73047e92b848f13abc5f8c6b5d96.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CHARACTERISTIC4`."
+            },
+            {
+                "package_id": "com.ccei.meteor_s",
+                "version_code": 305,
+                "version_name": "3.05",
+                "package_path": "AndroZoo/apks/1f/com.ccei.meteor_s_1F7C54EF0AA824049679D707EA0E3DCD85231A0E5C4AA273926905488F8CAFB4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct call GetCharacteristicAsync`."
             }
         ],
         "parent_UUID": "00035b03-58e6-07dd-021a-08123a000300"
@@ -16660,6 +16790,14 @@
             {
                 "description": "Source review of com.eti.haccpleeti v3.1.0: used as a GATT Characteristic of service 71712a7e-bc95-4e65-a522-ea125ba4ac47. UUIDDish.UUID_UNIT is matched exactly against the characteristics of the discovered dish service and stored as mUnitCharacteristic.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `CmateMobile.Core.dll` of com.orderite.pan v5.3.52 (versionCode 2693), source `CmateMobile.Core.Configurations.Bluetooth/DishTempBlue.cs`, binding `direct literal in CmateMobile.Core.Configurations.Bluetooth/DishTempBlue.cs`. Managed no-hit audit: UUID literal at `CmateMobile.Core.Configurations.Bluetooth/DishTempBlue.cs:77` (`Guid.Parse(\"131F59B3-75DA-45BC-BAAC-BC0A698B6371\"),`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GattCharacteristic, IAdapter, ICharacteristic, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.orderite.pan v5.3.52: used as a GATT Characteristic. Maps to PropertyType.UnitFormat, which is not Unknown, so a matching discovered characteristic gets RegisterAndNotify if it supports notify.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -16697,6 +16835,13 @@
                 "version_name": "3.1.0",
                 "package_path": "AndroZoo/apks/29/com.eti.haccpleeti_299C96D477666E276240E9526920E2F8D747619B49B78541257C87A23E5A174D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UNIT_CHAR`."
+            },
+            {
+                "package_id": "com.orderite.pan",
+                "version_code": 2693,
+                "version_name": "5.3.52",
+                "package_path": "AndroZoo/apks/22/com.orderite.pan_22997BB93E5EE722E97043E4F3AB28280E156928597E0CE533754558C9FC082D.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in CmateMobile.Core.Configurations.Bluetooth/DishTempBlue.cs`."
             }
         ],
         "parent_UUID": "28ef0770-3640-4565-a99b-d07cf6a9103f"
@@ -18270,6 +18415,51 @@
         ]
     },
     {
+        "UUID": "148464f2-9e5c-413a-a2ce-affb57aa81d2",
+        "company": "Freedom Innovations",
+        "UUID_name": "Presets Current ID",
+        "UUID_purpose": "Identifies the currently selected configuration preset.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "URL": "https://mobile.va.gov/app/gaitlab",
+                "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattCharacteristicId.cs:49; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
+                "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `FreedomInnovations.dll` of com.freedom_innovations.freedom v3.6.0 (versionCode 74), source `FreedomInnovations/GattCharacteristicId.cs`, binding `PresetsCurrentId`. Managed no-hit audit: UUID literal at `FreedomInnovations/GattCharacteristicId.cs:49` (`public static string PresetsCurrentId => \"148464F2-9E5C-413A-A2CE-AFFB57AA81D2\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, GattCharacteristic, GattService, ScanFilter, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.freedom_innovations.freedom v3.6.0: used as a GATT Characteristic of service 7b586edf-69a6-4383-9496-ab1a6b772628. Passed to FindOrCreateCharacteristic('PresetCurrentIdChar'..., PresetsService) with notify and indicate enabled, in the uncalled StartUpPresetsService; BleDevice would call GetCharacteristic and…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Literal in GattCharacteristicId.cs; registered with FindOrCreateCharacteristic in StartUpPresetsService (parent Presets 7b586edf) (_managed_csharp/004_FreedomInnovations.dll/FreedomInnovations/GattServices.cs:693), which has no caller in v3.6.0. No read, write or notification handler uses it, so only the identifier name suggests a function. Notifications and indications are requested at registration, but no handler exists.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.freedom_innovations.gaitlab",
+                "version_code": 74,
+                "version_name": "3.6.0",
+                "package_path": "AndroZoo/apks/01/com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk",
+                "description": "Managed GATT source: source_002/FreedomInnovations/GattCharacteristicId.cs:49; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
+            },
+            {
+                "package_id": "com.freedom_innovations.freedom",
+                "version_code": 74,
+                "version_name": "3.6.0",
+                "package_path": "AndroZoo/apks/24/com.freedom_innovations.freedom_245928706D559A8E1C64CC47D353A730BD949FFE25DBA2694ED91B04727CD9A4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `PresetsCurrentId`."
+            }
+        ],
+        "parent_UUID": "7b586edf-69a6-4383-9496-ab1a6b772628"
+    },
+    {
         "UUID": "192ce1d9-fa48-4269-a8ae-558a42220dd2",
         "company": "Freedom Innovations",
         "UUID_name": "Presets Hash",
@@ -18282,6 +18472,18 @@
                 "URL": "https://mobile.va.gov/app/gaitlab",
                 "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattCharacteristicId.cs:47; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `FreedomInnovations.dll` of com.freedom_innovations.freedom v3.6.0 (versionCode 74), source `FreedomInnovations/GattCharacteristicId.cs`, binding `PresetsHash`. Managed no-hit audit: UUID literal at `FreedomInnovations/GattCharacteristicId.cs:47` (`public static string PresetsHash => \"192CE1D9-FA48-4269-A8AE-558A42220DD2\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, GattCharacteristic, GattService, ScanFilter, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.freedom_innovations.freedom v3.6.0: used as a GATT Characteristic of service 7b586edf-69a6-4383-9496-ab1a6b772628. Passed to FindOrCreateCharacteristic('PresetsHashChar'..., PresetsService) with notify and indicate enabled, in the uncalled StartUpPresetsService; BleDevice would call GetCharacteristic and…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Literal in GattCharacteristicId.cs; registered with FindOrCreateCharacteristic in StartUpPresetsService (parent Presets 7b586edf) (_managed_csharp/004_FreedomInnovations.dll/FreedomInnovations/GattServices.cs:692), which has no caller in v3.6.0. No read, write or notification handler uses it, so only the identifier name suggests a function. Notifications and indications are requested at registration, but no handler exists.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -18291,8 +18493,16 @@
                 "version_name": "3.6.0",
                 "package_path": "AndroZoo/apks/01/com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk",
                 "description": "Managed GATT source: source_002/FreedomInnovations/GattCharacteristicId.cs:47; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
+            },
+            {
+                "package_id": "com.freedom_innovations.freedom",
+                "version_code": 74,
+                "version_name": "3.6.0",
+                "package_path": "AndroZoo/apks/24/com.freedom_innovations.freedom_245928706D559A8E1C64CC47D353A730BD949FFE25DBA2694ED91B04727CD9A4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `PresetsHash`."
             }
-        ]
+        ],
+        "parent_UUID": "7b586edf-69a6-4383-9496-ab1a6b772628"
     },
     {
         "UUID": "1b5e4746-aedc-4661-8e74-3347afd8091a",
@@ -18307,6 +18517,18 @@
                 "URL": "https://mobile.va.gov/app/gaitlab",
                 "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattCharacteristicId.cs:29; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `FreedomInnovations.dll` of com.freedom_innovations.freedom v3.6.0 (versionCode 74), source `FreedomInnovations/GattCharacteristicId.cs`, binding `CustomDeviceName`. Managed no-hit audit: UUID literal at `FreedomInnovations/GattCharacteristicId.cs:29` (`public static string CustomDeviceName => \"1B5E4746-AEDC-4661-8E74-3347AFD8091A\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, GattCharacteristic, GattService, ScanFilter, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.freedom_innovations.freedom v3.6.0: used as a GATT Characteristic of service 730aede3-de22-4e15-9eab-323e18fbe489. Passed to FindOrCreateCharacteristic('CustomDeviceNameChar'..., ProductInfoService) in the uncalled StartUpProductInfoService; BleDevice resolves characteristics registered this way with gattService.GetCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Literal in GattCharacteristicId.cs; registered with FindOrCreateCharacteristic in StartUpProductInfoService (parent Product Info 730aede3) (_managed_csharp/004_FreedomInnovations.dll/FreedomInnovations/GattServices.cs:555), which has no caller in v3.6.0. No read, write or notification handler uses it, so only the identifier name suggests a function.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -18316,33 +18538,16 @@
                 "version_name": "3.6.0",
                 "package_path": "AndroZoo/apks/01/com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk",
                 "description": "Managed GATT source: source_002/FreedomInnovations/GattCharacteristicId.cs:29; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
-            }
-        ]
-    },
-    {
-        "UUID": "148464f2-9e5c-413a-a2ce-affb57aa81d2",
-        "company": "Freedom Innovations",
-        "UUID_name": "Presets Current ID",
-        "UUID_purpose": "Identifies the currently selected configuration preset.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
+            },
             {
-                "URL": "https://mobile.va.gov/app/gaitlab",
-                "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattCharacteristicId.cs:49; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
-                "submitter": "OpenAI Codex"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.freedom_innovations.gaitlab",
+                "package_id": "com.freedom_innovations.freedom",
                 "version_code": 74,
                 "version_name": "3.6.0",
-                "package_path": "AndroZoo/apks/01/com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk",
-                "description": "Managed GATT source: source_002/FreedomInnovations/GattCharacteristicId.cs:49; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
+                "package_path": "AndroZoo/apks/24/com.freedom_innovations.freedom_245928706D559A8E1C64CC47D353A730BD949FFE25DBA2694ED91B04727CD9A4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `CustomDeviceName`."
             }
-        ]
+        ],
+        "parent_UUID": "730aede3-de22-4e15-9eab-323e18fbe489"
     },
     {
         "UUID": "16962447-c623-61ba-d94b-4d1e43535349",
@@ -30840,6 +31045,18 @@
             {
                 "URL": "https://www.xsens.com/wearables/xsens-dot",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Mbody_Ergo.dll` of com.myontec.mbody_ergo v3.6.1 (versionCode 361), source `Mbody_Ergo.Bluetooth/XsensDotBLeService.cs`, binding `direct call GetServiceAsync`. Typed C# GATT lookup with inline Guid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.myontec.mbody_ergo v3.6.1: used as a GATT Service. Live ConfigureSensor calls GetServiceAsync(15171000), then GetCharacteristicAsync(15171004/15171002) on it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Movella DOT BLE Service Specification §2, Configuration Service 0x1000. The spec uses short notation for base 1517xxxx-4947-11E9-8646-D663BD873D93 (https://www.xsens.com/hubfs/Downloads/Manuals/Xsens%20DOT%20BLE%20Services%20Specifications.pdf). In com.myontec.mbody_ergo v3.6.1 the live ConfigureSensor (XsensDotBLeService.cs:729-737) gets 0x1004 and 0x1002 from it. It is called from ConnectActivity.cs:186 and XsensSettingsActivity.cs:538/579/583.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -30848,6 +31065,13 @@
                 "version_code": 168,
                 "version_name": "2025.1.1",
                 "package_path": "AndroZoo/apks/22/com.xsens.dot.android_2278B517DADACA425C07DCB830BE05145EA0187F92B8D072D1A5D37F4FF2D853.apk"
+            },
+            {
+                "package_id": "com.myontec.mbody_ergo",
+                "version_code": 361,
+                "version_name": "3.6.1",
+                "package_path": "AndroZoo/apks/22/com.myontec.mbody_ergo_22E91380512B400A54D9BD34E18D38989B60EDCC5633F691C21C1087FE1D19A6.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `direct call GetServiceAsync`."
             }
         ]
     },
@@ -30863,6 +31087,18 @@
             {
                 "URL": "https://www.xsens.com/wearables/xsens-dot",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Mbody_Ergo.dll` of com.myontec.mbody_ergo v3.6.1 (versionCode 361), source `Mbody_Ergo.Bluetooth/XsensDotBLeService.cs`, binding `direct call GetCharacteristicAsync`. Typed C# GATT lookup with inline Guid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.myontec.mbody_ergo v3.6.1: used as a GATT Characteristic of service 15171000-4947-11e9-8646-d663bd873d93. GetServiceAsync(15171000).GetCharacteristicAsync(15171001).ReadAsync parses the sensor serial number in GetSensorSerialNumber, which has no callers.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Spec §2.1, Device Info 0x1001 (read-only). In this app only GetSensorSerialNumber (XsensDotBLeService.cs:1766) reads it, and that method has no callers.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -30871,6 +31107,13 @@
                 "version_code": 168,
                 "version_name": "2025.1.1",
                 "package_path": "AndroZoo/apks/22/com.xsens.dot.android_2278B517DADACA425C07DCB830BE05145EA0187F92B8D072D1A5D37F4FF2D853.apk"
+            },
+            {
+                "package_id": "com.myontec.mbody_ergo",
+                "version_code": 361,
+                "version_name": "3.6.1",
+                "package_path": "AndroZoo/apks/22/com.myontec.mbody_ergo_22E91380512B400A54D9BD34E18D38989B60EDCC5633F691C21C1087FE1D19A6.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct call GetCharacteristicAsync`."
             }
         ],
         "parent_UUID": "15171000-4947-11e9-8646-d663bd873d93"
@@ -30887,6 +31130,18 @@
             {
                 "URL": "https://www.xsens.com/wearables/xsens-dot",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Mbody_Ergo.dll` of com.myontec.mbody_ergo v3.6.1 (versionCode 361), source `Mbody_Ergo.Bluetooth/XsensDotBLeService.cs`, binding `direct call GetCharacteristicAsync`. Typed C# GATT lookup with inline Guid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.myontec.mbody_ergo v3.6.1: used as a GATT Characteristic of service 15171000-4947-11e9-8646-d663bd873d93. configService(15171000).GetCharacteristicAsync(15171002) is read and then written with the 32-byte device-config command.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Spec §2.2, Device Control 0x1002. ConfigureSensor reads it and parses the visit index, timeouts, tag and output rate. It then writes a 32-byte config with the tag 'Xsens DOT <placement>' (XsensDotBLeService.cs:737-793).",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -30895,6 +31150,13 @@
                 "version_code": 168,
                 "version_name": "2025.1.1",
                 "package_path": "AndroZoo/apks/22/com.xsens.dot.android_2278B517DADACA425C07DCB830BE05145EA0187F92B8D072D1A5D37F4FF2D853.apk"
+            },
+            {
+                "package_id": "com.myontec.mbody_ergo",
+                "version_code": 361,
+                "version_name": "3.6.1",
+                "package_path": "AndroZoo/apks/22/com.myontec.mbody_ergo_22E91380512B400A54D9BD34E18D38989B60EDCC5633F691C21C1087FE1D19A6.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct call GetCharacteristicAsync`."
             }
         ],
         "parent_UUID": "15171000-4947-11e9-8646-d663bd873d93"
@@ -30911,6 +31173,18 @@
             {
                 "URL": "https://www.xsens.com/wearables/xsens-dot",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Mbody_Ergo.dll` of com.myontec.mbody_ergo v3.6.1 (versionCode 361), source `Mbody_Ergo.Bluetooth/XsensDotBLeService.cs`, binding `direct call GetCharacteristicAsync`. Typed C# GATT lookup with inline Guid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.myontec.mbody_ergo v3.6.1: used as a GATT Characteristic of service 15171000-4947-11e9-8646-d663bd873d93. configService(15171000).GetCharacteristicAsync(15171004) is assigned to reportChara, which gets a ValueUpdated handler and StartUpdatesAsync.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Spec §2.3, Device Report 0x1004 (36 bytes). The app subscribes in ConfigureSensor (XsensDotBLeService.cs:730-735). ReportChara_ValueUpdated (:811) parses report types 1 (power off), 4 (power saving) and 5 (button click with timestamp).",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -30919,6 +31193,13 @@
                 "version_code": 168,
                 "version_name": "2025.1.1",
                 "package_path": "AndroZoo/apks/22/com.xsens.dot.android_2278B517DADACA425C07DCB830BE05145EA0187F92B8D072D1A5D37F4FF2D853.apk"
+            },
+            {
+                "package_id": "com.myontec.mbody_ergo",
+                "version_code": 361,
+                "version_name": "3.6.1",
+                "package_path": "AndroZoo/apks/22/com.myontec.mbody_ergo_22E91380512B400A54D9BD34E18D38989B60EDCC5633F691C21C1087FE1D19A6.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct call GetCharacteristicAsync`."
             }
         ],
         "parent_UUID": "15171000-4947-11e9-8646-d663bd873d93"
@@ -30935,6 +31216,18 @@
             {
                 "URL": "https://www.xsens.com/wearables/xsens-dot",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Mbody_Ergo.dll` of com.myontec.mbody_ergo v3.6.1 (versionCode 361), source `Mbody_Ergo.Bluetooth/XsensBluetoothService.cs`, binding `direct call GetServiceAsync`. Typed C# GATT lookup with inline Guid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.myontec.mbody_ergo v3.6.1: used as a GATT Service. GetServiceAsync(15172000), then GetCharacteristicAsync(15172003/15172001/15172006/15172007), in live StartStreaming, StopStreaming and heading-reset code.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Spec §3, Measurement Service 0x2000. Live uses are StartStreaming (XsensDotBLeService.cs:1064, called from ConnectActivity.cs:565), StopStreaming (:1181, called from VideoActivity.cs:618) and the heading-reset helpers (:1104, :1135, :1165).",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -30943,6 +31236,13 @@
                 "version_code": 168,
                 "version_name": "2025.1.1",
                 "package_path": "AndroZoo/apks/22/com.xsens.dot.android_2278B517DADACA425C07DCB830BE05145EA0187F92B8D072D1A5D37F4FF2D853.apk"
+            },
+            {
+                "package_id": "com.myontec.mbody_ergo",
+                "version_code": 361,
+                "version_name": "3.6.1",
+                "package_path": "AndroZoo/apks/22/com.myontec.mbody_ergo_22E91380512B400A54D9BD34E18D38989B60EDCC5633F691C21C1087FE1D19A6.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `direct call GetServiceAsync`."
             }
         ]
     },
@@ -30958,6 +31258,18 @@
             {
                 "URL": "https://www.xsens.com/wearables/xsens-dot",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Mbody_Ergo.dll` of com.myontec.mbody_ergo v3.6.1 (versionCode 361), source `Mbody_Ergo.Bluetooth/XsensBluetoothService.cs`, binding `direct call GetCharacteristicAsync`. Typed C# GATT lookup with inline Guid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.myontec.mbody_ergo v3.6.1: used as a GATT Characteristic of service 15172000-4947-11e9-8646-d663bd873d93. service(15172000).GetCharacteristicAsync(15172001) is written with the start-streaming command {1,1,22} and the stop command {1,0,payload}.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Spec §3.1, Control 0x2001. The app writes {1,1,22} (measurement, start, payload mode 22 = custom mode 1) in StartStreaming (XsensDotBLeService.cs:1072-1074). It writes {1,0,mode} to stop (:1181).",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -30966,6 +31278,13 @@
                 "version_code": 168,
                 "version_name": "2025.1.1",
                 "package_path": "AndroZoo/apks/22/com.xsens.dot.android_2278B517DADACA425C07DCB830BE05145EA0187F92B8D072D1A5D37F4FF2D853.apk"
+            },
+            {
+                "package_id": "com.myontec.mbody_ergo",
+                "version_code": 361,
+                "version_name": "3.6.1",
+                "package_path": "AndroZoo/apks/22/com.myontec.mbody_ergo_22E91380512B400A54D9BD34E18D38989B60EDCC5633F691C21C1087FE1D19A6.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct call GetCharacteristicAsync`."
             }
         ],
         "parent_UUID": "15172000-4947-11e9-8646-d663bd873d93"
@@ -31006,6 +31325,18 @@
             {
                 "URL": "https://www.xsens.com/wearables/xsens-dot",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Mbody_Ergo.dll` of com.myontec.mbody_ergo v3.6.1 (versionCode 361), source `Mbody_Ergo.Bluetooth/XsensBluetoothService.cs`, binding `direct call GetCharacteristicAsync`. Typed C# GATT lookup with inline Guid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.myontec.mbody_ergo v3.6.1: used as a GATT Characteristic of service 15172000-4947-11e9-8646-d663bd873d93. service(15172000).GetCharacteristicAsync(15172003) gets the Streaming_ValueUpdated handler and StartUpdatesAsync for the sensor data stream.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Spec §3.3, Medium payload 0x2003. The app subscribes in StartStreaming (XsensDotBLeService.cs:1065-1070). ConvertSensorData (:1693) parses mode 22 as Euler angles at offset 4, free acceleration at offset 16 and angular velocity at offset 28. The app's constant name SENSOR_ENABLE_MEASUREMENT_CHARACTERISTIC_UUID is misleading.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -31014,6 +31345,13 @@
                 "version_code": 168,
                 "version_name": "2025.1.1",
                 "package_path": "AndroZoo/apks/22/com.xsens.dot.android_2278B517DADACA425C07DCB830BE05145EA0187F92B8D072D1A5D37F4FF2D853.apk"
+            },
+            {
+                "package_id": "com.myontec.mbody_ergo",
+                "version_code": 361,
+                "version_name": "3.6.1",
+                "package_path": "AndroZoo/apks/22/com.myontec.mbody_ergo_22E91380512B400A54D9BD34E18D38989B60EDCC5633F691C21C1087FE1D19A6.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct call GetCharacteristicAsync`."
             }
         ],
         "parent_UUID": "15172000-4947-11e9-8646-d663bd873d93"
@@ -31078,6 +31416,18 @@
             {
                 "URL": "https://www.xsens.com/wearables/xsens-dot",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Mbody_Ergo.dll` of com.myontec.mbody_ergo v3.6.1 (versionCode 361), source `Mbody_Ergo.Bluetooth/XsensDotBLeService.cs`, binding `direct call GetCharacteristicAsync`. Typed C# GATT lookup with inline Guid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.myontec.mbody_ergo v3.6.1: used as a GATT Characteristic of service 15172000-4947-11e9-8646-d663bd873d93. GetServiceAsync(15172000).GetCharacteristicAsync(15172006) is read for heading status and written with {1,0} to reset heading or {7,0} to revert it.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Spec §3.6, Orientation reset control 0x2006. ReadHeadingStatus (XsensDotBLeService.cs:1135) and ResetHeading, which writes {1,0} (:1165), run from the live StartStreaming. RevertHeading, which writes {7,0} (:1172), has no callers.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -31086,6 +31436,13 @@
                 "version_code": 168,
                 "version_name": "2025.1.1",
                 "package_path": "AndroZoo/apks/22/com.xsens.dot.android_2278B517DADACA425C07DCB830BE05145EA0187F92B8D072D1A5D37F4FF2D853.apk"
+            },
+            {
+                "package_id": "com.myontec.mbody_ergo",
+                "version_code": 361,
+                "version_name": "3.6.1",
+                "package_path": "AndroZoo/apks/22/com.myontec.mbody_ergo_22E91380512B400A54D9BD34E18D38989B60EDCC5633F691C21C1087FE1D19A6.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct call GetCharacteristicAsync`."
             }
         ],
         "parent_UUID": "15172000-4947-11e9-8646-d663bd873d93"
@@ -31102,6 +31459,18 @@
             {
                 "URL": "https://www.xsens.com/wearables/xsens-dot",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Mbody_Ergo.dll` of com.myontec.mbody_ergo v3.6.1 (versionCode 361), source `Mbody_Ergo.Bluetooth/XsensDotBLeService.cs`, binding `direct call GetCharacteristicAsync`. Typed C# GATT lookup with inline Guid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.myontec.mbody_ergo v3.6.1: used as a GATT Characteristic of service 15172000-4947-11e9-8646-d663bd873d93. ReadACK calls GetServiceAsync(15172000).GetCharacteristicAsync(15172007).ReadAsync and logs whether the heading reset succeeded.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Spec §3.7, Orientation reset status 0x2007. ReadACK (XsensDotBLeService.cs:1104) reads it after ResetHeading and logs the result.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -31110,6 +31479,13 @@
                 "version_code": 168,
                 "version_name": "2025.1.1",
                 "package_path": "AndroZoo/apks/22/com.xsens.dot.android_2278B517DADACA425C07DCB830BE05145EA0187F92B8D072D1A5D37F4FF2D853.apk"
+            },
+            {
+                "package_id": "com.myontec.mbody_ergo",
+                "version_code": 361,
+                "version_name": "3.6.1",
+                "package_path": "AndroZoo/apks/22/com.myontec.mbody_ergo_22E91380512B400A54D9BD34E18D38989B60EDCC5633F691C21C1087FE1D19A6.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct call GetCharacteristicAsync`."
             }
         ],
         "parent_UUID": "15172000-4947-11e9-8646-d663bd873d93"
@@ -31150,6 +31526,18 @@
             {
                 "URL": "https://www.xsens.com/wearables/xsens-dot",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Mbody_Ergo.dll` of com.myontec.mbody_ergo v3.6.1 (versionCode 361), source `Mbody_Ergo.Bluetooth/XsensDotBLeService.cs`, binding `direct call GetServiceAsync`. Typed C# GATT lookup with inline Guid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.myontec.mbody_ergo v3.6.1: used as a GATT Service. messageService = GetServiceAsync(15177000), then GetCharacteristicAsync(15177001/15177002/15177003), in live SynchronizeSensors/SendSyncCommand.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Spec §5, Message Service 0x7000. The published record's name is 'Xsens DOT sensor data recording', but the spec describes a service shared by recording and synchronization. Live use is SynchronizeSensors/SendSyncCommand (XsensDotBLeService.cs:1198, 1236, 1284), called from ConnectActivity.cs:170.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -31158,6 +31546,13 @@
                 "version_code": 168,
                 "version_name": "2025.1.1",
                 "package_path": "AndroZoo/apks/22/com.xsens.dot.android_2278B517DADACA425C07DCB830BE05145EA0187F92B8D072D1A5D37F4FF2D853.apk"
+            },
+            {
+                "package_id": "com.myontec.mbody_ergo",
+                "version_code": 361,
+                "version_name": "3.6.1",
+                "package_path": "AndroZoo/apks/22/com.myontec.mbody_ergo_22E91380512B400A54D9BD34E18D38989B60EDCC5633F691C21C1087FE1D19A6.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `direct call GetServiceAsync`."
             }
         ]
     },
@@ -31173,6 +31568,18 @@
             {
                 "URL": "https://www.xsens.com/wearables/xsens-dot",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Mbody_Ergo.dll` of com.myontec.mbody_ergo v3.6.1 (versionCode 361), source `Mbody_Ergo.Bluetooth/XsensDotBLeService.cs`, binding `direct call GetCharacteristicAsync`. Typed C# GATT lookup with inline Guid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.myontec.mbody_ergo v3.6.1: used as a GATT Characteristic of service 15177000-4947-11e9-8646-d663bd873d93. messageService(15177000).GetCharacteristicAsync(15177001) is written with sync and recording commands.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Spec §5, Control 0x7001 (write). Live use: SendSyncCommand writes the start-sync message with the root sensor's address (XsensDotBLeService.cs:1292-1303). StartRecording (:1379), CheckRecordingState (:1423), StopRecording (:1477) and the flash-info request (:1542) also write here, but none of them has callers. The legacy class's 00007001-0000-1000-8000-00805f9b34fb is this UUID's short notation wrongly expanded onto the SIG base (see notes).",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -31181,6 +31588,13 @@
                 "version_code": 168,
                 "version_name": "2025.1.1",
                 "package_path": "AndroZoo/apks/22/com.xsens.dot.android_2278B517DADACA425C07DCB830BE05145EA0187F92B8D072D1A5D37F4FF2D853.apk"
+            },
+            {
+                "package_id": "com.myontec.mbody_ergo",
+                "version_code": 361,
+                "version_name": "3.6.1",
+                "package_path": "AndroZoo/apks/22/com.myontec.mbody_ergo_22E91380512B400A54D9BD34E18D38989B60EDCC5633F691C21C1087FE1D19A6.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct call GetCharacteristicAsync`."
             }
         ],
         "parent_UUID": "15177000-4947-11e9-8646-d663bd873d93"
@@ -31197,6 +31611,18 @@
             {
                 "URL": "https://www.xsens.com/wearables/xsens-dot",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Mbody_Ergo.dll` of com.myontec.mbody_ergo v3.6.1 (versionCode 361), source `Mbody_Ergo.Bluetooth/XsensDotBLeService.cs`, binding `direct call GetCharacteristicAsync`. Typed C# GATT lookup with inline Guid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.myontec.mbody_ergo v3.6.1: used as a GATT Characteristic of service 15177000-4947-11e9-8646-d663bd873d93. GetServiceAsync(15177000).GetCharacteristicAsync(15177002).ReadAsync reads the sync result ack.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Spec §5, Acknowledge 0x7002 (read). The app reads it after sync and maps result codes 0, 5, 7, 8 and 9 to success, not enough data samples, skew too large, start-time error and sync not started (XsensDotBLeService.cs:1236-1260).",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -31205,6 +31631,13 @@
                 "version_code": 168,
                 "version_name": "2025.1.1",
                 "package_path": "AndroZoo/apks/22/com.xsens.dot.android_2278B517DADACA425C07DCB830BE05145EA0187F92B8D072D1A5D37F4FF2D853.apk"
+            },
+            {
+                "package_id": "com.myontec.mbody_ergo",
+                "version_code": 361,
+                "version_name": "3.6.1",
+                "package_path": "AndroZoo/apks/22/com.myontec.mbody_ergo_22E91380512B400A54D9BD34E18D38989B60EDCC5633F691C21C1087FE1D19A6.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct call GetCharacteristicAsync`."
             }
         ],
         "parent_UUID": "15177000-4947-11e9-8646-d663bd873d93"
@@ -31221,6 +31654,18 @@
             {
                 "URL": "https://www.xsens.com/wearables/xsens-dot",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Mbody_Ergo.dll` of com.myontec.mbody_ergo v3.6.1 (versionCode 361), source `Mbody_Ergo.Bluetooth/XsensDotBLeService.cs`, binding `direct call GetCharacteristicAsync`. Typed C# GATT lookup with inline Guid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.myontec.mbody_ergo v3.6.1: used as a GATT Characteristic of service 15177000-4947-11e9-8646-d663bd873d93. messageService(15177000).GetCharacteristicAsync(15177003) gets the SyncState_ValueUpdated handler and StartUpdatesAsync.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Spec §5, Notification 0x7003 (notify). SendSyncCommand subscribes SyncState_ValueUpdated to it (XsensDotBLeService.cs:1286-1290; handler at :1329). The handler reads byte 3 as 4 = synced or 9 = un-synced. The uncalled StartRecording and flash-info code also subscribe to it.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -31229,6 +31674,13 @@
                 "version_code": 168,
                 "version_name": "2025.1.1",
                 "package_path": "AndroZoo/apks/22/com.xsens.dot.android_2278B517DADACA425C07DCB830BE05145EA0187F92B8D072D1A5D37F4FF2D853.apk"
+            },
+            {
+                "package_id": "com.myontec.mbody_ergo",
+                "version_code": 361,
+                "version_name": "3.6.1",
+                "package_path": "AndroZoo/apks/22/com.myontec.mbody_ergo_22E91380512B400A54D9BD34E18D38989B60EDCC5633F691C21C1087FE1D19A6.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct call GetCharacteristicAsync`."
             }
         ],
         "parent_UUID": "15177000-4947-11e9-8646-d663bd873d93"
@@ -31316,6 +31768,18 @@
             {
                 "URL": "https://www.xsens.com/wearables/xsens-dot",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Mbody_Ergo.dll` of com.myontec.mbody_ergo v3.6.1 (versionCode 361), source `Mbody_Ergo.Bluetooth/XsensDotBLeService.cs`, binding `direct call GetServiceAsync`. Typed C# GATT lookup with inline Guid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.myontec.mbody_ergo v3.6.1: used as a GATT Service. GetServiceAsync(15173000).GetCharacteristicAsync(15173001).ReadAsync reads Xsens battery state.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Spec §4, Battery Service 0x3000. GetBatteryState (XsensDotBLeService.cs:950) is called from XsensDotBleCallback.cs:70/113.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -31324,6 +31788,13 @@
                 "version_code": 168,
                 "version_name": "2025.1.1",
                 "package_path": "AndroZoo/apks/22/com.xsens.dot.android_2278B517DADACA425C07DCB830BE05145EA0187F92B8D072D1A5D37F4FF2D853.apk"
+            },
+            {
+                "package_id": "com.myontec.mbody_ergo",
+                "version_code": 361,
+                "version_name": "3.6.1",
+                "package_path": "AndroZoo/apks/22/com.myontec.mbody_ergo_22E91380512B400A54D9BD34E18D38989B60EDCC5633F691C21C1087FE1D19A6.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `direct call GetServiceAsync`."
             }
         ]
     },
@@ -31339,6 +31810,18 @@
             {
                 "URL": "https://www.xsens.com/wearables/xsens-dot",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `Mbody_Ergo.dll` of com.myontec.mbody_ergo v3.6.1 (versionCode 361), source `Mbody_Ergo.Bluetooth/XsensDotBLeService.cs`, binding `direct call GetCharacteristicAsync`. Typed C# GATT lookup with inline Guid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.myontec.mbody_ergo v3.6.1: used as a GATT Characteristic of service 15173000-4947-11e9-8646-d663bd873d93. Read under service 15173000 and parsed as battery percent plus a charging flag.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Spec §4.1, Battery 0x3001 (2 bytes: level 0-100, charging 0/1). The app reads and parses it at XsensDotBLeService.cs:950-962.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -31347,6 +31830,13 @@
                 "version_code": 168,
                 "version_name": "2025.1.1",
                 "package_path": "AndroZoo/apks/22/com.xsens.dot.android_2278B517DADACA425C07DCB830BE05145EA0187F92B8D072D1A5D37F4FF2D853.apk"
+            },
+            {
+                "package_id": "com.myontec.mbody_ergo",
+                "version_code": 361,
+                "version_name": "3.6.1",
+                "package_path": "AndroZoo/apks/22/com.myontec.mbody_ergo_22E91380512B400A54D9BD34E18D38989B60EDCC5633F691C21C1087FE1D19A6.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct call GetCharacteristicAsync`."
             }
         ],
         "parent_UUID": "15173000-4947-11e9-8646-d663bd873d93"

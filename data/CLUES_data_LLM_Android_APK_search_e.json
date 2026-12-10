@@ -7847,6 +7847,72 @@
         ]
     },
     {
+        "UUID": "e5412da7-da66-4eb5-b2bd-b2e7e31ea3e3",
+        "company": "InstroTek, Inc.",
+        "UUID_name": "GPS",
+        "UUID_purpose": "Reports the gauge's GPS fix (latitude, longitude, altitude, satellite count and fix status), which the app displays and saves with each reading.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Xplorer2-BLE.dll` of xplorer2_BLE.xplorer2_BLE v3.2 (versionCode 32), source `Xplorer2_BLE/MainActivity.cs`, binding `direct literal in Xplorer2_BLE/MainActivity.cs`. Managed no-hit audit: UUID literal at `Xplorer2_BLE/MainActivity.cs:421` (`Guid.TryParse(\"E5412DA7-DA66-4EB5-B2BD-B2E7E31EA3E3\", out result);`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, IDescriptor). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of xplorer2_BLE.xplorer2_BLE v3.2: used as a GATT Characteristic of service 0003cdd0-0000-1000-8000-00805f9b0131. XplorerGuids[24] (enum XPGUIDS.GPS; ParseValues case 24 -> ParseGPS) is read through GetCharacteristicAsync on the 0003cdd0 service in both ReadAllCharacteristic and ReadOneCharacteristic(24).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: _managed_csharp/002_Xplorer2-BLE.dll/Xplorer2_BLE/MainActivity.cs:421 adds it as XplorerGuids[24] = XPGUIDS.GPS; case 24 -> ParseGPS (:1756-1776) builds GPSDATA(lat, lon, altitude, sats, fix) and shows LAT/LON/ALT/SATS; reading export writes LAT/LON/elevation (:2323-2331). Re-read after every TXP packet (:1402). InstroTek's Xplorer 2 spec sheet lists integrated GPS. Web searches found no public reference; code search was blocked (see unit notes).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "xplorer2_BLE.xplorer2_BLE",
+                "version_code": 32,
+                "version_name": "3.2",
+                "package_path": "AndroZoo/apks/1a/xplorer2_BLE.xplorer2_BLE_1AC7F43E1712620A3AEDD94279B6C5AA218CD2481F50613FF16846BDA58DB4A2.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in Xplorer2_BLE/MainActivity.cs`."
+            }
+        ],
+        "parent_UUID": "0003cdd0-0000-1000-8000-00805f9b0131"
+    },
+    {
+        "UUID": "ea0a5f1f-197e-41b1-8c10-bbb7522cb0af",
+        "company": "InstroTek, Inc.",
+        "UUID_name": "UNITS",
+        "UUID_purpose": "Reports the gauge's measurement-unit setting (PCF, kg/m^3 or gm/cc), which the app uses to convert and label density and moisture results.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Xplorer2-BLE.dll` of xplorer2_BLE.xplorer2_BLE v3.2 (versionCode 32), source `Xplorer2_BLE/MainActivity.cs`, binding `direct literal in Xplorer2_BLE/MainActivity.cs`. Managed no-hit audit: UUID literal at `Xplorer2_BLE/MainActivity.cs:413` (`Guid.TryParse(\"EA0A5F1F-197E-41B1-8C10-BBB7522CB0AF\", out result);`); the app's decompiled C# uses Bluetooth APIs (BluetoothLE, GetCharacteristicAsync, GetServiceAsync, IAdapter, ICharacteristic, IDescriptor). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of xplorer2_BLE.xplorer2_BLE v3.2: used as a GATT Characteristic of service 0003cdd0-0000-1000-8000-00805f9b0131. XplorerGuids[20] (enum XPGUIDS.UNITS; ParseValues case 20 -> ParseUNITS) is read through GetCharacteristicAsync on the 0003cdd0 service in ReadAllCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: _managed_csharp/002_Xplorer2-BLE.dll/Xplorer2_BLE/MainActivity.cs:413 adds it as XplorerGuids[20] = XPGUIDS.UNITS; case 20 -> ParseUNITS (:1703-1709) stores the string in Settings.units; convertUnits/getStringWithUnits compare it with UnitStr {PCF, kg/m^3, gm/cc} (:255, :973-1000). Read-only on service 0003cdd0 via ReadAllCharacteristic (:1250-1293). Web searches found no public reference; code search was blocked (see unit notes).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "xplorer2_BLE.xplorer2_BLE",
+                "version_code": 32,
+                "version_name": "3.2",
+                "package_path": "AndroZoo/apks/1a/xplorer2_BLE.xplorer2_BLE_1AC7F43E1712620A3AEDD94279B6C5AA218CD2481F50613FF16846BDA58DB4A2.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `direct literal in Xplorer2_BLE/MainActivity.cs`."
+            }
+        ],
+        "parent_UUID": "0003cdd0-0000-1000-8000-00805f9b0131"
+    },
+    {
         "UUID": "eb459771-c9d6-4841-8748-df477740ac0b",
         "company": "BlueCats",
         "UUID_name": "E_MATERIALS_NOTIFY_CHARACTERISTIC",
@@ -8991,6 +9057,38 @@
             }
         ],
         "parent_UUID": "00035b03-58e6-07dd-021a-08123a000300"
+    },
+    {
+        "UUID": "e5b2805f-0127-4c84-aac3-10758a184aff",
+        "company": "CCEI",
+        "UUID_name": "CCEI_PRIVATE_SERVICE (Meteor)",
+        "UUID_purpose": "Groups the Meteor pool control box's four status characteristics. They report operating modes and on/off schedules for filtration, lights, electrolysis, auxiliaries and pH regulation; live equipment state, setpoint and water temperature, errors and alarms; electrolyser production and pH readings; and the box configuration.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Library_Wifi_Xamarin.dll` of com.ccei.meteor_s v3.05 (versionCode 305), source `Library_Wifi_Xamarin.Components/SecretDebugMenu.cs`, binding `direct call GetServiceAsync`. Typed C# GATT lookup with inline Guid.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.ccei.meteor_s v3.05: used as a GATT Service. This is the CCEI_PRIVATE_SERVICE value for Hardwares.Meteor, which MeteorApplication selects (Hardware=1).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: ConfigurationController.CCEI_PRIVATE_SERVICE returns this value for Hardwares.Meteor (ConfigurationController.cs:40). This build selects that hardware: MeteorApplication.cs:11 and MainViewModel.cs:21 set Hardware=(Hardwares)1=Meteor. On connect, DeviceBleListViewModel.cs:857-861 matches discovered services against it and runs ServiceDetailMeteorViewModel.SubscribeCharacteristicsCCEI. That method reads and subscribes to four CCEI characteristics. 12341111-… carries modes and schedules (Characteristic1ViewModel). 12342222-… carries state bits, setpoint and water temperature, errors, alarms and light colour (Characteristic2ViewModel). 12343333-… carries electrolyser production and pH (Characteristic3ViewModel). 12344444-… carries the configuration. The Meteor scan callback also looks for the undashed hex of this UUID in advertisement data (DeviceBleListViewModel.cs:425). The debug menu fetches the service directly with GetServiceAsync (SecretDebugMenu.cs:1404, 1411). Control commands are written over Microchip MLDP, not this service. This is a random v4 UUID. The corpus scan found it only in CCEI's Xamarin builds that embed the same Library_Wifi_Xamarin.dll: meteor_s 3.05, orpheo_2_xamarin 1.69 and briorcplus 3.2. Product context: CCEI's Meteor multifunction pool box, controlled from this app over Bluetooth (https://www.eurospapoolnews.com/nouveautes_piscines_spas-en/50622.htm). No web or code-search hits.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ccei.meteor_s",
+                "version_code": 305,
+                "version_name": "3.05",
+                "package_path": "AndroZoo/apks/1f/com.ccei.meteor_s_1F7C54EF0AA824049679D707EA0E3DCD85231A0E5C4AA273926905488F8CAFB4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Service'; C# binding `direct call GetServiceAsync`."
+            }
+        ]
     },
     {
         "UUID": "e093f3b5-00a3-a9e5-9eca-40026e0edc24",
@@ -30049,6 +30147,14 @@
             {
                 "description": "Source review of app.com.Karam_Africa v1.0.6: used as a GATT Characteristic of service d813bf66-5e61-188c-3d47-2487320a8b6e. handleBleGattService receives only the getService(D813BF66-...) result, iterates its characteristics, exact-matches this full UUID (equalsIgnoreCase) before setCharacteristicNotification and a CCCD write, and parses it…",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.efficiencymatrix.eir.android v3.6.16 (versionCode 1655), in Java field `METERLINK_CHARACTERISTIC_UUID_STRING`, declared in Java package `com.flir.thermalsdk.androidsdk.meterlink` (third-party SDK). Classification source: field-name:METERLINK_CHARACTERISTIC_UUID_STRING.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.efficiencymatrix.eir.android v3.6.16: used as a GATT Characteristic of service d813bf66-5e61-188c-3d47-2487320a8b6e. handleBleGattService loops over getCharacteristics of the service from getService(D813BF66).",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -30071,6 +30177,13 @@
                 "version_code": 7,
                 "version_name": "1.0.6",
                 "package_path": "AndroZoo/apks/2a/app.com.Karam_Africa_2ABE244E4318820C0CD6354BF85F0EF1E43C47CB744BD7272EEEF11729A55E54.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `METERLINK_CHARACTERISTIC_UUID_STRING`."
+            },
+            {
+                "package_id": "com.efficiencymatrix.eir.android",
+                "version_code": 1655,
+                "version_name": "3.6.16",
+                "package_path": "AndroZoo/apks/25/com.efficiencymatrix.eir.android_257AD0DB71B2A8EC1140962A3BBD41CE767E20F9A6A7D32587B9E3611FFD7111.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `METERLINK_CHARACTERISTIC_UUID_STRING`."
             }
         ],
@@ -31078,6 +31191,18 @@
                 "URL": "https://mobile.va.gov/app/gaitlab",
                 "description": "Managed source in SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9 (package com.freedom_innovations.gaitlab v3.6.0, versionCode 74): source_002/FreedomInnovations/GattCharacteristicId.cs:63; archive com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk.all_uuid_sources.tar.xz. Source establishes this UUID as GATT Characteristic; the linked product source supports the company/product association but may not document this exact UUID.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled .NET assembly `FreedomInnovations.dll` of com.freedom_innovations.freedom v3.6.0 (versionCode 74), source `FreedomInnovations/GattCharacteristicId.cs`, binding `PresetType`. Managed no-hit audit: UUID literal at `FreedomInnovations/GattCharacteristicId.cs:63` (`public static string PresetType => \"EE0A26DE-A3F1-4D7F-A463-413DD7251EE5\";`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLe, GattCharacteristic, GattService, ScanFilter, UUID.FromString). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.freedom_innovations.freedom v3.6.0: used as a GATT Characteristic of service 7b586edf-69a6-4383-9496-ab1a6b772628. Passed to FindOrCreateCharacteristic('PresetTypeChar'..., PresetsService) in the uncalled StartUpPresetsService; BleDevice resolves characteristics registered this way with gattService.GetCharacteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Literal in GattCharacteristicId.cs; registered with FindOrCreateCharacteristic in StartUpPresetsService (parent Presets 7b586edf) (_managed_csharp/004_FreedomInnovations.dll/FreedomInnovations/GattServices.cs:700), which has no caller in v3.6.0. No read, write or notification handler uses it, so only the identifier name suggests a function.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -31087,8 +31212,16 @@
                 "version_name": "3.6.0",
                 "package_path": "AndroZoo/apks/01/com.freedom_innovations.gaitlab_01CD08B2F3E3792AF52EDD0526682A7A2605A5A1831202F71164A828CA83EDB9.apk",
                 "description": "Managed GATT source: source_002/FreedomInnovations/GattCharacteristicId.cs:63; verified APK SHA-256 01cd08b2f3e3792af52edd0526682a7a2605a5a1831202f71164a828ca83edb9."
+            },
+            {
+                "package_id": "com.freedom_innovations.freedom",
+                "version_code": 74,
+                "version_name": "3.6.0",
+                "package_path": "AndroZoo/apks/24/com.freedom_innovations.freedom_245928706D559A8E1C64CC47D353A730BD949FFE25DBA2694ED91B04727CD9A4.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `PresetType`."
             }
-        ]
+        ],
+        "parent_UUID": "7b586edf-69a6-4383-9496-ab1a6b772628"
     },
     {
         "UUID": "edde",
@@ -51348,6 +51481,39 @@
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `POILABS_BEACON_APP_ID`."
             }
         ]
+    },
+    {
+        "UUID": "eba11dc2-6fab-479b-a742-1a2dfad8f122",
+        "company": "Myontec Oy",
+        "UUID_name": "MEASUREMENT_CHARACTERISTIC",
+        "UUID_purpose": "Carries the MCell's EMG data and text commands. After enabling notifications, the app writes the ASCII command om4 to start a measurement, or om62620 to also store it on the MCell; every command ends with a carriage return. It then receives 12- or 16-byte notifications holding six or eight 16-bit averaged-EMG channel values and sums them into a muscle-load value. It writes omn or oma to stop, ma1 or ma2 to insert markers, and rtc<ddMMyyyyHHmmss>01 to set the MCell clock.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled .NET assembly `Mbody_Ergo.dll` of com.myontec.mbody_ergo v3.6.1 (versionCode 361), source `Mbody_Ergo.Framework.Bluetooth/BluetoothParent.cs`, binding `MEASUREMENT_CHARACTERISTIC_UUID`. Managed no-hit audit: UUID literal at `Mbody_Ergo.Framework.Bluetooth/BluetoothParent.cs:35` (`public static UUID MEASUREMENT_CHARACTERISTIC_UUID = UUID.FromString(\"eba11dc2-6fab-479b-a742-1a2dfad8f122\");`); the app's decompiled C# uses Bluetooth APIs (BluetoothGatt, BluetoothLE, BluetoothLe, GetCharacteristicAsync, GetServiceAsync, IAdapter). Role \"GATT Characteristic\" is a guess from the name; check the use in sources/_managed_csharp/.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.myontec.mbody_ergo v3.6.1: used as a GATT Characteristic of service d5ad63b5-579c-4da7-ac2c-597ecfaef76e. Fetched from MUSCLE_SERVICE_UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Defined as MEASUREMENT_CHARACTERISTIC_UUID (BluetoothParent.cs:35) and fetched from MUSCLE_SERVICE. Notifications are enabled with SetCharacteristicNotification plus a CCCD 0x2902 write (BluetoothParent.cs:322-326, 354-358). MeasurementGattCallback.OnDescriptorWrite then writes the start command (MeasurementGattCallback.cs:125-134). The command bytes are at BluetoothParent.cs:47-57 and MCellExtendedCommandParser.cs:7-9. The RTC string comes from ByteParser.GetRTCAsBytes (ByteParser.cs:270) and is sent by SendSetRtc from ConnectActivity.cs:1691. Markers are sent from VideoActivity.cs:519/524. OnCharacteristicChanged (MeasurementGattCallback.cs:108-119) passes values to ByteParser.ParseMCell25HzData (ByteParser.cs:33-104). That parser subtracts 0x5000 from the first word and raises DataPackage(ChannelData, MuscleLoadValue). It also logs 'o'-prefixed command echoes and 20-byte memory-status replies. This matches the MCell 3 spec: 6 EMG channels, averaged EMG at 25 Hz, proprietary GATT 'Muscle Load Profile'. Ownership reasoning is the same as for d5ad63b5-579c-4da7-ac2c-597ecfaef76e. READ_MEM_COMMAND (mst) and the 16-byte 'ed' external-data packets are defined but never sent.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.myontec.mbody_ergo",
+                "version_code": 361,
+                "version_name": "3.6.1",
+                "package_path": "AndroZoo/apks/22/com.myontec.mbody_ergo_22E91380512B400A54D9BD34E18D38989B60EDCC5633F691C21C1087FE1D19A6.apk",
+                "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `MEASUREMENT_CHARACTERISTIC_UUID`."
+            }
+        ],
+        "parent_UUID": "d5ad63b5-579c-4da7-ac2c-597ecfaef76e"
     },
     {
         "UUID": "ee88dbb3-5ee0-4ed5-be48-0f520407ec74",
