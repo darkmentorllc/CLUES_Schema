@@ -36186,7 +36186,7 @@
     },
     {
         "UUID": "d6f1d96d-594c-4c53-b1c6-144a1dfde6d8",
-        "company": "Michael Angerer",
+        "company": "ESP32 BLE OTA (open source project)",
         "UUID_name": "OTA",
         "UUID_purpose": "Over-the-air firmware update service for ESP32 (NimBLE) firmware. It holds two characteristics. OTA Control 7ad671aa-21c0-46a4-b722-270e3ae3d830 takes 0x01 to request an update and 0x04 to finish it, and notifies 0x02 and 0x05 as acknowledgements. OTA Data 23408888-1f40-4cd8-9b89-ca8d45f8a5b0 first takes the 2-byte packet size (MTU−3) and then the firmware image in packets of that size. In ADM BLE-Configurator it is used to update the firmware of ADM40 devices.",
         "UUID_usage_array": [
@@ -36203,6 +36203,11 @@
             },
             {
                 "description": "Phase-5 UUID-name resolution: App code: D7/C0526g.java field R (returned by C0526g.a.c()) is the serviceID passed by O7/q.java. That class is the \"FwUpdateProcessor\" and logs \"Update SP32 requested\". C0526g.J0 calls getService(uuid) and fails with \"Rx service not found!\" if the service is missing. O7/q writes the little-endian packet size to 23408888, then {1} and later {4} to 7ad671aa, and treats ack byte 2 or 5 as success. p165n8/x.java selects this processor only when the device type is K7.b.ADM40; other devices use Nordic DFU. D7 is not a third-party SDK. It is Neomatica's own obfuscated module, wired in the same dependency-injection graph as com.neomatica.devicecommon.fwupdate.device.FirmwareUpdateNordicDfuService. Origin: https://github.com/michael-angerer/esp32_ble_ota/blob/main/esp/main/gatt_svr.h labels it \"service: OTA Service\". Its control enum (REQUEST=1, REQUEST_ACK=2, DONE=4, DONE_ACK=5) and ble_client/main.py follow the same steps the app does. Blog: https://michaelangerer.dev/esp32/ble/ota/2021/06/01/esp32-ota-part-1.html (Michael Angerer, 2021-06-01, Apache-2.0). In that header the service bytes are BLE_UUID128_INIT(0xd8,0xe6,0xfd,0x1d,0x4a,024,…). C reads `024` as octal 0x14, so firmware built from it advertises …-144a1dfde6d8, which is exactly this app's value, even though the source comment says …-244a1dfde6d8. Searches: the permutation script gave the dashed, undashed D6F1D96D594C4C53B1C6144A1DFDE6D8 and reversed D8E6FD1D4A14C6B1534C4C596DD9F1D6 forms, plus C arrays with and without spaces. Chrome tools were not available in this unit. Sourcegraph returned HTTP 429 with a Cloudflare challenge on the Nordic UART control query, and again on a re-probe at 18:37 UTC; grep.app returned 429 (Vercel challenge). Every code-search form is therefore blocked, not negative. WebSearch: the dashed, undashed, reversed-undashed and no-space C-array forms returned only unrelated pages. A spaced partial C array (0xd8, 0xe6, 0xfd, 0x1d, 0x4a) plus 'OTA service BLE_UUID128_INIT' also found nothing relevant. Exact C-array forms would miss Angerer's file anyway, because it writes that byte as 024. A GitHub-restricted product-context search for the three UUIDs found github.com/obe711/esp32-ble-ota, whose README reuses Angerer's text and lists the 244a variant; that led to Angerer's repo. A UUID16 short form does not apply, because this is not a Bluetooth-base UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "This is the project's OTA Service UUID as its firmware advertises it. Company: the ESP32 BLE OTA open-source project by Michael Angerer (github.com/michael-angerer/esp32_ble_ota). Its esp/main/gatt_svr.h defines the OTA Service with the comment d6f1d96d-594c-4c53-b1c6-244a1dfde6d8, but its byte array writes that byte as the octal literal 024 (0x14), so firmware built from it advertises d6f1d96d-594c-4c53-b1c6-144a1dfde6d8. The same header defines the OTA Control characteristic 7ad671aa-21c0-46a4-b722-270e3ae3d830 and the OTA Data characteristic 23408888-1f40-4cd8-9b89-ca8d45f8a5b0, and the project's Python client ble_client/main.py uses those two UUIDs.",
+                "URL": "https://github.com/michael-angerer/esp32_ble_ota",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -64953,7 +64958,7 @@
     },
     {
         "UUID": "d6f1d96d-594c-4c53-b1c6-244a1dfde6d8",
-        "company": "Third-party SDK code (declared in Java package `com.drscentsdk.Util` — distinct from host com.drscent; Phase-4 identification needed)",
+        "company": "ESP32 BLE OTA (open source project)",
         "UUID_name": "OTA_SERVICE",
         "UUID_purpose": "GATT Service observed in Android app com.drscent but declared in third-party SDK package `com.drscentsdk.Util` as Java field `OTA_SERVICE_UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: cross-file usage:getService(OTA_SERVICE_UUID).",
         "UUID_usage_array": [
@@ -64963,6 +64968,11 @@
             {
                 "description": "Found in decompiled DEX of com.drscent v2.7 (versionCode 28), in Java field `OTA_SERVICE_UUID`, declared in Java package `com.drscentsdk.Util` (third-party SDK). Classification source: cross-file usage:getService(OTA_SERVICE_UUID).",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "This is the project's OTA Service UUID as its header comment documents it. Company: the ESP32 BLE OTA open-source project by Michael Angerer (github.com/michael-angerer/esp32_ble_ota). Its esp/main/gatt_svr.h defines the OTA Service with the comment d6f1d96d-594c-4c53-b1c6-244a1dfde6d8, but its byte array writes that byte as the octal literal 024 (0x14), so firmware built from it advertises d6f1d96d-594c-4c53-b1c6-144a1dfde6d8. The same header defines the OTA Control characteristic 7ad671aa-21c0-46a4-b722-270e3ae3d830 and the OTA Data characteristic 23408888-1f40-4cd8-9b89-ca8d45f8a5b0, and the project's Python client ble_client/main.py uses those two UUIDs.",
+                "URL": "https://github.com/michael-angerer/esp32_ble_ota",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [

@@ -82638,7 +82638,7 @@
     },
     {
         "UUID": "23408888-1f40-4cd8-9b89-ca8d45f8a5b0",
-        "company": "Third-party SDK code (declared in Java package `com.drscentsdk.Util` — distinct from host com.drscent; Phase-4 identification needed)",
+        "company": "ESP32 BLE OTA (open source project)",
         "UUID_name": "OTA_DATA",
         "UUID_purpose": "GATT Service observed in Android app com.drscent but declared in third-party SDK package `com.drscentsdk.Util` as Java field `OTA_DATA_UUID`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
         "UUID_usage_array": [
@@ -82648,6 +82648,11 @@
             {
                 "description": "Found in decompiled DEX of com.drscent v2.7 (versionCode 28), in Java field `OTA_DATA_UUID`, declared in Java package `com.drscentsdk.Util` (third-party SDK). Classification source: naming-convention.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "This is the project's OTA Data characteristic. Company: the ESP32 BLE OTA open-source project by Michael Angerer (github.com/michael-angerer/esp32_ble_ota). Its esp/main/gatt_svr.h defines the OTA Service with the comment d6f1d96d-594c-4c53-b1c6-244a1dfde6d8, but its byte array writes that byte as the octal literal 024 (0x14), so firmware built from it advertises d6f1d96d-594c-4c53-b1c6-144a1dfde6d8. The same header defines the OTA Control characteristic 7ad671aa-21c0-46a4-b722-270e3ae3d830 and the OTA Data characteristic 23408888-1f40-4cd8-9b89-ca8d45f8a5b0, and the project's Python client ble_client/main.py uses those two UUIDs.",
+                "URL": "https://github.com/michael-angerer/esp32_ble_ota",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
