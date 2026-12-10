@@ -4767,6 +4767,22 @@
             {
                 "description": "Found in decompiled DEX of au.com.setec.bmpro.mobile v1.3.0 (versionCode 18552), in Java field `SMP_CHAR_UUID`, declared in Java package `io.runtime.mcumgr.ble` (third-party SDK). Classification source: field-name:SMP_CHAR_UUID.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "Found in decompiled DEX of com.minew.esl.clientv3 v1.9.2.2 (versionCode 1922), in Java field `SMP_NANOLINK_CHARACTERISTIC_UUID`. Classification source: field-name:SMP_NANOLINK_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.bactrack.bactrack_mobile v4.5.1 (versionCode 23052553) by targeted ASC DEX inspection (droidasc 0.1.2.post4; JADX failed on this build). Classification source: ASC trace. MCUmgr SMP characteristic. BleManagerHandler$4.onServicesDiscovered calls getService(xb.a.a).getCharacteristic(xb.a.b), stores the result in xb.f.j and requires the WRITE_NO_RESPONSE and NOTIFY properties. BleManagerHandler$4.onServicesDiscovered lines 859-875; xb.a.<clinit>. classes2.dex (0a94bba87c7e)",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.minew.esl.clientv3 v1.9.2.2: used as a GATT Characteristic of service 8d53dc1d-1db7-4cd3-868b-8a527460aa84. Returned by getCharacteristicUUID only on the SMP branch, where getServiceUUID returns 8d53dc1d, and passed to service.getCharacteristic in setNotification.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.bactrack.bactrack_mobile v4.5.1: used as a GATT Characteristic of service 8d53dc1d-1db7-4cd3-868b-8a527460aa84. MCUmgr SMP characteristic.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -4951,8 +4967,23 @@
                 "version_code": 727,
                 "package_path": "AndroZoo/apks/13/com.headgatestudios.bivy_135955B6014C9EED99B2A51A43B2D4DE0DDD1C3468CD486702F8465BF67AF5BE.apk",
                 "description": "Transfers Bivy Stick firmware update requests and responses under service 8d53dc1d-1db7-4cd3-868b-8a527460aa84."
+            },
+            {
+                "package_id": "com.minew.esl.clientv3",
+                "version_code": 1922,
+                "version_name": "1.9.2.2",
+                "package_path": "AndroZoo/apks/29/com.minew.esl.clientv3_2904591D39E1A9433CCFA68EDDE4E12D3B53A108F19FBB860F59AF7DDDDDEC43.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SMP_NANOLINK_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "com.bactrack.bactrack_mobile",
+                "version_code": 23052553,
+                "version_name": "4.5.1",
+                "package_path": "AndroZoo/apks/26/com.bactrack.bactrack_mobile_26ED5441ABA4407F23D6D8DB0B135454E54A99A21548B365AC839E26C6C8E854.apk",
+                "description": "Detected by targeted ASC DEX inspection; usage 'GATT Characteristic'."
             }
-        ]
+        ],
+        "parent_UUID": "8d53dc1d-1db7-4cd3-868b-8a527460aa84"
     },
     {
         "UUID": "dcbb67ca-64fb-41a3-99d1-5d9fd8cf33ca",
@@ -26150,6 +26181,38 @@
             {
                 "description": "Source review of com.app.appwebview v20.7.1: used as a GATT Characteristic of service 95665a00-8704-11e5-960c-0002a5d5c51b. The VXi profile queues this UUID for reads and writes under service 95665a00; the callback stores its returned text.",
                 "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.app.learnigo v1.7 (versionCode 15), declared in Java package `u8` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.ingrails.heralds_angel_monstessori v4.4.2 (versionCode 331), declared in Java package `com.blueparrott.blueparrottsdk` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.medicalmine.phr.customBrandedApp111 v1.0.4 (versionCode 10004), declared in Java package `com.blueparrott.blueparrottsdk` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.wrl.guerrilha_way v2.59.1 (versionCode 3216) by targeted ASC DEX inspection (droidasc 0.1.2.post4; JADX failed on this build). Classification source: ASC trace. Queued for a read under BPService, and written with the partner app key (the first argument of setAppMode, passed on to setPartnerAppModeBLE). The read value becomes field k (getAppKey()). Locations: com.blueparrott.blueparrottsdk.BPHeadsetImpl$3.onServicesDiscovered line 202; BPHeadsetImpl.setPartnerAppModeBLE line 1326; BPHeadsetImpl$3.onCharacteristicRead lines 58/103. classes8.dex 082a02dba0fd",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.app.learnigo v1.7: used as a GATT Characteristic of service 95665a00-8704-11e5-960c-0002a5d5c51b. Written with string 'sdk' through a queued type-3 write and read into f24317h, the field the classic APPKEY key sets.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.ingrails.heralds_angel_monstessori v4.4.2: used as a GATT Characteristic of service 95665a00-8704-11e5-960c-0002a5d5c51b. Written with the app key and read back into field k, which sdkModeEnabled checks.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.medicalmine.phr.customBrandedApp111 v1.0.4: used as a GATT Characteristic of service 95665a00-8704-11e5-960c-0002a5d5c51b. Queued as a read and as a string write under service 95665a00; the write reaches writeCharacteristic.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.wrl.guerrilha_way v2.59.1: used as a GATT Characteristic of service 95665a00-8704-11e5-960c-0002a5d5c51b. Queued for a read under BPService, and written with the partner app key (the first argument of setAppMode, passed on to setPartnerAppModeBLE).",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -26229,6 +26292,34 @@
                 "version_name": "20.7.1",
                 "package_path": "AndroZoo/apks/28/com.app.appwebview_28C7C86E5A0426704518600D10E46C006F6F674F0FCDF5D6E5D2308D92F36ED2.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.app.learnigo",
+                "version_code": 15,
+                "version_name": "1.7",
+                "package_path": "AndroZoo/apks/25/com.app.learnigo_258D28229294B1E9F4EF0AF3CB02958781B2571F3F1C4A1DAACFCF3E0B04728E.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.ingrails.heralds_angel_monstessori",
+                "version_code": 331,
+                "version_name": "4.4.2",
+                "package_path": "AndroZoo/apks/26/com.ingrails.heralds_angel_monstessori_2672C83219B34A26F527805F6646218F16DF0AF757345EE37519B2427BE3E993.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.medicalmine.phr.customBrandedApp111",
+                "version_code": 10004,
+                "version_name": "1.0.4",
+                "package_path": "AndroZoo/apks/29/com.medicalmine.phr.customBrandedApp111_29935E19BA93905138C8CC3E3F0452E2089E2B58518B6BB973590470DA23D03D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.wrl.guerrilha_way",
+                "version_code": 3216,
+                "version_name": "2.59.1",
+                "package_path": "AndroZoo/apks/25/com.wrl.guerrilha_way_255EB9757B30AD168E767F77DC8F5E17FB25DF939751A9437802B23EF359CBB3.apk",
+                "description": "Detected by targeted ASC DEX inspection; usage 'GATT Characteristic'."
             }
         ],
         "parent_UUID": "95665a00-8704-11e5-960c-0002a5d5c51b"
@@ -26526,6 +26617,38 @@
             {
                 "description": "Source review of com.tishmanspeyer.thezowilshire v10.8.0: used as a GATT Characteristic of service 2a2f2018-80a9-487f-b6cd-43afa5aca8a5. A characteristic, not a service: getCharacteristicUuidFromDoorServiceUuid returns it in every non-Aperio branch (where the service is DOOR_SERVICE), onServicesDiscovered calls…",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.ipkw.android v1.2.0 (versionCode 30), in Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`, declared in Java package `com.gallagher.security.mobileaccess` (third-party SDK). Classification source: cross-file usage:getCharacteristic(DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of au.com.gpt.mylibertyplace v11.6.0 (versionCode 17023), in Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`, declared in Java package `com.gallagher.security.mobileaccess` (third-party SDK). Classification source: field-name:DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.matrixic.android v1.7.4 (versionCode 46), in Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`, declared in Java package `com.gallagher.security.mobileaccess` (third-party SDK). Classification source: cross-file usage:getCharacteristic(DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.frasersproperty.parkinyourpocket v11.5.0 (versionCode 16682), in Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`, declared in Java package `com.gallagher.security.mobileaccess` (third-party SDK). Classification source: field-name:DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.ipkw.android v1.2.0: used as a GATT Characteristic of service 2a2f2018-80a9-487f-b6cd-43afa5aca8a5. Serial data characteristic fetched from the door service with getCharacteristic.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of au.com.gpt.mylibertyplace v11.6.0: used as a GATT Characteristic of service 2a2f2018-80a9-487f-b6cd-43afa5aca8a5. Returned by the characteristic wrapper for the door service, passed to service.getCharacteristic, and set to write type 1.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.matrixic.android v1.7.4: used as a GATT Characteristic of service 2a2f2018-80a9-487f-b6cd-43afa5aca8a5. The characteristic is fetched with getCharacteristic from the door service, and its CCC descriptor is looked up on it.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.frasersproperty.parkinyourpocket v11.5.0: used as a GATT Characteristic of service 2a2f2018-80a9-487f-b6cd-43afa5aca8a5. getCharacteristicUuidFromDoorServiceUuid returns this UUID for the door service, and DefaultBluetoothConnection calls getCharacteristic with it on that service.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -26920,6 +27043,34 @@
                 "version_name": "10.8.0",
                 "package_path": "AndroZoo/apks/2a/com.tishmanspeyer.thezowilshire_2AACA402C0026F5BACCC16F1A5C80ECB903C04ABC2950FB101DC3A546F8AFA87.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+            },
+            {
+                "package_id": "com.ipkw.android",
+                "version_code": 30,
+                "version_name": "1.2.0",
+                "package_path": "AndroZoo/apks/24/com.ipkw.android_24D532BFD806142A1E9C22F1EE48F0452EDE074F785B7D94D981495E2A362112.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+            },
+            {
+                "package_id": "au.com.gpt.mylibertyplace",
+                "version_code": 17023,
+                "version_name": "11.6.0",
+                "package_path": "AndroZoo/apks/25/au.com.gpt.mylibertyplace_2503EF574F4357BE30248195FCAE1CC57EAD7A1C418129EF66973B84F0C4C0FC.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+            },
+            {
+                "package_id": "com.matrixic.android",
+                "version_code": 46,
+                "version_name": "1.7.4",
+                "package_path": "AndroZoo/apks/26/com.matrixic.android_267B5F260560ADA3DEAF1CA114739B60A906F3E2ACE3410ABECFB7A2C8998470.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
+            },
+            {
+                "package_id": "com.frasersproperty.parkinyourpocket",
+                "version_code": 16682,
+                "version_name": "11.5.0",
+                "package_path": "AndroZoo/apks/28/com.frasersproperty.parkinyourpocket_2867F1EF230DAD37F7AE4C8A72780A8F1FE7C31B2A5BE0AEAE9F7AA126CBAE3D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `DOOR_SERVICE_SERIAL_DATA_TRANSFER_UUID`."
             }
         ],
         "parent_UUID": "2a2f2018-80a9-487f-b6cd-43afa5aca8a5"
@@ -35205,6 +35356,38 @@
             {
                 "description": "Source review of com.getflamingo.TheTriangle v7.3.10: used as a GATT Characteristic. d4.d and its alias d4.n are set as the long-write characteristic through LongWriteOperationBuilder.a, which resolves to getCharacteristic.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.hellohealthy.VidaSeattle v7.3.10 (versionCode 1784564034), in Java field `d`, declared in Java package `com.latch.android` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.hellohealthy.VidaSeattle v7.3.10: used as a GATT Characteristic. Field d (alias n) is set as the characteristic of RxAndroidBle long writes, with no service binding.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.getflamingo.RPMLiving v7.3.10 (versionCode 1784584141), in Java field `d`, declared in Java package `com.latch.android` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.getflamingo.Urbanista v7.3.10 (versionCode 1784565392), in Java field `d`, declared in Java package `com.latch.android` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.getflamingo.ElysianLivingV2 v7.3.10 (versionCode 1784559584), in Java field `d`, declared in Java package `com.latch.android` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.getflamingo.RPMLiving v7.3.10: used as a GATT Characteristic. Passed as the characteristic UUID to long-write builders for the auth and unlock writes, with the characteristic-only lookup.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.getflamingo.Urbanista v7.3.10: used as a GATT Characteristic. Declared as d4.d (alias n) and used as the characteristic UUID of RxAndroidBle long writes in and.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.getflamingo.ElysianLivingV2 v7.3.10: used as a GATT Characteristic. Long writes through RxAndroidBle's long-write builder, with no service binding",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -35227,6 +35410,34 @@
                 "version_code": 1784574823,
                 "version_name": "7.3.10",
                 "package_path": "AndroZoo/apks/2a/com.getflamingo.TheTriangle_2A8519B5A1607289CDF818B4C20123500CD9156E5CFBC0791EE24654E4AAB82B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `d`."
+            },
+            {
+                "package_id": "com.hellohealthy.VidaSeattle",
+                "version_code": 1784564034,
+                "version_name": "7.3.10",
+                "package_path": "AndroZoo/apks/24/com.hellohealthy.VidaSeattle_240F76C4DFA209E59E4E01B261CF38D58E67E367B53D471069BCC18812D7C744.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `d`."
+            },
+            {
+                "package_id": "com.getflamingo.RPMLiving",
+                "version_code": 1784584141,
+                "version_name": "7.3.10",
+                "package_path": "AndroZoo/apks/26/com.getflamingo.RPMLiving_26AE3632512E4D967C6CDBAC37C0F5C07BAFD59CC32754C2EB9BAB1A6937C909.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `d`."
+            },
+            {
+                "package_id": "com.getflamingo.Urbanista",
+                "version_code": 1784565392,
+                "version_name": "7.3.10",
+                "package_path": "AndroZoo/apks/26/com.getflamingo.Urbanista_26FD3C71A7B71473F1BE9B88A8571681E2650831E6BE70CF21EF9C06E2F59407.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `d`."
+            },
+            {
+                "package_id": "com.getflamingo.ElysianLivingV2",
+                "version_code": 1784559584,
+                "version_name": "7.3.10",
+                "package_path": "AndroZoo/apks/27/com.getflamingo.ElysianLivingV2_27CE64D9DFFA42142B348D36E220EB05B1EEBDA32773CF76BFDDDA9A970D4A0F.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `d`."
             }
         ]
@@ -35451,6 +35662,14 @@
             {
                 "description": "Source review of com.oribiky.oriapp.villedestains v1.0.4: used as a GATT Characteristic. Linka matches this UUID while iterating discovered characteristics and enables notifications on the matched characteristic; no parent service is bound in the source.",
                 "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.linka.lockapp.aos v2.4.13 (versionCode 66), in Java field `f46268h`, declared in Java package `xd` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.linka.lockapp.aos v2.4.13: used as a GATT Characteristic. Matched against discovered characteristic UUIDs to enable notifications, and its notifications are routed to the Debug UART display.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -35488,6 +35707,13 @@
                 "version_name": "1.0.4",
                 "package_path": "AndroZoo/apks/27/com.oribiky.oriapp.villedestains_270D5076128320ED3B79A9C6719A8933D1CA24F34EF4269F91835CB821F40C33.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f3018g`."
+            },
+            {
+                "package_id": "com.linka.lockapp.aos",
+                "version_code": 66,
+                "version_name": "2.4.13",
+                "package_path": "AndroZoo/apks/27/com.linka.lockapp.aos_278571C8DBD8E5B68D2F4653266759EBE344E8B927EA1B1BED79C062EC97EC33.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f46268h`."
             }
         ]
     },
@@ -35533,6 +35759,14 @@
             {
                 "description": "Source review of com.oribiky.oriapp.villedestains v1.0.4: used as a GATT Characteristic. Linka matches this UUID while iterating discovered characteristics, stores the match as lock data, and later writes through that characteristic; the code does not establish its parent service.",
                 "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.linka.lockapp.aos v2.4.13 (versionCode 66), in Java field `f46267g`, declared in Java package `xd` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.linka.lockapp.aos v2.4.13: used as a GATT Characteristic. Stored as the write target and passed to writeCharacteristic.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -35574,6 +35808,13 @@
                 "version_name": "1.0.4",
                 "package_path": "AndroZoo/apks/27/com.oribiky.oriapp.villedestains_270D5076128320ED3B79A9C6719A8933D1CA24F34EF4269F91835CB821F40C33.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f3017f`."
+            },
+            {
+                "package_id": "com.linka.lockapp.aos",
+                "version_code": 66,
+                "version_name": "2.4.13",
+                "package_path": "AndroZoo/apks/27/com.linka.lockapp.aos_278571C8DBD8E5B68D2F4653266759EBE344E8B927EA1B1BED79C062EC97EC33.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f46267g`."
             }
         ]
     },
@@ -35619,6 +35860,14 @@
             {
                 "description": "Source review of com.oribiky.oriapp.villedestains v1.0.4: used as a GATT Characteristic. Linka matches this UUID while iterating discovered characteristics and enables notifications on the matched characteristic, but does not establish a parent service.",
                 "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.linka.lockapp.aos v2.4.13 (versionCode 66), in Java field `f46266f`, declared in Java package `xd` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.linka.lockapp.aos v2.4.13: used as a GATT Characteristic. Matched against discovered characteristic UUIDs to enable notifications and read via LINKA_BLE_Service.u.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -35660,6 +35909,13 @@
                 "version_name": "1.0.4",
                 "package_path": "AndroZoo/apks/27/com.oribiky.oriapp.villedestains_270D5076128320ED3B79A9C6719A8933D1CA24F34EF4269F91835CB821F40C33.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f3016e`."
+            },
+            {
+                "package_id": "com.linka.lockapp.aos",
+                "version_code": 66,
+                "version_name": "2.4.13",
+                "package_path": "AndroZoo/apks/27/com.linka.lockapp.aos_278571C8DBD8E5B68D2F4653266759EBE344E8B927EA1B1BED79C062EC97EC33.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f46266f`."
             }
         ]
     },
@@ -36956,6 +37212,14 @@
             {
                 "description": "Source review of com.blm.qiuboplus v3.0.8.54.1: used as a GATT Characteristic of service fee9. b[1] is matched among the characteristics of the fee9 service (this.h), stored as this.i with setWriteType(2), and writeData sends this.i's service/characteristic UUIDs through XD.N/XD.O to writeCharacteristic.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of app.clpro.app v1.21.7 (versionCode 560), in Java field `uuid_write_cha`, declared in Java package `cn.com.heaton.blelibrary.ble` (third-party SDK). Classification source: field-name:uuid_write_cha.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of app.clpro.app v1.21.7: used as a GATT Characteristic. Heaton default read characteristic compared in the GATT read path, but its only entry point Ble.read has no callers and the host does not override this default.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -37623,6 +37887,13 @@
                 "version_name": "3.0.8.54.1",
                 "package_path": "AndroZoo/apks/2a/com.blm.qiuboplus_2AAEA5EDA68F1E67EBED40BA2DF0BD0A0BB478B531E912CAD0C3393DF812DB35.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `b`."
+            },
+            {
+                "package_id": "app.clpro.app",
+                "version_code": 560,
+                "version_name": "1.21.7",
+                "package_path": "AndroZoo/apks/28/app.clpro.app_28EA25082D56E33A1BE176F7892FBE7C61020BED7D9A394B53083771E74E7490.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `uuid_write_cha`."
             }
         ],
         "parent_UUID": "fee9"
@@ -43398,6 +43669,35 @@
         "parent_UUID": "831c4071-7bc8-4a9c-a01c-15df25a4adbc"
     },
     {
+        "UUID": "d07b459c-5a33-4562-b239-0c3b8ce0f4d0",
+        "company": "Shenzhen Minew Technologies Co., Ltd.",
+        "UUID_name": "COMPANY_WITH_BLUETOOTH_GROUP_CHARACTERISTIC",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.minew.esl.clientv3 v1.9.2.2 (versionCode 1922), in Java field `COMPANY_WITH_BLUETOOTH_GROUP_CHARACTERISTIC_UUID`. Classification source: field-name:COMPANY_WITH_BLUETOOTH_GROUP_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.minew.esl.clientv3 v1.9.2.2: used as a GATT Characteristic of service fc58. Returned by getCharacteristicUUID on the non-SMP branch and passed to service.getCharacteristic in setNotification; the paired service comes from getServiceUUID on the same branch.",
+                "submitter": "Claude (Haiku 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.minew.esl.clientv3",
+                "version_code": 1922,
+                "version_name": "1.9.2.2",
+                "package_path": "AndroZoo/apks/29/com.minew.esl.clientv3_2904591D39E1A9433CCFA68EDDE4E12D3B53A108F19FBB860F59AF7DDDDDEC43.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `COMPANY_WITH_BLUETOOTH_GROUP_CHARACTERISTIC_UUID`."
+            }
+        ],
+        "parent_UUID": "fc58"
+    },
+    {
         "UUID": "d6e8c702-e33a-4533-a08c-15da13c04b57",
         "company": "Sigmasport (inferred from package id)",
         "UUID_name": "GENERAL_INFORMATION_CHARACTERISTIC",
@@ -45348,6 +45648,54 @@
             {
                 "description": "Source review of com.nrecollection v2.104512.17: used as a GATT Characteristic. getCharacteristic(PINCSR_DATA_CHARACTERISTIC) sets both mWriteCharacteristic and mReadCharacteristic (data writes and notifications) for the five GMX_PINCSR/PINCSR_WAKE_FIX/PIN_LITE/PIN_LITE_V2/PIN_CLESS services, so…",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.thebohemianspokane v2.99242.0 (versionCode 99242000), in Java field `PINCSR_DATA_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(PINCSR_DATA_CHARACTERISTIC).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of br.com.lfmen v2.100155.0 (versionCode 100155000), in Java field `PINCSR_DATA_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(PINCSR_DATA_CHARACTERISTIC).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions v2.102862.0 (versionCode 102862000), in Java field `PINCSR_DATA_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(PINCSR_DATA_CHARACTERISTIC).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.cab9.androidApp.Driver v7.10.1 (versionCode 80102), in Java field `f17721X`, declared in Java package `p137p7` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f17721X).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.org.mamawell v2.97563.0 (versionCode 97563000), in Java field `PINCSR_DATA_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(PINCSR_DATA_CHARACTERISTIC).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.pocketintelligence.pos v7.1.6 (versionCode 700023), in Java field `PINCSR_DATA_CHARACTERISTIC`, declared in Java package `com.sumup.readerlib.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(PINCSR_DATA_CHARACTERISTIC).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of branded.com.thebohemianspokane v2.99242.0: used as a GATT Characteristic. getCharacteristic(PINCSR_DATA) in the PINCSR-family branch, assigned to both read and write; parent varies across the five PINCSR-family services.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of br.com.lfmen v2.100155.0: used as a GATT Characteristic. getCharacteristic runs only in the PINCSR/LITE/CLESS branch, which applies to five services, so the parent varies.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions v2.102862.0: used as a GATT Characteristic. getCharacteristic only for the five PINCSR and PIN services selected at line 58, so the parent varies.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.cab9.androidApp.Driver v7.10.1: used as a GATT Characteristic. Characteristic bound for the PIN+ CSR services as the write and data field.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of branded.org.mamawell v2.97563.0: used as a GATT Characteristic. getCharacteristic(PINCSR_DATA_CHARACTERISTIC) runs in the PINCSR branch, which five PinPlus services share, so the parent varies.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.pocketintelligence.pos v7.1.6: used as a GATT Characteristic. Passed to getCharacteristic in the PINCSR/PIN-Lite branch and used for GATT writes; the parent is any of four services.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -46708,6 +47056,48 @@
                 "version_name": "2.104512.17",
                 "package_path": "AndroZoo/apks/2a/com.nrecollection_2ADB0500B110A0919C1D17D1A7D130C538F959374C506A3B03192E8AC7986876.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PINCSR_DATA_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "branded.com.thebohemianspokane",
+                "version_code": 99242000,
+                "version_name": "2.99242.0",
+                "package_path": "AndroZoo/apks/24/branded.com.thebohemianspokane_24E82EA2D72D0A0635EBD9D3C498427CC9F1AC6D6925937C1E85121F79CA0BA7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PINCSR_DATA_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "br.com.lfmen",
+                "version_code": 100155000,
+                "version_name": "2.100155.0",
+                "package_path": "AndroZoo/apks/26/br.com.lfmen_2617DFA74D52D11723BF9030BD225E64E4D04BF6E57184100A0830525991C565.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PINCSR_DATA_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions",
+                "version_code": 102862000,
+                "version_name": "2.102862.0",
+                "package_path": "AndroZoo/apks/26/branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions_268E76A853444A3EE8516E95B4EFFD7A45CDAA8A6CFFCE0371FB1BC7908C53C7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PINCSR_DATA_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "com.cab9.androidApp.Driver",
+                "version_code": 80102,
+                "version_name": "7.10.1",
+                "package_path": "AndroZoo/apks/27/com.cab9.androidApp.Driver_2752797B802564510FCF76E2049334734E2D19144633AE7D62C4ECE9BC13F1BB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f17721X`."
+            },
+            {
+                "package_id": "branded.org.mamawell",
+                "version_code": 97563000,
+                "version_name": "2.97563.0",
+                "package_path": "AndroZoo/apks/27/branded.org.mamawell_27FF7BA72A9BA970E65DDED6ECE1E145131614A6085CAF6AE871B9C2E11E92A5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PINCSR_DATA_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "com.pocketintelligence.pos",
+                "version_code": 700023,
+                "version_name": "7.1.6",
+                "package_path": "AndroZoo/apks/29/com.pocketintelligence.pos_2965CE180CF6F771CF5C52D6A48E20197C42BF335BE081AF0CED4E6AEE034A8D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PINCSR_DATA_CHARACTERISTIC`."
             }
         ]
     },
@@ -47649,6 +48039,54 @@
             {
                 "description": "Source review of com.nrecollection v2.104512.17: used as a GATT Characteristic. getCharacteristic(PINCSR_STATE_CHARACTERISTIC) sets mPowerStateCharacteristic with notifications enabled, for the same five PINCSR/PIN_LITE/CLESS services, so the parent varies.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.thebohemianspokane v2.99242.0 (versionCode 99242000), in Java field `PINCSR_STATE_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(PINCSR_STATE_CHARACTERISTIC).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of br.com.lfmen v2.100155.0 (versionCode 100155000), in Java field `PINCSR_STATE_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(PINCSR_STATE_CHARACTERISTIC).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions v2.102862.0 (versionCode 102862000), in Java field `PINCSR_STATE_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(PINCSR_STATE_CHARACTERISTIC).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.cab9.androidApp.Driver v7.10.1 (versionCode 80102), in Java field `f17719V`, declared in Java package `p137p7` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f17719V).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.org.mamawell v2.97563.0 (versionCode 97563000), in Java field `PINCSR_STATE_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(PINCSR_STATE_CHARACTERISTIC).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.pocketintelligence.pos v7.1.6 (versionCode 700023), in Java field `PINCSR_STATE_CHARACTERISTIC`, declared in Java package `com.sumup.readerlib.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(PINCSR_STATE_CHARACTERISTIC).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of branded.com.thebohemianspokane v2.99242.0: used as a GATT Characteristic. getCharacteristic(PINCSR_STATE) in the PINCSR-family branch, then setCharacteristicNotification; parent varies across the five PINCSR-family services.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of br.com.lfmen v2.100155.0: used as a GATT Characteristic. getCharacteristic runs only in the PINCSR/LITE/CLESS branch, which applies to five services, so the parent varies.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions v2.102862.0: used as a GATT Characteristic. getCharacteristic only for the five PINCSR and PIN services, then notifications are enabled, so the parent varies.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.cab9.androidApp.Driver v7.10.1: used as a GATT Characteristic. Characteristic bound for the PIN+ CSR services and enabled for notifications.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of branded.org.mamawell v2.97563.0: used as a GATT Characteristic. getCharacteristic(PINCSR_STATE_CHARACTERISTIC) runs in the PINCSR branch, followed by setCharacteristicNotification on it, so the parent varies.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.pocketintelligence.pos v7.1.6: used as a GATT Characteristic. Passed to getCharacteristic in the PINCSR/PIN-Lite branch and used for power-state notifications; the parent is any of four services.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -49002,6 +49440,48 @@
                 "version_name": "2.104512.17",
                 "package_path": "AndroZoo/apks/2a/com.nrecollection_2ADB0500B110A0919C1D17D1A7D130C538F959374C506A3B03192E8AC7986876.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PINCSR_STATE_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "branded.com.thebohemianspokane",
+                "version_code": 99242000,
+                "version_name": "2.99242.0",
+                "package_path": "AndroZoo/apks/24/branded.com.thebohemianspokane_24E82EA2D72D0A0635EBD9D3C498427CC9F1AC6D6925937C1E85121F79CA0BA7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PINCSR_STATE_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "br.com.lfmen",
+                "version_code": 100155000,
+                "version_name": "2.100155.0",
+                "package_path": "AndroZoo/apks/26/br.com.lfmen_2617DFA74D52D11723BF9030BD225E64E4D04BF6E57184100A0830525991C565.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PINCSR_STATE_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions",
+                "version_code": 102862000,
+                "version_name": "2.102862.0",
+                "package_path": "AndroZoo/apks/26/branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions_268E76A853444A3EE8516E95B4EFFD7A45CDAA8A6CFFCE0371FB1BC7908C53C7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PINCSR_STATE_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "com.cab9.androidApp.Driver",
+                "version_code": 80102,
+                "version_name": "7.10.1",
+                "package_path": "AndroZoo/apks/27/com.cab9.androidApp.Driver_2752797B802564510FCF76E2049334734E2D19144633AE7D62C4ECE9BC13F1BB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f17719V`."
+            },
+            {
+                "package_id": "branded.org.mamawell",
+                "version_code": 97563000,
+                "version_name": "2.97563.0",
+                "package_path": "AndroZoo/apks/27/branded.org.mamawell_27FF7BA72A9BA970E65DDED6ECE1E145131614A6085CAF6AE871B9C2E11E92A5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PINCSR_STATE_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "com.pocketintelligence.pos",
+                "version_code": 700023,
+                "version_name": "7.1.6",
+                "package_path": "AndroZoo/apks/29/com.pocketintelligence.pos_2965CE180CF6F771CF5C52D6A48E20197C42BF335BE081AF0CED4E6AEE034A8D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PINCSR_STATE_CHARACTERISTIC`."
             }
         ]
     },
@@ -49769,6 +50249,46 @@
             {
                 "description": "Source review of com.nrecollection v2.104512.17: used as a GATT Service. This UUID is in AIR_SERVICE_UUIDS and getSumUpReaderUUIDs, which go to BluetoothGatt.getService(uuid) in handleServicesDiscovered.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.thebohemianspokane v2.99242.0 (versionCode 99242000), in Java field `AIR_V4_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:AIR_V4_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of br.com.lfmen v2.100155.0 (versionCode 100155000), in Java field `AIR_V4_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:AIR_V4_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions v2.102862.0 (versionCode 102862000), in Java field `AIR_V4_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.util` (third-party SDK). Classification source: field-name:AIR_V4_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.cab9.androidApp.Driver v7.10.1 (versionCode 80102), in Java field `f17702U`, declared in Java package `p137p7` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.org.mamawell v2.97563.0 (versionCode 97563000), in Java field `AIR_V4_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:AIR_V4_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of branded.com.thebohemianspokane v2.99242.0: used as a GATT Service. In AIR_SERVICE_UUIDS, which getAirLikeServiceUUIDs feeds into the list-driven getService loop.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of br.com.lfmen v2.100155.0: used as a GATT Service. In AIR_SERVICE_UUIDS, supplied through CardReaderHelper.getAirLikeServiceUUIDs to the discovery getService loop.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions v2.102862.0: used as a GATT Service. Declared as AIR_V4_SERVICE_UUID, listed in AIR_SERVICE_UUIDS, and reached by the getService loop.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.cab9.androidApp.Driver v7.10.1: used as a GATT Service. Air-family service in the discovery list; the AIR group is shared with...5127 and...5129.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of branded.org.mamawell v2.97563.0: used as a GATT Service. Listed in AIR_SERVICE_UUIDS and passed to getService(uuid) by handleServicesDiscovered.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -50975,6 +51495,41 @@
                 "version_name": "2.104512.17",
                 "package_path": "AndroZoo/apks/2a/com.nrecollection_2ADB0500B110A0919C1D17D1A7D130C538F959374C506A3B03192E8AC7986876.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_V4_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.com.thebohemianspokane",
+                "version_code": 99242000,
+                "version_name": "2.99242.0",
+                "package_path": "AndroZoo/apks/24/branded.com.thebohemianspokane_24E82EA2D72D0A0635EBD9D3C498427CC9F1AC6D6925937C1E85121F79CA0BA7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_V4_SERVICE_UUID`."
+            },
+            {
+                "package_id": "br.com.lfmen",
+                "version_code": 100155000,
+                "version_name": "2.100155.0",
+                "package_path": "AndroZoo/apks/26/br.com.lfmen_2617DFA74D52D11723BF9030BD225E64E4D04BF6E57184100A0830525991C565.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_V4_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions",
+                "version_code": 102862000,
+                "version_name": "2.102862.0",
+                "package_path": "AndroZoo/apks/26/branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions_268E76A853444A3EE8516E95B4EFFD7A45CDAA8A6CFFCE0371FB1BC7908C53C7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_V4_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.cab9.androidApp.Driver",
+                "version_code": 80102,
+                "version_name": "7.10.1",
+                "package_path": "AndroZoo/apks/27/com.cab9.androidApp.Driver_2752797B802564510FCF76E2049334734E2D19144633AE7D62C4ECE9BC13F1BB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f17702U`."
+            },
+            {
+                "package_id": "branded.org.mamawell",
+                "version_code": 97563000,
+                "version_name": "2.97563.0",
+                "package_path": "AndroZoo/apks/27/branded.org.mamawell_27FF7BA72A9BA970E65DDED6ECE1E145131614A6085CAF6AE871B9C2E11E92A5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_V4_SERVICE_UUID`."
             }
         ]
     },
@@ -51888,6 +52443,62 @@
             {
                 "description": "Source review of com.nrecollection v2.104512.17: used as a GATT Service. This UUID is added to getSumUpReaderUUIDs, which BtSmartAirTransport returns and handleServicesDiscovered passes to BluetoothGatt.getService(uuid); it also selects the Air transport.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.thebohemianspokane v2.99242.0 (versionCode 99242000), in Java field `BP_55_PIN_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:BP_55_PIN_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.aigens.device.app v1.6.0 (versionCode 15), in Java field `DATECS_PINPAD`, declared in Java package `com.adyen.ipp.cardreader.datecs` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of br.com.lfmen v2.100155.0 (versionCode 100155000), in Java field `BP_55_PIN_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:BP_55_PIN_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions v2.102862.0 (versionCode 102862000), in Java field `BP_55_PIN_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.util` (third-party SDK). Classification source: field-name:BP_55_PIN_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.cab9.androidApp.Driver v7.10.1 (versionCode 80102), in Java field `f17697P`, declared in Java package `p137p7` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.org.mamawell v2.97563.0 (versionCode 97563000), in Java field `BP_55_PIN_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:BP_55_PIN_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.pocketintelligence.pos v7.1.6 (versionCode 700023), in Java field `BP_55_PIN_SERVICE_UUID`, declared in Java package `com.sumup.readerlib.pinplus.transport` (third-party SDK). Classification source: field-name:BP_55_PIN_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of branded.com.thebohemianspokane v2.99242.0: used as a GATT Service. In AIR_SERVICE_UUIDS, which getAirLikeServiceUUIDs feeds into the list-driven getService loop.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.aigens.device.app v1.6.0: used as a GATT Service. The same loop passes this enum UUID to BluetoothGatt.getService when the earlier entry returns no service.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of br.com.lfmen v2.100155.0: used as a GATT Service. In AIR_SERVICE_UUIDS, supplied through CardReaderHelper.getAirLikeServiceUUIDs to the discovery getService loop.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions v2.102862.0: used as a GATT Service. Added directly to getSumUpReaderUUIDs, which the AIR transport returns to the getService loop.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.cab9.androidApp.Driver v7.10.1: used as a GATT Service. 3G service in the Air-family discovery list, mapped uniquely to THREE_G.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of branded.org.mamawell v2.97563.0: used as a GATT Service. Listed in AIR_SERVICE_UUIDS and passed to getService(uuid) by handleServicesDiscovered.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.pocketintelligence.pos v7.1.6: used as a GATT Service. Listed in PINPLUS_AIR_SERVICE_UUIDS and matched with BluetoothGatt.getService during discovery.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -53241,6 +53852,55 @@
                 "version_name": "2.104512.17",
                 "package_path": "AndroZoo/apks/2a/com.nrecollection_2ADB0500B110A0919C1D17D1A7D130C538F959374C506A3B03192E8AC7986876.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BP_55_PIN_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.com.thebohemianspokane",
+                "version_code": 99242000,
+                "version_name": "2.99242.0",
+                "package_path": "AndroZoo/apks/24/branded.com.thebohemianspokane_24E82EA2D72D0A0635EBD9D3C498427CC9F1AC6D6925937C1E85121F79CA0BA7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BP_55_PIN_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.aigens.device.app",
+                "version_code": 15,
+                "version_name": "1.6.0",
+                "package_path": "AndroZoo/apks/25/com.aigens.device.app_255B601D34A1F2DA944B89614FC5A2B8B43134979578B3AAEFA5756429676A47.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DATECS_PINPAD`."
+            },
+            {
+                "package_id": "br.com.lfmen",
+                "version_code": 100155000,
+                "version_name": "2.100155.0",
+                "package_path": "AndroZoo/apks/26/br.com.lfmen_2617DFA74D52D11723BF9030BD225E64E4D04BF6E57184100A0830525991C565.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BP_55_PIN_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions",
+                "version_code": 102862000,
+                "version_name": "2.102862.0",
+                "package_path": "AndroZoo/apks/26/branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions_268E76A853444A3EE8516E95B4EFFD7A45CDAA8A6CFFCE0371FB1BC7908C53C7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BP_55_PIN_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.cab9.androidApp.Driver",
+                "version_code": 80102,
+                "version_name": "7.10.1",
+                "package_path": "AndroZoo/apks/27/com.cab9.androidApp.Driver_2752797B802564510FCF76E2049334734E2D19144633AE7D62C4ECE9BC13F1BB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f17697P`."
+            },
+            {
+                "package_id": "branded.org.mamawell",
+                "version_code": 97563000,
+                "version_name": "2.97563.0",
+                "package_path": "AndroZoo/apks/27/branded.org.mamawell_27FF7BA72A9BA970E65DDED6ECE1E145131614A6085CAF6AE871B9C2E11E92A5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BP_55_PIN_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.pocketintelligence.pos",
+                "version_code": 700023,
+                "version_name": "7.1.6",
+                "package_path": "AndroZoo/apks/29/com.pocketintelligence.pos_2965CE180CF6F771CF5C52D6A48E20197C42BF335BE081AF0CED4E6AEE034A8D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BP_55_PIN_SERVICE_UUID`."
             }
         ]
     },
@@ -54166,6 +54826,54 @@
             {
                 "description": "Source review of com.nrecollection v2.104512.17: used as a GATT Service. In this APK the field is AIR_LITE_SERVICE_UUID (the name UUID_SERVICE_DATECS does not occur).",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.thebohemianspokane v2.99242.0 (versionCode 99242000), in Java field `AIR_LITE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:AIR_LITE_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of br.com.lfmen v2.100155.0 (versionCode 100155000), in Java field `AIR_LITE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:AIR_LITE_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions v2.102862.0 (versionCode 102862000), in Java field `AIR_LITE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.util` (third-party SDK). Classification source: field-name:AIR_LITE_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.cab9.androidApp.Driver v7.10.1 (versionCode 80102), in Java field `f17698Q`, declared in Java package `p137p7` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.org.mamawell v2.97563.0 (versionCode 97563000), in Java field `AIR_LITE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:AIR_LITE_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.pocketintelligence.pos v7.1.6 (versionCode 700023), in Java field `AIR_LITE_SERVICE_UUID`, declared in Java package `com.sumup.readerlib.pinplus.transport` (third-party SDK). Classification source: field-name:AIR_LITE_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of branded.com.thebohemianspokane v2.99242.0: used as a GATT Service. In AIR_SERVICE_UUIDS, which getAirLikeServiceUUIDs feeds into the list-driven getService loop.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of br.com.lfmen v2.100155.0: used as a GATT Service. In AIR_SERVICE_UUIDS, supplied through CardReaderHelper.getAirLikeServiceUUIDs to the discovery getService loop.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions v2.102862.0: used as a GATT Service. Declared as AIR_LITE_SERVICE_UUID, listed in AIR_SERVICE_UUIDS, and reached by the getService loop.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.cab9.androidApp.Driver v7.10.1: used as a GATT Service. Air-family service in the discovery list; the AIR_LITE group is shared with...5128.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of branded.org.mamawell v2.97563.0: used as a GATT Service. Listed in AIR_SERVICE_UUIDS and passed to getService(uuid) by handleServicesDiscovered.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.pocketintelligence.pos v7.1.6: used as a GATT Service. Listed in PINPLUS_AIR_SERVICE_UUIDS (field AIR_LITE_SERVICE_UUID) and matched with BluetoothGatt.getService during discovery.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -55540,6 +56248,48 @@
                 "version_name": "2.104512.17",
                 "package_path": "AndroZoo/apks/2a/com.nrecollection_2ADB0500B110A0919C1D17D1A7D130C538F959374C506A3B03192E8AC7986876.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_LITE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.com.thebohemianspokane",
+                "version_code": 99242000,
+                "version_name": "2.99242.0",
+                "package_path": "AndroZoo/apks/24/branded.com.thebohemianspokane_24E82EA2D72D0A0635EBD9D3C498427CC9F1AC6D6925937C1E85121F79CA0BA7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_LITE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "br.com.lfmen",
+                "version_code": 100155000,
+                "version_name": "2.100155.0",
+                "package_path": "AndroZoo/apks/26/br.com.lfmen_2617DFA74D52D11723BF9030BD225E64E4D04BF6E57184100A0830525991C565.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_LITE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions",
+                "version_code": 102862000,
+                "version_name": "2.102862.0",
+                "package_path": "AndroZoo/apks/26/branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions_268E76A853444A3EE8516E95B4EFFD7A45CDAA8A6CFFCE0371FB1BC7908C53C7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_LITE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.cab9.androidApp.Driver",
+                "version_code": 80102,
+                "version_name": "7.10.1",
+                "package_path": "AndroZoo/apks/27/com.cab9.androidApp.Driver_2752797B802564510FCF76E2049334734E2D19144633AE7D62C4ECE9BC13F1BB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f17698Q`."
+            },
+            {
+                "package_id": "branded.org.mamawell",
+                "version_code": 97563000,
+                "version_name": "2.97563.0",
+                "package_path": "AndroZoo/apks/27/branded.org.mamawell_27FF7BA72A9BA970E65DDED6ECE1E145131614A6085CAF6AE871B9C2E11E92A5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_LITE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.pocketintelligence.pos",
+                "version_code": 700023,
+                "version_name": "7.1.6",
+                "package_path": "AndroZoo/apks/29/com.pocketintelligence.pos_2965CE180CF6F771CF5C52D6A48E20197C42BF335BE081AF0CED4E6AEE034A8D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_LITE_SERVICE_UUID`."
             }
         ]
     },
@@ -56457,6 +57207,54 @@
             {
                 "description": "Source review of com.nrecollection v2.104512.17: used as a GATT Service. This UUID is in AIR_SERVICE_UUIDS and getSumUpReaderUUIDs, which go to BluetoothGatt.getService(uuid) in handleServicesDiscovered.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.thebohemianspokane v2.99242.0 (versionCode 99242000), in Java field `AIR_PIN_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:AIR_PIN_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of br.com.lfmen v2.100155.0 (versionCode 100155000), in Java field `AIR_PIN_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:AIR_PIN_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions v2.102862.0 (versionCode 102862000), in Java field `AIR_PIN_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.util` (third-party SDK). Classification source: field-name:AIR_PIN_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.cab9.androidApp.Driver v7.10.1 (versionCode 80102), in Java field `f17700S`, declared in Java package `p137p7` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.org.mamawell v2.97563.0 (versionCode 97563000), in Java field `AIR_PIN_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:AIR_PIN_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.pocketintelligence.pos v7.1.6 (versionCode 700023), in Java field `AIR_PIN_SERVICE_UUID`, declared in Java package `com.sumup.readerlib.pinplus.transport` (third-party SDK). Classification source: field-name:AIR_PIN_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of branded.com.thebohemianspokane v2.99242.0: used as a GATT Service. In AIR_SERVICE_UUIDS, which getAirLikeServiceUUIDs feeds into the list-driven getService loop.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of br.com.lfmen v2.100155.0: used as a GATT Service. In AIR_SERVICE_UUIDS, supplied through CardReaderHelper.getAirLikeServiceUUIDs to the discovery getService loop.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions v2.102862.0: used as a GATT Service. Declared as AIR_PIN_SERVICE_UUID, listed in AIR_SERVICE_UUIDS, and reached by the getService loop.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.cab9.androidApp.Driver v7.10.1: used as a GATT Service. Air-family service in the discovery list; the AIR group is shared with...5129 and...5130.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of branded.org.mamawell v2.97563.0: used as a GATT Service. Listed in AIR_SERVICE_UUIDS and passed to getService(uuid) by handleServicesDiscovered.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.pocketintelligence.pos v7.1.6: used as a GATT Service. Listed in PINPLUS_AIR_SERVICE_UUIDS and matched with BluetoothGatt.getService during discovery; also used as a ScanFilter service UUID.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -57817,6 +58615,48 @@
                 "version_name": "2.104512.17",
                 "package_path": "AndroZoo/apks/2a/com.nrecollection_2ADB0500B110A0919C1D17D1A7D130C538F959374C506A3B03192E8AC7986876.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_PIN_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.com.thebohemianspokane",
+                "version_code": 99242000,
+                "version_name": "2.99242.0",
+                "package_path": "AndroZoo/apks/24/branded.com.thebohemianspokane_24E82EA2D72D0A0635EBD9D3C498427CC9F1AC6D6925937C1E85121F79CA0BA7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_PIN_SERVICE_UUID`."
+            },
+            {
+                "package_id": "br.com.lfmen",
+                "version_code": 100155000,
+                "version_name": "2.100155.0",
+                "package_path": "AndroZoo/apks/26/br.com.lfmen_2617DFA74D52D11723BF9030BD225E64E4D04BF6E57184100A0830525991C565.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_PIN_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions",
+                "version_code": 102862000,
+                "version_name": "2.102862.0",
+                "package_path": "AndroZoo/apks/26/branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions_268E76A853444A3EE8516E95B4EFFD7A45CDAA8A6CFFCE0371FB1BC7908C53C7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_PIN_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.cab9.androidApp.Driver",
+                "version_code": 80102,
+                "version_name": "7.10.1",
+                "package_path": "AndroZoo/apks/27/com.cab9.androidApp.Driver_2752797B802564510FCF76E2049334734E2D19144633AE7D62C4ECE9BC13F1BB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f17700S`."
+            },
+            {
+                "package_id": "branded.org.mamawell",
+                "version_code": 97563000,
+                "version_name": "2.97563.0",
+                "package_path": "AndroZoo/apks/27/branded.org.mamawell_27FF7BA72A9BA970E65DDED6ECE1E145131614A6085CAF6AE871B9C2E11E92A5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_PIN_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.pocketintelligence.pos",
+                "version_code": 700023,
+                "version_name": "7.1.6",
+                "package_path": "AndroZoo/apks/29/com.pocketintelligence.pos_2965CE180CF6F771CF5C52D6A48E20197C42BF335BE081AF0CED4E6AEE034A8D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_PIN_SERVICE_UUID`."
             }
         ]
     },
@@ -58722,6 +59562,54 @@
             {
                 "description": "Source review of com.nrecollection v2.104512.17: used as a GATT Service. This UUID is in AIR_SERVICE_UUIDS and getSumUpReaderUUIDs, which go to BluetoothGatt.getService(uuid) in handleServicesDiscovered.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.thebohemianspokane v2.99242.0 (versionCode 99242000), in Java field `AIR_LITE_V2_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:AIR_LITE_V2_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of br.com.lfmen v2.100155.0 (versionCode 100155000), in Java field `AIR_LITE_V2_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:AIR_LITE_V2_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions v2.102862.0 (versionCode 102862000), in Java field `AIR_LITE_V2_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.util` (third-party SDK). Classification source: field-name:AIR_LITE_V2_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.cab9.androidApp.Driver v7.10.1 (versionCode 80102), in Java field `f17699R`, declared in Java package `p137p7` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.org.mamawell v2.97563.0 (versionCode 97563000), in Java field `AIR_LITE_V2_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:AIR_LITE_V2_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.pocketintelligence.pos v7.1.6 (versionCode 700023), in Java field `AIR_LITE_V2_SERVICE_UUID`, declared in Java package `com.sumup.readerlib.pinplus.transport` (third-party SDK). Classification source: field-name:AIR_LITE_V2_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of branded.com.thebohemianspokane v2.99242.0: used as a GATT Service. In AIR_SERVICE_UUIDS, which getAirLikeServiceUUIDs feeds into the list-driven getService loop.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of br.com.lfmen v2.100155.0: used as a GATT Service. In AIR_SERVICE_UUIDS, supplied through CardReaderHelper.getAirLikeServiceUUIDs to the discovery getService loop.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions v2.102862.0: used as a GATT Service. Declared as AIR_LITE_V2_SERVICE_UUID, listed in AIR_SERVICE_UUIDS, and reached by the getService loop.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.cab9.androidApp.Driver v7.10.1: used as a GATT Service. Air-family service in the discovery list; the AIR_LITE group is shared with...5126.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of branded.org.mamawell v2.97563.0: used as a GATT Service. Listed in AIR_SERVICE_UUIDS and passed to getService(uuid) by handleServicesDiscovered.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.pocketintelligence.pos v7.1.6: used as a GATT Service. Listed in PINPLUS_AIR_SERVICE_UUIDS and matched with BluetoothGatt.getService during discovery.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -60061,6 +60949,48 @@
                 "version_name": "2.104512.17",
                 "package_path": "AndroZoo/apks/2a/com.nrecollection_2ADB0500B110A0919C1D17D1A7D130C538F959374C506A3B03192E8AC7986876.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_LITE_V2_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.com.thebohemianspokane",
+                "version_code": 99242000,
+                "version_name": "2.99242.0",
+                "package_path": "AndroZoo/apks/24/branded.com.thebohemianspokane_24E82EA2D72D0A0635EBD9D3C498427CC9F1AC6D6925937C1E85121F79CA0BA7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_LITE_V2_SERVICE_UUID`."
+            },
+            {
+                "package_id": "br.com.lfmen",
+                "version_code": 100155000,
+                "version_name": "2.100155.0",
+                "package_path": "AndroZoo/apks/26/br.com.lfmen_2617DFA74D52D11723BF9030BD225E64E4D04BF6E57184100A0830525991C565.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_LITE_V2_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions",
+                "version_code": 102862000,
+                "version_name": "2.102862.0",
+                "package_path": "AndroZoo/apks/26/branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions_268E76A853444A3EE8516E95B4EFFD7A45CDAA8A6CFFCE0371FB1BC7908C53C7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_LITE_V2_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.cab9.androidApp.Driver",
+                "version_code": 80102,
+                "version_name": "7.10.1",
+                "package_path": "AndroZoo/apks/27/com.cab9.androidApp.Driver_2752797B802564510FCF76E2049334734E2D19144633AE7D62C4ECE9BC13F1BB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f17699R`."
+            },
+            {
+                "package_id": "branded.org.mamawell",
+                "version_code": 97563000,
+                "version_name": "2.97563.0",
+                "package_path": "AndroZoo/apks/27/branded.org.mamawell_27FF7BA72A9BA970E65DDED6ECE1E145131614A6085CAF6AE871B9C2E11E92A5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_LITE_V2_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.pocketintelligence.pos",
+                "version_code": 700023,
+                "version_name": "7.1.6",
+                "package_path": "AndroZoo/apks/29/com.pocketintelligence.pos_2965CE180CF6F771CF5C52D6A48E20197C42BF335BE081AF0CED4E6AEE034A8D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_LITE_V2_SERVICE_UUID`."
             }
         ]
     },
@@ -60966,6 +61896,54 @@
             {
                 "description": "Source review of com.nrecollection v2.104512.17: used as a GATT Service. This UUID is in AIR_SERVICE_UUIDS and getSumUpReaderUUIDs, which go to BluetoothGatt.getService(uuid) in handleServicesDiscovered.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.thebohemianspokane v2.99242.0 (versionCode 99242000), in Java field `AIR_V3_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:AIR_V3_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of br.com.lfmen v2.100155.0 (versionCode 100155000), in Java field `AIR_V3_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:AIR_V3_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions v2.102862.0 (versionCode 102862000), in Java field `AIR_V3_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.util` (third-party SDK). Classification source: field-name:AIR_V3_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.cab9.androidApp.Driver v7.10.1 (versionCode 80102), in Java field `f17701T`, declared in Java package `p137p7` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.org.mamawell v2.97563.0 (versionCode 97563000), in Java field `AIR_V3_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:AIR_V3_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.pocketintelligence.pos v7.1.6 (versionCode 700023), in Java field `AIR_V3_SERVICE_UUID`, declared in Java package `com.sumup.readerlib.pinplus.transport` (third-party SDK). Classification source: field-name:AIR_V3_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of branded.com.thebohemianspokane v2.99242.0: used as a GATT Service. In AIR_SERVICE_UUIDS, which getAirLikeServiceUUIDs feeds into the list-driven getService loop.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of br.com.lfmen v2.100155.0: used as a GATT Service. In AIR_SERVICE_UUIDS, supplied through CardReaderHelper.getAirLikeServiceUUIDs to the discovery getService loop.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions v2.102862.0: used as a GATT Service. Declared as AIR_V3_SERVICE_UUID, listed in AIR_SERVICE_UUIDS, and reached by the getService loop.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.cab9.androidApp.Driver v7.10.1: used as a GATT Service. Air-family service in the discovery list; the AIR group is shared with...5127 and...5130.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of branded.org.mamawell v2.97563.0: used as a GATT Service. Listed in AIR_SERVICE_UUIDS and passed to getService(uuid) by handleServicesDiscovered.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.pocketintelligence.pos v7.1.6: used as a GATT Service. Listed in PINPLUS_AIR_SERVICE_UUIDS and matched with BluetoothGatt.getService during discovery.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -62304,6 +63282,48 @@
                 "version_code": 104512017,
                 "version_name": "2.104512.17",
                 "package_path": "AndroZoo/apks/2a/com.nrecollection_2ADB0500B110A0919C1D17D1A7D130C538F959374C506A3B03192E8AC7986876.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_V3_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.com.thebohemianspokane",
+                "version_code": 99242000,
+                "version_name": "2.99242.0",
+                "package_path": "AndroZoo/apks/24/branded.com.thebohemianspokane_24E82EA2D72D0A0635EBD9D3C498427CC9F1AC6D6925937C1E85121F79CA0BA7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_V3_SERVICE_UUID`."
+            },
+            {
+                "package_id": "br.com.lfmen",
+                "version_code": 100155000,
+                "version_name": "2.100155.0",
+                "package_path": "AndroZoo/apks/26/br.com.lfmen_2617DFA74D52D11723BF9030BD225E64E4D04BF6E57184100A0830525991C565.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_V3_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions",
+                "version_code": 102862000,
+                "version_name": "2.102862.0",
+                "package_path": "AndroZoo/apks/26/branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions_268E76A853444A3EE8516E95B4EFFD7A45CDAA8A6CFFCE0371FB1BC7908C53C7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_V3_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.cab9.androidApp.Driver",
+                "version_code": 80102,
+                "version_name": "7.10.1",
+                "package_path": "AndroZoo/apks/27/com.cab9.androidApp.Driver_2752797B802564510FCF76E2049334734E2D19144633AE7D62C4ECE9BC13F1BB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f17701T`."
+            },
+            {
+                "package_id": "branded.org.mamawell",
+                "version_code": 97563000,
+                "version_name": "2.97563.0",
+                "package_path": "AndroZoo/apks/27/branded.org.mamawell_27FF7BA72A9BA970E65DDED6ECE1E145131614A6085CAF6AE871B9C2E11E92A5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_V3_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.pocketintelligence.pos",
+                "version_code": 700023,
+                "version_name": "7.1.6",
+                "package_path": "AndroZoo/apks/29/com.pocketintelligence.pos_2965CE180CF6F771CF5C52D6A48E20197C42BF335BE081AF0CED4E6AEE034A8D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `AIR_V3_SERVICE_UUID`."
             }
         ]
@@ -73386,6 +74406,14 @@
                 "URL": "None",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (BLE-based vehicle unlock for car-sharing operators; identify the actual vendor from the SDK Java package)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.hertz247ie.driverApp v5.08 (versionCode 565), in Java field `VDS_TX_CHARACTERISTIC_UUID`, declared in Java package `com.continental.kaas.ble` (third-party SDK). Classification source: field-name:VDS_TX_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.hertz247ie.driverApp v5.08: used as a GATT Characteristic. Continental vehicle-data code writes to this characteristic through RxAndroidBLE writeCharacteristic.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -73422,6 +74450,13 @@
                 "version_code": 4195045,
                 "version_name": "6.32",
                 "package_path": "BLUUID_APKS/0727/e78555daf41e1d95714395d12999177f97a5ebbe7495895685be7ae3696a48a5/e78555daf41e1d95714395d12999177f97a5ebbe7495895685be7ae3696a48a5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `VDS_TX_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "com.hertz247ie.driverApp",
+                "version_code": 565,
+                "version_name": "5.08",
+                "package_path": "AndroZoo/apks/25/com.hertz247ie.driverApp_25DDD2E30730A8271D1AAD4E96925EDF74A3B5372099EB8CDD8D7EF24BEF03F0.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `VDS_TX_CHARACTERISTIC_UUID`."
             }
         ],
@@ -73464,6 +74499,14 @@
                 "URL": "None",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (BLE-based vehicle unlock for car-sharing operators; identify the actual vendor from the SDK Java package)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.hertz247ie.driverApp v5.08 (versionCode 565), in Java field `SCS_SERVICE_UUID_STRING`, declared in Java package `com.continental.kaas.ble` (third-party SDK). Classification source: field-name:SCS_SERVICE_UUID_STRING.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.hertz247ie.driverApp v5.08: used as a GATT Service. Continental device-type detection matches this service UUID in the discovered service set with containsAll.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -73500,6 +74543,13 @@
                 "version_code": 4195045,
                 "version_name": "6.32",
                 "package_path": "BLUUID_APKS/0727/e78555daf41e1d95714395d12999177f97a5ebbe7495895685be7ae3696a48a5/e78555daf41e1d95714395d12999177f97a5ebbe7495895685be7ae3696a48a5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SCS_SERVICE_UUID_STRING`."
+            },
+            {
+                "package_id": "com.hertz247ie.driverApp",
+                "version_code": 565,
+                "version_name": "5.08",
+                "package_path": "AndroZoo/apks/25/com.hertz247ie.driverApp_25DDD2E30730A8271D1AAD4E96925EDF74A3B5372099EB8CDD8D7EF24BEF03F0.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SCS_SERVICE_UUID_STRING`."
             }
         ]
@@ -73541,6 +74591,14 @@
                 "URL": "None",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (BLE-based vehicle unlock for car-sharing operators; identify the actual vendor from the SDK Java package)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.hertz247ie.driverApp v5.08 (versionCode 565), in Java field `VDS_SERVICE_UUID_STRING`, declared in Java package `com.continental.kaas.ble` (third-party SDK). Classification source: field-name:VDS_SERVICE_UUID_STRING.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.hertz247ie.driverApp v5.08: used as a GATT Service. Continental device-type detection matches this service UUID in the discovered service set with containsAll.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -73577,6 +74635,13 @@
                 "version_code": 4195045,
                 "version_name": "6.32",
                 "package_path": "BLUUID_APKS/0727/e78555daf41e1d95714395d12999177f97a5ebbe7495895685be7ae3696a48a5/e78555daf41e1d95714395d12999177f97a5ebbe7495895685be7ae3696a48a5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `VDS_SERVICE_UUID_STRING`."
+            },
+            {
+                "package_id": "com.hertz247ie.driverApp",
+                "version_code": 565,
+                "version_name": "5.08",
+                "package_path": "AndroZoo/apks/25/com.hertz247ie.driverApp_25DDD2E30730A8271D1AAD4E96925EDF74A3B5372099EB8CDD8D7EF24BEF03F0.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `VDS_SERVICE_UUID_STRING`."
             }
         ]
@@ -73631,6 +74696,14 @@
                 "URL": "https://play.google.com/store/apps/details?id=ch.intersharing.intersharing",
                 "description": "Verified current Google Play listing for ch.intersharing.intersharing. This listing does not establish that archived APK version 3.14.42.71 is available to download.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of com.hertz247ie.driverApp v5.08 (versionCode 565), in Java field `BRIDGE_SERVICE_UUID_STRING`, declared in Java package `com.continental.kaas.ble` (third-party SDK). Classification source: field-name:BRIDGE_SERVICE_UUID_STRING.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.hertz247ie.driverApp v5.08: used as a GATT Service. Continental device-type detection matches this service UUID in the discovered service set with containsAll.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -73682,6 +74755,13 @@
                 "version_name": "3.14.42.71",
                 "package_path": "AndroZoo/apks/44/ch.intersharing.intersharing_44061E0E2128CD3DB3D8FDBFE926EBA907D80E3AD66EAE3EFFD952EF5BD5F0F4.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BRIDGE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.hertz247ie.driverApp",
+                "version_code": 565,
+                "version_name": "5.08",
+                "package_path": "AndroZoo/apks/25/com.hertz247ie.driverApp_25DDD2E30730A8271D1AAD4E96925EDF74A3B5372099EB8CDD8D7EF24BEF03F0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BRIDGE_SERVICE_UUID_STRING`."
             }
         ]
     },

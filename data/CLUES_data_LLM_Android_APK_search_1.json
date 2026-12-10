@@ -2153,6 +2153,14 @@
             {
                 "description": "Phase-5 UUID-name resolution: This is a Bluetooth UUID. The code uses it as a GATT service UUID, and Espressif published it as a BLE provisioning service UUID. ORIGIN: Espressif's ESP-IDF 'Wi-Fi Provisioning Manager Example', examples/provisioning/manager/main/app_main.c, at tags v3.3 and v4.0 (lines 183-198 at v4.0, https://github.com/espressif/esp-idf/blob/v4.0/examples/provisioning/manager/main/app_main.c#L183-L198). It defines custom_service_uuid least-significant byte first as {0x21,0x43,0x65,0x87,0x09,0xba,0xdc,0xfe,0xef,0xcd,0xab,0x90,0x78,0x56,0x34,0x12}, which is this UUID. The example's comment calls it 'the primary GATT service that provides provisioning endpoints as GATT characteristics'; the characteristics are built from it by replacing bytes 12-13 and are named by 0x2901 descriptors. Espressif gives it no formal name beyond custom_service_uuid, so the UUID_name above is descriptive. I fetched the file at each tag: v4.0.1, v4.0.2, v4.0.4, v4.1 and v4.2 use 021a9004-0382-4aea-bff4-6b3f1c5adfb4 instead. APK PATH: com/reactnativeespidfprovisioning/EspIdfProvisioningModule.java:70 uses this UUID only when the scan did not learn a service UUID. Lines 141-143 otherwise take the first service UUID the device advertised. The UUID is passed to ESPDevice.connectBLEDevice (ESPDevice.java:621), then BLETransport.connect, then bluetoothGatt.getService (BLETransport.java:183). The endpoints proto-ver, prov-session, prov-scan and prov-config are then found by reading 0x2901 descriptor text (BLETransport.java:140-141). The JS bundle (assets/index.android.bundle) calls getBleDevices(personalCharger.ble_provisioning_settings.prefix), connectBleDevice(address, ble_provisioning_settings.pop), scanWifiList and provision(ssid, password). Its UI strings include 'Applying Wi-Fi settings, please remain in close proximity of the charger...' and 'Unable to retrieve available Wi-Fi networks from charger'. WRAPPER HISTORY: com.reactnativeespidfprovisioning is a fork of amoghpalnitkar/react-native-esp-idf-provisioning, whose upstream hard-codes 021a9004-... with SECURITY_0. Fork commit 470edb7 'fix: ble service uuid' (2022-07-11) replaced that with this value, with the comment 'See config.service_uuid in app_prov.c'. Commit 17377e4 then made it the fallback after the advertised UUID (https://github.com/nkolev-ampeco/react-native-esp-idf-provisioning/commit/470edb7bd74dc75daa1a6aaa9aac9c2140bc6782). The same code is in github.com/nkolev-ampeco/... and github.com/nikolllay/..., which are AMPECO developer forks. OTHER USE: esp-idf issue #12844 (https://github.com/espressif/esp-idf/issues/12844, Dec 2023, custom ESP32-WROOM-32E board on IDF v5.1) logs 'UUID = 1234ff52-90ab-cdef-fedc-ba0987654321' matched to prov-config. That fits third-party firmware still shipping this example service UUID. UNCERTAINTY: which charger model exposes this service is unknown, because the device name prefix and PoP come from the AMPECO backend. The string is also a generic sequential placeholder that appears in non-Bluetooth docs (API key and ID examples). A sighting therefore suggests firmware built from the ESP-IDF example, not one specific vendor. SEARCH LOG: forms came from UUID_Search_Permutations.py. Chrome tools were not available in this session, so no Chrome GitHub code search was done. WebSearch for the dashed form (extended mode) found only non-BLE placeholder uses (Coinbase, CloudBlue, nShield docs). Undashed 1234567890ABCDEFFEDCBA0987654321: nothing relevant. Fully byte-reversed undashed 2143658709BADCFEEFCDAB9078563412: nothing. Byte-reversed C array with spaces and without spaces, in the script's uppercase: only unrelated binary blobs, and ESP-IDF did not show up. Product-context query '12345678-90ab-cdef-fedc-ba0987654321 ESP32 BLE provisioning service_uuid app_prov.c' (extended): found esp-idf #12844. UUID16 short form: not applicable, because this is not a Bluetooth Base UUID. The grep.app API returned HTTP 429 for the dashed form and the lowercase C-array form, so that search is incomplete. Origin and history were confirmed with npm registry, GitHub fork pages, the api.github.com commits API, and raw.githubusercontent.com fetches at each ESP-IDF tag.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.connectedkerb.us.app v2.166.2 (versionCode 1739285618), declared in Java package `com.reactnativeespidfprovisioning` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.connectedkerb.us.app v2.166.2: used as a GATT Service. The placeholder is the fallback service UUID that passes through ESPDevice.connectBLEDevice and BLETransport.connect into BluetoothGatt.getService.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -2224,6 +2232,13 @@
                 "version_code": 107,
                 "version_name": "2.74.0",
                 "package_path": "AndroZoo/apks/2a/uk.co.assistev.cp.app_2A9AA9E45D723E5AB1A54A0F8B65E1C537E47280FD7890F479EA533F1F277D0F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            },
+            {
+                "package_id": "com.connectedkerb.us.app",
+                "version_code": 1739285618,
+                "version_name": "2.166.2",
+                "package_path": "AndroZoo/apks/29/com.connectedkerb.us.app_29303DB57D41044ACF1D2DEE1DF8CF2854D3EB62D9B770FDA49F81AEEC13229C.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
             }
         ]
@@ -15087,6 +15102,54 @@
             {
                 "description": "Source review of com.nrecollection v2.104512.17: used as a GATT Service. This UUID is in PINPLUS_SERVICE_UUIDS, which handleServicesDiscovered passes entry by entry to BluetoothGatt.getService(uuid); the found service's UUID is also matched against it in onCardReaderServiceFound.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.thebohemianspokane v2.99242.0 (versionCode 99242000), in Java field `GMX_PIN_LITE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getService(GMX_PIN_LITE_SERVICE_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of br.com.lfmen v2.100155.0 (versionCode 100155000), in Java field `GMX_PIN_LITE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getService(GMX_PIN_LITE_SERVICE_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions v2.102862.0 (versionCode 102862000), in Java field `GMX_PIN_LITE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.util` (third-party SDK). Classification source: cross-file usage:getService(GMX_PIN_LITE_SERVICE_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.cab9.androidApp.Driver v7.10.1 (versionCode 80102), in Java field `f17714Q`, declared in Java package `p137p7` (third-party SDK). Classification source: cross-file usage:getService(f17714Q).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.org.mamawell v2.97563.0 (versionCode 97563000), in Java field `GMX_PIN_LITE_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getService(GMX_PIN_LITE_SERVICE_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.pocketintelligence.pos v7.1.6 (versionCode 700023), in Java field `GMX_PIN_LITE_SERVICE_UUID`, declared in Java package `com.sumup.readerlib.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getService(GMX_PIN_LITE_SERVICE_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of branded.com.thebohemianspokane v2.99242.0: used as a GATT Service. In PINPLUS_SERVICE_UUIDS, which getCardReaderServiceUUUIDs feeds into the list-driven getService loop.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of br.com.lfmen v2.100155.0: used as a GATT Service. Declared as GMX_PIN_LITE_SERVICE_UUID, listed in PINPLUS_SERVICE_UUIDS, and matched by getService in discovery.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions v2.102862.0: used as a GATT Service. Compared with getUuid during service discovery to select the PIN branch, and listed in PINPLUS_SERVICE_UUIDS for getService.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.cab9.androidApp.Driver v7.10.1: used as a GATT Service. PIN+ CSR service in the discovery list, in the PIN_PLUS_LITE group.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of branded.org.mamawell v2.97563.0: used as a GATT Service. Listed in PINPLUS_SERVICE_UUIDS, and handleServicesDiscovered calls getService(uuid) on each entry.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.pocketintelligence.pos v7.1.6: used as a GATT Service. Listed in PINPLUS_GMX_SERVICE_UUIDS and matched with BluetoothGatt.getService during discovery.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -16439,6 +16502,48 @@
                 "version_code": 104512017,
                 "version_name": "2.104512.17",
                 "package_path": "AndroZoo/apks/2a/com.nrecollection_2ADB0500B110A0919C1D17D1A7D130C538F959374C506A3B03192E8AC7986876.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PIN_LITE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.com.thebohemianspokane",
+                "version_code": 99242000,
+                "version_name": "2.99242.0",
+                "package_path": "AndroZoo/apks/24/branded.com.thebohemianspokane_24E82EA2D72D0A0635EBD9D3C498427CC9F1AC6D6925937C1E85121F79CA0BA7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PIN_LITE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "br.com.lfmen",
+                "version_code": 100155000,
+                "version_name": "2.100155.0",
+                "package_path": "AndroZoo/apks/26/br.com.lfmen_2617DFA74D52D11723BF9030BD225E64E4D04BF6E57184100A0830525991C565.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PIN_LITE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions",
+                "version_code": 102862000,
+                "version_name": "2.102862.0",
+                "package_path": "AndroZoo/apks/26/branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions_268E76A853444A3EE8516E95B4EFFD7A45CDAA8A6CFFCE0371FB1BC7908C53C7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PIN_LITE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.cab9.androidApp.Driver",
+                "version_code": 80102,
+                "version_name": "7.10.1",
+                "package_path": "AndroZoo/apks/27/com.cab9.androidApp.Driver_2752797B802564510FCF76E2049334734E2D19144633AE7D62C4ECE9BC13F1BB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f17714Q`."
+            },
+            {
+                "package_id": "branded.org.mamawell",
+                "version_code": 97563000,
+                "version_name": "2.97563.0",
+                "package_path": "AndroZoo/apks/27/branded.org.mamawell_27FF7BA72A9BA970E65DDED6ECE1E145131614A6085CAF6AE871B9C2E11E92A5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PIN_LITE_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.pocketintelligence.pos",
+                "version_code": 700023,
+                "version_name": "7.1.6",
+                "package_path": "AndroZoo/apks/29/com.pocketintelligence.pos_2965CE180CF6F771CF5C52D6A48E20197C42BF335BE081AF0CED4E6AEE034A8D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PIN_LITE_SERVICE_UUID`."
             }
         ]
@@ -18115,6 +18220,14 @@
                 "URL": "None",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (Japan) — XApp companion for X-series mirrorless cameras; BLE pairing & remote"
+            },
+            {
+                "description": "Found in decompiled DEX of com.fujifilm_dsc.app.remoteshooter v4.10.2(Build:4.10.2.0) (versionCode 48), in Java field `SERVICE_FF_CAMERA_INFORMATION`. Classification source: field-name:SERVICE_FF_CAMERA_INFORMATION.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.fujifilm_dsc.app.remoteshooter v4.10.2(Build:4.10.2.0): used as a GATT Service. Used as a scan-filter service UUID and returned as the non-RED service for camera characteristics, then passed to getService.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -18130,6 +18243,13 @@
                 "version_code": 38,
                 "version_name": "4.8.0(Build:4.8.0.3)",
                 "package_path": "BLUUID_APKS/0488/9922fb6e13ca3c0d5b8a66b70511cd75eb4467e4b1d821dbb12f94fed55ca23d/9922fb6e13ca3c0d5b8a66b70511cd75eb4467e4b1d821dbb12f94fed55ca23d.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_FF_CAMERA_INFORMATION`."
+            },
+            {
+                "package_id": "com.fujifilm_dsc.app.remoteshooter",
+                "version_code": 48,
+                "version_name": "4.10.2(Build:4.10.2.0)",
+                "package_path": "AndroZoo/apks/29/com.fujifilm_dsc.app.remoteshooter_29012C1DEA1A7E7FBB1B5A3B85F77041AE3E284BA8CF31746974A40BAFA65E7D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_FF_CAMERA_INFORMATION`."
             }
         ]
@@ -18230,6 +18350,14 @@
                 "URL": "None",
                 "submitter": "Claude (Opus 4.7)",
                 "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (Japan) — XApp companion for X-series mirrorless cameras; BLE pairing & remote"
+            },
+            {
+                "description": "Found in decompiled DEX of com.fujifilm_dsc.app.remoteshooter v4.10.2(Build:4.10.2.0) (versionCode 48), in Java field `SERVICE_FF_MOUNTED_LENS_INFORMATION`. Classification source: field-name:SERVICE_FF_MOUNTED_LENS_INFORMATION.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.fujifilm_dsc.app.remoteshooter v4.10.2(Build:4.10.2.0): used as a GATT Service. Returned as the parent of the lens characteristics, which are queued and read via getService.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -18245,6 +18373,13 @@
                 "version_code": 38,
                 "version_name": "4.8.0(Build:4.8.0.3)",
                 "package_path": "BLUUID_APKS/0488/9922fb6e13ca3c0d5b8a66b70511cd75eb4467e4b1d821dbb12f94fed55ca23d/9922fb6e13ca3c0d5b8a66b70511cd75eb4467e4b1d821dbb12f94fed55ca23d.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_FF_MOUNTED_LENS_INFORMATION`."
+            },
+            {
+                "package_id": "com.fujifilm_dsc.app.remoteshooter",
+                "version_code": 48,
+                "version_name": "4.10.2(Build:4.10.2.0)",
+                "package_path": "AndroZoo/apks/29/com.fujifilm_dsc.app.remoteshooter_29012C1DEA1A7E7FBB1B5A3B85F77041AE3E284BA8CF31746974A40BAFA65E7D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_FF_MOUNTED_LENS_INFORMATION`."
             }
         ]
@@ -21310,6 +21445,14 @@
                 "URL": "https://play.google.com/store/apps/details?id=com.currenthealth.byod",
                 "description": "Verified current Google Play listing for com.currenthealth.byod. This listing does not establish that archived APK version 1.6.6 is available to download.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of be.familyware.incasa v3.8.0 (versionCode 14635893), in Java field `l0`, declared in Java package `o` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of be.familyware.incasa v3.8.0: used as a GATT Characteristic of service 46a970e0-0d5f-11e2-8b5e-0002a5d5c51b. The Nonin command op looks up this characteristic through the helper under the Nonin service, and I2 enables its notifications.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -21333,6 +21476,13 @@
                 "version_name": "1.6.6",
                 "package_path": "AndroZoo/apks/7d/com.currenthealth.byod_7DA9F120F8BA6A059A0DCF43E69FA7A7B0084830058AB17F2F7EEC783210B952.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `NONIN_CONTROL_POINT_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "be.familyware.incasa",
+                "version_code": 14635893,
+                "version_name": "3.8.0",
+                "package_path": "AndroZoo/apks/29/be.familyware.incasa_2997AE5AA819747E57C0FE29652E9943E580EDF20A9738DFB366D1D23B7EC2CE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `l0`."
             }
         ],
         "parent_UUID": "00000000-deca-fade-deca-deafdecacaff"
@@ -23820,6 +23970,22 @@
             {
                 "description": "SDK identification: This cluster comes from the Kontakt.io Android SDK (package com.kontakt.sdk.android, published on Maven Central as io.kontakt.mvn:sdk). The host apps bundle SDK 5.0.15 (com.Tobit.android.Slitte6494911528 7.221, Tobit chayns), 7.0.12.2 (com.f24.ensplus 3.28.1) and 7.1.13 (com.tishmanspeyer.thezowilshire 10.8.0). All 14 are real GATT UUIDs. They are declared in ble/spec/KontaktDeviceService and KontaktDeviceCharacteristic and used through android.bluetooth GATT calls in KontaktDeviceServiceStore, SecureGattController, KontaktDeviceConnectionImpl, PeerAccessTokenAuthorizer, ble/dfu/DfuControllerImpl and ble/image_streaming/ImageStreamerImpl. The vendor's sources jars (https://repo1.maven.org/maven2/io/kontakt/mvn/sdk/7.1.13/sdk-7.1.13-sources.jar and the 5.0.15 jar, both sha1-verified) contain the same constants with javadoc. The javadoc says the KDFU service was 'introduced with Beacon PRO devices', the secure config service A1EA81F0 was 'introduced in 4.0 firmware', the gateway Wi-Fi service was 'introduced with hardware Gateway devices', and image streaming is 'Currently implemented on Portal Beam devices'. Parents: 1b314d71-73 -> 1b314d70; a1ea81f1-f4 -> a1ea81f0 (not in this unit); e04a8f73 -> e04a8f70; f533ef58-5a -> f533ef57. The apps share these UUIDs because they bundle the SDK for beacon features. Tobit chayns scans iBeacons with ProximityManager. Its KontaktBeaconUpdateTask fetches pending secure configs from Kontakt Cloud, writes them with applySecureConfig, and posts the secure response back with applySecureConfigs, so the a1ea81f1-f4 path is reachable in that app. The ZO Wilshire app reaches the SDK only through ProximityManager scanning inside the bundled UbiPark parking SDK. ENS+ bundles the SDK, but no DEX caller was found; its many com.kontakt imports are jadx constant-inlining artifacts. In these hosts the KDFU, sensor-data and gateway-network characteristics are SDK capability, not observed host calls. The e04a8f73 image stream matches the Portal Beam's thermal occupancy imaging (kontakt.io/portal-beam) and the SDK's Portal Beam cloud image model (raw, calibration, recognitionBoxes), but the BLE code itself never says 'thermal'. Searches: Claude-in-Chrome tools were absent, so GitHub-in-Chrome search was blocked; zero GitHub requests were made and the gate was not used. WebSearch was run on all 70 generated forms (14 UUIDs x dashed, undashed, fully byte-reversed undashed, and byte-reversed C arrays with and without spaces); none returned a relevant hit. One search summary claimed exploit-db 18636 contained the a1ea81f3 array; fetching the file showed that is false. Bluetooth-base UUID16 short forms 0x4D71, 0x81F1, 0x8F73 and 0xEF58, searched with Kontakt.io context, also had no hits. A search summary linking 0x81F1 to the Secure Profile advertisement is unsupported. None of the 16-bit values is in the SIG UUID16 table. Existing CLUES rows (shards 1, a, e, f) already credit Kontakt.io with matching names and parents, so there is no conflict.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.paunavi v1.0 (versionCode 8), in Java field `KONTAKT_DFU_SERVICE`, declared in Java package `com.kontakt.sdk.android.ble.spec` (third-party SDK). Classification source: field-name:KONTAKT_DFU_SERVICE.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.frasersproperty.parkinyourpocket v11.5.0 (versionCode 16682), in Java field `KONTAKT_DFU_SERVICE`, declared in Java package `com.kontakt.sdk.android.ble.spec` (third-party SDK). Classification source: field-name:KONTAKT_DFU_SERVICE.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.paunavi v1.0: used as a GATT Service. Discovered service is matched to this enum entry and scopes the KDFU characteristics that the DFU controller enables and writes.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.frasersproperty.parkinyourpocket v11.5.0: used as a GATT Service. Store resolves this service with getService(KONTAKT_DFU_SERVICE) for the DFU characteristic accessors, which DfuControllerImpl uses.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -24550,6 +24716,20 @@
                 "version_name": "10.8.0",
                 "package_path": "AndroZoo/apks/2a/com.tishmanspeyer.thezowilshire_2AACA402C0026F5BACCC16F1A5C80ECB903C04ABC2950FB101DC3A546F8AFA87.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `KONTAKT_DFU_SERVICE`."
+            },
+            {
+                "package_id": "com.paunavi",
+                "version_code": 8,
+                "version_name": "1.0",
+                "package_path": "AndroZoo/apks/27/com.paunavi_2737AB6A341F11E273009BFF579CA6976E0951C19221396B7E2621141C4C6FA7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `KONTAKT_DFU_SERVICE`."
+            },
+            {
+                "package_id": "com.frasersproperty.parkinyourpocket",
+                "version_code": 16682,
+                "version_name": "11.5.0",
+                "package_path": "AndroZoo/apks/28/com.frasersproperty.parkinyourpocket_2867F1EF230DAD37F7AE4C8A72780A8F1FE7C31B2A5BE0AEAE9F7AA126CBAE3D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `KONTAKT_DFU_SERVICE`."
             }
         ]
     },
@@ -25099,6 +25279,22 @@
             {
                 "description": "SDK identification: This cluster comes from the Kontakt.io Android SDK (package com.kontakt.sdk.android, published on Maven Central as io.kontakt.mvn:sdk). The host apps bundle SDK 5.0.15 (com.Tobit.android.Slitte6494911528 7.221, Tobit chayns), 7.0.12.2 (com.f24.ensplus 3.28.1) and 7.1.13 (com.tishmanspeyer.thezowilshire 10.8.0). All 14 are real GATT UUIDs. They are declared in ble/spec/KontaktDeviceService and KontaktDeviceCharacteristic and used through android.bluetooth GATT calls in KontaktDeviceServiceStore, SecureGattController, KontaktDeviceConnectionImpl, PeerAccessTokenAuthorizer, ble/dfu/DfuControllerImpl and ble/image_streaming/ImageStreamerImpl. The vendor's sources jars (https://repo1.maven.org/maven2/io/kontakt/mvn/sdk/7.1.13/sdk-7.1.13-sources.jar and the 5.0.15 jar, both sha1-verified) contain the same constants with javadoc. The javadoc says the KDFU service was 'introduced with Beacon PRO devices', the secure config service A1EA81F0 was 'introduced in 4.0 firmware', the gateway Wi-Fi service was 'introduced with hardware Gateway devices', and image streaming is 'Currently implemented on Portal Beam devices'. Parents: 1b314d71-73 -> 1b314d70; a1ea81f1-f4 -> a1ea81f0 (not in this unit); e04a8f73 -> e04a8f70; f533ef58-5a -> f533ef57. The apps share these UUIDs because they bundle the SDK for beacon features. Tobit chayns scans iBeacons with ProximityManager. Its KontaktBeaconUpdateTask fetches pending secure configs from Kontakt Cloud, writes them with applySecureConfig, and posts the secure response back with applySecureConfigs, so the a1ea81f1-f4 path is reachable in that app. The ZO Wilshire app reaches the SDK only through ProximityManager scanning inside the bundled UbiPark parking SDK. ENS+ bundles the SDK, but no DEX caller was found; its many com.kontakt imports are jadx constant-inlining artifacts. In these hosts the KDFU, sensor-data and gateway-network characteristics are SDK capability, not observed host calls. The e04a8f73 image stream matches the Portal Beam's thermal occupancy imaging (kontakt.io/portal-beam) and the SDK's Portal Beam cloud image model (raw, calibration, recognitionBoxes), but the BLE code itself never says 'thermal'. Searches: Claude-in-Chrome tools were absent, so GitHub-in-Chrome search was blocked; zero GitHub requests were made and the gate was not used. WebSearch was run on all 70 generated forms (14 UUIDs x dashed, undashed, fully byte-reversed undashed, and byte-reversed C arrays with and without spaces); none returned a relevant hit. One search summary claimed exploit-db 18636 contained the a1ea81f3 array; fetching the file showed that is false. Bluetooth-base UUID16 short forms 0x4D71, 0x81F1, 0x8F73 and 0xEF58, searched with Kontakt.io context, also had no hits. A search summary linking 0x81F1 to the Secure Profile advertisement is unsupported. None of the 16-bit values is in the SIG UUID16 table. Existing CLUES rows (shards 1, a, e, f) already credit Kontakt.io with matching names and parents, so there is no conflict.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.paunavi v1.0 (versionCode 8), in Java field `KDFU_COMMAND`, declared in Java package `com.kontakt.sdk.android.ble.spec` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.frasersproperty.parkinyourpocket v11.5.0 (versionCode 16682), in Java field `KDFU_COMMAND`, declared in Java package `com.kontakt.sdk.android.ble.spec` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.paunavi v1.0: used as a GATT Characteristic of service 1b314d70-6c97-43fc-b5dd-3d0e125e15fb. Store binds it under the KDFU service and the DFU controller writes it through the GATT controller.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.frasersproperty.parkinyourpocket v11.5.0: used as a GATT Characteristic of service 1b314d70-6c97-43fc-b5dd-3d0e125e15fb. Store accessor binds KDFU_COMMAND under KONTAKT_DFU_SERVICE and DfuControllerImpl uses it as the DFU command characteristic.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -25813,6 +26009,20 @@
                 "version_code": 13816,
                 "version_name": "10.8.0",
                 "package_path": "AndroZoo/apks/2a/com.tishmanspeyer.thezowilshire_2AACA402C0026F5BACCC16F1A5C80ECB903C04ABC2950FB101DC3A546F8AFA87.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `KDFU_COMMAND`."
+            },
+            {
+                "package_id": "com.paunavi",
+                "version_code": 8,
+                "version_name": "1.0",
+                "package_path": "AndroZoo/apks/27/com.paunavi_2737AB6A341F11E273009BFF579CA6976E0951C19221396B7E2621141C4C6FA7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `KDFU_COMMAND`."
+            },
+            {
+                "package_id": "com.frasersproperty.parkinyourpocket",
+                "version_code": 16682,
+                "version_name": "11.5.0",
+                "package_path": "AndroZoo/apks/28/com.frasersproperty.parkinyourpocket_2867F1EF230DAD37F7AE4C8A72780A8F1FE7C31B2A5BE0AEAE9F7AA126CBAE3D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `KDFU_COMMAND`."
             }
         ],
@@ -26364,6 +26574,22 @@
             {
                 "description": "SDK identification: This cluster comes from the Kontakt.io Android SDK (package com.kontakt.sdk.android, published on Maven Central as io.kontakt.mvn:sdk). The host apps bundle SDK 5.0.15 (com.Tobit.android.Slitte6494911528 7.221, Tobit chayns), 7.0.12.2 (com.f24.ensplus 3.28.1) and 7.1.13 (com.tishmanspeyer.thezowilshire 10.8.0). All 14 are real GATT UUIDs. They are declared in ble/spec/KontaktDeviceService and KontaktDeviceCharacteristic and used through android.bluetooth GATT calls in KontaktDeviceServiceStore, SecureGattController, KontaktDeviceConnectionImpl, PeerAccessTokenAuthorizer, ble/dfu/DfuControllerImpl and ble/image_streaming/ImageStreamerImpl. The vendor's sources jars (https://repo1.maven.org/maven2/io/kontakt/mvn/sdk/7.1.13/sdk-7.1.13-sources.jar and the 5.0.15 jar, both sha1-verified) contain the same constants with javadoc. The javadoc says the KDFU service was 'introduced with Beacon PRO devices', the secure config service A1EA81F0 was 'introduced in 4.0 firmware', the gateway Wi-Fi service was 'introduced with hardware Gateway devices', and image streaming is 'Currently implemented on Portal Beam devices'. Parents: 1b314d71-73 -> 1b314d70; a1ea81f1-f4 -> a1ea81f0 (not in this unit); e04a8f73 -> e04a8f70; f533ef58-5a -> f533ef57. The apps share these UUIDs because they bundle the SDK for beacon features. Tobit chayns scans iBeacons with ProximityManager. Its KontaktBeaconUpdateTask fetches pending secure configs from Kontakt Cloud, writes them with applySecureConfig, and posts the secure response back with applySecureConfigs, so the a1ea81f1-f4 path is reachable in that app. The ZO Wilshire app reaches the SDK only through ProximityManager scanning inside the bundled UbiPark parking SDK. ENS+ bundles the SDK, but no DEX caller was found; its many com.kontakt imports are jadx constant-inlining artifacts. In these hosts the KDFU, sensor-data and gateway-network characteristics are SDK capability, not observed host calls. The e04a8f73 image stream matches the Portal Beam's thermal occupancy imaging (kontakt.io/portal-beam) and the SDK's Portal Beam cloud image model (raw, calibration, recognitionBoxes), but the BLE code itself never says 'thermal'. Searches: Claude-in-Chrome tools were absent, so GitHub-in-Chrome search was blocked; zero GitHub requests were made and the gate was not used. WebSearch was run on all 70 generated forms (14 UUIDs x dashed, undashed, fully byte-reversed undashed, and byte-reversed C arrays with and without spaces); none returned a relevant hit. One search summary claimed exploit-db 18636 contained the a1ea81f3 array; fetching the file showed that is false. Bluetooth-base UUID16 short forms 0x4D71, 0x81F1, 0x8F73 and 0xEF58, searched with Kontakt.io context, also had no hits. A search summary linking 0x81F1 to the Secure Profile advertisement is unsupported. None of the 16-bit values is in the SIG UUID16 table. Existing CLUES rows (shards 1, a, e, f) already credit Kontakt.io with matching names and parents, so there is no conflict.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.paunavi v1.0 (versionCode 8), in Java field `KDFU_RESPONSE`, declared in Java package `com.kontakt.sdk.android.ble.spec` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.frasersproperty.parkinyourpocket v11.5.0 (versionCode 16682), in Java field `KDFU_RESPONSE`, declared in Java package `com.kontakt.sdk.android.ble.spec` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.paunavi v1.0: used as a GATT Characteristic of service 1b314d70-6c97-43fc-b5dd-3d0e125e15fb. Store binds it under the KDFU service and the DFU controller enables notifications on it through CharacteristicEnabler.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.frasersproperty.parkinyourpocket v11.5.0: used as a GATT Characteristic of service 1b314d70-6c97-43fc-b5dd-3d0e125e15fb. Store accessor binds KDFU_RESPONSE under KONTAKT_DFU_SERVICE and DfuControllerImpl enables it via getDfuResponseCharacteristic.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -27078,6 +27304,20 @@
                 "version_code": 13816,
                 "version_name": "10.8.0",
                 "package_path": "AndroZoo/apks/2a/com.tishmanspeyer.thezowilshire_2AACA402C0026F5BACCC16F1A5C80ECB903C04ABC2950FB101DC3A546F8AFA87.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `KDFU_RESPONSE`."
+            },
+            {
+                "package_id": "com.paunavi",
+                "version_code": 8,
+                "version_name": "1.0",
+                "package_path": "AndroZoo/apks/27/com.paunavi_2737AB6A341F11E273009BFF579CA6976E0951C19221396B7E2621141C4C6FA7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `KDFU_RESPONSE`."
+            },
+            {
+                "package_id": "com.frasersproperty.parkinyourpocket",
+                "version_code": 16682,
+                "version_name": "11.5.0",
+                "package_path": "AndroZoo/apks/28/com.frasersproperty.parkinyourpocket_2867F1EF230DAD37F7AE4C8A72780A8F1FE7C31B2A5BE0AEAE9F7AA126CBAE3D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `KDFU_RESPONSE`."
             }
         ],
@@ -27629,6 +27869,22 @@
             {
                 "description": "SDK identification: This cluster comes from the Kontakt.io Android SDK (package com.kontakt.sdk.android, published on Maven Central as io.kontakt.mvn:sdk). The host apps bundle SDK 5.0.15 (com.Tobit.android.Slitte6494911528 7.221, Tobit chayns), 7.0.12.2 (com.f24.ensplus 3.28.1) and 7.1.13 (com.tishmanspeyer.thezowilshire 10.8.0). All 14 are real GATT UUIDs. They are declared in ble/spec/KontaktDeviceService and KontaktDeviceCharacteristic and used through android.bluetooth GATT calls in KontaktDeviceServiceStore, SecureGattController, KontaktDeviceConnectionImpl, PeerAccessTokenAuthorizer, ble/dfu/DfuControllerImpl and ble/image_streaming/ImageStreamerImpl. The vendor's sources jars (https://repo1.maven.org/maven2/io/kontakt/mvn/sdk/7.1.13/sdk-7.1.13-sources.jar and the 5.0.15 jar, both sha1-verified) contain the same constants with javadoc. The javadoc says the KDFU service was 'introduced with Beacon PRO devices', the secure config service A1EA81F0 was 'introduced in 4.0 firmware', the gateway Wi-Fi service was 'introduced with hardware Gateway devices', and image streaming is 'Currently implemented on Portal Beam devices'. Parents: 1b314d71-73 -> 1b314d70; a1ea81f1-f4 -> a1ea81f0 (not in this unit); e04a8f73 -> e04a8f70; f533ef58-5a -> f533ef57. The apps share these UUIDs because they bundle the SDK for beacon features. Tobit chayns scans iBeacons with ProximityManager. Its KontaktBeaconUpdateTask fetches pending secure configs from Kontakt Cloud, writes them with applySecureConfig, and posts the secure response back with applySecureConfigs, so the a1ea81f1-f4 path is reachable in that app. The ZO Wilshire app reaches the SDK only through ProximityManager scanning inside the bundled UbiPark parking SDK. ENS+ bundles the SDK, but no DEX caller was found; its many com.kontakt imports are jadx constant-inlining artifacts. In these hosts the KDFU, sensor-data and gateway-network characteristics are SDK capability, not observed host calls. The e04a8f73 image stream matches the Portal Beam's thermal occupancy imaging (kontakt.io/portal-beam) and the SDK's Portal Beam cloud image model (raw, calibration, recognitionBoxes), but the BLE code itself never says 'thermal'. Searches: Claude-in-Chrome tools were absent, so GitHub-in-Chrome search was blocked; zero GitHub requests were made and the gate was not used. WebSearch was run on all 70 generated forms (14 UUIDs x dashed, undashed, fully byte-reversed undashed, and byte-reversed C arrays with and without spaces); none returned a relevant hit. One search summary claimed exploit-db 18636 contained the a1ea81f3 array; fetching the file showed that is false. Bluetooth-base UUID16 short forms 0x4D71, 0x81F1, 0x8F73 and 0xEF58, searched with Kontakt.io context, also had no hits. A search summary linking 0x81F1 to the Secure Profile advertisement is unsupported. None of the 16-bit values is in the SIG UUID16 table. Existing CLUES rows (shards 1, a, e, f) already credit Kontakt.io with matching names and parents, so there is no conflict.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.paunavi v1.0 (versionCode 8), in Java field `KDFU_DATA`, declared in Java package `com.kontakt.sdk.android.ble.spec` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.frasersproperty.parkinyourpocket v11.5.0 (versionCode 16682), in Java field `KDFU_DATA`, declared in Java package `com.kontakt.sdk.android.ble.spec` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.paunavi v1.0: used as a GATT Characteristic of service 1b314d70-6c97-43fc-b5dd-3d0e125e15fb. Store binds it under the KDFU service and the DFU chunk sender passes it to writeCharacteristic.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.frasersproperty.parkinyourpocket v11.5.0: used as a GATT Characteristic of service 1b314d70-6c97-43fc-b5dd-3d0e125e15fb. Store accessor binds KDFU_DATA under KONTAKT_DFU_SERVICE and DfuControllerImpl enables it.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -28343,6 +28599,20 @@
                 "version_code": 13816,
                 "version_name": "10.8.0",
                 "package_path": "AndroZoo/apks/2a/com.tishmanspeyer.thezowilshire_2AACA402C0026F5BACCC16F1A5C80ECB903C04ABC2950FB101DC3A546F8AFA87.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `KDFU_DATA`."
+            },
+            {
+                "package_id": "com.paunavi",
+                "version_code": 8,
+                "version_name": "1.0",
+                "package_path": "AndroZoo/apks/27/com.paunavi_2737AB6A341F11E273009BFF579CA6976E0951C19221396B7E2621141C4C6FA7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `KDFU_DATA`."
+            },
+            {
+                "package_id": "com.frasersproperty.parkinyourpocket",
+                "version_code": 16682,
+                "version_name": "11.5.0",
+                "package_path": "AndroZoo/apks/28/com.frasersproperty.parkinyourpocket_2867F1EF230DAD37F7AE4C8A72780A8F1FE7C31B2A5BE0AEAE9F7AA126CBAE3D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `KDFU_DATA`."
             }
         ],
@@ -36304,6 +36574,30 @@
                 "URL": "https://play.google.com/store/apps/details?id=ad.or.app",
                 "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
                 "submitter": "Claude (Opus 5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.glo.smart v2.8.0 (versionCode 20800), in Java field `UUID_SERVICE_Door_Sensor`, declared in Java package `com.ttlock.bl.sdk.constant` (third-party SDK). Classification source: field-name:UUID_SERVICE_Door_Sensor.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.dogma.smart v2.7.10 (versionCode 20710), in Java field `UUID_SERVICE_Door_Sensor`, declared in Java package `com.ttlock.bl.sdk.constant` (third-party SDK). Classification source: field-name:UUID_SERVICE_Door_Sensor.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.biosystem.lock v2.9.0 (versionCode 36), in Java field `UUID_SERVICE_Door_Sensor`, declared in Java package `com.ttlock.bl.sdk.constant` (third-party SDK). Classification source: field-name:UUID_SERVICE_Door_Sensor.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.glo.smart v2.8.0: used as a GATT Service. The BleConstant value is copied into the base helper's UUID_SERVICE and passed to getService.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.dogma.smart v2.7.10: used as a GATT Service. Passed to getService as UUID_SERVICE, which is set from BleConstant.UUID_SERVICE_Door_Sensor.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.biosystem.lock v2.9.0: used as a GATT Service. The base helper's default UUID_SERVICE (BleConstant 1610) is passed to getService, and the wireless door sensor inherits it.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -36465,6 +36759,27 @@
                 "version_code": 400030005,
                 "version_name": "4.0.3",
                 "package_path": "AndroZoo/apks/e1/ad.or.app_E18C8CDA5F1D3F51E2DC23AC78AFD6F5B396AD2A4BF6D4EB6623B0F4BF463A95.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE_Door_Sensor`."
+            },
+            {
+                "package_id": "com.glo.smart",
+                "version_code": 20800,
+                "version_name": "2.8.0",
+                "package_path": "AndroZoo/apks/25/com.glo.smart_256331D6076FCC13961D34E6DE4D8C14FCF1C5764B9B1D1C834386A4830480B7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE_Door_Sensor`."
+            },
+            {
+                "package_id": "com.dogma.smart",
+                "version_code": 20710,
+                "version_name": "2.7.10",
+                "package_path": "AndroZoo/apks/25/com.dogma.smart_2587A5FB35F0E21D0E3A765D1970B1C579EF98BE0E9A5C26A21D04D7C8BEFBB3.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE_Door_Sensor`."
+            },
+            {
+                "package_id": "com.biosystem.lock",
+                "version_code": 36,
+                "version_name": "2.9.0",
+                "package_path": "AndroZoo/apks/26/com.biosystem.lock_262EBBADCFBAE6AE20AD505BAE26FF724A0CDA65551EEC77E6E02E727EB0C4D2.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE_Door_Sensor`."
             }
         ]
@@ -36630,6 +36945,30 @@
             {
                 "description": "Source review of com.omnitecsystems.miyaveV2 v1.17.0: used as a GATT Service. The remote SDK passes this UUID to BluetoothGatt.getService; it is also used in a remote scan filter.",
                 "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.glo.smart v2.8.0 (versionCode 20800), in Java field `UUID_SERVICE`, declared in Java package `com.ttlock.bl.sdk.remote.api` (third-party SDK). Classification source: cross-file usage:getService(UUID_SERVICE).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.dogma.smart v2.7.10 (versionCode 20710), in Java field `UUID_SERVICE`, declared in Java package `com.ttlock.bl.sdk.remote.api` (third-party SDK). Classification source: cross-file usage:getService(UUID_SERVICE).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.biosystem.lock v2.9.0 (versionCode 36), in Java field `UUID_SERVICE`, declared in Java package `com.ttlock.bl.sdk.wirelesskeyfob.api` (third-party SDK). Classification source: cross-file usage:getService(UUID_SERVICE).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.glo.smart v2.8.0: used as a GATT Service. The remote helper passes UUID_SERVICE (00001710-0000-1000-8000-00805f9b34fb) to getService and matches write and notify characteristics by equality.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.dogma.smart v2.7.10: used as a GATT Service. Passed to getService in the remote helper.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.biosystem.lock v2.9.0: used as a GATT Service. The wireless key fob GATT helper sets UUID_SERVICE to 00001710 and passes it to getService.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -36862,6 +37201,27 @@
                 "version_name": "1.17.0",
                 "package_path": "AndroZoo/apks/28/com.omnitecsystems.miyaveV2_28351550AFCAB8EC9207AC21B772D8539D2674D57EFEFAE706C54F985E72A1CD.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE`."
+            },
+            {
+                "package_id": "com.glo.smart",
+                "version_code": 20800,
+                "version_name": "2.8.0",
+                "package_path": "AndroZoo/apks/25/com.glo.smart_256331D6076FCC13961D34E6DE4D8C14FCF1C5764B9B1D1C834386A4830480B7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE`."
+            },
+            {
+                "package_id": "com.dogma.smart",
+                "version_code": 20710,
+                "version_name": "2.7.10",
+                "package_path": "AndroZoo/apks/25/com.dogma.smart_2587A5FB35F0E21D0E3A765D1970B1C579EF98BE0E9A5C26A21D04D7C8BEFBB3.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE`."
+            },
+            {
+                "package_id": "com.biosystem.lock",
+                "version_code": 36,
+                "version_name": "2.9.0",
+                "package_path": "AndroZoo/apks/26/com.biosystem.lock_262EBBADCFBAE6AE20AD505BAE26FF724A0CDA65551EEC77E6E02E727EB0C4D2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE`."
             }
         ]
     },
@@ -37086,6 +37446,14 @@
                 "URL": "https://play.google.com/store/apps/details?id=ad.or.app",
                 "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
                 "submitter": "Claude (Opus 5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.biosystem.lock v2.9.0 (versionCode 36), in Java field `UUID_SERVICE`, declared in Java package `com.ttlock.bl.sdk.mulfunkeyboard.api` (third-party SDK). Classification source: cross-file usage:getService(UUID_SERVICE).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.biosystem.lock v2.9.0: used as a GATT Service. The mulfunkeyboard GATT helper sets UUID_SERVICE to 00001510 and passes it to getService.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -37137,6 +37505,13 @@
                 "version_name": "4.0.3",
                 "package_path": "AndroZoo/apks/e1/ad.or.app_E18C8CDA5F1D3F51E2DC23AC78AFD6F5B396AD2A4BF6D4EB6623B0F4BF463A95.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE`."
+            },
+            {
+                "package_id": "com.biosystem.lock",
+                "version_code": 36,
+                "version_name": "2.9.0",
+                "package_path": "AndroZoo/apks/26/com.biosystem.lock_262EBBADCFBAE6AE20AD505BAE26FF724A0CDA65551EEC77E6E02E727EB0C4D2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE`."
             }
         ]
     },
@@ -37183,6 +37558,14 @@
                 "URL": "https://play.google.com/store/apps/details?id=ad.or.app",
                 "description": "APK at this package + version is downloadable from play.google.com; URL verified (status=ok, direct_download=False). The analyzed binary was retrieved from the AndroZoo dataset.",
                 "submitter": "Claude (Opus 5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.biosystem.lock v2.9.0 (versionCode 36), in Java field `UUID_SERVICE_STANDALONE_DOOR_SENSOR`, declared in Java package `com.ttlock.bl.sdk.constant` (third-party SDK). Classification source: field-name:UUID_SERVICE_STANDALONE_DOOR_SENSOR.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.biosystem.lock v2.9.0: used as a GATT Service. The standalone door sensor helper passes 1611 through setUUID_SERVICE, which writes the base field read by getService; its own field at line 36 is shadowed.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -37233,6 +37616,13 @@
                 "version_code": 400030005,
                 "version_name": "4.0.3",
                 "package_path": "AndroZoo/apks/e1/ad.or.app_E18C8CDA5F1D3F51E2DC23AC78AFD6F5B396AD2A4BF6D4EB6623B0F4BF463A95.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE_STANDALONE_DOOR_SENSOR`."
+            },
+            {
+                "package_id": "com.biosystem.lock",
+                "version_code": 36,
+                "version_name": "2.9.0",
+                "package_path": "AndroZoo/apks/26/com.biosystem.lock_262EBBADCFBAE6AE20AD505BAE26FF724A0CDA65551EEC77E6E02E727EB0C4D2.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE_STANDALONE_DOOR_SENSOR`."
             }
         ]
@@ -37483,6 +37873,30 @@
             {
                 "description": "Source review of com.omnitecsystems.miyaveV2 v1.17.0: used as a GATT Service. The gateway SDK uses this UUID in BluetoothGatt.getService and also scans using it as a service UUID.",
                 "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.glo.smart v2.8.0 (versionCode 20800), in Java field `UUID_SERVICE`, declared in Java package `com.ttlock.bl.sdk.gateway.api` (third-party SDK). Classification source: cross-file usage:getService(UUID_SERVICE).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.dogma.smart v2.7.10 (versionCode 20710), in Java field `UUID_SERVICE`, declared in Java package `com.ttlock.bl.sdk.gateway.api` (third-party SDK). Classification source: cross-file usage:getService(UUID_SERVICE).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.biosystem.lock v2.9.0 (versionCode 36), in Java field `UUID_SERVICE`, declared in Java package `com.ttlock.gateway.sdk.callback` (third-party SDK). Classification source: cross-file usage:getService(UUID_SERVICE).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.glo.smart v2.8.0: used as a GATT Service. The gateway helper passes UUID_SERVICE (00001911-0000-1000-8000-00805f9b34fb) to getService and matches write and notify characteristics by equality.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.dogma.smart v2.7.10: used as a GATT Service. Passed to getService in the gateway helper.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.biosystem.lock v2.9.0: used as a GATT Service. The gateway GATT helper sets static UUID_SERVICE to 00001911 and passes it to getService; the same class's gatewayEcho sends the string SCIENER.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -37812,6 +38226,27 @@
                 "version_code": 152,
                 "version_name": "1.17.0",
                 "package_path": "AndroZoo/apks/28/com.omnitecsystems.miyaveV2_28351550AFCAB8EC9207AC21B772D8539D2674D57EFEFAE706C54F985E72A1CD.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE`."
+            },
+            {
+                "package_id": "com.glo.smart",
+                "version_code": 20800,
+                "version_name": "2.8.0",
+                "package_path": "AndroZoo/apks/25/com.glo.smart_256331D6076FCC13961D34E6DE4D8C14FCF1C5764B9B1D1C834386A4830480B7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE`."
+            },
+            {
+                "package_id": "com.dogma.smart",
+                "version_code": 20710,
+                "version_name": "2.7.10",
+                "package_path": "AndroZoo/apks/25/com.dogma.smart_2587A5FB35F0E21D0E3A765D1970B1C579EF98BE0E9A5C26A21D04D7C8BEFBB3.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE`."
+            },
+            {
+                "package_id": "com.biosystem.lock",
+                "version_code": 36,
+                "version_name": "2.9.0",
+                "package_path": "AndroZoo/apks/26/com.biosystem.lock_262EBBADCFBAE6AE20AD505BAE26FF724A0CDA65551EEC77E6E02E727EB0C4D2.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE`."
             }
         ]
@@ -43232,6 +43667,54 @@
             {
                 "description": "Source review of com.nrecollection v2.104512.17: used as a GATT Characteristic. BtSmartAirTransport calls getCharacteristic(READ_FROM_PERIPHERAL_CHARACTERISTIC), stores it as mReadCharacteristic and enables notifications on it.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.thebohemianspokane v2.99242.0 (versionCode 99242000), in Java field `READ_FROM_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(READ_FROM_PERIPHERAL_CHARACTERISTIC).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of br.com.lfmen v2.100155.0 (versionCode 100155000), in Java field `READ_FROM_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(READ_FROM_PERIPHERAL_CHARACTERISTIC).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions v2.102862.0 (versionCode 102862000), in Java field `READ_FROM_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(READ_FROM_PERIPHERAL_CHARACTERISTIC).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.cab9.androidApp.Driver v7.10.1 (versionCode 80102), in Java field `M`, declared in Java package `p137p7` (third-party SDK). Classification source: cross-file usage:getCharacteristic(M).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.org.mamawell v2.97563.0 (versionCode 97563000), in Java field `READ_FROM_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(READ_FROM_PERIPHERAL_CHARACTERISTIC).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.pocketintelligence.pos v7.1.6 (versionCode 700023), in Java field `READ_FROM_PERIPHERAL_CHARACTERISTIC`, declared in Java package `com.sumup.readerlib.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getCharacteristic(READ_FROM_PERIPHERAL_CHARACTERISTIC).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of branded.com.thebohemianspokane v2.99242.0: used as a GATT Characteristic. getCharacteristic(READ) in the AIR onCardReaderServiceFound, with notification set in the base transport; parent varies across the eight AIR-family services.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of br.com.lfmen v2.100155.0: used as a GATT Characteristic. getCharacteristic runs on whichever of the eight Air-family services is discovered, so the parent varies.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions v2.102862.0: used as a GATT Characteristic. getCharacteristic on whichever SumUp service the AIR transport receives, so the parent varies.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.cab9.androidApp.Driver v7.10.1: used as a GATT Characteristic. Characteristic bound by getCharacteristic in the Air/Solo handler and routed for notifications.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of branded.org.mamawell v2.97563.0: used as a GATT Characteristic. getCharacteristic(READ_FROM_PERIPHERAL_CHARACTERISTIC) runs in the Air onCardReaderServiceFound handler shared by all AIR_SERVICE_UUIDS, so the parent varies.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.pocketintelligence.pos v7.1.6: used as a GATT Characteristic. Passed to BluetoothGattService.getCharacteristic in the Air transport and used for GATT reads; the parent is any of the five PINPLUS_AIR services.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -44620,6 +45103,48 @@
                 "version_name": "2.104512.17",
                 "package_path": "AndroZoo/apks/2a/com.nrecollection_2ADB0500B110A0919C1D17D1A7D130C538F959374C506A3B03192E8AC7986876.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `READ_FROM_PERIPHERAL_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "branded.com.thebohemianspokane",
+                "version_code": 99242000,
+                "version_name": "2.99242.0",
+                "package_path": "AndroZoo/apks/24/branded.com.thebohemianspokane_24E82EA2D72D0A0635EBD9D3C498427CC9F1AC6D6925937C1E85121F79CA0BA7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `READ_FROM_PERIPHERAL_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "br.com.lfmen",
+                "version_code": 100155000,
+                "version_name": "2.100155.0",
+                "package_path": "AndroZoo/apks/26/br.com.lfmen_2617DFA74D52D11723BF9030BD225E64E4D04BF6E57184100A0830525991C565.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `READ_FROM_PERIPHERAL_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions",
+                "version_code": 102862000,
+                "version_name": "2.102862.0",
+                "package_path": "AndroZoo/apks/26/branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions_268E76A853444A3EE8516E95B4EFFD7A45CDAA8A6CFFCE0371FB1BC7908C53C7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `READ_FROM_PERIPHERAL_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "com.cab9.androidApp.Driver",
+                "version_code": 80102,
+                "version_name": "7.10.1",
+                "package_path": "AndroZoo/apks/27/com.cab9.androidApp.Driver_2752797B802564510FCF76E2049334734E2D19144633AE7D62C4ECE9BC13F1BB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `M`."
+            },
+            {
+                "package_id": "branded.org.mamawell",
+                "version_code": 97563000,
+                "version_name": "2.97563.0",
+                "package_path": "AndroZoo/apks/27/branded.org.mamawell_27FF7BA72A9BA970E65DDED6ECE1E145131614A6085CAF6AE871B9C2E11E92A5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `READ_FROM_PERIPHERAL_CHARACTERISTIC`."
+            },
+            {
+                "package_id": "com.pocketintelligence.pos",
+                "version_code": 700023,
+                "version_name": "7.1.6",
+                "package_path": "AndroZoo/apks/29/com.pocketintelligence.pos_2965CE180CF6F771CF5C52D6A48E20197C42BF335BE081AF0CED4E6AEE034A8D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `READ_FROM_PERIPHERAL_CHARACTERISTIC`."
             }
         ]
     },
@@ -45495,6 +46020,46 @@
             {
                 "description": "Source review of com.nrecollection v2.104512.17: used as a GATT Service. This UUID is in SOLO_FAMILY_UUIDS, part of getSumUpReaderUUIDs; BtSmartAirTransport returns that list and handleServicesDiscovered passes each entry to BluetoothGatt.getService(uuid).",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.thebohemianspokane v2.99242.0 (versionCode 99242000), in Java field `SOLO_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:SOLO_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of br.com.lfmen v2.100155.0 (versionCode 100155000), in Java field `SOLO_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:SOLO_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions v2.102862.0 (versionCode 102862000), in Java field `SOLO_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.util` (third-party SDK). Classification source: field-name:SOLO_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.cab9.androidApp.Driver v7.10.1 (versionCode 80102), in Java field `f17703V`, declared in Java package `p137p7` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.org.mamawell v2.97563.0 (versionCode 97563000), in Java field `SOLO_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: field-name:SOLO_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of branded.com.thebohemianspokane v2.99242.0: used as a GATT Service. In AIR_SERVICE_UUIDS, which CardReaderHelper.getAirLikeServiceUUIDs feeds into the list-driven getService loop.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of br.com.lfmen v2.100155.0: used as a GATT Service. In AIR_SERVICE_UUIDS, supplied through CardReaderHelper.getAirLikeServiceUUIDs to the discovery getService loop.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions v2.102862.0: used as a GATT Service. Listed in SOLO_FAMILY_UUIDS, which getSumUpReaderUUIDs returns to the AIR transport list that the base loop passes to getService.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.cab9.androidApp.Driver v7.10.1: used as a GATT Service. Solo service in the discovery list, mapped uniquely to SOLO.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of branded.org.mamawell v2.97563.0: used as a GATT Service. Listed in AIR_SERVICE_UUIDS, which BtSmartAirTransport supplies to handleServicesDiscovered, and getService(uuid) is called on each entry.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -46855,6 +47420,41 @@
                 "version_name": "2.104512.17",
                 "package_path": "AndroZoo/apks/2a/com.nrecollection_2ADB0500B110A0919C1D17D1A7D130C538F959374C506A3B03192E8AC7986876.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SOLO_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.com.thebohemianspokane",
+                "version_code": 99242000,
+                "version_name": "2.99242.0",
+                "package_path": "AndroZoo/apks/24/branded.com.thebohemianspokane_24E82EA2D72D0A0635EBD9D3C498427CC9F1AC6D6925937C1E85121F79CA0BA7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SOLO_SERVICE_UUID`."
+            },
+            {
+                "package_id": "br.com.lfmen",
+                "version_code": 100155000,
+                "version_name": "2.100155.0",
+                "package_path": "AndroZoo/apks/26/br.com.lfmen_2617DFA74D52D11723BF9030BD225E64E4D04BF6E57184100A0830525991C565.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SOLO_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions",
+                "version_code": 102862000,
+                "version_name": "2.102862.0",
+                "package_path": "AndroZoo/apks/26/branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions_268E76A853444A3EE8516E95B4EFFD7A45CDAA8A6CFFCE0371FB1BC7908C53C7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SOLO_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.cab9.androidApp.Driver",
+                "version_code": 80102,
+                "version_name": "7.10.1",
+                "package_path": "AndroZoo/apks/27/com.cab9.androidApp.Driver_2752797B802564510FCF76E2049334734E2D19144633AE7D62C4ECE9BC13F1BB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f17703V`."
+            },
+            {
+                "package_id": "branded.org.mamawell",
+                "version_code": 97563000,
+                "version_name": "2.97563.0",
+                "package_path": "AndroZoo/apks/27/branded.org.mamawell_27FF7BA72A9BA970E65DDED6ECE1E145131614A6085CAF6AE871B9C2E11E92A5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SOLO_SERVICE_UUID`."
             }
         ]
     },
@@ -47638,6 +48238,46 @@
             {
                 "description": "Source review of com.nrecollection v2.104512.17: used as a GATT Service. This UUID is in PINPLUS_SERVICE_UUIDS, which goes to BluetoothGatt.getService(uuid) in handleServicesDiscovered, and it is matched against the discovered service's UUID.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.thebohemianspokane v2.99242.0 (versionCode 99242000), in Java field `GMX_PIN_CLESS_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getService(GMX_PIN_CLESS_SERVICE_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of br.com.lfmen v2.100155.0 (versionCode 100155000), in Java field `GMX_PIN_CLESS_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getService(GMX_PIN_CLESS_SERVICE_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions v2.102862.0 (versionCode 102862000), in Java field `GMX_PIN_CLESS_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.util` (third-party SDK). Classification source: cross-file usage:getService(GMX_PIN_CLESS_SERVICE_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.cab9.androidApp.Driver v7.10.1 (versionCode 80102), in Java field `f17716S`, declared in Java package `p137p7` (third-party SDK). Classification source: cross-file usage:getService(f17716S).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.org.mamawell v2.97563.0 (versionCode 97563000), in Java field `GMX_PIN_CLESS_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getService(GMX_PIN_CLESS_SERVICE_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of branded.com.thebohemianspokane v2.99242.0: used as a GATT Service. In PINPLUS_SERVICE_UUIDS, which getCardReaderServiceUUUIDs feeds into the list-driven getService loop.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of br.com.lfmen v2.100155.0: used as a GATT Service. Declared as GMX_PIN_CLESS_SERVICE_UUID, listed in PINPLUS_SERVICE_UUIDS, and matched by getService in discovery.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions v2.102862.0: used as a GATT Service. Compared with getUuid during service discovery to select the PIN branch, and listed in PINPLUS_SERVICE_UUIDS for getService.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.cab9.androidApp.Driver v7.10.1: used as a GATT Service. PIN+ contactless service in the discovery list, mapped uniquely to PIN_PLUS_CLESS.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of branded.org.mamawell v2.97563.0: used as a GATT Service. Listed in PINPLUS_SERVICE_UUIDS, and handleServicesDiscovered calls getService(uuid) on each entry.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -48865,6 +49505,41 @@
                 "version_name": "2.104512.17",
                 "package_path": "AndroZoo/apks/2a/com.nrecollection_2ADB0500B110A0919C1D17D1A7D130C538F959374C506A3B03192E8AC7986876.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PIN_CLESS_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.com.thebohemianspokane",
+                "version_code": 99242000,
+                "version_name": "2.99242.0",
+                "package_path": "AndroZoo/apks/24/branded.com.thebohemianspokane_24E82EA2D72D0A0635EBD9D3C498427CC9F1AC6D6925937C1E85121F79CA0BA7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PIN_CLESS_SERVICE_UUID`."
+            },
+            {
+                "package_id": "br.com.lfmen",
+                "version_code": 100155000,
+                "version_name": "2.100155.0",
+                "package_path": "AndroZoo/apks/26/br.com.lfmen_2617DFA74D52D11723BF9030BD225E64E4D04BF6E57184100A0830525991C565.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PIN_CLESS_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions",
+                "version_code": 102862000,
+                "version_name": "2.102862.0",
+                "package_path": "AndroZoo/apks/26/branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions_268E76A853444A3EE8516E95B4EFFD7A45CDAA8A6CFFCE0371FB1BC7908C53C7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PIN_CLESS_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.cab9.androidApp.Driver",
+                "version_code": 80102,
+                "version_name": "7.10.1",
+                "package_path": "AndroZoo/apks/27/com.cab9.androidApp.Driver_2752797B802564510FCF76E2049334734E2D19144633AE7D62C4ECE9BC13F1BB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f17716S`."
+            },
+            {
+                "package_id": "branded.org.mamawell",
+                "version_code": 97563000,
+                "version_name": "2.97563.0",
+                "package_path": "AndroZoo/apks/27/branded.org.mamawell_27FF7BA72A9BA970E65DDED6ECE1E145131614A6085CAF6AE871B9C2E11E92A5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PIN_CLESS_SERVICE_UUID`."
             }
         ]
     },
@@ -49774,6 +50449,54 @@
             {
                 "description": "Source review of com.nrecollection v2.104512.17: used as a GATT Service. This UUID is in PINPLUS_SERVICE_UUIDS, which goes to BluetoothGatt.getService(uuid) in handleServicesDiscovered; it is also matched against the found service and against mServiceFound for the wake timeout.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.com.thebohemianspokane v2.99242.0 (versionCode 99242000), in Java field `GMX_PIN_LITE_V2_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getService(GMX_PIN_LITE_V2_SERVICE_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of br.com.lfmen v2.100155.0 (versionCode 100155000), in Java field `GMX_PIN_LITE_V2_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getService(GMX_PIN_LITE_V2_SERVICE_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions v2.102862.0 (versionCode 102862000), in Java field `GMX_PIN_LITE_V2_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.util` (third-party SDK). Classification source: cross-file usage:getService(GMX_PIN_LITE_V2_SERVICE_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.cab9.androidApp.Driver v7.10.1 (versionCode 80102), in Java field `f17715R`, declared in Java package `p137p7` (third-party SDK). Classification source: cross-file usage:getService(f17715R).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of branded.org.mamawell v2.97563.0 (versionCode 97563000), in Java field `GMX_PIN_LITE_V2_SERVICE_UUID`, declared in Java package `com.sumup.reader.core.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getService(GMX_PIN_LITE_V2_SERVICE_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.pocketintelligence.pos v7.1.6 (versionCode 700023), in Java field `GMX_PIN_LITE_V2_SERVICE_UUID`, declared in Java package `com.sumup.readerlib.pinplus.transport` (third-party SDK). Classification source: cross-file usage:getService(GMX_PIN_LITE_V2_SERVICE_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of branded.com.thebohemianspokane v2.99242.0: used as a GATT Service. In PINPLUS_SERVICE_UUIDS, which getCardReaderServiceUUUIDs feeds into the list-driven getService loop.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of br.com.lfmen v2.100155.0: used as a GATT Service. Declared as GMX_PIN_LITE_V2_SERVICE_UUID, listed in PINPLUS_SERVICE_UUIDS, and matched by getService in discovery.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions v2.102862.0: used as a GATT Service. Compared with getUuid during service discovery to select the PIN branch, and listed in PINPLUS_SERVICE_UUIDS for getService.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.cab9.androidApp.Driver v7.10.1: used as a GATT Service. PIN+ CSR service in the discovery list, in the PIN_PLUS_LITE group.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of branded.org.mamawell v2.97563.0: used as a GATT Service. Listed in PINPLUS_SERVICE_UUIDS, and handleServicesDiscovered calls getService(uuid) on each entry.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.pocketintelligence.pos v7.1.6: used as a GATT Service. Listed in PINPLUS_GMX_SERVICE_UUIDS and matched with BluetoothGatt.getService during discovery.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -51119,6 +51842,48 @@
                 "version_code": 104512017,
                 "version_name": "2.104512.17",
                 "package_path": "AndroZoo/apks/2a/com.nrecollection_2ADB0500B110A0919C1D17D1A7D130C538F959374C506A3B03192E8AC7986876.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PIN_LITE_V2_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.com.thebohemianspokane",
+                "version_code": 99242000,
+                "version_name": "2.99242.0",
+                "package_path": "AndroZoo/apks/24/branded.com.thebohemianspokane_24E82EA2D72D0A0635EBD9D3C498427CC9F1AC6D6925937C1E85121F79CA0BA7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PIN_LITE_V2_SERVICE_UUID`."
+            },
+            {
+                "package_id": "br.com.lfmen",
+                "version_code": 100155000,
+                "version_name": "2.100155.0",
+                "package_path": "AndroZoo/apks/26/br.com.lfmen_2617DFA74D52D11723BF9030BD225E64E4D04BF6E57184100A0830525991C565.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PIN_LITE_V2_SERVICE_UUID`."
+            },
+            {
+                "package_id": "branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions",
+                "version_code": 102862000,
+                "version_name": "2.102862.0",
+                "package_path": "AndroZoo/apks/26/branded.mf36e6d31873f4fd48d3f36c716de5df9.braverthanlions_268E76A853444A3EE8516E95B4EFFD7A45CDAA8A6CFFCE0371FB1BC7908C53C7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PIN_LITE_V2_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.cab9.androidApp.Driver",
+                "version_code": 80102,
+                "version_name": "7.10.1",
+                "package_path": "AndroZoo/apks/27/com.cab9.androidApp.Driver_2752797B802564510FCF76E2049334734E2D19144633AE7D62C4ECE9BC13F1BB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f17715R`."
+            },
+            {
+                "package_id": "branded.org.mamawell",
+                "version_code": 97563000,
+                "version_name": "2.97563.0",
+                "package_path": "AndroZoo/apks/27/branded.org.mamawell_27FF7BA72A9BA970E65DDED6ECE1E145131614A6085CAF6AE871B9C2E11E92A5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PIN_LITE_V2_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.pocketintelligence.pos",
+                "version_code": 700023,
+                "version_name": "7.1.6",
+                "package_path": "AndroZoo/apks/29/com.pocketintelligence.pos_2965CE180CF6F771CF5C52D6A48E20197C42BF335BE081AF0CED4E6AEE034A8D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GMX_PIN_LITE_V2_SERVICE_UUID`."
             }
         ]
@@ -68397,6 +69162,78 @@
             {
                 "description": "Source review of com.petsnowy v3.0.1: used as a GATT Service. thingble_ChannelController calls BluetoothClient.write(mac,1920,2b23...).",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.positivo.casainteligente v11.0.0 (versionCode 252), in Java field `qpppdqb`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.positivo.casainteligente v11.0.0: used as a GATT Service. Passed directly as the service for the 2b23 BLE client write and the 2b24 notify pair.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.plusstyle.cn v1.3.9 (versionCode 76), in Java field `qpppdqb`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.heatlink.smart v1.0.8 (versionCode 7), in Java field `qpppdqb`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.byt.batteryito v3.7.1 (versionCode 399), in Java field `qpppdqb`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.opti.kinect v1.0.5 (versionCode 6), in Java field `qpppdqb`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.at.dry v1.0.3 (versionCode 4), in Java field `qpppdqb`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.okasha.smart v1.1.9 (versionCode 18), in Java field `qpppdqb`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.Mycond v1.0.4 (versionCode 5), in Java field `qpppdqb`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.fnk.fnk v1.0.9 (versionCode 10), in Java field `qpppdqb`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.plusstyle.cn v1.3.9: used as a GATT Service. Service argument of a ThingUUID notification binding with 2b24 and of a BluetoothClient write with characteristic 2b23.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.heatlink.smart v1.0.8: used as a GATT Service. Service for the 2b23 write and for the 2b24 notification characteristic.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.byt.batteryito v3.7.1: used as a GATT Service. Service argument of the BluetoothClient.write for characteristic 2b23 and of the notify pair (1920, 2b24).",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.opti.kinect v1.0.5: used as a GATT Service. Used as the service in a Thingclips BLE write and in a notification binding to characteristic 2b24.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.at.dry v1.0.3: used as a GATT Service. Used as the service in a ConnectBuilder ThingUUID and as the service argument of a write call.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.okasha.smart v1.1.9: used as a GATT Service. Used as the service for the 2b23 write and for the 2b24 notification in the connect builder.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.Mycond v1.0.4: used as a GATT Service. Service in a BluetoothClient write and in a ConnectBuilder notification binding with 2b24.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.fnk.fnk v1.0.9: used as a GATT Service. Service argument of the 2b23 write and the 2b24 notify pair.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -70303,6 +71140,69 @@
                 "version_name": "3.0.1",
                 "package_path": "AndroZoo/apks/2a/com.petsnowy_2AAF17568866660BAFF5BAB7C078BF67340174D1A3E6F90438EF67ED77F1F407.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `qpppdqb`."
+            },
+            {
+                "package_id": "com.positivo.casainteligente",
+                "version_code": 252,
+                "version_name": "11.0.0",
+                "package_path": "AndroZoo/apks/24/com.positivo.casainteligente_242A301CA334B5DD413D7DD22128472E1A674FF261EDF3D52A35FC2FD01A1E25.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `qpppdqb`."
+            },
+            {
+                "package_id": "com.plusstyle.cn",
+                "version_code": 76,
+                "version_name": "1.3.9",
+                "package_path": "AndroZoo/apks/25/com.plusstyle.cn_25790E7529466C1ACA4A499BAA06938DA042843F1E1A545AE4B4D97807C9F91D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `qpppdqb`."
+            },
+            {
+                "package_id": "com.heatlink.smart",
+                "version_code": 7,
+                "version_name": "1.0.8",
+                "package_path": "AndroZoo/apks/26/com.heatlink.smart_269B7DFECE50652353F787FA9731E3A476FCE56E0AC380078EC37D13A4C6F16D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `qpppdqb`."
+            },
+            {
+                "package_id": "com.byt.batteryito",
+                "version_code": 399,
+                "version_name": "3.7.1",
+                "package_path": "AndroZoo/apks/28/com.byt.batteryito_28C6C5EC6369F1394A798732F2D1F91E5B3EF96ECCEEC70513C474D822A90268.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `qpppdqb`."
+            },
+            {
+                "package_id": "com.opti.kinect",
+                "version_code": 6,
+                "version_name": "1.0.5",
+                "package_path": "AndroZoo/apks/28/com.opti.kinect_2828E591B336AF4CC6DD503DB9F5D8E52EA421D97BA734D47E2DF978185E5E78.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `qpppdqb`."
+            },
+            {
+                "package_id": "com.at.dry",
+                "version_code": 4,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/28/com.at.dry_28838D4B736F268EB2EEC01A475DA746D4C24476E4ABA789A7C37884F0A61281.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `qpppdqb`."
+            },
+            {
+                "package_id": "com.okasha.smart",
+                "version_code": 18,
+                "version_name": "1.1.9",
+                "package_path": "AndroZoo/apks/28/com.okasha.smart_28AA6EA0AFC078A976F34E1D75641651B7D7871BED6A0EA4FD07E1C3EB1AFF0D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `qpppdqb`."
+            },
+            {
+                "package_id": "com.Mycond",
+                "version_code": 5,
+                "version_name": "1.0.4",
+                "package_path": "AndroZoo/apks/28/com.Mycond_28CD25B9A94DEE804D8D1535A084239F99B23FA8093510EE0A2A785BBD38824B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `qpppdqb`."
+            },
+            {
+                "package_id": "com.fnk.fnk",
+                "version_code": 10,
+                "version_name": "1.0.9",
+                "package_path": "AndroZoo/apks/29/com.fnk.fnk_291C2440802ADB05DE3A8063B98B677054A8A4D8E8DD02EA37BA3BF197C8F947.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `qpppdqb`."
             }
         ]
     },
@@ -71510,6 +72410,78 @@
             {
                 "description": "Source review of com.petsnowy v3.0.1: used as a GATT Service. sendOtaV1Data in the P1 Security and P1 Normal delegates sets it as the XRequest service, with characteristic 2b12.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.positivo.casainteligente v11.0.0 (versionCode 252), in Java field `pppbppp`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.positivo.casainteligente v11.0.0: used as a GATT Service. Service of the OTA v1 pair (1912 service, 2b12 characteristic) set on XRequest.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.plusstyle.cn v1.3.9 (versionCode 76), in Java field `pppbppp`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.heatlink.smart v1.0.8 (versionCode 7), in Java field `pppbppp`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.byt.batteryito v3.7.1 (versionCode 399), in Java field `pppbppp`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.opti.kinect v1.0.5 (versionCode 6), in Java field `pppbppp`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.at.dry v1.0.3 (versionCode 4), in Java field `pppbppp`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.okasha.smart v1.1.9 (versionCode 18), in Java field `pppbppp`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.Mycond v1.0.4 (versionCode 5), in Java field `pppbppp`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.fnk.fnk v1.0.9 (versionCode 10), in Java field `pppbppp`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.plusstyle.cn v1.3.9: used as a GATT Service. Service argument of an XRequest whose characteristic is 2b12, and the XRequest service and characteristic are passed to BluetoothClient write.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.heatlink.smart v1.0.8: used as a GATT Service. Set as the XRequest service with 2b12 as characteristic, queued through the wrapper chain to BleConnectWorker.getCharacter.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.byt.batteryito v3.7.1: used as a GATT Service. Service argument of the XRequest (1912, 2b12) used for the OTA v1 data send.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.opti.kinect v1.0.5: used as a GATT Service. Set as the service on Thingclips XRequest objects that also name characteristic 2b12.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.at.dry v1.0.3: used as a GATT Service. Set as the XRequest service UUID and consumed as the service argument of the write call.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.okasha.smart v1.1.9: used as a GATT Service. Set as the XRequest service paired with characteristic 2b12 in two flows.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.Mycond v1.0.4: used as a GATT Service. Service in XRequest calls with characteristic 2b12.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.fnk.fnk v1.0.9: used as a GATT Service. Service argument paired with 2b12 at these sites.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -73409,6 +74381,69 @@
                 "version_name": "3.0.1",
                 "package_path": "AndroZoo/apks/2a/com.petsnowy_2AAF17568866660BAFF5BAB7C078BF67340174D1A3E6F90438EF67ED77F1F407.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `pppbppp`."
+            },
+            {
+                "package_id": "com.positivo.casainteligente",
+                "version_code": 252,
+                "version_name": "11.0.0",
+                "package_path": "AndroZoo/apks/24/com.positivo.casainteligente_242A301CA334B5DD413D7DD22128472E1A674FF261EDF3D52A35FC2FD01A1E25.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `pppbppp`."
+            },
+            {
+                "package_id": "com.plusstyle.cn",
+                "version_code": 76,
+                "version_name": "1.3.9",
+                "package_path": "AndroZoo/apks/25/com.plusstyle.cn_25790E7529466C1ACA4A499BAA06938DA042843F1E1A545AE4B4D97807C9F91D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `pppbppp`."
+            },
+            {
+                "package_id": "com.heatlink.smart",
+                "version_code": 7,
+                "version_name": "1.0.8",
+                "package_path": "AndroZoo/apks/26/com.heatlink.smart_269B7DFECE50652353F787FA9731E3A476FCE56E0AC380078EC37D13A4C6F16D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `pppbppp`."
+            },
+            {
+                "package_id": "com.byt.batteryito",
+                "version_code": 399,
+                "version_name": "3.7.1",
+                "package_path": "AndroZoo/apks/28/com.byt.batteryito_28C6C5EC6369F1394A798732F2D1F91E5B3EF96ECCEEC70513C474D822A90268.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `pppbppp`."
+            },
+            {
+                "package_id": "com.opti.kinect",
+                "version_code": 6,
+                "version_name": "1.0.5",
+                "package_path": "AndroZoo/apks/28/com.opti.kinect_2828E591B336AF4CC6DD503DB9F5D8E52EA421D97BA734D47E2DF978185E5E78.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `pppbppp`."
+            },
+            {
+                "package_id": "com.at.dry",
+                "version_code": 4,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/28/com.at.dry_28838D4B736F268EB2EEC01A475DA746D4C24476E4ABA789A7C37884F0A61281.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `pppbppp`."
+            },
+            {
+                "package_id": "com.okasha.smart",
+                "version_code": 18,
+                "version_name": "1.1.9",
+                "package_path": "AndroZoo/apks/28/com.okasha.smart_28AA6EA0AFC078A976F34E1D75641651B7D7871BED6A0EA4FD07E1C3EB1AFF0D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `pppbppp`."
+            },
+            {
+                "package_id": "com.Mycond",
+                "version_code": 5,
+                "version_name": "1.0.4",
+                "package_path": "AndroZoo/apks/28/com.Mycond_28CD25B9A94DEE804D8D1535A084239F99B23FA8093510EE0A2A785BBD38824B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `pppbppp`."
+            },
+            {
+                "package_id": "com.fnk.fnk",
+                "version_code": 10,
+                "version_name": "1.0.9",
+                "package_path": "AndroZoo/apks/29/com.fnk.fnk_291C2440802ADB05DE3A8063B98B677054A8A4D8E8DD02EA37BA3BF197C8F947.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `pppbppp`."
             }
         ]
     },
@@ -74883,6 +75918,102 @@
             {
                 "description": "Source review of com.sharetronic.sharefitpro v1.3.1: used as a GATT Service. UTE nadalsdk field uteif.uteif.utereturn is passed to getService to reach 2bb0 (notify) and 2bb1 (write, CLIP path); this is not Tuya code.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.positivo.casainteligente v11.0.0 (versionCode 252), in Java field `bpbbqdb`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.positivo.casainteligente v11.0.0: used as a GATT Service. Service of the below-400-firmware pair (2b11 write, 2b10 notify) in connect options and default XRequest wiring.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.glo.smart v2.8.0 (versionCode 20800), in Java field `UUID_SERVICE`, declared in Java package `com.ttlock.bl.sdk.scanner` (third-party SDK). Classification source: cross-file usage:getService(a1).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.dogma.smart v2.7.10 (versionCode 20710), in Java field `UUID_SERVICE`, declared in Java package `com.ttlock.bl.sdk.scanner` (third-party SDK). Classification source: cross-file usage:getService(a1).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.plusstyle.cn v1.3.9 (versionCode 76), in Java field `bpbbqdb`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.biosystem.lock v2.9.0 (versionCode 36), in Java field `UUID_SERVICE`, declared in Java package `com.ttlock.bl.sdk.service` (third-party SDK). Classification source: cross-file usage:getService(TTL_SERVICE).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.heatlink.smart v1.0.8 (versionCode 7), in Java field `bdpdqbp`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.byt.batteryito v3.7.1 (versionCode 399), in Java field `bpbbqdb`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.opti.kinect v1.0.5 (versionCode 6), in Java field `bdpdqbp`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.at.dry v1.0.3 (versionCode 4), in Java field `bpbbqdb`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.okasha.smart v1.1.9 (versionCode 18), in Java field `bpbbqdb`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.Mycond v1.0.4 (versionCode 5), in Java field `bpbbqdb`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.fnk.fnk v1.0.9 (versionCode 10), in Java field `bdpdqbp`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.glo.smart v2.8.0: used as a GATT Service. sets a1 to 00001910-0000-1000-8000-00805f9b34fb and passes it to getService, while ScannerCompat uses the same value only as a scan filter.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.dogma.smart v2.7.10: used as a GATT Service. Assigned as the GATT service in and passed to getService there.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.plusstyle.cn v1.3.9: used as a GATT Service. Service argument of ThingUUID communication and notification bindings that feed the connect worker's BluetoothGatt.getService lookup.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.biosystem.lock v2.9.0: used as a GATT Service. BluetoothLeService sets UUID_SERVICE to TTL_SERVICE when scanBongOnly is false and passes it to BluetoothGatt.getService.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.heatlink.smart v1.0.8: used as a GATT Service. Matched against discovered GATT service UUIDs and used as the default XRequest service, which reaches getService through the wrapper chain.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.byt.batteryito v3.7.1: used as a GATT Service. Service argument of ThingUUID pairs (1910, 2b11) and (1910, 2b10) that reach BleConnectWorker getService.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.opti.kinect v1.0.5: used as a GATT Service. Matched against discovered service UUIDs and used as the communication service in Thingclips ConnectOptions.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.at.dry v1.0.3: used as a GATT Service. Passed as the communication service in ConnectOptions.ThingUUID and looked up by BleConnectWorker.getCharacter.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.okasha.smart v1.1.9: used as a GATT Service. Matched against discovered GATT service UUIDs and used as a service in connect builders.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.Mycond v1.0.4: used as a GATT Service. Service in an XRequest and in ConnectBuilder ThingUUID bindings with characteristics 2b11 and 2b10.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.fnk.fnk v1.0.9: used as a GATT Service. Service argument of ThingUUID and XRequest pairs with 2b10 and 2b11.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -77186,6 +78317,90 @@
                 "version_name": "1.3.1",
                 "package_path": "AndroZoo/apks/2a/com.sharetronic.sharefitpro_2AD78BD0E9A6E94F87C8E194FF7E97EDA5AAB4B2D9476421B3FD10FA467D8167.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `utereturn`."
+            },
+            {
+                "package_id": "com.positivo.casainteligente",
+                "version_code": 252,
+                "version_name": "11.0.0",
+                "package_path": "AndroZoo/apks/24/com.positivo.casainteligente_242A301CA334B5DD413D7DD22128472E1A674FF261EDF3D52A35FC2FD01A1E25.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `bpbbqdb`."
+            },
+            {
+                "package_id": "com.glo.smart",
+                "version_code": 20800,
+                "version_name": "2.8.0",
+                "package_path": "AndroZoo/apks/25/com.glo.smart_256331D6076FCC13961D34E6DE4D8C14FCF1C5764B9B1D1C834386A4830480B7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE`."
+            },
+            {
+                "package_id": "com.dogma.smart",
+                "version_code": 20710,
+                "version_name": "2.7.10",
+                "package_path": "AndroZoo/apks/25/com.dogma.smart_2587A5FB35F0E21D0E3A765D1970B1C579EF98BE0E9A5C26A21D04D7C8BEFBB3.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE`."
+            },
+            {
+                "package_id": "com.plusstyle.cn",
+                "version_code": 76,
+                "version_name": "1.3.9",
+                "package_path": "AndroZoo/apks/25/com.plusstyle.cn_25790E7529466C1ACA4A499BAA06938DA042843F1E1A545AE4B4D97807C9F91D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `bpbbqdb`."
+            },
+            {
+                "package_id": "com.biosystem.lock",
+                "version_code": 36,
+                "version_name": "2.9.0",
+                "package_path": "AndroZoo/apks/26/com.biosystem.lock_262EBBADCFBAE6AE20AD505BAE26FF724A0CDA65551EEC77E6E02E727EB0C4D2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE`."
+            },
+            {
+                "package_id": "com.heatlink.smart",
+                "version_code": 7,
+                "version_name": "1.0.8",
+                "package_path": "AndroZoo/apks/26/com.heatlink.smart_269B7DFECE50652353F787FA9731E3A476FCE56E0AC380078EC37D13A4C6F16D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `bdpdqbp`."
+            },
+            {
+                "package_id": "com.byt.batteryito",
+                "version_code": 399,
+                "version_name": "3.7.1",
+                "package_path": "AndroZoo/apks/28/com.byt.batteryito_28C6C5EC6369F1394A798732F2D1F91E5B3EF96ECCEEC70513C474D822A90268.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `bpbbqdb`."
+            },
+            {
+                "package_id": "com.opti.kinect",
+                "version_code": 6,
+                "version_name": "1.0.5",
+                "package_path": "AndroZoo/apks/28/com.opti.kinect_2828E591B336AF4CC6DD503DB9F5D8E52EA421D97BA734D47E2DF978185E5E78.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `bdpdqbp`."
+            },
+            {
+                "package_id": "com.at.dry",
+                "version_code": 4,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/28/com.at.dry_28838D4B736F268EB2EEC01A475DA746D4C24476E4ABA789A7C37884F0A61281.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `bpbbqdb`."
+            },
+            {
+                "package_id": "com.okasha.smart",
+                "version_code": 18,
+                "version_name": "1.1.9",
+                "package_path": "AndroZoo/apks/28/com.okasha.smart_28AA6EA0AFC078A976F34E1D75641651B7D7871BED6A0EA4FD07E1C3EB1AFF0D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `bpbbqdb`."
+            },
+            {
+                "package_id": "com.Mycond",
+                "version_code": 5,
+                "version_name": "1.0.4",
+                "package_path": "AndroZoo/apks/28/com.Mycond_28CD25B9A94DEE804D8D1535A084239F99B23FA8093510EE0A2A785BBD38824B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `bpbbqdb`."
+            },
+            {
+                "package_id": "com.fnk.fnk",
+                "version_code": 10,
+                "version_name": "1.0.9",
+                "package_path": "AndroZoo/apks/29/com.fnk.fnk_291C2440802ADB05DE3A8063B98B677054A8A4D8E8DD02EA37BA3BF197C8F947.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `bdpdqbp`."
             }
         ]
     },
@@ -77951,6 +79166,22 @@
             {
                 "description": "Source review of com.wb.guestapp v1.5.28: used as a GATT Service. After discovery, TRBrokerSession compares each service from BluetoothGatt.getServices to this UUID and stores the match as this.n.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.guestexpressapp.northbeachplantation v3.2 (versionCode 20250709), in Java field `D`, declared in Java package `com.utc.fs.trframework` (third-party SDK). Classification source: cross-file usage:getService(D).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.intelitycorp.icedroidplus.innisbrookresort v6.0.0-553 (versionCode 1606000553), in Java field `D`, declared in Java package `com.utc.fs.trframework` (third-party SDK). Classification source: cross-file usage:getService(D).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.guestexpressapp.northbeachplantation v3.2: used as a GATT Service. Discovered service is matched by UUID equality and stored in this.e.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.intelitycorp.icedroidplus.innisbrookresort v6.0.0-553: used as a GATT Service. Constant D is matched against discovered service UUIDs, and the matched service is the one all characteristic lookups use.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -79150,6 +80381,20 @@
                 "version_name": "1.5.28",
                 "package_path": "AndroZoo/apks/2a/com.wb.guestapp_2A2E4452A13E1FECBB6BF033FCE2AE42A2988AB6C74A635C441484776EE62BE8.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f3474a`."
+            },
+            {
+                "package_id": "com.guestexpressapp.northbeachplantation",
+                "version_code": 20250709,
+                "version_name": "3.2",
+                "package_path": "AndroZoo/apks/26/com.guestexpressapp.northbeachplantation_268CF9D1E03BD6E35B2FDB4D98EBED4CCD9C2D2219C80C70586424D694BF1112.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `D`."
+            },
+            {
+                "package_id": "com.intelitycorp.icedroidplus.innisbrookresort",
+                "version_code": 1606000553,
+                "version_name": "6.0.0-553",
+                "package_path": "AndroZoo/apks/29/com.intelitycorp.icedroidplus.innisbrookresort_29B65A35B96A63C005774B8C6B0CD87A689B942382AC2297EDDA1A218AB1C05F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `D`."
             }
         ]
     },
@@ -79903,6 +81148,22 @@
             {
                 "description": "Source review of com.wb.guestapp v1.5.28: used as a GATT Characteristic of service 1bc5d5a5-0200-9ca5-e311-770e2068dc76. this.r = getCharacteristic(e) on the matched 9CA5 broker service; the session requires it.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.guestexpressapp.northbeachplantation v3.2 (versionCode 20250709), in Java field `H`, declared in Java package `com.utc.fs.trframework` (third-party SDK). Classification source: cross-file usage:getCharacteristic(H).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.intelitycorp.icedroidplus.innisbrookresort v6.0.0-553 (versionCode 1606000553), in Java field `H`, declared in Java package `com.utc.fs.trframework` (third-party SDK). Classification source: cross-file usage:getCharacteristic(H).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.guestexpressapp.northbeachplantation v3.2: used as a GATT Characteristic of service 1bc5d5a5-0200-9ca5-e311-770e2068dc76. Looked up with getCharacteristic on the parent held in this.e.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.intelitycorp.icedroidplus.innisbrookresort v6.0.0-553: used as a GATT Characteristic of service 1bc5d5a5-0200-9ca5-e311-770e2068dc76. Looked up with getCharacteristic on the D service held in f6984e, which is assigned only on a D match.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -81109,6 +82370,20 @@
                 "version_name": "1.5.28",
                 "package_path": "AndroZoo/apks/2a/com.wb.guestapp_2A2E4452A13E1FECBB6BF033FCE2AE42A2988AB6C74A635C441484776EE62BE8.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `e`."
+            },
+            {
+                "package_id": "com.guestexpressapp.northbeachplantation",
+                "version_code": 20250709,
+                "version_name": "3.2",
+                "package_path": "AndroZoo/apks/26/com.guestexpressapp.northbeachplantation_268CF9D1E03BD6E35B2FDB4D98EBED4CCD9C2D2219C80C70586424D694BF1112.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `H`."
+            },
+            {
+                "package_id": "com.intelitycorp.icedroidplus.innisbrookresort",
+                "version_code": 1606000553,
+                "version_name": "6.0.0-553",
+                "package_path": "AndroZoo/apks/29/com.intelitycorp.icedroidplus.innisbrookresort_29B65A35B96A63C005774B8C6B0CD87A689B942382AC2297EDDA1A218AB1C05F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `H`."
             }
         ],
         "parent_UUID": "1bc5d5a5-0200-9ca5-e311-770e2068dc76"
@@ -81863,6 +83138,22 @@
             {
                 "description": "Source review of com.wb.guestapp v1.5.28: used as a GATT Characteristic of service 1bc5d5a5-0200-9ca5-e311-770e2068dc76. this.s = getCharacteristic(f) on the matched 9CA5 broker service; the session requires it.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.guestexpressapp.northbeachplantation v3.2 (versionCode 20250709), in Java field `I`, declared in Java package `com.utc.fs.trframework` (third-party SDK). Classification source: cross-file usage:getCharacteristic(I).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.intelitycorp.icedroidplus.innisbrookresort v6.0.0-553 (versionCode 1606000553), in Java field `I`, declared in Java package `com.utc.fs.trframework` (third-party SDK). Classification source: cross-file usage:getCharacteristic(I).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.guestexpressapp.northbeachplantation v3.2: used as a GATT Characteristic of service 1bc5d5a5-0200-9ca5-e311-770e2068dc76. Looked up with getCharacteristic on the parent held in this.e.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.intelitycorp.icedroidplus.innisbrookresort v6.0.0-553: used as a GATT Characteristic of service 1bc5d5a5-0200-9ca5-e311-770e2068dc76. Looked up with getCharacteristic on the D service held in f6984e, which is assigned only on a D match.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -83069,6 +84360,20 @@
                 "version_name": "1.5.28",
                 "package_path": "AndroZoo/apks/2a/com.wb.guestapp_2A2E4452A13E1FECBB6BF033FCE2AE42A2988AB6C74A635C441484776EE62BE8.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f`."
+            },
+            {
+                "package_id": "com.guestexpressapp.northbeachplantation",
+                "version_code": 20250709,
+                "version_name": "3.2",
+                "package_path": "AndroZoo/apks/26/com.guestexpressapp.northbeachplantation_268CF9D1E03BD6E35B2FDB4D98EBED4CCD9C2D2219C80C70586424D694BF1112.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `I`."
+            },
+            {
+                "package_id": "com.intelitycorp.icedroidplus.innisbrookresort",
+                "version_code": 1606000553,
+                "version_name": "6.0.0-553",
+                "package_path": "AndroZoo/apks/29/com.intelitycorp.icedroidplus.innisbrookresort_29B65A35B96A63C005774B8C6B0CD87A689B942382AC2297EDDA1A218AB1C05F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `I`."
             }
         ],
         "parent_UUID": "1bc5d5a5-0200-9ca5-e311-770e2068dc76"
@@ -83823,6 +85128,22 @@
             {
                 "description": "Source review of com.wb.guestapp v1.5.28: used as a GATT Characteristic of service 1bc5d5a5-0200-9ca5-e311-770e2068dc76. this.p = getCharacteristic(d) on the broker service; the session requires it.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.guestexpressapp.northbeachplantation v3.2 (versionCode 20250709), in Java field `G`, declared in Java package `com.utc.fs.trframework` (third-party SDK). Classification source: cross-file usage:getCharacteristic(G).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.intelitycorp.icedroidplus.innisbrookresort v6.0.0-553 (versionCode 1606000553), in Java field `G`, declared in Java package `com.utc.fs.trframework` (third-party SDK). Classification source: cross-file usage:getCharacteristic(G).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.guestexpressapp.northbeachplantation v3.2: used as a GATT Characteristic of service 1bc5d5a5-0200-9ca5-e311-770e2068dc76. Looked up with getCharacteristic on the parent held in this.e.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.intelitycorp.icedroidplus.innisbrookresort v6.0.0-553: used as a GATT Characteristic of service 1bc5d5a5-0200-9ca5-e311-770e2068dc76. Looked up with getCharacteristic on the D service held in f6984e, which is assigned only on a D match.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -85029,6 +86350,20 @@
                 "version_name": "1.5.28",
                 "package_path": "AndroZoo/apks/2a/com.wb.guestapp_2A2E4452A13E1FECBB6BF033FCE2AE42A2988AB6C74A635C441484776EE62BE8.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `d`."
+            },
+            {
+                "package_id": "com.guestexpressapp.northbeachplantation",
+                "version_code": 20250709,
+                "version_name": "3.2",
+                "package_path": "AndroZoo/apks/26/com.guestexpressapp.northbeachplantation_268CF9D1E03BD6E35B2FDB4D98EBED4CCD9C2D2219C80C70586424D694BF1112.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `G`."
+            },
+            {
+                "package_id": "com.intelitycorp.icedroidplus.innisbrookresort",
+                "version_code": 1606000553,
+                "version_name": "6.0.0-553",
+                "package_path": "AndroZoo/apks/29/com.intelitycorp.icedroidplus.innisbrookresort_29B65A35B96A63C005774B8C6B0CD87A689B942382AC2297EDDA1A218AB1C05F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `G`."
             }
         ],
         "parent_UUID": "1bc5d5a5-0200-9ca5-e311-770e2068dc76"
@@ -85783,6 +87118,22 @@
             {
                 "description": "Source review of com.wb.guestapp v1.5.28: used as a GATT Characteristic of service 1bc5d5a5-0200-9ca5-e311-770e2068dc76. this.q = getCharacteristic(c) on the matched 9CA5 broker service; the session requires it.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.guestexpressapp.northbeachplantation v3.2 (versionCode 20250709), in Java field `F`, declared in Java package `com.utc.fs.trframework` (third-party SDK). Classification source: cross-file usage:getCharacteristic(F).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.intelitycorp.icedroidplus.innisbrookresort v6.0.0-553 (versionCode 1606000553), in Java field `F`, declared in Java package `com.utc.fs.trframework` (third-party SDK). Classification source: cross-file usage:getCharacteristic(F).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.guestexpressapp.northbeachplantation v3.2: used as a GATT Characteristic of service 1bc5d5a5-0200-9ca5-e311-770e2068dc76. Looked up with getCharacteristic on the parent held in this.e.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.intelitycorp.icedroidplus.innisbrookresort v6.0.0-553: used as a GATT Characteristic of service 1bc5d5a5-0200-9ca5-e311-770e2068dc76. Looked up with getCharacteristic on the D service held in f6984e, which is assigned only on a D match.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -86989,6 +88340,20 @@
                 "version_name": "1.5.28",
                 "package_path": "AndroZoo/apks/2a/com.wb.guestapp_2A2E4452A13E1FECBB6BF033FCE2AE42A2988AB6C74A635C441484776EE62BE8.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `c`."
+            },
+            {
+                "package_id": "com.guestexpressapp.northbeachplantation",
+                "version_code": 20250709,
+                "version_name": "3.2",
+                "package_path": "AndroZoo/apks/26/com.guestexpressapp.northbeachplantation_268CF9D1E03BD6E35B2FDB4D98EBED4CCD9C2D2219C80C70586424D694BF1112.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `F`."
+            },
+            {
+                "package_id": "com.intelitycorp.icedroidplus.innisbrookresort",
+                "version_code": 1606000553,
+                "version_name": "6.0.0-553",
+                "package_path": "AndroZoo/apks/29/com.intelitycorp.icedroidplus.innisbrookresort_29B65A35B96A63C005774B8C6B0CD87A689B942382AC2297EDDA1A218AB1C05F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `F`."
             }
         ],
         "parent_UUID": "1bc5d5a5-0200-9ca5-e311-770e2068dc76"
@@ -87743,6 +89108,22 @@
             {
                 "description": "Source review of com.wb.guestapp v1.5.28: used as a GATT Characteristic of service 1bc5d5a5-0200-9ca5-e311-770e2068dc76. this.o = getCharacteristic(b) on the broker service; the session requires it.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.guestexpressapp.northbeachplantation v3.2 (versionCode 20250709), in Java field `E`, declared in Java package `com.utc.fs.trframework` (third-party SDK). Classification source: cross-file usage:getCharacteristic(E).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.intelitycorp.icedroidplus.innisbrookresort v6.0.0-553 (versionCode 1606000553), in Java field `E`, declared in Java package `com.utc.fs.trframework` (third-party SDK). Classification source: cross-file usage:getCharacteristic(E).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.guestexpressapp.northbeachplantation v3.2: used as a GATT Characteristic of service 1bc5d5a5-0200-9ca5-e311-770e2068dc76. Looked up with getCharacteristic on the parent held in this.e.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.intelitycorp.icedroidplus.innisbrookresort v6.0.0-553: used as a GATT Characteristic of service 1bc5d5a5-0200-9ca5-e311-770e2068dc76. Looked up with getCharacteristic on the D service held in f6984e, which is assigned only on a D match.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -88949,6 +90330,20 @@
                 "version_name": "1.5.28",
                 "package_path": "AndroZoo/apks/2a/com.wb.guestapp_2A2E4452A13E1FECBB6BF033FCE2AE42A2988AB6C74A635C441484776EE62BE8.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `b`."
+            },
+            {
+                "package_id": "com.guestexpressapp.northbeachplantation",
+                "version_code": 20250709,
+                "version_name": "3.2",
+                "package_path": "AndroZoo/apks/26/com.guestexpressapp.northbeachplantation_268CF9D1E03BD6E35B2FDB4D98EBED4CCD9C2D2219C80C70586424D694BF1112.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `E`."
+            },
+            {
+                "package_id": "com.intelitycorp.icedroidplus.innisbrookresort",
+                "version_code": 1606000553,
+                "version_name": "6.0.0-553",
+                "package_path": "AndroZoo/apks/29/com.intelitycorp.icedroidplus.innisbrookresort_29B65A35B96A63C005774B8C6B0CD87A689B942382AC2297EDDA1A218AB1C05F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `E`."
             }
         ],
         "parent_UUID": "1bc5d5a5-0200-9ca5-e311-770e2068dc76"
