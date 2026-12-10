@@ -8180,6 +8180,38 @@
         "parent_UUID": "00001523-1212-efde-1523-785feabcd127"
     },
     {
+        "UUID": "7d2ea28a-f7bd-485a-bd9d-92ad6ecfe93e",
+        "company": "Big Nerd Ranch LLC",
+        "UUID_name": "SERVICE_STRING",
+        "UUID_purpose": "Example primary service from the android-bluetooth-testbed BLE Server/Client tutorial. Unrelated apps and devices reuse it unchanged. In this APK it is the session service of the Bluetooth Mobile Multiplayer Unity plugin. The joining device's GATT server hosts it and advertises it as connectable. The host device scans with a filter on this UUID and connects to each device it finds. It then exchanges UTF-8 game messages through the service's single characteristic 795090c7-420d-4048-a24e-18e60180e23c: the host writes, and the joining device answers by notification. The messages are MTU announcements, ABL_Update polls, ABL_SKIP pacing markers and payloads split between ABL_StartMSG and ABL_EndMSG. SongPop for Renault uses this link between the openR link head unit and players' smartphones in Party mode.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.gameloft.songpopinfotainment v0.4.40 (versionCode 95), in Java field `SERVICE_STRING`, declared in Java package `com.antwell.bluetoothmultiplayer` (third-party SDK). Classification source: field-name:SERVICE_STRING.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.gameloft.songpopinfotainment v0.4.40: used as a GATT Service. SERVICE_UUID is passed to the GATT service constructor and getService on both peripheral and central paths, and also to scan and advertise filters.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Code evidence (jadx): Client.setupServer() builds primary service SERVICE_UUID with one characteristic, CHARACTERISTIC_UUID 795090c7 (PROPERTY_WRITE, PERMISSION_WRITE). Client.StartAdvertising() advertises the service UUID. Server.StartScan() uses ScanFilter.setServiceUuid(SERVICE_UUID). GattClientCallback.ServiceDiscover() enables notifications through CCCD 2902. Server.NextCommand(), SendUpdateMessage() and sendMessage() write to the characteristic. GattServerCallback.onCharacteristicWriteRequest() parses the ABL_* messages. The SDK is xAntWell's 'Bluetooth Mobile Multiplayer' (Unity Asset Store package 204942, publisher xAntWell, https://xantwell.com/Products/BluetoothMobileMultiplayer/api_server.html). Its documented API (BluetoothServer.StartScan(7f)/ConnectDevices/SendData/SendDataToSingleDevice, BluetoothClient.StartAdvertising, OnReceivingMessage) matches the Java UnityCallbackListener interface and the IL2CPP global-metadata strings ('BluetoothMobileMultiplayer::Server is inited', 'BluetoothServer started scanning devices.Scan time is 7 seconds'). The C# side never overrides the UUID: global-metadata.dat contains no 7D2EA28A string. xAntWell did not create the UUID. It first appears in Big Nerd Ranch's github.com/bignerdranch/android-bluetooth-testbed, commit 809d85d by alunsford3 (Andrew Lunsford), dated 2017-02-07. That commit's BluetoothLowEnergy/.../Constants.java reads: public static String SERVICE_STRING = \"7D2EA28A-F7BD-485A-BD9D-92AD6ECFE93E\"; CHARACTERISTIC_ECHO_STRING = \"7D2EBAAD-…\"; CHARACTERISTIC_TIME_STRING = \"7D2EDEAD-…\". The repo is now 404, so this was read from the Wayback copy of the commit page. That code backs the blog series https://bignerdranch.com/blog/bluetooth-low-energy-on-android-part-2/ (2017-08-15, same setupServer() pattern). xAntWell's Constants keeps BNR's field names SERVICE_STRING, SERVICE_UUID and CHARACTERISTIC_ECHO_STRING. Unrelated projects also reuse the UUID: https://github.com/BayselGitHub/daylight (ESP32; README lists the service with RX 7d2ea28b and TX 7d2ea28c), https://github.com/soorabcode/ToDos-Watch (e-paper watch; DATA 7d2ea28b, STATUS 7d2ea28c) and https://github.com/NordicSemiconductor/Android-BLE-Library/issues/142 (2019, with BNR's 7d2ebaad). I credited the example's publisher, as the human-verified data does for ST d973f2e0, TI 14839ac4 and Bouffalo 07af27a5. The legal name 'Big Nerd Ranch LLC' comes from the bignerdranch.com footer (2022 Wayback capture). This is a v4 random UUID, not a product catalog ID: it sits in a class whose callers use android.bluetooth GATT and advertising APIs.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.gameloft.songpopinfotainment",
+                "version_code": 95,
+                "version_name": "0.4.40",
+                "package_path": "AndroZoo/apks/26/com.gameloft.songpopinfotainment_2634B0D539C76BFE12AFA839D388D49249E3E08A5F642DF27ECC06C1D7280622.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_STRING`."
+            }
+        ]
+    },
+    {
         "UUID": "795090c7-420d-4048-a24e-18e60180e23c",
         "company": "AppKan PLT",
         "UUID_name": "APPKAN_PROXY_WRITE_CHARACTERISTIC",
@@ -8530,6 +8562,269 @@
                 "description": "Possible GATT characteristic; not independently verified."
             }
         ]
+    },
+    {
+        "UUID": "7fa450cb-3dbc-4611-ae44-07901177bf40",
+        "company": "Authomate, Inc.",
+        "UUID_name": "STRONGPASS_SERVICE",
+        "UUID_purpose": "Hosts StrongPass's offline login exchange between the phone and a computer. The phone advertises this service when it answers a Mac or Windows computer's StrongPass proximity login request with no internet path available. That happens when the app is in an offline session, has no network, or the computer's advertisement flags offline mode. The computer then connects, writes its encrypted login request and reads back the encrypted credentials.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.authomate.activity v3.0.2308290 (versionCode 1371), in Java field `STRONGPASS_SERVICE_UUID`. Classification source: field-name:STRONGPASS_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.authomate.activity v3.0.2308290: used as a GATT Service. Built as a BluetoothGattService and registered on the openGattServer instance via addService, and also listed as an advertised service UUID.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: ProximityPeripheralServer.java:410/419 builds the service and adds it with openGattServer/addService. Line 482 advertises it as a service UUID, and startTimer (lines 426-430) limits advertising to 120 s. StrongPass.processBluetoothRequest (StrongPass.java:2396-2408) calls startPeerToPeer when isOfflineSession, !networkAvailable or isOfflineProximity is true. The phone is the GATT server. The GATT client is the StrongPass Mac Logon / PC Logon component on the computer, which is not in this APK. Sourcegraph and web searches found no public occurrence of this UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.authomate.activity",
+                "version_code": 1371,
+                "version_name": "3.0.2308290",
+                "package_path": "AndroZoo/apks/28/com.authomate.activity_2853F81377E03EC65196E59EA6A189BB8A1AB1A5BCB440306E4622BAC9A03E40.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `STRONGPASS_SERVICE_UUID`."
+            }
+        ]
+    },
+    {
+        "UUID": "7fa450cb-3dbc-4611-ae44-07901177bf41",
+        "company": "Authomate, Inc.",
+        "UUID_name": "STRONGPASS_CHARACTERISTIC_PROXIMITY",
+        "UUID_purpose": "Returns the phone's StrongPass device proximity ID to the connected computer. This is the app's persistent per-install identifier (MD5 hex of a random UUID). The app also sends it to the Authomate server as DeviceProximityId and uses its first 24 characters as the phone's Bluetooth name.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.authomate.activity v3.0.2308290 (versionCode 1371), in Java field `STRONGPASS_CHARACTERISTIC_PROXIMITY_UUID`. Classification source: cross-file usage:getCharacteristic(STRONGPASS_CHARACTERISTIC_PROXIMITY_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.authomate.activity v3.0.2308290: used as a GATT Characteristic of service 7fa450cb-3dbc-4611-ae44-07901177bf40. Constructed as a BluetoothGattCharacteristic, added to the parent service (built at line 410), and served by the read callback that matches this UUID.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Read only (properties 2, permissions 1; line 403). The read handler (lines 115-117) responds with AuthomateManagerApplication.getDeviceProximityID().getBytes(). getDeviceProximityID (AuthomateManagerApplication.java:598-606) creates and stores the MD5 value. It is also sent at line 930 and set as the adapter name in ProximityServer.java:34. How the computer uses the value is not visible in the APK.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.authomate.activity",
+                "version_code": 1371,
+                "version_name": "3.0.2308290",
+                "package_path": "AndroZoo/apks/28/com.authomate.activity_2853F81377E03EC65196E59EA6A189BB8A1AB1A5BCB440306E4622BAC9A03E40.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `STRONGPASS_CHARACTERISTIC_PROXIMITY_UUID`."
+            }
+        ],
+        "parent_UUID": "7fa450cb-3dbc-4611-ae44-07901177bf40"
+    },
+    {
+        "UUID": "7fa450cb-3dbc-4611-ae44-07901177bf42",
+        "company": "Authomate, Inc.",
+        "UUID_name": "STRONGPASS_CHARACTERISTIC_TRUNCATEDHASH",
+        "UUID_purpose": "Returns the truncated login-request hash that the phone received in the computer's StrongPass proximity advertisement. This identifies which pending login request the offline Bluetooth exchange answers.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.authomate.activity v3.0.2308290 (versionCode 1371), in Java field `STRONGPASS_CHARACTERISTIC_TRUNCATEDHASH_UUID`. Classification source: cross-file usage:getCharacteristic(STRONGPASS_CHARACTERISTIC_TRUNCATEDHASH_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.authomate.activity v3.0.2308290: used as a GATT Characteristic of service 7fa450cb-3dbc-4611-ae44-07901177bf40. Constructed as a BluetoothGattCharacteristic, added to the parent service (built at line 410), and served by the read callback that matches this UUID.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Read only (line 404). The read handler (lines 119-121) responds with truncatedHash, which startPeerToPeer(str) sets (line 507). The hash comes from ProximityAdvertisement.getTruncatedHashValue(): on a Mac it is the 414d5058-prefixed service UUID tail plus 6 local-name bytes; on Windows it is the manufacturer data that starts with 0x0404. The same hash is also sent inside the encrypted reply as ProximityHash (AuthomateManagerApplication.java:876-877).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.authomate.activity",
+                "version_code": 1371,
+                "version_name": "3.0.2308290",
+                "package_path": "AndroZoo/apks/28/com.authomate.activity_2853F81377E03EC65196E59EA6A189BB8A1AB1A5BCB440306E4622BAC9A03E40.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `STRONGPASS_CHARACTERISTIC_TRUNCATEDHASH_UUID`."
+            }
+        ],
+        "parent_UUID": "7fa450cb-3dbc-4611-ae44-07901177bf40"
+    },
+    {
+        "UUID": "7fa450cb-3dbc-4611-ae44-07901177bf43",
+        "company": "Authomate, Inc.",
+        "UUID_name": "STRONGPASS_CHARACTERISTIC_TRANSFER_KEY_TO_PHONE",
+        "UUID_purpose": "Receives the RSA-encrypted session key from the computer. The computer first writes the length as a decimal string, then the key in chunks. The phone decrypts the key with its stored RSA private key and uses it to decrypt the login request written to the …bf44 characteristic.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.authomate.activity v3.0.2308290 (versionCode 1371), in Java field `STRONGPASS_CHARACTERISTIC_TRANSFER_KEY_TO_PHONE_UUID`. Classification source: cross-file usage:getCharacteristic(STRONGPASS_CHARACTERISTIC_TRANSFER_KEY_TO_PHONE_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.authomate.activity v3.0.2308290: used as a GATT Characteristic of service 7fa450cb-3dbc-4611-ae44-07901177bf40. Constructed as a BluetoothGattCharacteristic, added to the parent service (built at line 410), and consumed by the write callback that matches this UUID.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Properties READ|WRITE|WRITE_NO_RESPONSE|NOTIFY (30), permissions 17 (line 405). The write handler (lines 195-226) parses the first write as the expected size and appends later writes to inboundKey. At line 259 the …bf44 handler decrypts it with GeneralUtils.decryptRSA(inboundKey, myRSAKey) and passes the result to SPGenerator.decryptImportCredsBase64.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.authomate.activity",
+                "version_code": 1371,
+                "version_name": "3.0.2308290",
+                "package_path": "AndroZoo/apks/28/com.authomate.activity_2853F81377E03EC65196E59EA6A189BB8A1AB1A5BCB440306E4622BAC9A03E40.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `STRONGPASS_CHARACTERISTIC_TRANSFER_KEY_TO_PHONE_UUID`."
+            }
+        ],
+        "parent_UUID": "7fa450cb-3dbc-4611-ae44-07901177bf40"
+    },
+    {
+        "UUID": "7fa450cb-3dbc-4611-ae44-07901177bf44",
+        "company": "Authomate, Inc.",
+        "UUID_name": "STRONGPASS_CHARACTERISTIC_TRANSFER_DATA_TO_PHONE",
+        "UUID_purpose": "Receives the encrypted login request from the computer: a decimal length write, then byte chunks. The request carries the target site or computer URL, the session IDs and the computer's public key. When all bytes have arrived, the phone decrypts the request with the …bf43 key and starts the offline Bluetooth login.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.authomate.activity v3.0.2308290 (versionCode 1371), in Java field `STRONGPASS_CHARACTERISTIC_TRANSFER_DATA_TO_PHONE_UUID`. Classification source: cross-file usage:getCharacteristic(STRONGPASS_CHARACTERISTIC_TRANSFER_DATA_TO_PHONE_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.authomate.activity v3.0.2308290: used as a GATT Characteristic of service 7fa450cb-3dbc-4611-ae44-07901177bf40. Constructed as a BluetoothGattCharacteristic, added to the parent service (built at line 410), and consumed by the write callback that matches this UUID.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Properties 30, permissions 17 (line 406). The write handler (lines 228-277) fills inboundDataBytes and ends the session if the data overflows the declared size. On completion it decrypts and calls StrongPass.processPeerToPeerRequest (line 264). StrongPassAsyncTask (StrongPass.java:648-730) parses the JSON's base64 URI as opcode|sessionID|siteURL|ip|publicKey|srvrSessionID.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.authomate.activity",
+                "version_code": 1371,
+                "version_name": "3.0.2308290",
+                "package_path": "AndroZoo/apks/28/com.authomate.activity_2853F81377E03EC65196E59EA6A189BB8A1AB1A5BCB440306E4622BAC9A03E40.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `STRONGPASS_CHARACTERISTIC_TRANSFER_DATA_TO_PHONE_UUID`."
+            }
+        ],
+        "parent_UUID": "7fa450cb-3dbc-4611-ae44-07901177bf40"
+    },
+    {
+        "UUID": "7fa450cb-3dbc-4611-ae44-07901177bf45",
+        "company": "Authomate, Inc.",
+        "UUID_name": "STRONGPASS_CHARACTERISTIC_TRANSFER_KEY_TO_PC",
+        "UUID_purpose": "Lets the computer read the phone's reply key: first its length, then 100-character chunks. The key is a random AES key, IV and HMAC encrypted with the computer's RSA public key, and the computer needs it to decrypt the credentials read from the …bf46 characteristic.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.authomate.activity v3.0.2308290 (versionCode 1371), in Java field `STRONGPASS_CHARACTERISTIC_TRANSFER_KEY_TO_PC_UUID`. Classification source: cross-file usage:getCharacteristic(STRONGPASS_CHARACTERISTIC_TRANSFER_KEY_TO_PC_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.authomate.activity v3.0.2308290: used as a GATT Characteristic of service 7fa450cb-3dbc-4611-ae44-07901177bf40. Constructed as a BluetoothGattCharacteristic, added to the parent service (built at line 410), and served by the read callback that matches this UUID.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Read only (line 407). The read handler (lines 123-151) returns the length of outboundKey first, then 100-character substrings (CHUNKSIZE 100). If no key is ready it returns an empty value, and it returns status 6 if the key is empty. respondToPendingPeerWithData sets outboundKey (line 488) to strEncryptRSA. AuthomateManagerApplication.sendPayloadToAuthServer (lines 880-888) builds strEncryptRSA as RSA(IV16 || AESkey32 || HMAC) under the requester's public key.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.authomate.activity",
+                "version_code": 1371,
+                "version_name": "3.0.2308290",
+                "package_path": "AndroZoo/apks/28/com.authomate.activity_2853F81377E03EC65196E59EA6A189BB8A1AB1A5BCB440306E4622BAC9A03E40.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `STRONGPASS_CHARACTERISTIC_TRANSFER_KEY_TO_PC_UUID`."
+            }
+        ],
+        "parent_UUID": "7fa450cb-3dbc-4611-ae44-07901177bf40"
+    },
+    {
+        "UUID": "7fa450cb-3dbc-4611-ae44-07901177bf46",
+        "company": "Authomate, Inc.",
+        "UUID_name": "STRONGPASS_CHARACTERISTIC_TRANSFER_DATA_TO_PC",
+        "UUID_purpose": "Lets the computer read the encrypted login reply: first its length, then 100-character chunks. The reply is AES-encrypted JSON holding the account login, the password and/or 2FA PIN, and the site URL. After the last chunk the phone ends the offline session.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.authomate.activity v3.0.2308290 (versionCode 1371), in Java field `STRONGPASS_CHARACTERISTIC_TRANSFER_DATA_TO_PC_UUID`. Classification source: cross-file usage:getCharacteristic(STRONGPASS_CHARACTERISTIC_TRANSFER_DATA_TO_PC_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.authomate.activity v3.0.2308290: used as a GATT Characteristic of service 7fa450cb-3dbc-4611-ae44-07901177bf40. Constructed as a BluetoothGattCharacteristic, added to the parent service (built at line 410), and served by the read callback that matches this UUID.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Read only (line 408). The read handler (lines 152-182) streams outboundData and calls endPeer2PeerWithDelay once it has all been sent. outboundData is the base64 AES ciphertext of {Data, URL, ProximityHash} (AuthomateManagerApplication.java:868-901). StrongPass.sendLoginToAuthServer (StrongPass.java:2629-2645) builds Data with fields L (login), U (site URL), C (password, optionally with the PIN appended), TF (2FA PIN), P (pairing) and Type.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.authomate.activity",
+                "version_code": 1371,
+                "version_name": "3.0.2308290",
+                "package_path": "AndroZoo/apks/28/com.authomate.activity_2853F81377E03EC65196E59EA6A189BB8A1AB1A5BCB440306E4622BAC9A03E40.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `STRONGPASS_CHARACTERISTIC_TRANSFER_DATA_TO_PC_UUID`."
+            }
+        ],
+        "parent_UUID": "7fa450cb-3dbc-4611-ae44-07901177bf40"
+    },
+    {
+        "UUID": "7fa450cb-3dbc-4611-ae44-07901177bf47",
+        "company": "Authomate, Inc.",
+        "UUID_name": "STRONGPASS_CHARACTERISTIC_TRANSFER_ADVERTISEMENT_TO_PHONE",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.authomate.activity v3.0.2308290 (versionCode 1371), in Java field `STRONGPASS_CHARACTERISTIC_TRANSFER_ADVERTISEMENT_TO_PHONE_UUID`. Classification source: field-name:STRONGPASS_CHARACTERISTIC_TRANSFER_ADVERTISEMENT_TO_PHONE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.authomate.activity v3.0.2308290: used as a GATT Characteristic of service 7fa450cb-3dbc-4611-ae44-07901177bf40. Constructed as a BluetoothGattCharacteristic and added to the parent service (built at line 410), but no read or write callback branch matches this UUID.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Declared read-only (properties 2, permissions 1; line 409) and added to the service (line 418). No branch of the read or write handler matches it, so a read gets no response. Its name suggests a computer-to-phone advertisement transfer, but the read-only property contradicts that, and the computer-side code is not public. No search found it.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.authomate.activity",
+                "version_code": 1371,
+                "version_name": "3.0.2308290",
+                "package_path": "AndroZoo/apks/28/com.authomate.activity_2853F81377E03EC65196E59EA6A189BB8A1AB1A5BCB440306E4622BAC9A03E40.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `STRONGPASS_CHARACTERISTIC_TRANSFER_ADVERTISEMENT_TO_PHONE_UUID`."
+            }
+        ],
+        "parent_UUID": "7fa450cb-3dbc-4611-ae44-07901177bf40"
     },
     {
         "UUID": "74532143-fff1-460d-8e8a-370f934d40be",
@@ -26907,6 +27202,269 @@
         ]
     },
     {
+        "UUID": "70e80001-babb-fe80-1644-1f998f211332",
+        "company": "H&T Presspart",
+        "UUID_name": "MDIService",
+        "UUID_purpose": "Main service of the H&T Presspart eMDI connected metered-dose inhaler. The app scans for it to find eMDIs and syncs their stored puff records through it.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.coherohealth.breathesmart vBES-P-3.11.3 (versionCode 8826), in Java field `SERVICE`. Classification source: field-name:SERVICE.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.coherohealth.breathesmart vBES-P-3.11.3: used as a GATT Service. Exact MDIService value passed to GattOperation as the service UUID, which calls getService.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Defined as MDIService.SERVICE in com.coherohealth.emdilibrary. It is used as the scan filter (EUtilsKt.getScanFilters) and as the service in every GattOperationKt. ConnectivityManager sends any device whose name lacks \"INHALER\" down this path, and PuffUtils labels it type 2, \"EMDI\". The eMDI is H&T Presspart's connected MDI. Sunrise Labs designed its BLE board for Presspart (nhbr.com, 2017-02-02), and Cohero Health only supplied the BreatheSmart app (prweb13308354, 2016).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.coherohealth.breathesmart",
+                "version_code": 8826,
+                "version_name": "BES-P-3.11.3",
+                "package_path": "AndroZoo/apks/26/com.coherohealth.breathesmart_2657CA12A997C84817D257BCDFD9F51B32118F0B20111D30650235A5C9DDAA9F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE`."
+            }
+        ]
+    },
+    {
+        "UUID": "70e80002-babb-fe80-1644-1f998f211332",
+        "company": "H&T Presspart",
+        "UUID_name": "CURRENT_TIMESTAMP",
+        "UUID_purpose": "Returns the eMDI's current 64-bit tick counter. The app pairs it with the phone clock to convert puff tick stamps into real dates and times.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.coherohealth.breathesmart vBES-P-3.11.3 (versionCode 8826), in Java field `CURRENT_TIMESTAMP`. Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.coherohealth.breathesmart vBES-P-3.11.3: used as a GATT Characteristic of service 70e80001-babb-fe80-1644-1f998f211332. Exact MDIService value passed to GattOperation as the characteristic UUID; the isEquals check compares only the 16-bit slice.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: CurrentTimeOperationKt reads it, and EParserKt.getCurrentTicks parses bytes 0-7 as little-endian. It sets TimeFactorKt.currentTicks next to the phone time. The owner reasoning is the same as for 70e80001 (H&T Presspart eMDI).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.coherohealth.breathesmart",
+                "version_code": 8826,
+                "version_name": "BES-P-3.11.3",
+                "package_path": "AndroZoo/apks/26/com.coherohealth.breathesmart_2657CA12A997C84817D257BCDFD9F51B32118F0B20111D30650235A5C9DDAA9F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `CURRENT_TIMESTAMP`."
+            }
+        ],
+        "parent_UUID": "70e80001-babb-fe80-1644-1f998f211332"
+    },
+    {
+        "UUID": "70e80003-babb-fe80-1644-1f998f211332",
+        "company": "H&T Presspart",
+        "UUID_name": "PUFF_TOTAL",
+        "UUID_purpose": "Returns the total number of puffs (actuations) stored on the eMDI. This count bounds the app's puff-download loop.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.coherohealth.breathesmart vBES-P-3.11.3 (versionCode 8826), in Java field `PUFF_TOTAL`. Classification source: naming-convention.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.coherohealth.breathesmart vBES-P-3.11.3: used as a GATT Characteristic of service 70e80001-babb-fe80-1644-1f998f211332. Exact MDIService value passed to GattOperation as the characteristic UUID; the isEquals check compares only the 16-bit slice.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: PuffCountOperationKt reads it after service discovery. EmdiGattCallbackKt stores the value as puffTotal (EUtilsKt.bin, up to 4 bytes little-endian). The owner reasoning is the same as for 70e80001.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.coherohealth.breathesmart",
+                "version_code": 8826,
+                "version_name": "BES-P-3.11.3",
+                "package_path": "AndroZoo/apks/26/com.coherohealth.breathesmart_2657CA12A997C84817D257BCDFD9F51B32118F0B20111D30650235A5C9DDAA9F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PUFF_TOTAL`."
+            }
+        ],
+        "parent_UUID": "70e80001-babb-fe80-1644-1f998f211332"
+    },
+    {
+        "UUID": "70e80004-babb-fe80-1644-1f998f211332",
+        "company": "H&T Presspart",
+        "UUID_name": "PUFF_DATA",
+        "UUID_purpose": "Notifies the stored puff record the app requested: a 16-bit puff number, a 64-bit tick timestamp and a quality byte.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.coherohealth.breathesmart vBES-P-3.11.3 (versionCode 8826), in Java field `PUFF_DATA`. Classification source: naming-convention.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.coherohealth.breathesmart vBES-P-3.11.3: used as a GATT Characteristic of service 70e80001-babb-fe80-1644-1f998f211332. Exact MDIService value passed to GattOperation as the characteristic UUID; the isEquals check compares only the 16-bit slice.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: SubscribeForSavedPuffOperationKt enables it. In EmdiGattCallbackKt.onCharacteristicChanged, EParserKt.getNumber reads bytes 0-1, getTicks reads bytes 2-9 and getQuality reads byte 10. The app passes each record to newPuff and then requests the next one. The owner reasoning is the same as for 70e80001.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.coherohealth.breathesmart",
+                "version_code": 8826,
+                "version_name": "BES-P-3.11.3",
+                "package_path": "AndroZoo/apks/26/com.coherohealth.breathesmart_2657CA12A997C84817D257BCDFD9F51B32118F0B20111D30650235A5C9DDAA9F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PUFF_DATA`."
+            }
+        ],
+        "parent_UUID": "70e80001-babb-fe80-1644-1f998f211332"
+    },
+    {
+        "UUID": "70e80005-babb-fe80-1644-1f998f211332",
+        "company": "H&T Presspart",
+        "UUID_name": "CURRENT_PUFF",
+        "UUID_purpose": "The app writes the index of the next stored puff it wants, and the eMDI answers with that record on PUFF_DATA.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.coherohealth.breathesmart vBES-P-3.11.3 (versionCode 8826), in Java field `CURRENT_PUFF`. Classification source: naming-convention.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.coherohealth.breathesmart vBES-P-3.11.3: used as a GATT Characteristic of service 70e80001-babb-fe80-1644-1f998f211332. Exact MDIService value passed to GattOperation as the characteristic UUID; the isEquals check compares only the 16-bit slice.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: WriteCurrentPuffOperationKt writes currentPuffNumber, which is persisted per device address in SharedPreferences \"emdi\". The app writes it again after each LIGHT write completes, until it reaches puffTotal. The owner reasoning is the same as for 70e80001.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.coherohealth.breathesmart",
+                "version_code": 8826,
+                "version_name": "BES-P-3.11.3",
+                "package_path": "AndroZoo/apks/26/com.coherohealth.breathesmart_2657CA12A997C84817D257BCDFD9F51B32118F0B20111D30650235A5C9DDAA9F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CURRENT_PUFF`."
+            }
+        ],
+        "parent_UUID": "70e80001-babb-fe80-1644-1f998f211332"
+    },
+    {
+        "UUID": "70e80006-babb-fe80-1644-1f998f211332",
+        "company": "H&T Presspart",
+        "UUID_name": "NEW_PUFF_NOTIFICATION",
+        "UUID_purpose": "Notifies new puff records as they occur (puff number, tick timestamp, quality).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.coherohealth.breathesmart vBES-P-3.11.3 (versionCode 8826), in Java field `NEW_PUFF_NOTIFICATION`. Classification source: naming-convention.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.coherohealth.breathesmart vBES-P-3.11.3: used as a GATT Characteristic of service 70e80001-babb-fe80-1644-1f998f211332. Exact MDIService value passed to GattOperation as the characteristic UUID; the isEquals check compares only the 16-bit slice.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: SubscribeForNewPuffOperationKt enables it after CURRENT_TIMESTAMP is read. EmdiGattCallbackKt parses it with the same EParserKt layout as PUFF_DATA and passes it to newPuff. The owner reasoning is the same as for 70e80001.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.coherohealth.breathesmart",
+                "version_code": 8826,
+                "version_name": "BES-P-3.11.3",
+                "package_path": "AndroZoo/apks/26/com.coherohealth.breathesmart_2657CA12A997C84817D257BCDFD9F51B32118F0B20111D30650235A5C9DDAA9F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `NEW_PUFF_NOTIFICATION`."
+            }
+        ],
+        "parent_UUID": "70e80001-babb-fe80-1644-1f998f211332"
+    },
+    {
+        "UUID": "70e80007-babb-fe80-1644-1f998f211332",
+        "company": "H&T Presspart",
+        "UUID_name": "TIME_SCALING",
+        "UUID_purpose": "Returns two 32-bit values, a numerator and a denominator, that convert the eMDI's clock ticks into seconds.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.coherohealth.breathesmart vBES-P-3.11.3 (versionCode 8826), in Java field `TIME_SCALING`. Classification source: naming-convention.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.coherohealth.breathesmart vBES-P-3.11.3: used as a GATT Characteristic of service 70e80001-babb-fe80-1644-1f998f211332. Exact MDIService value passed to GattOperation as the characteristic UUID; the isEquals check compares only the 16-bit slice.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: TimeFactorOperationKt reads it. EParserKt.getNumerator reads bytes 0-3 and getDenumerator reads bytes 4-7, and EParserKt.getPuffTime uses both. The owner reasoning is the same as for 70e80001.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.coherohealth.breathesmart",
+                "version_code": 8826,
+                "version_name": "BES-P-3.11.3",
+                "package_path": "AndroZoo/apks/26/com.coherohealth.breathesmart_2657CA12A997C84817D257BCDFD9F51B32118F0B20111D30650235A5C9DDAA9F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `TIME_SCALING`."
+            }
+        ],
+        "parent_UUID": "70e80001-babb-fe80-1644-1f998f211332"
+    },
+    {
+        "UUID": "70e80009-babb-fe80-1644-1f998f211332",
+        "company": "H&T Presspart",
+        "UUID_name": "LIGHT",
+        "UUID_purpose": "Controls the eMDI's indicator light. The app writes the value 2 after receiving each stored puff record during sync.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.coherohealth.breathesmart vBES-P-3.11.3 (versionCode 8826), in Java field `LIGHT`. Classification source: naming-convention.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.coherohealth.breathesmart vBES-P-3.11.3: used as a GATT Characteristic of service 70e80001-babb-fe80-1644-1f998f211332. Exact MDIService value passed to GattOperation through LightOperation and handled in the GATT callback.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: LightOperationKt writes intToByteArray(2) after each PUFF_DATA record (EmdiGattCallbackKt.onCharacteristicChanged). When that write completes, onCharacteristicWrite reads PUFF_TOTAL or requests the next puff. The code does not show what each value does to the light. The owner reasoning is the same as for 70e80001.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.coherohealth.breathesmart",
+                "version_code": 8826,
+                "version_name": "BES-P-3.11.3",
+                "package_path": "AndroZoo/apks/26/com.coherohealth.breathesmart_2657CA12A997C84817D257BCDFD9F51B32118F0B20111D30650235A5C9DDAA9F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `LIGHT`."
+            }
+        ],
+        "parent_UUID": "70e80001-babb-fe80-1644-1f998f211332"
+    },
+    {
         "UUID": "7b74d0f0-c041-4748-a8fb-62cc6422d40b",
         "company": "HP Inc. - Smart printer onboarding",
         "UUID_name": "HP_WIFI_CONNECTION_STATUS",
@@ -27132,6 +27690,39 @@
             }
         ],
         "parent_UUID": "7ba40001-9b4c-453b-aadc-55c5aa031fad"
+    },
+    {
+        "UUID": "76487d8a-0d68-4f1c-a1ad-8bb400ad2f8f",
+        "company": "Hangzhou LifeSmart Technology Co., Ltd.",
+        "UUID_name": "APDS_CHARAC",
+        "UUID_purpose": "Reports the light's sensor mode in byte 0. The app shows it as 'Sensor status': 0 Off, 1 Brightness, 2 Gesture.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ilifesmart.quantum v1.2.45 (versionCode 1859), in Java field `APDS_CHARAC`. Classification source: field-name:APDS_CHARAC.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.ilifesmart.quantum v1.2.45: used as a GATT Characteristic of service 91be3ad5-2c4a-4e82-8a1c-bae9c9116593. Looked up as getService(MIX_SERVICE).getCharacteristic(APDS_CHARAC) in one expression.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: handleCharacteristicChanged emits MESH_EVENT_BLE_DEVICE_APDS_CHANGED with mode = value[0]. The i18n file en.json has setting.apds_mode = 'Sensor status', with apds_mode0/1/2 = OFF/Brightness/Gesture (zh: 关闭/亮度/手势). The Dart code includes readAPDSMode and setAPDSMode. In the firmware it is read-only (handle 62), next to apdsstart/apdsstop/get_apds_ty strings.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ilifesmart.quantum",
+                "version_code": 1859,
+                "version_name": "1.2.45",
+                "package_path": "AndroZoo/apks/28/com.ilifesmart.quantum_280D6912FB6EEF16C571DB32FC472CF01317C54DDF91511BB037867491FAA19F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `APDS_CHARAC`."
+            }
+        ],
+        "parent_UUID": "91be3ad5-2c4a-4e82-8a1c-bae9c9116593"
     },
     {
         "UUID": "76790001-3903-11ec-8d3d-0242ac130003",
@@ -54564,6 +55155,14 @@
             {
                 "description": "Source review of com.fnk.fnk v1.0.9: used as a GATT Service. Used as a service paired with 2add and 2ade; the extractor's Telink attribution is not supported by the source.",
                 "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.sanelec.smart v2.0.2 (versionCode 8), in Java field `pbddddb`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.sanelec.smart v2.0.2: used as a GATT Service. Used as a CommandBean service and in the fast-provisioning notify binding; app-level entry not traced.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -56658,6 +57257,13 @@
                 "version_code": 10,
                 "version_name": "1.0.9",
                 "package_path": "AndroZoo/apks/29/com.fnk.fnk_291C2440802ADB05DE3A8063B98B677054A8A4D8E8DD02EA37BA3BF197C8F947.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `pbddddb`."
+            },
+            {
+                "package_id": "com.sanelec.smart",
+                "version_code": 8,
+                "version_name": "2.0.2",
+                "package_path": "AndroZoo/apks/24/com.sanelec.smart_24AF0CFC8DAFA31DFE593006C5EBF588515CC5E08199599CEF22B39A935D6FBC.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `pbddddb`."
             }
         ]

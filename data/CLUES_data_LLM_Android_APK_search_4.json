@@ -37831,6 +37831,38 @@
         ]
     },
     {
+        "UUID": "4039ddf0-c2b8-1bb0-7b47-11b7b21e3f91",
+        "company": "Hangzhou LifeSmart Technology Co., Ltd.",
+        "UUID_name": "CharacteristicUUID_BulbWriteWithNoResponse",
+        "UUID_purpose": "Receives the same length-prefixed TL1 command frames as BulbWrite through the app's fast-send path.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ilifesmart.quantum v1.2.45 (versionCode 1859), in Java field `CharacteristicUUID_BulbWriteWithNoResponse`. Classification source: field-name:CharacteristicUUID_BulbWriteWithNoResponse.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.ilifesmart.quantum v1.2.45: used as a GATT Characteristic. Sent via sendMessageWithCharacteristic into writeCharacteristic(uuid, uuid2), which resolves getService(uuid).getCharacteristic(uuid2); the service is selected by device type.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BluetoothMgr.sendFastMessage writes packaged TL1 frames here. In v1.2.45 nothing calls sendFastMessage: BluetoothApi exposes only sendMessage, and the Dart code never names it. The name implies write-without-response, but the code uses the default write type. Byte-reversed v4 UUID. It also appears in com.ilifesmart.mslict_gp.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ilifesmart.quantum",
+                "version_code": 1859,
+                "version_name": "1.2.45",
+                "package_path": "AndroZoo/apks/28/com.ilifesmart.quantum_280D6912FB6EEF16C571DB32FC472CF01317C54DDF91511BB037867491FAA19F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CharacteristicUUID_BulbWriteWithNoResponse`."
+            }
+        ]
+    },
+    {
         "UUID": "49ed509b-a355-450c-a4c2-d0ba3e360981",
         "company": "Hearing Lab Technology, LLC",
         "UUID_name": "CHARACTERISTIC_AVAILABLE_PROGRAMS_VERSION",
@@ -41057,6 +41089,14 @@
             {
                 "description": "Source review of com.risesoftware.amtrust v25.07.100: used as a GATT Service. Fetched with getService in the Kastle GATT manager and bound to the live PKOC callback; the scanner filter is advertisement-only.",
                 "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.risesoftware.churchgate v25.08.100 (versionCode 600975), in Java field `PKOC_GATT_ADVERTISEMENT_UUID / PKOC_GATT_SERVICE_UUID`, declared in Java package `com.kastle.kastlesdk.ble.util.constant` (third-party SDK). Classification source: field-name:PKOC_GATT_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.risesoftware.churchgate v25.08.100: used as a GATT Service. Service looked up with getService and passed to the PKOC callback.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -42736,6 +42776,13 @@
                 "version_code": 600974,
                 "version_name": "25.07.100",
                 "package_path": "AndroZoo/apks/28/com.risesoftware.amtrust_288B26BEBB685A312C7FB88557EEE8F60E73464800D2D633B12B5A8C9BE89D19.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `PKOC_GATT_ADVERTISEMENT_UUID / PKOC_GATT_SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.risesoftware.churchgate",
+                "version_code": 600975,
+                "version_name": "25.08.100",
+                "package_path": "AndroZoo/apks/24/com.risesoftware.churchgate_24CE992A191C063DD15AFFF84C7B294D7A190041D339B7E0E1FF3632EBD25BAC.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `PKOC_GATT_ADVERTISEMENT_UUID / PKOC_GATT_SERVICE_UUID`."
             }
         ]
@@ -50845,6 +50892,138 @@
             }
         ],
         "parent_UUID": "00000000-0001-11e1-9ab4-0002a5d5c51b"
+    },
+    {
+        "UUID": "4301",
+        "company": "STid",
+        "UUID_name": "STID_CHARACTERISTIC_CHAR_UUID_C1",
+        "UUID_purpose": "Carries the phone's packets to the STid reader: the session handshake frames and the AES-CBC-encrypted virtual access badge (vCard) data.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.drec.ae v1.4.31 (versionCode 50), in Java field `STID_CHARACTERISTIC_CHAR_UUID_C1`, declared in Java package `com.stid.smidsdk.ble.terminal` (third-party SDK). Classification source: cross-file usage:getCharacteristic(STID_CHARACTERISTIC_CHAR_UUID_C1).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.drec.ae v1.4.31: used as a GATT Characteristic of service 5301. onServicesDiscovered calls getCharacteristic(STID_CHARACTERISTIC_CHAR_UUID_C1) on the service returned by gatt.getService(STID_SERVICE_ID), and the state machine writes C1 via…",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Comes from the STid Mobile ID SDK (com.stid.smidsdk, build tag arcBlueSDK_v3.2.28_vcardThirdpartRelease) bundled in com.drec.ae v1.4.31. Terminal.java:118 defines it as 00004301-0000-1000-8000-00805F9B34FB, and BLEManager.java:9266-9270 gets it from service 5301. NewStateMachine.java:129773 creates CommunicationManager(context, terminal, outputDataHandler=NewStateMachine$equals, ...), and that lambda calls BLEManager.writeCharacteristic(CHAR_UUID_C1, bytes) at NewStateMachine.java:125498. CommunicationManager sends every outgoing PacketManager frame through this handler. That includes the HANDSHAKE frames and the OUTPUT-step vCard data, which handleAction returns and Secu.encryptCBC encrypts with the session key and a chained IV (CommunicationManager.java about 12560-12720 and 15960-16100). The exact frame byte layout was not decoded. STid's own corpus apps com.stid.stidmobileid 3.2.7 ('STid Mobile ID') and com.stid.arcbluesettings 3.0.2 ('STid Settings') declare the same constant in com.stid.smidsdk.ble.terminal.Terminal. No public page cites this UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.drec.ae",
+                "version_code": 50,
+                "version_name": "1.4.31",
+                "package_path": "AndroZoo/apks/27/com.drec.ae_270C24C355F6062C0A31B10D154861953D7E367C540C27EDC83F76F3BC357BAC.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `STID_CHARACTERISTIC_CHAR_UUID_C1`."
+            }
+        ],
+        "parent_UUID": "5301"
+    },
+    {
+        "UUID": "4302",
+        "company": "STid",
+        "UUID_name": "STID_CHARACTERISTIC_CHAR_UUID_C2",
+        "UUID_purpose": "Returns the reader's packets to the phone: the handshake proof the SDK checks, any data the reader sends, and the final signature that reports whether the operation succeeded or failed.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.drec.ae v1.4.31 (versionCode 50), in Java field `STID_CHARACTERISTIC_CHAR_UUID_C2`, declared in Java package `com.stid.smidsdk.ble.terminal` (third-party SDK). Classification source: cross-file usage:getCharacteristic(STID_CHARACTERISTIC_CHAR_UUID_C2).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.drec.ae v1.4.31: used as a GATT Characteristic of service 5301. onServicesDiscovered calls getCharacteristic(STID_CHARACTERISTIC_CHAR_UUID_C2) on the service from gatt.getService(STID_SERVICE_ID); C2 is read, has notifications enabled (setCharacteristicNotification plus a 0x2902…",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Defined at Terminal.java:119 and resolved under service 5301 at BLEManager.java:9275. NewStateMachine.java:130113-130140 enables notifications on it first. If it cannot notify, the SDK falls back to 'pooling' mode and reads it after each write (NewStateMachine.java:130421-130586). ScanService.java:8876-8931 turns its value changes into OnCharacteristicDataChanged, and CommunicationManager.handleInputData consumes them. handleInputData checks validity, compares the frame with the expected hK(RndP||RndR) and logs 'expected gethkRndPRndR ... do not match' on a mismatch. It also collects INPUT data and, in the SIGNATURE step, maps hK1 to OnOperationSuccess ('SIGNATURE OK hK1') and hK0 to OnOperationFail ('SIGNATURE KO hK0') (CommunicationManager.java:15548-16207). STid Settings 3.0.2 has the same mapping (ScanService.java:642). No public page cites this UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.drec.ae",
+                "version_code": 50,
+                "version_name": "1.4.31",
+                "package_path": "AndroZoo/apks/27/com.drec.ae_270C24C355F6062C0A31B10D154861953D7E367C540C27EDC83F76F3BC357BAC.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `STID_CHARACTERISTIC_CHAR_UUID_C2`."
+            }
+        ],
+        "parent_UUID": "5301"
+    },
+    {
+        "UUID": "4303",
+        "company": "STid",
+        "UUID_name": "STID_CHARACTERISTIC_CHAR_UUID_C3",
+        "UUID_purpose": "Delivers the reader's random challenge; the SDK derives the AES session key and first CBC IV from it to encrypt the badge exchange.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.drec.ae v1.4.31 (versionCode 50), in Java field `STID_CHARACTERISTIC_CHAR_UUID_C3`, declared in Java package `com.stid.smidsdk.ble.terminal` (third-party SDK). Classification source: cross-file usage:getCharacteristic(STID_CHARACTERISTIC_CHAR_UUID_C3).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.drec.ae v1.4.31: used as a GATT Characteristic of service 5301. onServicesDiscovered calls getCharacteristic(STID_CHARACTERISTIC_CHAR_UUID_C3) on the service from gatt.getService(STID_SERVICE_ID); C3 is read, has notifications enabled, and its changes are routed as…",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Defined at Terminal.java:120 and resolved under service 5301 at BLEManager.java:9280. The SDK enables notifications on it after C2 (state STATE_C3_REGISTERING) and reads it when the reader random is not yet set (NewStateMachine.java:130572). ScanService.java:9184 sends its changes to OnCharacteristicRandomChanged. An all-zero value means 'not ready', and the SDK retries after 100 ms. Otherwise CommunicationManager.handleInputRandom stores the value as the reader random. It takes the first 16 bytes of Secu.encryptECB(key, random) as the session key and uses the random as the first IV, and the OUTPUT step's encryptCBC then uses both (CommunicationManager.java:16227 and about 16560-16575). If data arrives first, the SDK logs 'Random from reader is missing, waiting for it.' STid Settings 3.0.2 has the same mapping (ScanService.java:753). No public page cites this UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.drec.ae",
+                "version_code": 50,
+                "version_name": "1.4.31",
+                "package_path": "AndroZoo/apks/27/com.drec.ae_270C24C355F6062C0A31B10D154861953D7E367C540C27EDC83F76F3BC357BAC.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `STID_CHARACTERISTIC_CHAR_UUID_C3`."
+            }
+        ],
+        "parent_UUID": "5301"
+    },
+    {
+        "UUID": "4304",
+        "company": "STid",
+        "UUID_name": "STID_CHARACTERISTIC_CHAR_UUID_C4",
+        "UUID_purpose": "Reports the reader's status and current operation type, such as ready, busy, authentication error, bad frame counter, communication timeout or vCard/configuration errors.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.drec.ae v1.4.31 (versionCode 50), in Java field `STID_CHARACTERISTIC_CHAR_UUID_C4`, declared in Java package `com.stid.smidsdk.ble.terminal` (third-party SDK). Classification source: cross-file usage:getCharacteristic(STID_CHARACTERISTIC_CHAR_UUID_C4).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.drec.ae v1.4.31: used as a GATT Characteristic of service 5301. onServicesDiscovered calls getCharacteristic(STID_CHARACTERISTIC_CHAR_UUID_C4) on the service from gatt.getService(STID_SERVICE_ID); C4 is read, has notifications enabled, and its changes are routed as reader status…",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Defined at Terminal.java:121 and resolved under service 5301 at BLEManager.java:9285. The SDK enables notifications on it last (STATE_C4_REGISTERING) and reads it in STATE_READING_READER_STATE and in pooling mode (NewStateMachine.java:128628-128692 and 130370-130386). ScanService.java:8831-8950 handles its changes as OnCharacteristicStatusChanged. Byte[1] is looked up in the ReaderStatus enum (ReaderStatus.java:780-801: OK, AUTHENTICATION_ERROR, BAD_PARAMETER_DATA, BAD_FRAME_COUNTER, BT_SMART_ERROR, BT_COMMUNICATION_TIMEOUT, BAD_COMMAND_CODE, conf/vCard errors, BUSY, UNKNOWN), and byte[0] gives the operation type sent with OnReaderReady. Each status becomes a state-machine event (OnReaderReady, OnReaderAuthenticationError, OnReaderBadFrameCounterError, OnReaderBusyStateEvent and so on). STid Settings 3.0.2 has the same mapping (ScanService.java:653). No public page cites this UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.drec.ae",
+                "version_code": 50,
+                "version_name": "1.4.31",
+                "package_path": "AndroZoo/apks/27/com.drec.ae_270C24C355F6062C0A31B10D154861953D7E367C540C27EDC83F76F3BC357BAC.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `STID_CHARACTERISTIC_CHAR_UUID_C4`."
+            }
+        ],
+        "parent_UUID": "5301"
     },
     {
         "UUID": "420c6d17-dfea-4240-bd08-9f888ed834e7",

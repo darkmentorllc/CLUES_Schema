@@ -66871,6 +66871,38 @@
         "parent_UUID": "69401001-b5a3-f393-e0a9-e50e24dcca99"
     },
     {
+        "UUID": "628c711d-334d-0caa-474c-3e34a6dacd0c",
+        "company": "Hangzhou LifeSmart Technology Co., Ltd.",
+        "UUID_name": "CharacteristicUUID_BulbNotification",
+        "UUID_purpose": "Notifies the app of light events. If bit 0 of the first byte is set, a TL1 message is waiting in BulbRead. If bit 1 is set, the rest of the notification carries a TL1 message inline.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ilifesmart.quantum v1.2.45 (versionCode 1859), in Java field `CharacteristicUUID_BulbNotification`. Classification source: cross-file usage:getCharacteristic(CharacteristicUUID_BulbNotification).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.ilifesmart.quantum v1.2.45: used as a GATT Characteristic. Enabled via setCharacteristicNotification(device-type service, BulbNotification), which resolves getService(uuid).getCharacteristic(uuid2); the callback exact-matches getUuid.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Notifications are enabled in gattServicesDiscovered for device types 1, 2, 4 and 8, and parsed in gattCharacteristicChanged (BluetoothMgr.java). Byte-reversed v4 UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ilifesmart.quantum",
+                "version_code": 1859,
+                "version_name": "1.2.45",
+                "package_path": "AndroZoo/apks/28/com.ilifesmart.quantum_280D6912FB6EEF16C571DB32FC472CF01317C54DDF91511BB037867491FAA19F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CharacteristicUUID_BulbNotification`."
+            }
+        ]
+    },
+    {
         "UUID": "68100001-27d6-11ec-9621-0242ac130002",
         "company": "Happiest Baby",
         "UUID_name": "SCALE_CONTROL_SERVICE",
@@ -71435,6 +71467,14 @@
             {
                 "description": "Source review of com.intelitycorp.icedroidplus.innisbrookresort v6.0.0-553: used as a GATT Characteristic. Passed as a constructor argument into a BluetoothGattCharacteristic that is added to a GATT-server service built with a runtime-derived UUID.",
                 "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.risesoftware.churchgate v25.08.100 (versionCode 600975), in Java field `str`, declared in Java package `com.legic.mobile.sdk.i1` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f7246h).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.risesoftware.churchgate v25.08.100: used as a GATT Characteristic. Characteristic built from a literal in Legic wrapper code and added to a service whose UUID is formed at runtime.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -71948,6 +71988,13 @@
                 "version_name": "6.0.0-553",
                 "package_path": "AndroZoo/apks/29/com.intelitycorp.icedroidplus.innisbrookresort_29B65A35B96A63C005774B8C6B0CD87A689B942382AC2297EDDA1A218AB1C05F.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `hafeleKey`."
+            },
+            {
+                "package_id": "com.risesoftware.churchgate",
+                "version_code": 600975,
+                "version_name": "25.08.100",
+                "package_path": "AndroZoo/apks/24/com.risesoftware.churchgate_24CE992A191C063DD15AFFF84C7B294D7A190041D339B7E0E1FF3632EBD25BAC.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `str`."
             }
         ]
     },
@@ -75240,6 +75287,22 @@
             {
                 "description": "Source review of com.technogym.mywellness.ucrecsportapp v6.5.14: used as a GATT Service. Discovered services whose UUID equals 0x180D or this UUID are treated as the heart-rate service.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.usckuleuven v6.7.7 (versionCode 26), in Java field `SERVICE_HEART_RATE_GARMIN_UUID`, declared in Java package `kv` (third-party SDK). Classification source: cross-file usage:getService(f27628t).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.mywellness.mntraining v6.7.13 (versionCode 20), in Java field `SERVICE_HEART_RATE_GARMIN_UUID`, declared in Java package `wv` (third-party SDK). Classification source: cross-file usage:getService(f29731t).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.usckuleuven v6.7.7: used as a GATT Service. Garmin heart-rate service UUID matched against GATT service UUIDs in the heart-rate helper and BleHeartRateService.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.mywellness.mntraining v6.7.13: used as a GATT Service. Garmin-named heart-rate service accepted alongside 180d in GATT service checks.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -76432,6 +76495,20 @@
                 "version_name": "6.5.14",
                 "package_path": "AndroZoo/apks/2a/com.technogym.mywellness.ucrecsportapp_2A4337A21099BFF3B386F8AEBC5D88DC7D54C4BDF89608E928A1EE489BA808B0.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f45568c`."
+            },
+            {
+                "package_id": "com.technogym.usckuleuven",
+                "version_code": 26,
+                "version_name": "6.7.7",
+                "package_path": "AndroZoo/apks/24/com.technogym.usckuleuven_24B2E3B491B5D413E7A39A4B1F310548C4F22073E2DEF282E9E6FB58A19BE32F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_HEART_RATE_GARMIN_UUID`."
+            },
+            {
+                "package_id": "com.technogym.mywellness.mntraining",
+                "version_code": 20,
+                "version_name": "6.7.13",
+                "package_path": "AndroZoo/apks/24/com.technogym.mywellness.mntraining_24FF795ED90ED5129A0E998F574E2B8F4E324733A313823CB77D4D0C853BA988.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_HEART_RATE_GARMIN_UUID`."
             }
         ]
     },
@@ -77194,6 +77271,22 @@
             {
                 "description": "Source review of com.technogym.mywellness.ucrecsportapp v6.5.14: used as a GATT Characteristic. Inside a service matching 0x180D or 6a4e2500, a characteristic equal to 0x2A37 or this UUID gets setCharacteristicNotification and a CCCD write.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.usckuleuven v6.7.7 (versionCode 26), in Java field `CHARACTERISTIC_HEART_RATE_MEASUREMENT_GARMIN_UUID`, declared in Java package `kv` (third-party SDK). Classification source: ambiguous-usage.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.mywellness.mntraining v6.7.13 (versionCode 20), in Java field `CHARACTERISTIC_HEART_RATE_MEASUREMENT_GARMIN_UUID`, declared in Java package `wv` (third-party SDK). Classification source: ambiguous-usage.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.usckuleuven v6.7.7: used as a GATT Characteristic. Garmin heart-rate measurement characteristic is selected by a helper and enabled in HeartRateDevice; its parent varies between 0x180d and 6a4e2500.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.mywellness.mntraining v6.7.13: used as a GATT Characteristic. Garmin-named heart-rate measurement characteristic enabled for notifications and matched in change handling.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -78400,6 +78493,20 @@
                 "version_name": "6.5.14",
                 "package_path": "AndroZoo/apks/2a/com.technogym.mywellness.ucrecsportapp_2A4337A21099BFF3B386F8AEBC5D88DC7D54C4BDF89608E928A1EE489BA808B0.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f45570e`."
+            },
+            {
+                "package_id": "com.technogym.usckuleuven",
+                "version_code": 26,
+                "version_name": "6.7.7",
+                "package_path": "AndroZoo/apks/24/com.technogym.usckuleuven_24B2E3B491B5D413E7A39A4B1F310548C4F22073E2DEF282E9E6FB58A19BE32F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CHARACTERISTIC_HEART_RATE_MEASUREMENT_GARMIN_UUID`."
+            },
+            {
+                "package_id": "com.technogym.mywellness.mntraining",
+                "version_code": 20,
+                "version_name": "6.7.13",
+                "package_path": "AndroZoo/apks/24/com.technogym.mywellness.mntraining_24FF795ED90ED5129A0E998F574E2B8F4E324733A313823CB77D4D0C853BA988.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CHARACTERISTIC_HEART_RATE_MEASUREMENT_GARMIN_UUID`."
             }
         ],
         "parent_UUID": "6a4e2500-667b-11e3-949a-0800200c9a66"

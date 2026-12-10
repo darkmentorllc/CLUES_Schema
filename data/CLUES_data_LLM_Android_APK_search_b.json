@@ -3993,6 +3993,302 @@
         ]
     },
     {
+        "UUID": "b9480100-5163-4a34-991d-a6e698ee55f4",
+        "company": "AptarGroup, Inc.",
+        "UUID_name": "CUSTOM_SERVICE",
+        "UUID_purpose": "Main service of Aptar's HeroTracker Sense inhaler add-on and AdhereIT autoinjector add-on. It holds their event-record, status, pressure, parameter, battery, clock and reset characteristics.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.coherohealth.breathesmart vBES-P-3.11.3 (versionCode 8826), in Java field `f1390a`, declared in Java package `ch.aardex.aptar.foxsdk` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.coherohealth.breathesmart vBES-P-3.11.3: used as a GATT Service. Passed as the service string to FoxManager.m0, which calls bluetoothGatt.getService.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: This is the FOX/\"FoxFlow\" device. The host string connect_your_foxflow reads \"Connect your HeroTracker Sense\". AARDEX wrote the SDK for Aptar (ch.aardex.aptar.foxsdk/g.java); AARDEX's own MEMS apps (ch.aardex.mems 0.4.6, ch.aardex.memsMobile.radial 1.12.8) carry the same table to support FOX, while AARDEX's own caps use NFC. AdhereIT (Noble with Aptar Pharma, aptar.com press release 2020-10-05) reuses the base as uuid(CUSTOM_SERVICE) in t/a.java. HeroTracker Sense 510(k) K250022 sponsor: Voluntis, an Aptar company. The app states that HeroTracker is a registered trademark of AptarGroup, Inc.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.coherohealth.breathesmart",
+                "version_code": 8826,
+                "version_name": "BES-P-3.11.3",
+                "package_path": "AndroZoo/apks/26/com.coherohealth.breathesmart_2657CA12A997C84817D257BCDFD9F51B32118F0B20111D30650235A5C9DDAA9F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f1390a`."
+            }
+        ]
+    },
+    {
+        "UUID": "b9480201-5163-4a34-991d-a6e698ee55f4",
+        "company": "AptarGroup, Inc.",
+        "UUID_name": "deviceStatus",
+        "UUID_purpose": "Reports HeroTracker Sense status flags (brown-out/low battery, pressure-sensor error, accelerometer error). The app writes it with bit 7 set to trigger the find-me alert.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.coherohealth.breathesmart vBES-P-3.11.3 (versionCode 8826), declared in Java package `ch.aardex.aptar.foxsdk` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.coherohealth.breathesmart vBES-P-3.11.3: used as a GATT Characteristic of service b9480100-5163-4a34-991d-a6e698ee55f4. Reached through FoxManager.m0 via the c accessor, for both read and write calls.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: FoxManager reads it and subscribes to it. foxsdk/l0.java O0 and k/b.java decode bit 0 as brown-out (ERR-01), bit 1 as sensor error (ERR-03) and bit 2 as accelerometer error (ERR-02). FoxDevice (f.java) _findMeObserver writes the status byte OR 0x80. The owner reasoning is the same as for b9480100.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.coherohealth.breathesmart",
+                "version_code": 8826,
+                "version_name": "BES-P-3.11.3",
+                "package_path": "AndroZoo/apks/26/com.coherohealth.breathesmart_2657CA12A997C84817D257BCDFD9F51B32118F0B20111D30650235A5C9DDAA9F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            }
+        ],
+        "parent_UUID": "b9480100-5163-4a34-991d-a6e698ee55f4"
+    },
+    {
+        "UUID": "b9480300-5163-4a34-991d-a6e698ee55f4",
+        "company": "AptarGroup, Inc.",
+        "UUID_name": "recordData",
+        "UUID_purpose": "Returns stored usage records one at a time. On HeroTracker Sense these are CRC-checked, timestamped shake, actuation (with inhaler orientation), inhalation-pressure and incident events. On AdhereIT they are injection and error events.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.coherohealth.breathesmart vBES-P-3.11.3 (versionCode 8826), declared in Java package `ch.aardex.aptar.foxsdk` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.coherohealth.breathesmart vBES-P-3.11.3: used as a GATT Characteristic of service b9480100-5163-4a34-991d-a6e698ee55f4. Reached through FoxManager.m0 via the h accessor.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: FOX: FoxDevice reads it, l0.W0 parses it, and foxsdk/proto/a.k decodes a 4-bit record type (Shake/Pressure/Take/Incident) and a 12-bit ID, a seconds+1/256 timestamp and per-type fields. AdhereIT: uuid(RECORD_DATA) in t/a.java, read by command.f.c into Event.Injection(recordId, timestamp, duration, skinDetected, endReason) or Event.Error. The owner reasoning is the same as for b9480100.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.coherohealth.breathesmart",
+                "version_code": 8826,
+                "version_name": "BES-P-3.11.3",
+                "package_path": "AndroZoo/apks/26/com.coherohealth.breathesmart_2657CA12A997C84817D257BCDFD9F51B32118F0B20111D30650235A5C9DDAA9F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            }
+        ],
+        "parent_UUID": "b9480100-5163-4a34-991d-a6e698ee55f4"
+    },
+    {
+        "UUID": "b9480301-5163-4a34-991d-a6e698ee55f4",
+        "company": "AptarGroup, Inc.",
+        "UUID_name": "recordInfo",
+        "UUID_purpose": "Reports the latest record ID and type, the total stored record count and the inhalation count. The app subscribes to it to learn when new records exist.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.coherohealth.breathesmart vBES-P-3.11.3 (versionCode 8826), declared in Java package `ch.aardex.aptar.foxsdk` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.coherohealth.breathesmart vBES-P-3.11.3: used as a GATT Characteristic of service b9480100-5163-4a34-991d-a6e698ee55f4. Reached through FoxManager.m0 via the i accessor.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: FoxManager.A0 logs \"subscribe to record info\"; FoxDevice also reads it. l0.Y0 and proto/a.g parse a uint16 latest ID/type, a uint16 total count and a uint16 inhalation count. The owner reasoning is the same as for b9480100.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.coherohealth.breathesmart",
+                "version_code": 8826,
+                "version_name": "BES-P-3.11.3",
+                "package_path": "AndroZoo/apks/26/com.coherohealth.breathesmart_2657CA12A997C84817D257BCDFD9F51B32118F0B20111D30650235A5C9DDAA9F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            }
+        ],
+        "parent_UUID": "b9480100-5163-4a34-991d-a6e698ee55f4"
+    },
+    {
+        "UUID": "b9480310-5163-4a34-991d-a6e698ee55f4",
+        "company": "AptarGroup, Inc.",
+        "UUID_name": "pressureData / AI_STATUS_DATA",
+        "UUID_purpose": "On HeroTracker Sense it returns raw inhalation-pressure sample packets. On AdhereIT the same UUID notifies timestamped autoinjector status.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.coherohealth.breathesmart vBES-P-3.11.3 (versionCode 8826), declared in Java package `ch.aardex.aptar.foxsdk` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.coherohealth.breathesmart vBES-P-3.11.3: used as a GATT Characteristic of service b9480100-5163-4a34-991d-a6e698ee55f4. Reached through FoxManager.m0 via the f accessor.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: FOX names it pressureData. FoxDevice.R reads it, and l0.U0 and proto/a.j decode a 12-bit packet ID plus log-encoded pressure samples, which FoxDataQualifier uses to score inhalation. AdhereIT names it uuid(AI_STATUS_DATA) in t/a.java, and command.d.a.C0143a subscribes to it for AutoInjectorStatus(time, status). The owner reasoning is the same as for b9480100.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.coherohealth.breathesmart",
+                "version_code": 8826,
+                "version_name": "BES-P-3.11.3",
+                "package_path": "AndroZoo/apks/26/com.coherohealth.breathesmart_2657CA12A997C84817D257BCDFD9F51B32118F0B20111D30650235A5C9DDAA9F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            }
+        ],
+        "parent_UUID": "b9480100-5163-4a34-991d-a6e698ee55f4"
+    },
+    {
+        "UUID": "b9480320-5163-4a34-991d-a6e698ee55f4",
+        "company": "AptarGroup, Inc.",
+        "UUID_name": "qualifierParams",
+        "UUID_purpose": "Reads and writes the inhalation-qualification parameters: required shake count, inhalation timeout and pressure threshold.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.coherohealth.breathesmart vBES-P-3.11.3 (versionCode 8826), declared in Java package `ch.aardex.aptar.foxsdk` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.coherohealth.breathesmart vBES-P-3.11.3: used as a GATT Characteristic of service b9480100-5163-4a34-991d-a6e698ee55f4. Read at and written at through the g accessor.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: FoxDevice.P reads it and FoxDevice.q writes it. l0.T0 and proto/a.f parse it into FirmwareParamsInfo(shakes, inhalationTimeout, pressureThreshold), three uint16 values. The owner reasoning is the same as for b9480100.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.coherohealth.breathesmart",
+                "version_code": 8826,
+                "version_name": "BES-P-3.11.3",
+                "package_path": "AndroZoo/apks/26/com.coherohealth.breathesmart_2657CA12A997C84817D257BCDFD9F51B32118F0B20111D30650235A5C9DDAA9F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            }
+        ],
+        "parent_UUID": "b9480100-5163-4a34-991d-a6e698ee55f4"
+    },
+    {
+        "UUID": "b9480400-5163-4a34-991d-a6e698ee55f4",
+        "company": "AptarGroup, Inc.",
+        "UUID_name": "battery",
+        "UUID_purpose": "Reports the device's battery voltage with a timestamp. The app flags low or discharged batteries.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.coherohealth.breathesmart vBES-P-3.11.3 (versionCode 8826), declared in Java package `ch.aardex.aptar.foxsdk` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.coherohealth.breathesmart vBES-P-3.11.3: used as a GATT Characteristic of service b9480100-5163-4a34-991d-a6e698ee55f4. Read at through the a accessor.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: FOX: FoxDevice reads it, and l0.M0 and proto/a.b parse a uint32 timestamp and a byte 4 voltage (x50) into the BatteryLevel states Empty, Discharged, Average and Full. AdhereIT: uuid(BATTERY) in t/a.java, read by command.f.a (BATTERY_INFO_VOLTAGE/PERCENTS/TIMESTAMP). The owner reasoning is the same as for b9480100.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.coherohealth.breathesmart",
+                "version_code": 8826,
+                "version_name": "BES-P-3.11.3",
+                "package_path": "AndroZoo/apks/26/com.coherohealth.breathesmart_2657CA12A997C84817D257BCDFD9F51B32118F0B20111D30650235A5C9DDAA9F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            }
+        ],
+        "parent_UUID": "b9480100-5163-4a34-991d-a6e698ee55f4"
+    },
+    {
+        "UUID": "b9480401-5163-4a34-991d-a6e698ee55f4",
+        "company": "AptarGroup, Inc.",
+        "UUID_name": "time",
+        "UUID_purpose": "Reads and sets the device's real-time clock in epoch seconds.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.coherohealth.breathesmart vBES-P-3.11.3 (versionCode 8826), declared in Java package `ch.aardex.aptar.foxsdk` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.coherohealth.breathesmart vBES-P-3.11.3: used as a GATT Characteristic of service b9480100-5163-4a34-991d-a6e698ee55f4. Read at and written at through the k accessor.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: FOX: FoxDevice.U reads it, l0.b1 parses it as uint32 seconds, and FoxManager.B0 writes it. AdhereIT: uuid(TIME) in t/a.java, written by command.g.c with a Long time. The owner reasoning is the same as for b9480100.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.coherohealth.breathesmart",
+                "version_code": 8826,
+                "version_name": "BES-P-3.11.3",
+                "package_path": "AndroZoo/apks/26/com.coherohealth.breathesmart_2657CA12A997C84817D257BCDFD9F51B32118F0B20111D30650235A5C9DDAA9F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            }
+        ],
+        "parent_UUID": "b9480100-5163-4a34-991d-a6e698ee55f4"
+    },
+    {
+        "UUID": "b9480402-5163-4a34-991d-a6e698ee55f4",
+        "company": "AptarGroup, Inc.",
+        "UUID_name": "reset / RESET_DEVICE",
+        "UUID_purpose": "The app writes a reset command to it to reset the device.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.coherohealth.breathesmart vBES-P-3.11.3 (versionCode 8826), declared in Java package `ch.aardex.aptar.foxsdk` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.coherohealth.breathesmart vBES-P-3.11.3: used as a GATT Characteristic of service b9480100-5163-4a34-991d-a6e698ee55f4. Written at through the j accessor.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: FOX names it reset; FoxDevice.l writes the SDK's reset bytes during device reset and unbonding (\"Reset => Device unbond failed\" in f.java). AdhereIT declares it as uuid(RESET_DEVICE) in t/a.java. The owner reasoning is the same as for b9480100.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.coherohealth.breathesmart",
+                "version_code": 8826,
+                "version_name": "BES-P-3.11.3",
+                "package_path": "AndroZoo/apks/26/com.coherohealth.breathesmart_2657CA12A997C84817D257BCDFD9F51B32118F0B20111D30650235A5C9DDAA9F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            }
+        ],
+        "parent_UUID": "b9480100-5163-4a34-991d-a6e698ee55f4"
+    },
+    {
         "UUID": "be832432-0a41-11e8-aa85-9fd9ced435c5",
         "company": "Apulsetech (inferred from package id)",
         "UUID_name": "Unknown",
@@ -194146,6 +194442,72 @@
         ]
     },
     {
+        "UUID": "b4d64c4f-c5a0-4a1b-afea-306b66269750",
+        "company": "Hangzhou LifeSmart Technology Co., Ltd.",
+        "UUID_name": "TL1_IDX1_CHARAC",
+        "UUID_purpose": "Holds the light's P1 control value as a TL1 type byte plus a little-endian value. The app reads it into the device's p1 state.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ilifesmart.quantum v1.2.45 (versionCode 1859), in Java field `TL1_IDX1_CHARAC`. Classification source: field-name:TL1_IDX1_CHARAC.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.ilifesmart.quantum v1.2.45: used as a GATT Characteristic of service 91be3ad5-2c4a-4e82-8a1c-bae9c9116593. Looked up as getService(MIX_SERVICE).getCharacteristic(TL1_IDX1_CHARAC) in one expression.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: In handleCharacteristicChanged (fed by both onCharacteristicRead and onCharacteristicChanged), a value of at least 2 bytes is stored as p1Value. parseTl1Cmd decodes it as {type, val}, and the app raises MESH_EVENT_BLE_DEVICE_IDX_CHANGED. Firmware properties are read, write and write-without-response (handle 42). The source does not show what P1 controls (for example on/off).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ilifesmart.quantum",
+                "version_code": 1859,
+                "version_name": "1.2.45",
+                "package_path": "AndroZoo/apks/28/com.ilifesmart.quantum_280D6912FB6EEF16C571DB32FC472CF01317C54DDF91511BB037867491FAA19F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `TL1_IDX1_CHARAC`."
+            }
+        ],
+        "parent_UUID": "91be3ad5-2c4a-4e82-8a1c-bae9c9116593"
+    },
+    {
+        "UUID": "bbce4299-b0e8-44d0-aad9-af51bcf7debe",
+        "company": "Hangzhou LifeSmart Technology Co., Ltd.",
+        "UUID_name": "MIX_INFO_CHARAC",
+        "UUID_purpose": "Reports the MIX Acid's device type (byte 0), 32-bit model ID (bytes 1-4, little-endian) and 32-bit firmware version (bytes 5-8, little-endian).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ilifesmart.quantum v1.2.45 (versionCode 1859), in Java field `MIX_INFO_CHARAC`. Classification source: field-name:MIX_INFO_CHARAC.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.ilifesmart.quantum v1.2.45: used as a GATT Characteristic of service 91be3ad5-2c4a-4e82-8a1c-bae9c9116593. Looked up as getService(MIX_SERVICE).getCharacteristic(MIX_INFO_CHARAC) in one expression.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Parsed by ModelConverter.parseMixInfoBytes and emitted as MESH_EVENT_BLE_DEVICE_INFO_RECEIVED. In the firmware it is read-only (value handle 40).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ilifesmart.quantum",
+                "version_code": 1859,
+                "version_name": "1.2.45",
+                "package_path": "AndroZoo/apks/28/com.ilifesmart.quantum_280D6912FB6EEF16C571DB32FC472CF01317C54DDF91511BB037867491FAA19F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MIX_INFO_CHARAC`."
+            }
+        ],
+        "parent_UUID": "91be3ad5-2c4a-4e82-8a1c-bae9c9116593"
+    },
+    {
         "UUID": "baa7bd15-2930-4150-a5e0-a7a2bee3e3de",
         "company": "Hearing Lab Technology, LLC",
         "UUID_name": "CHARACTERISTIC_TREBLE",
@@ -197072,6 +197434,14 @@
             {
                 "description": "Source review of com.intelitycorp.icedroidplus.innisbrookresort v6.0.0-553: used as a GATT Characteristic. Passed as a constructor argument into a second BluetoothGattCharacteristic that is added to the same runtime-derived GATT-server service.",
                 "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.risesoftware.churchgate v25.08.100 (versionCode 600975), in Java field `str`, declared in Java package `com.legic.mobile.sdk.i1` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f7247i).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.risesoftware.churchgate v25.08.100: used as a GATT Characteristic. Characteristic built from a literal in Legic wrapper code and added to the same runtime-formed service.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -197585,6 +197955,13 @@
                 "version_name": "6.0.0-553",
                 "package_path": "AndroZoo/apks/29/com.intelitycorp.icedroidplus.innisbrookresort_29B65A35B96A63C005774B8C6B0CD87A689B942382AC2297EDDA1A218AB1C05F.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `hafeleKey`."
+            },
+            {
+                "package_id": "com.risesoftware.churchgate",
+                "version_code": 600975,
+                "version_name": "25.08.100",
+                "package_path": "AndroZoo/apks/24/com.risesoftware.churchgate_24CE992A191C063DD15AFFF84C7B294D7A190041D339B7E0E1FF3632EBD25BAC.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `str`."
             }
         ]
     },
@@ -213435,6 +213812,14 @@
             {
                 "description": "Source review of com.pacesettertechnology.android.golfer.charlotte_city v25.03.11 (20250331.2139): used as a GATT Service. Salto JustIN service UUID passed to bluetoothGatt.getService and returned as the single supported service.",
                 "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.risesoftware.churchgate v25.08.100 (versionCode 600975), in Java field `SALTO_GATT_SERVICE`, declared in Java package `com.saltosystems.justinmobile.obscured` (third-party SDK). Classification source: cross-file usage:getService(SALTO_GATT_SERVICE).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.risesoftware.churchgate v25.08.100: used as a GATT Service. Service fetched with getService and returned as the single supported service.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -221381,6 +221766,13 @@
                 "version_name": "25.03.11 (20250331.2139)",
                 "package_path": "AndroZoo/apks/29/com.pacesettertechnology.android.golfer.charlotte_city_29DB86A9DFCA535BFB44AEC953D4A4F8E78B75E2419F444ACFE660DCCE1D9B30.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SALTO_GATT_SERVICE`."
+            },
+            {
+                "package_id": "com.risesoftware.churchgate",
+                "version_code": 600975,
+                "version_name": "25.08.100",
+                "package_path": "AndroZoo/apks/24/com.risesoftware.churchgate_24CE992A191C063DD15AFFF84C7B294D7A190041D339B7E0E1FF3632EBD25BAC.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SALTO_GATT_SERVICE`."
             }
         ]
     },
@@ -226973,6 +227365,14 @@
             },
             {
                 "description": "Source review of com.pacesettertechnology.android.golfer.charlotte_city v25.03.11 (20250331.2139): used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. Looked up in the single supported service via a decompiled.append(UUID) call, consistent with getCharacteristic per the Kotlin null-check text, then passed to readCharacteristic.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.risesoftware.churchgate v25.08.100 (versionCode 600975), in Java field `SALTO_CHARACTERISTIC_READ_ONLY`, declared in Java package `com.saltosystems.justinmobile.obscured` (third-party SDK). Classification source: field-name:SALTO_CHARACTERISTIC_READ_ONLY.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.risesoftware.churchgate v25.08.100: used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. Taken from the single Salto service and enabled for notifications.",
                 "submitter": "Claude (Haiku 5.5)"
             }
         ],
@@ -234913,6 +235313,13 @@
                 "version_name": "25.03.11 (20250331.2139)",
                 "package_path": "AndroZoo/apks/29/com.pacesettertechnology.android.golfer.charlotte_city_29DB86A9DFCA535BFB44AEC953D4A4F8E78B75E2419F444ACFE660DCCE1D9B30.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SALTO_CHARACTERISTIC_READ_ONLY`."
+            },
+            {
+                "package_id": "com.risesoftware.churchgate",
+                "version_code": 600975,
+                "version_name": "25.08.100",
+                "package_path": "AndroZoo/apks/24/com.risesoftware.churchgate_24CE992A191C063DD15AFFF84C7B294D7A190041D339B7E0E1FF3632EBD25BAC.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SALTO_CHARACTERISTIC_READ_ONLY`."
             }
         ],
         "parent_UUID": "b6e60001-e2e3-bc82-4c72-929d0d29ca17"
@@ -240502,6 +240909,14 @@
             },
             {
                 "description": "Source review of com.intelitycorp.icedroidplus.innisbrookresort v6.0.0-553: used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. Fetched with supportedGattServices.get(0).getCharacteristic, and get(0) is always the B6E60001 service.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.risesoftware.churchgate v25.08.100 (versionCode 600975), in Java field `SALTO_CHARACTERISTIC_WRITE_ONLY`, declared in Java package `com.saltosystems.justinmobile.obscured` (third-party SDK). Classification source: field-name:SALTO_CHARACTERISTIC_WRITE_ONLY.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.risesoftware.churchgate v25.08.100: used as a GATT Characteristic of service b6e60001-e2e3-bc82-4c72-929d0d29ca17. Taken from the single Salto service and written with writeCharacteristic.",
                 "submitter": "Claude (Haiku 5.5)"
             }
         ],
@@ -248434,6 +248849,13 @@
                 "version_code": 1606000553,
                 "version_name": "6.0.0-553",
                 "package_path": "AndroZoo/apks/29/com.intelitycorp.icedroidplus.innisbrookresort_29B65A35B96A63C005774B8C6B0CD87A689B942382AC2297EDDA1A218AB1C05F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SALTO_CHARACTERISTIC_WRITE_ONLY`."
+            },
+            {
+                "package_id": "com.risesoftware.churchgate",
+                "version_code": 600975,
+                "version_name": "25.08.100",
+                "package_path": "AndroZoo/apks/24/com.risesoftware.churchgate_24CE992A191C063DD15AFFF84C7B294D7A190041D339B7E0E1FF3632EBD25BAC.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SALTO_CHARACTERISTIC_WRITE_ONLY`."
             }
         ],

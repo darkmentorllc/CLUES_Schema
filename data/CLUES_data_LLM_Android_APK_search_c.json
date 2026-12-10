@@ -4240,6 +4240,14 @@
             {
                 "description": "Source review identified this as a gatt characteristic in com.watch.bsmart. In this app, the characteristic belongs to service c6a2b98b-f821-18bf-9704-0266f20e80fd.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of com.smart.oinvo v2.0.5.1 (versionCode 7206), in Java field `CH_MTK_OTA_META`, declared in Java package `com.szabh.smable3.component` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.smart.oinvo v2.0.5.1: used as a GATT Characteristic of service c6a22905-f821-18bf-9704-0266f20e80fd. The MTK-gated META read looks up this characteristic under SERVICE_MTK and calls readCharacteristic.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -4326,6 +4334,13 @@
                 "version_name": "1.0.19",
                 "package_path": "AndroZoo/apks/e3/com.watch.bsmart_E3D529950DB9206603C9CE80277003F699E69E0CC9F7CE76180D4CDBD3EC1D13.apk",
                 "description": "Source review identified a gatt characteristic in this app."
+            },
+            {
+                "package_id": "com.smart.oinvo",
+                "version_code": 7206,
+                "version_name": "2.0.5.1",
+                "package_path": "AndroZoo/apks/27/com.smart.oinvo_27F88FEB1C45BC4D6E76F76DA9418DBD4433962A43DBA9F6647388FF55329C64.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `CH_MTK_OTA_META`."
             }
         ],
         "parent_UUID": "000001ff-3c17-d293-8e48-14fe2e4da212"
@@ -39618,6 +39633,38 @@
         "parent_UUID": "17d096e0-ea1f-11e5-9dbc-0002a5d5c51b"
     },
     {
+        "UUID": "c4c617ea-9421-a2b7-2943-f02c88220111",
+        "company": "Hangzhou LifeSmart Technology Co., Ltd.",
+        "UUID_name": "CharacteristicUUID_BulbRead",
+        "UUID_purpose": "Returns the light's pending TL1 response or status message. The app reads it when a BulbNotification sets bit 0, strips the 2-byte length header, and passes the message on.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ilifesmart.quantum v1.2.45 (versionCode 1859), in Java field `CharacteristicUUID_BulbRead`. Classification source: cross-file usage:getCharacteristic(CharacteristicUUID_BulbRead).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.ilifesmart.quantum v1.2.45: used as a GATT Characteristic. Read via readCharacteristic(device-type service, BulbRead), which resolves getService(uuid).getCharacteristic(uuid2); the read callback exact-matches getUuid.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BluetoothMgr's gattCharacteristicChanged triggers readCharacteristic(service, BulbRead) when the notification bit is set. gattCharacteristicRead then calls unpackageMessage and fires a TL1 message event. Byte-reversed v4 UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ilifesmart.quantum",
+                "version_code": 1859,
+                "version_name": "1.2.45",
+                "package_path": "AndroZoo/apks/28/com.ilifesmart.quantum_280D6912FB6EEF16C571DB32FC472CF01317C54DDF91511BB037867491FAA19F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CharacteristicUUID_BulbRead`."
+            }
+        ]
+    },
+    {
         "UUID": "c48fc8ac-a981-5f82-c146-225a145c34ac",
         "company": "Harman Professional",
         "UUID_name": "JBL_READ_SHORT_CHARACTERISTIC",
@@ -40405,6 +40452,38 @@
         ]
     },
     {
+        "UUID": "c844fab1-892e-489a-929f-a7585e82d2ff",
+        "company": "Intelliterran Inc.",
+        "UUID_name": "UUID_SERVICE_MODE",
+        "UUID_purpose": "Holds the MIDI Maestro foot controller's mode-loading characteristic. The app uses that characteristic to write the pedal's default modes (BeatBuddy and Aeros Loop Studio) and the user's custom modes into the pedal's memory.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.singularsound.midimaestroconfigurator v1.8.5 (versionCode 91), in Java field `UUID_SERVICE_MODE`. Classification source: field-name:UUID_SERVICE_MODE.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.singularsound.midimaestroconfigurator v1.8.5: used as a GATT Service. writeCustomMode and writeDefaultMode pass it as serviceUUID through write and connect into the serviceUUID field, which the callback passes to gatt.getService.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Declared as UUID_SERVICE_MODE at com/singularsound/midimaestroconfigurator/bluetooth/BluetoothManager.java:59. writeCustomMode (:347) and writeDefaultMode (:357) pass it to connect(), and onServicesDiscovered calls gatt.getService on it. The device's own firmware also contains it, which confirms the owner. The app's update API (http://api.singularsound.com/midimaestro/v1/update/1.8.5) links Singular Sound's public TI CC254x OAD images. The UUID's little-endian bytes are at offset 0x98ee of singul002-fw_1.1.9_rev110_imageA.bin and 0x1d0ee of imageB. They sit in the 128-bit UUID table after the BLE-MIDI I/O characteristic 7772e5db and before TI OAD F000FFC0, and the Device Information manufacturer string 'Singular Sound' follows. It is a random v4 UUID. The device does not advertise it; its advertising data carries the BLE-MIDI service 03b80e5a. No public web hits; code search was blocked.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.singularsound.midimaestroconfigurator",
+                "version_code": 91,
+                "version_name": "1.8.5",
+                "package_path": "AndroZoo/apks/25/com.singularsound.midimaestroconfigurator_25045BE9E8E34043D4BB5C667F0710475E8A10852F41BA47DA3FD7C5F0B93D5C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE_MODE`."
+            }
+        ]
+    },
+    {
         "UUID": "cd610e7b-f714-41b5-880e-baabf665e1b8",
         "company": "Intesa Sanpaolo",
         "UUID_name": "DARWIN_CLIENT_ID",
@@ -40564,6 +40643,104 @@
             }
         ],
         "parent_UUID": "0000ffff-0000-0000-0000-000000000000"
+    },
+    {
+        "UUID": "cd06fd00-4aff-11e3-8f96-0800200c9a66",
+        "company": "KHN Solutions LLC",
+        "UUID_name": "serialService",
+        "UUID_purpose": "Hosts the BACtrack Vio breathalyzer's serial message channel. The app writes framed commands to CD06FD03 and receives breath-test status, BAC results, use count and battery data on CD06FD04. The app also uses this UUID as the scan filter that identifies a Vio.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bactrack.bactrack_mobile v4.5.1 (versionCode 23052553) by targeted ASC DEX inspection (droidasc 0.1.2.post4; JADX failed on this build). Classification source: ASC trace. VIO (BACtrackAPI_VIO) service x.c.b. p.a.i (variant 1) calls getService(x.c.b).getCharacteristic(x.a.c) inline, and p.a.a() returns x.c.b for a.f's notification setup. It is also the VIO ScanFilter and advertised-service UUID. p.a.i line 716; p.a.a line 449; a.a.b lines 218/237. classes.dex (d7b0cf06d608)",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bactrack.bactrack_mobile v4.5.1: used as a GATT Service. VIO (BACtrackAPI_VIO) service x.c.b.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BACtrack Vio serial service. Unobfuscated BACtrack SDK in com.dxrxmedical.treatalcohol: BACtrackAPI/VIO/Constants/Services.java SERIAL. KHN Solutions' 2014 public SDK header (Copyright 2014 KHN Solutions LLC) names it KOTEX_BACTRACK_SERVICE_ONE (copy at https://github.com/quinzequinze/Neshama/blob/master/Neshama%20IOS/BACtrack.h). KHN Solutions' own app com.khnsolutions.view declares it (s/f.java). In com.bactrack.bactrack_mobile 4.5.1 it is the VIO service, ScanFilter and advertised-service UUID. It is a version-1 UUID dated 2013-11-11 whose node 0800200c9a66 comes from a public online generator, so the node says nothing about the owner. The header labels this device type 'Kotex', which may name the hardware OEM; no use outside BACtrack products was found. Current UUID_name 'serialService' is an app log label.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bactrack.bactrack_mobile",
+                "version_code": 23052553,
+                "version_name": "4.5.1",
+                "package_path": "AndroZoo/apks/26/com.bactrack.bactrack_mobile_26ED5441ABA4407F23D6D8DB0B135454E54A99A21548B365AC839E26C6C8E854.apk",
+                "description": "Detected by targeted ASC DEX inspection; usage 'GATT Service'."
+            }
+        ]
+    },
+    {
+        "UUID": "cd06fd03-4aff-11e3-8f96-0800200c9a66",
+        "company": "KHN Solutions LLC",
+        "UUID_name": "SERIAL_TX",
+        "UUID_purpose": "Receives framed serial commands from the app on the BACtrack Vio breathalyzer, such as starting the breath-test countdown and requesting the use count.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bactrack.bactrack_mobile v4.5.1 (versionCode 23052553) by targeted ASC DEX inspection (droidasc 0.1.2.post4; JADX failed on this build). Classification source: ASC trace. p.a.i (VIO branch) frames a serial message (0x10 0x02 ... 0x10 0x17) and writes it to getService(x.c.b=CD06FD00).getCharacteristic(x.a.c=CD06FD03) with setValue and an f.g write request. p.a.i lines 714-726. classes.dex (d7b0cf06d608)",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bactrack.bactrack_mobile v4.5.1: used as a GATT Characteristic of service cd06fd00-4aff-11e3-8f96-0800200c9a66. p.a.i (VIO branch) frames a serial message (0x10 0x02...",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BACtrackAPI/VIO/Constants/Characteristics.java SERIAL_TX (com.dxrxmedical.treatalcohol). The 2014 header calls it KOTEX_BACTRACK_CHARACTERISTIC_SERIAL_TRANSMIT, with start/end-of-packet bytes 0x1002 and 0x1017. BACtrackAPI_VIO.sendSerialMessage writes Messaging.buildMessageWithData(...) here. startCountdown sends 0x76 0x00 and getUseCount sends 0x73 0x01. In bactrack_mobile 4.5.1, p.a.i writes framed 0x10 0x02 ... 0x10 0x17 messages to it.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bactrack.bactrack_mobile",
+                "version_code": 23052553,
+                "version_name": "4.5.1",
+                "package_path": "AndroZoo/apks/26/com.bactrack.bactrack_mobile_26ED5441ABA4407F23D6D8DB0B135454E54A99A21548B365AC839E26C6C8E854.apk",
+                "description": "Detected by targeted ASC DEX inspection; usage 'GATT Characteristic'."
+            }
+        ],
+        "parent_UUID": "cd06fd00-4aff-11e3-8f96-0800200c9a66"
+    },
+    {
+        "UUID": "cd06fd04-4aff-11e3-8f96-0800200c9a66",
+        "company": "KHN Solutions LLC",
+        "UUID_name": "serialRxChar",
+        "UUID_purpose": "Notifies the app of BACtrack Vio serial messages: breath-test state changes (idle, countdown, start, blow, analyzing), the BAC result, error codes, and settings replies such as use count and battery voltage.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bactrack.bactrack_mobile v4.5.1 (versionCode 23052553) by targeted ASC DEX inspection (droidasc 0.1.2.post4; JADX failed on this build). Classification source: ASC trace. p.a.q() (variant 1) returns x.a.b, and a.f enables notifications on getService(CD06FD00).getCharacteristic(CD06FD04). p.a.I parses serial messages when the changed characteristic's UUID equals x.a.b. p.a.q line 803; a.f.onServicesDiscovered disassembly lines 28-39; p.a.I line 257. classes.dex (d7b0cf06d608)",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bactrack.bactrack_mobile v4.5.1: used as a GATT Characteristic of service cd06fd00-4aff-11e3-8f96-0800200c9a66. p.a.q (variant 1) returns x.a.b, and a.f enables notifications on getService(CD06FD00).getCharacteristic(CD06FD04).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BACtrackAPI/VIO/Constants/Characteristics.java SERIAL_RX. The 2014 header calls it KOTEX_BACTRACK_CHARACTERISTIC_SERIAL_RECEIVE. BACtrackAPI_VIO.getSerialCommunicationCharacteristicUuid returns it for notifications. VIO Messaging.doCallbacksForMessageData decodes 0x81 status messages (idle, countdown, start, blow, analyzing, BAC result), 0x82 errors and 0x83 settings replies (use count, battery voltage). Current UUID_name 'serialRxChar' is an app log label.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bactrack.bactrack_mobile",
+                "version_code": 23052553,
+                "version_name": "4.5.1",
+                "package_path": "AndroZoo/apks/26/com.bactrack.bactrack_mobile_26ED5441ABA4407F23D6D8DB0B135454E54A99A21548B365AC839E26C6C8E854.apk",
+                "description": "Detected by targeted ASC DEX inspection; usage 'GATT Characteristic'."
+            }
+        ],
+        "parent_UUID": "cd06fd00-4aff-11e3-8f96-0800200c9a66"
     },
     {
         "UUID": "cc032550-559e-4556-9799-67010c15f562",
@@ -42265,6 +42442,14 @@
             {
                 "description": "Source review of com.risesoftware.amtrust v25.07.100: used as a GATT Characteristic of service ee1c7c8d-53fe-423d-a711-02cc30e089b1. Fetched from the Legacy reader's service, which is the ee1c7c8d service passed in by the manager.",
                 "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.risesoftware.churchgate v25.08.100 (versionCode 600975), in Java field `GATT_CREDENTIALS_CHARACTERISTIC_UUID`, declared in Java package `com.kastle.kastlesdk.ble.util.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(GATT_CREDENTIALS_CHARACTERISTIC_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.risesoftware.churchgate v25.08.100: used as a GATT Characteristic of service ee1c7c8d-53fe-423d-a711-02cc30e089b1. Looked up on the GATT_SERVICE service by the Legacy reader callback.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -43925,6 +44110,13 @@
                 "version_code": 600974,
                 "version_name": "25.07.100",
                 "package_path": "AndroZoo/apks/28/com.risesoftware.amtrust_288B26BEBB685A312C7FB88557EEE8F60E73464800D2D633B12B5A8C9BE89D19.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `GATT_CREDENTIALS_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "com.risesoftware.churchgate",
+                "version_code": 600975,
+                "version_name": "25.08.100",
+                "package_path": "AndroZoo/apks/24/com.risesoftware.churchgate_24CE992A191C063DD15AFFF84C7B294D7A190041D339B7E0E1FF3632EBD25BAC.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `GATT_CREDENTIALS_CHARACTERISTIC_UUID`."
             }
         ],
@@ -45665,6 +45857,14 @@
             {
                 "description": "Found in decompiled DEX of com.coveiot.android.lefit v1.0.2 (versionCode 3), in Java field `SERVICE_MTK`, declared in Java package `com.szabh.smable3.component` (third-party SDK). Classification source: field-name:SERVICE_MTK.",
                 "submitter": "GPT-6.1 Terra"
+            },
+            {
+                "description": "Found in decompiled DEX of com.smart.oinvo v2.0.5.1 (versionCode 7206), in Java field `SERVICE_MTK`, declared in Java package `com.szabh.smable3.component` (third-party SDK). Classification source: field-name:SERVICE_MTK.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.smart.oinvo v2.0.5.1: used as a GATT Service. The MTK-gated META read passes this service to BleConnector.read, which the connector resolves with getService(UUID).",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -45757,6 +45957,13 @@
                 "version_code": 3,
                 "version_name": "1.0.2",
                 "package_path": "AndroZoo/apks/00/com.coveiot.android.lefit_009DDC5BA3B0895F398DA1748FDA6DC14CAAE4C6815A27C7CE0DF8E7F98FCAEE.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_MTK`."
+            },
+            {
+                "package_id": "com.smart.oinvo",
+                "version_code": 7206,
+                "version_name": "2.0.5.1",
+                "package_path": "AndroZoo/apks/27/com.smart.oinvo_27F88FEB1C45BC4D6E76F76DA9418DBD4433962A43DBA9F6647388FF55329C64.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_MTK`."
             }
         ]
@@ -54592,6 +54799,22 @@
             {
                 "description": "Source review of com.technogym.mywellness.ucrecsportapp v6.5.14: used as a GATT Characteristic. TGEquipmentConnection calls getCharacteristic(f26268r) on every discovered service, so no parent is fixed.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.usckuleuven v6.7.7 (versionCode 26), in Java field `f27685t`. Classification source: cross-file usage:getCharacteristic(f27685t).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.mywellness.mntraining v6.7.13 (versionCode 20), in Java field `f29788t`. Classification source: cross-file usage:getCharacteristic(f29788t).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.usckuleuven v6.7.7: used as a GATT Characteristic. Login characteristic is looked up in every GATT service with no service filter, with the label 'Login Characteristic'.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.mywellness.mntraining v6.7.13: used as a GATT Characteristic. Technogym characteristic read during login after a search across all discovered services.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -55679,6 +55902,20 @@
                 "version_name": "6.5.14",
                 "package_path": "AndroZoo/apks/2a/com.technogym.mywellness.ucrecsportapp_2A4337A21099BFF3B386F8AEBC5D88DC7D54C4BDF89608E928A1EE489BA808B0.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26268r`."
+            },
+            {
+                "package_id": "com.technogym.usckuleuven",
+                "version_code": 26,
+                "version_name": "6.7.7",
+                "package_path": "AndroZoo/apks/24/com.technogym.usckuleuven_24B2E3B491B5D413E7A39A4B1F310548C4F22073E2DEF282E9E6FB58A19BE32F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f27685t`."
+            },
+            {
+                "package_id": "com.technogym.mywellness.mntraining",
+                "version_code": 20,
+                "version_name": "6.7.13",
+                "package_path": "AndroZoo/apks/24/com.technogym.mywellness.mntraining_24FF795ED90ED5129A0E998F574E2B8F4E324733A313823CB77D4D0C853BA988.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f29788t`."
             }
         ]
     },

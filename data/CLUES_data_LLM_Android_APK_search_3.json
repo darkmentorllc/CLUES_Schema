@@ -14080,6 +14080,337 @@
         ]
     },
     {
+        "UUID": "3caa0001-0060-4787-9da2-533c53b399a0",
+        "company": "KHN Solutions LLC",
+        "UUID_name": "serialService",
+        "UUID_purpose": "Hosts the BACtrack Mobile V2 breathalyzer's breath-test channel. The app writes the start-countdown command to 3caa0002 and receives countdown, blow, analyzing, BAC-result and error messages on 3caa0003. The app also uses this UUID as the scan filter that identifies this model.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bactrack.bactrack_mobile v4.5.1 (versionCode 23052553) by targeted ASC DEX inspection (droidasc 0.1.2.post4; JADX failed on this build). Classification source: ASC trace. MobileV2 (BACtrackAPI_MobileV2) serial service s.c.b. r.a.a() returns it for a.f's getService/notification setup, and r.a.i writes 3caa0002 via r.a.h(bytes, s.c.b, s.a.e), which calls getService(p6). It is also the MOBILEV2 ScanFilter UUID. r.a.a line 187; r.a.i line 250 -> r.a.h line 141; a.a.b lines 211/237. classes.dex (d7b0cf06d608)",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bactrack.bactrack_mobile v4.5.1: used as a GATT Service. MobileV2 (BACtrackAPI_MobileV2) serial service s.c.b.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BACtrackAPI/MobileV2/Constants/Services.java BREATH (com.dxrxmedical.treatalcohol). BACtrackAPI_MobileV2.getSerialCommunicationServiceUuid returns it. In bactrack_mobile 4.5.1 it is the MOBILEV2 ScanFilter UUID. KHN Solutions' com.khnsolutions.view declares it (n/f.java). Current UUID_name 'serialService' is an app log label.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bactrack.bactrack_mobile",
+                "version_code": 23052553,
+                "version_name": "4.5.1",
+                "package_path": "AndroZoo/apks/26/com.bactrack.bactrack_mobile_26ED5441ABA4407F23D6D8DB0B135454E54A99A21548B365AC839E26C6C8E854.apk",
+                "description": "Detected by targeted ASC DEX inspection; usage 'GATT Service'."
+            }
+        ]
+    },
+    {
+        "UUID": "3caa0002-0060-4787-9da2-533c53b399a0",
+        "company": "KHN Solutions LLC",
+        "UUID_name": "BREATH_RX",
+        "UUID_purpose": "GATT Service observed in Android app com.khnsolutions.view but declared in third-party SDK package `BACtrackAPI.MobileV2.Constants` as Java field `BREATH_RX`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
+        "UUID_usage_array": [
+            "GATT Service",
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.khnsolutions.view v1.4.2 (versionCode 67), in Java field `BREATH_RX`, declared in Java package `BACtrackAPI.MobileV2.Constants` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.affecttherapeutics v3.2.0 (versionCode 975), in Java field `f179f`, declared in Java package `c` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.bactrack.bactrackviewtest.enterprise v2.9.2 (versionCode 23062013), in Java field `f11004g`, declared in Java package `k` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.bactrack.bactrack_mobile v3.1.4 (versionCode 23052513), in Java field `f8996g`, declared in Java package `k` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.bactrack.bactrackviewtest.trackGroup v2.9.2 (versionCode 23062015), in Java field `f11007g`, declared in Java package `k` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.bactrack.bactrack_mobile v4.5.1 (versionCode 23052553) by targeted ASC DEX inspection (droidasc 0.1.2.post4; JADX failed on this build). Classification source: ASC trace. r.a.i writes {2,114,3,-32} via r.a.h(bytes, s.c.b=3CAA0001, s.a.e=3caa0002), which does getService(p6).getCharacteristic(p7), setValue and a write. r.a.i line 250; r.a.h lines 141/145. classes.dex (d7b0cf06d608)",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bactrack.bactrack_mobile v4.5.1: used as a GATT Characteristic of service 3caa0001-0060-4787-9da2-533c53b399a0. r.a.i writes {2,114,3,-32} via r.a.h(bytes, s.c.b=3CAA0001, s.a.e=3caa0002), which does getService(p6).getCharacteristic(p7), setValue and a write.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BACtrackAPI/MobileV2/Constants/Characteristics.java BREATH_RX; RX is named from the breathalyzer's side. BACtrackAPI_MobileV2.startCountdown calls sendBytesToCharacteristic({2,114,3,-32}, Services.BREATH, Characteristics.BREATH_RX). bactrack_mobile 4.5.1 r.a.i writes the same bytes.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.khnsolutions.view",
+                "version_code": 67,
+                "version_name": "1.4.2",
+                "package_path": "BLUUID_APKS/0090/3f8fe60deb6290d7d78c1257ef37a6939f86c14479dc5a8051f5ec2477461e26/3f8fe60deb6290d7d78c1257ef37a6939f86c14479dc5a8051f5ec2477461e26.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BREATH_RX`."
+            },
+            {
+                "package_id": "com.affecttherapeutics",
+                "version_code": 975,
+                "version_name": "3.2.0",
+                "package_path": "BLUUID_APKS/0234/114c18bca49298007aef8c512b3e4cd0846e30239d5f58ac1fb7d1f995c76c56/114c18bca49298007aef8c512b3e4cd0846e30239d5f58ac1fb7d1f995c76c56.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f179f`."
+            },
+            {
+                "package_id": "com.bactrack.bactrackviewtest.enterprise",
+                "version_code": 23062013,
+                "version_name": "2.9.2",
+                "package_path": "BLUUID_APKS/0414/eb35b68f812c7f297adb5f75c00fc9a5a14773b2a03a287b40fe588f2c60fe9b/eb35b68f812c7f297adb5f75c00fc9a5a14773b2a03a287b40fe588f2c60fe9b.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f11004g`."
+            },
+            {
+                "package_id": "com.bactrack.bactrack_mobile",
+                "version_code": 23052513,
+                "version_name": "3.1.4",
+                "package_path": "BLUUID_APKS/0714/158ee50586e9166d398138651c30892ff092cb99668134d9c3100aff3d735030/158ee50586e9166d398138651c30892ff092cb99668134d9c3100aff3d735030.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f8996g`."
+            },
+            {
+                "package_id": "com.bactrack.bactrackviewtest.trackGroup",
+                "version_code": 23062015,
+                "version_name": "2.9.2",
+                "package_path": "BLUUID_APKS/0866/673568189a19487f651a32adf9310f8047c79dc2006ed6f8b846b18a76952dc2/673568189a19487f651a32adf9310f8047c79dc2006ed6f8b846b18a76952dc2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f11007g`."
+            },
+            {
+                "package_id": "com.bactrack.bactrack_mobile",
+                "version_code": 23052553,
+                "version_name": "4.5.1",
+                "package_path": "AndroZoo/apks/26/com.bactrack.bactrack_mobile_26ED5441ABA4407F23D6D8DB0B135454E54A99A21548B365AC839E26C6C8E854.apk",
+                "description": "Detected by targeted ASC DEX inspection; usage 'GATT Characteristic'."
+            }
+        ],
+        "parent_UUID": "3caa0001-0060-4787-9da2-533c53b399a0"
+    },
+    {
+        "UUID": "3caa0003-0060-4787-9da2-533c53b399a0",
+        "company": "KHN Solutions LLC",
+        "UUID_name": "BREATH_TX",
+        "UUID_purpose": "GATT Service observed in Android app com.khnsolutions.view but declared in third-party SDK package `BACtrackAPI.MobileV2.Constants` as Java field `BREATH_TX`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
+        "UUID_usage_array": [
+            "GATT Service",
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.khnsolutions.view v1.4.2 (versionCode 67), in Java field `BREATH_TX`, declared in Java package `BACtrackAPI.MobileV2.Constants` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.affecttherapeutics v3.2.0 (versionCode 975), in Java field `g`, declared in Java package `c` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.bactrack.bactrackviewtest.enterprise v2.9.2 (versionCode 23062013), in Java field `f11005h`, declared in Java package `k` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.bactrack.bactrack_mobile v3.1.4 (versionCode 23052513), in Java field `f8997h`, declared in Java package `k` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.bactrack.bactrackviewtest.trackGroup v2.9.2 (versionCode 23062015), in Java field `f11008h`, declared in Java package `k` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.bactrack.bactrack_mobile v4.5.1 (versionCode 23052553) by targeted ASC DEX inspection (droidasc 0.1.2.post4; JADX failed on this build). Classification source: ASC trace. r.a.q() returns s.a.f, and a.f enables notifications on getService(r.a.a()=3CAA0001).getCharacteristic(s.a.f). r.a.k routes its value to the breath-data parser. r.a.q line 276; a.f.onServicesDiscovered disassembly lines 28-39; r.a.k line 33. classes.dex (d7b0cf06d608)",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bactrack.bactrack_mobile v4.5.1: used as a GATT Characteristic of service 3caa0001-0060-4787-9da2-533c53b399a0. r.a.q returns s.a.f, and a.f enables notifications on getService(r.a.a=3CAA0001).getCharacteristic(s.a.f).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BACtrackAPI/MobileV2/Constants/Characteristics.java BREATH_TX. getSerialCommunicationCharacteristicUuid returns it for notification setup. handleCharacteristicValueUpdate passes its value to Mobile Messaging.doCallbacksForMessageData, which raises BACtrackError, BACtrackCountdown, BACtrackStart, BACtrackBlow, BACtrackAnalyzing and BACtrackResults (16-bit value / 10000).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.khnsolutions.view",
+                "version_code": 67,
+                "version_name": "1.4.2",
+                "package_path": "BLUUID_APKS/0090/3f8fe60deb6290d7d78c1257ef37a6939f86c14479dc5a8051f5ec2477461e26/3f8fe60deb6290d7d78c1257ef37a6939f86c14479dc5a8051f5ec2477461e26.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BREATH_TX`."
+            },
+            {
+                "package_id": "com.affecttherapeutics",
+                "version_code": 975,
+                "version_name": "3.2.0",
+                "package_path": "BLUUID_APKS/0234/114c18bca49298007aef8c512b3e4cd0846e30239d5f58ac1fb7d1f995c76c56/114c18bca49298007aef8c512b3e4cd0846e30239d5f58ac1fb7d1f995c76c56.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `g`."
+            },
+            {
+                "package_id": "com.bactrack.bactrackviewtest.enterprise",
+                "version_code": 23062013,
+                "version_name": "2.9.2",
+                "package_path": "BLUUID_APKS/0414/eb35b68f812c7f297adb5f75c00fc9a5a14773b2a03a287b40fe588f2c60fe9b/eb35b68f812c7f297adb5f75c00fc9a5a14773b2a03a287b40fe588f2c60fe9b.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f11005h`."
+            },
+            {
+                "package_id": "com.bactrack.bactrack_mobile",
+                "version_code": 23052513,
+                "version_name": "3.1.4",
+                "package_path": "BLUUID_APKS/0714/158ee50586e9166d398138651c30892ff092cb99668134d9c3100aff3d735030/158ee50586e9166d398138651c30892ff092cb99668134d9c3100aff3d735030.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f8997h`."
+            },
+            {
+                "package_id": "com.bactrack.bactrackviewtest.trackGroup",
+                "version_code": 23062015,
+                "version_name": "2.9.2",
+                "package_path": "BLUUID_APKS/0866/673568189a19487f651a32adf9310f8047c79dc2006ed6f8b846b18a76952dc2/673568189a19487f651a32adf9310f8047c79dc2006ed6f8b846b18a76952dc2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f11008h`."
+            },
+            {
+                "package_id": "com.bactrack.bactrack_mobile",
+                "version_code": 23052553,
+                "version_name": "4.5.1",
+                "package_path": "AndroZoo/apks/26/com.bactrack.bactrack_mobile_26ED5441ABA4407F23D6D8DB0B135454E54A99A21548B365AC839E26C6C8E854.apk",
+                "description": "Detected by targeted ASC DEX inspection; usage 'GATT Characteristic'."
+            }
+        ],
+        "parent_UUID": "3caa0001-0060-4787-9da2-533c53b399a0"
+    },
+    {
+        "UUID": "3caa1001-0060-4787-9da2-533c53b399a0",
+        "company": "KHN Solutions LLC",
+        "UUID_name": "GENERIC",
+        "UUID_purpose": "Hosts the BACtrack Mobile V2 breathalyzer's LED-control characteristic 3caa1002, which the app uses to set or pulse the device's two LEDs.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bactrack.bactrack_mobile v4.5.1 (versionCode 23052553) by targeted ASC DEX inspection (droidasc 0.1.2.post4; JADX failed on this build). Classification source: ASC trace. MobileV2 second service s.c.a. r.a.d and r.a.j call r.a.h(bytes, s.c.a, s.a.d), which does getService(3CAA1001).getCharacteristic(3caa1002) and a write. r.a.d line 221; r.a.j line 266; r.a.h line 141. classes.dex (d7b0cf06d608)",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bactrack.bactrack_mobile v4.5.1: used as a GATT Service. MobileV2 second service s.c.a.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BACtrackAPI/MobileV2/Constants/Services.java GENERIC. The SDK also defines GENERIC_TX 3caa1003 in this family, but this app does not confirm its role. setLedOneIntensity, setLedTwoIntensity, pulseLedOne and pulseLedTwo write under this service. bactrack_mobile 4.5.1 r.a.d/r.a.j call getService(3CAA1001).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bactrack.bactrack_mobile",
+                "version_code": 23052553,
+                "version_name": "4.5.1",
+                "package_path": "AndroZoo/apks/26/com.bactrack.bactrack_mobile_26ED5441ABA4407F23D6D8DB0B135454E54A99A21548B365AC839E26C6C8E854.apk",
+                "description": "Detected by targeted ASC DEX inspection; usage 'GATT Service'."
+            }
+        ]
+    },
+    {
+        "UUID": "3caa1002-0060-4787-9da2-533c53b399a0",
+        "company": "KHN Solutions LLC",
+        "UUID_name": "GENERIC_RX",
+        "UUID_purpose": "GATT Service observed in Android app com.khnsolutions.view but declared in third-party SDK package `BACtrackAPI.MobileV2.Constants` as Java field `GENERIC_RX`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
+        "UUID_usage_array": [
+            "GATT Service",
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.khnsolutions.view v1.4.2 (versionCode 67), in Java field `GENERIC_RX`, declared in Java package `BACtrackAPI.MobileV2.Constants` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.affecttherapeutics v3.2.0 (versionCode 975), in Java field `f177d`, declared in Java package `c` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.bactrack.bactrackviewtest.enterprise v2.9.2 (versionCode 23062013), in Java field `f11002e`, declared in Java package `k` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.bactrack.bactrack_mobile v3.1.4 (versionCode 23052513), in Java field `f8994e`, declared in Java package `k` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.bactrack.bactrackviewtest.trackGroup v2.9.2 (versionCode 23062015), in Java field `f11005e`, declared in Java package `k` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.bactrack.bactrack_mobile v4.5.1 (versionCode 23052553) by targeted ASC DEX inspection (droidasc 0.1.2.post4; JADX failed on this build). Classification source: ASC trace. r.a.d and r.a.j write {0, 1 or 2, 0 or 255} to getService(s.c.a=3CAA1001).getCharacteristic(s.a.d=3caa1002). These are the shared interface methods that other handlers label turnOnLedOne/turnOnLedTwo. r.a.d line 221; r.a.j line 266; r.a.h lines 141/145. classes.dex (d7b0cf06d608)",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bactrack.bactrack_mobile v4.5.1: used as a GATT Characteristic of service 3caa1001-0060-4787-9da2-533c53b399a0. r.a.d and r.a.j write {0, 1 or 2, 0 or 255} to getService(s.c.a=3CAA1001).getCharacteristic(s.a.d=3caa1002).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BACtrackAPI/MobileV2/Constants/Characteristics.java GENERIC_RX. setLedOneIntensity/setLedTwoIntensity write {0x00, 1 or 2, intensity}. pulseLedOne/pulseLedTwo write {0x01, 1 or 2}. turnOnLedOne/turnOnLedTwo use intensity 255 or 0. bactrack_mobile 4.5.1 r.a.d/r.a.j write the same bytes.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.khnsolutions.view",
+                "version_code": 67,
+                "version_name": "1.4.2",
+                "package_path": "BLUUID_APKS/0090/3f8fe60deb6290d7d78c1257ef37a6939f86c14479dc5a8051f5ec2477461e26/3f8fe60deb6290d7d78c1257ef37a6939f86c14479dc5a8051f5ec2477461e26.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GENERIC_RX`."
+            },
+            {
+                "package_id": "com.affecttherapeutics",
+                "version_code": 975,
+                "version_name": "3.2.0",
+                "package_path": "BLUUID_APKS/0234/114c18bca49298007aef8c512b3e4cd0846e30239d5f58ac1fb7d1f995c76c56/114c18bca49298007aef8c512b3e4cd0846e30239d5f58ac1fb7d1f995c76c56.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f177d`."
+            },
+            {
+                "package_id": "com.bactrack.bactrackviewtest.enterprise",
+                "version_code": 23062013,
+                "version_name": "2.9.2",
+                "package_path": "BLUUID_APKS/0414/eb35b68f812c7f297adb5f75c00fc9a5a14773b2a03a287b40fe588f2c60fe9b/eb35b68f812c7f297adb5f75c00fc9a5a14773b2a03a287b40fe588f2c60fe9b.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f11002e`."
+            },
+            {
+                "package_id": "com.bactrack.bactrack_mobile",
+                "version_code": 23052513,
+                "version_name": "3.1.4",
+                "package_path": "BLUUID_APKS/0714/158ee50586e9166d398138651c30892ff092cb99668134d9c3100aff3d735030/158ee50586e9166d398138651c30892ff092cb99668134d9c3100aff3d735030.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f8994e`."
+            },
+            {
+                "package_id": "com.bactrack.bactrackviewtest.trackGroup",
+                "version_code": 23062015,
+                "version_name": "2.9.2",
+                "package_path": "BLUUID_APKS/0866/673568189a19487f651a32adf9310f8047c79dc2006ed6f8b846b18a76952dc2/673568189a19487f651a32adf9310f8047c79dc2006ed6f8b846b18a76952dc2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f11005e`."
+            },
+            {
+                "package_id": "com.bactrack.bactrack_mobile",
+                "version_code": 23052553,
+                "version_name": "4.5.1",
+                "package_path": "AndroZoo/apks/26/com.bactrack.bactrack_mobile_26ED5441ABA4407F23D6D8DB0B135454E54A99A21548B365AC839E26C6C8E854.apk",
+                "description": "Detected by targeted ASC DEX inspection; usage 'GATT Characteristic'."
+            }
+        ],
+        "parent_UUID": "3caa1001-0060-4787-9da2-533c53b399a0"
+    },
+    {
         "UUID": "3aabbb34-eac0-40f5-9d50-3a1ee6787136",
         "company": "Kawasaki Motors, Ltd.",
         "UUID_name": "DATA_SOURCE",
@@ -24727,210 +25058,6 @@
                 "version_name": "1.1.5",
                 "package_path": "AndroZoo/apks/02/com.invisiblefence.boundaryplus2_02D5E5A6536629C6B9612B71B2C9A15DCB8CD3194500F1F45913E995CAEE5EF3.apk",
                 "description": "Possible GATT service; not independently verified."
-            }
-        ]
-    },
-    {
-        "UUID": "3caa0002-0060-4787-9da2-533c53b399a0",
-        "company": "Third-party SDK code (declared in Java package `BACtrackAPI.MobileV2.Constants` — distinct from host com.khnsolutions.view; Phase-4 identification needed)",
-        "UUID_name": "BREATH_RX",
-        "UUID_purpose": "GATT Service observed in Android app com.khnsolutions.view but declared in third-party SDK package `BACtrackAPI.MobileV2.Constants` as Java field `BREATH_RX`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.khnsolutions.view v1.4.2 (versionCode 67), in Java field `BREATH_RX`, declared in Java package `BACtrackAPI.MobileV2.Constants` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.affecttherapeutics v3.2.0 (versionCode 975), in Java field `f179f`, declared in Java package `c` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.bactrack.bactrackviewtest.enterprise v2.9.2 (versionCode 23062013), in Java field `f11004g`, declared in Java package `k` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.bactrack.bactrack_mobile v3.1.4 (versionCode 23052513), in Java field `f8996g`, declared in Java package `k` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.bactrack.bactrackviewtest.trackGroup v2.9.2 (versionCode 23062015), in Java field `f11007g`, declared in Java package `k` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.khnsolutions.view",
-                "version_code": 67,
-                "version_name": "1.4.2",
-                "package_path": "BLUUID_APKS/0090/3f8fe60deb6290d7d78c1257ef37a6939f86c14479dc5a8051f5ec2477461e26/3f8fe60deb6290d7d78c1257ef37a6939f86c14479dc5a8051f5ec2477461e26.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BREATH_RX`."
-            },
-            {
-                "package_id": "com.affecttherapeutics",
-                "version_code": 975,
-                "version_name": "3.2.0",
-                "package_path": "BLUUID_APKS/0234/114c18bca49298007aef8c512b3e4cd0846e30239d5f58ac1fb7d1f995c76c56/114c18bca49298007aef8c512b3e4cd0846e30239d5f58ac1fb7d1f995c76c56.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f179f`."
-            },
-            {
-                "package_id": "com.bactrack.bactrackviewtest.enterprise",
-                "version_code": 23062013,
-                "version_name": "2.9.2",
-                "package_path": "BLUUID_APKS/0414/eb35b68f812c7f297adb5f75c00fc9a5a14773b2a03a287b40fe588f2c60fe9b/eb35b68f812c7f297adb5f75c00fc9a5a14773b2a03a287b40fe588f2c60fe9b.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f11004g`."
-            },
-            {
-                "package_id": "com.bactrack.bactrack_mobile",
-                "version_code": 23052513,
-                "version_name": "3.1.4",
-                "package_path": "BLUUID_APKS/0714/158ee50586e9166d398138651c30892ff092cb99668134d9c3100aff3d735030/158ee50586e9166d398138651c30892ff092cb99668134d9c3100aff3d735030.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f8996g`."
-            },
-            {
-                "package_id": "com.bactrack.bactrackviewtest.trackGroup",
-                "version_code": 23062015,
-                "version_name": "2.9.2",
-                "package_path": "BLUUID_APKS/0866/673568189a19487f651a32adf9310f8047c79dc2006ed6f8b846b18a76952dc2/673568189a19487f651a32adf9310f8047c79dc2006ed6f8b846b18a76952dc2.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f11007g`."
-            }
-        ]
-    },
-    {
-        "UUID": "3caa0003-0060-4787-9da2-533c53b399a0",
-        "company": "Third-party SDK code (declared in Java package `BACtrackAPI.MobileV2.Constants` — distinct from host com.khnsolutions.view; Phase-4 identification needed)",
-        "UUID_name": "BREATH_TX",
-        "UUID_purpose": "GATT Service observed in Android app com.khnsolutions.view but declared in third-party SDK package `BACtrackAPI.MobileV2.Constants` as Java field `BREATH_TX`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.khnsolutions.view v1.4.2 (versionCode 67), in Java field `BREATH_TX`, declared in Java package `BACtrackAPI.MobileV2.Constants` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.affecttherapeutics v3.2.0 (versionCode 975), in Java field `g`, declared in Java package `c` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.bactrack.bactrackviewtest.enterprise v2.9.2 (versionCode 23062013), in Java field `f11005h`, declared in Java package `k` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.bactrack.bactrack_mobile v3.1.4 (versionCode 23052513), in Java field `f8997h`, declared in Java package `k` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.bactrack.bactrackviewtest.trackGroup v2.9.2 (versionCode 23062015), in Java field `f11008h`, declared in Java package `k` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.khnsolutions.view",
-                "version_code": 67,
-                "version_name": "1.4.2",
-                "package_path": "BLUUID_APKS/0090/3f8fe60deb6290d7d78c1257ef37a6939f86c14479dc5a8051f5ec2477461e26/3f8fe60deb6290d7d78c1257ef37a6939f86c14479dc5a8051f5ec2477461e26.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BREATH_TX`."
-            },
-            {
-                "package_id": "com.affecttherapeutics",
-                "version_code": 975,
-                "version_name": "3.2.0",
-                "package_path": "BLUUID_APKS/0234/114c18bca49298007aef8c512b3e4cd0846e30239d5f58ac1fb7d1f995c76c56/114c18bca49298007aef8c512b3e4cd0846e30239d5f58ac1fb7d1f995c76c56.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `g`."
-            },
-            {
-                "package_id": "com.bactrack.bactrackviewtest.enterprise",
-                "version_code": 23062013,
-                "version_name": "2.9.2",
-                "package_path": "BLUUID_APKS/0414/eb35b68f812c7f297adb5f75c00fc9a5a14773b2a03a287b40fe588f2c60fe9b/eb35b68f812c7f297adb5f75c00fc9a5a14773b2a03a287b40fe588f2c60fe9b.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f11005h`."
-            },
-            {
-                "package_id": "com.bactrack.bactrack_mobile",
-                "version_code": 23052513,
-                "version_name": "3.1.4",
-                "package_path": "BLUUID_APKS/0714/158ee50586e9166d398138651c30892ff092cb99668134d9c3100aff3d735030/158ee50586e9166d398138651c30892ff092cb99668134d9c3100aff3d735030.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f8997h`."
-            },
-            {
-                "package_id": "com.bactrack.bactrackviewtest.trackGroup",
-                "version_code": 23062015,
-                "version_name": "2.9.2",
-                "package_path": "BLUUID_APKS/0866/673568189a19487f651a32adf9310f8047c79dc2006ed6f8b846b18a76952dc2/673568189a19487f651a32adf9310f8047c79dc2006ed6f8b846b18a76952dc2.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f11008h`."
-            }
-        ]
-    },
-    {
-        "UUID": "3caa1002-0060-4787-9da2-533c53b399a0",
-        "company": "Third-party SDK code (declared in Java package `BACtrackAPI.MobileV2.Constants` — distinct from host com.khnsolutions.view; Phase-4 identification needed)",
-        "UUID_name": "GENERIC_RX",
-        "UUID_purpose": "GATT Service observed in Android app com.khnsolutions.view but declared in third-party SDK package `BACtrackAPI.MobileV2.Constants` as Java field `GENERIC_RX`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: file-level-default.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.khnsolutions.view v1.4.2 (versionCode 67), in Java field `GENERIC_RX`, declared in Java package `BACtrackAPI.MobileV2.Constants` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.affecttherapeutics v3.2.0 (versionCode 975), in Java field `f177d`, declared in Java package `c` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.bactrack.bactrackviewtest.enterprise v2.9.2 (versionCode 23062013), in Java field `f11002e`, declared in Java package `k` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.bactrack.bactrack_mobile v3.1.4 (versionCode 23052513), in Java field `f8994e`, declared in Java package `k` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.bactrack.bactrackviewtest.trackGroup v2.9.2 (versionCode 23062015), in Java field `f11005e`, declared in Java package `k` (third-party SDK). Classification source: file-level-default.",
-                "submitter": "Claude (Opus 4.7)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.khnsolutions.view",
-                "version_code": 67,
-                "version_name": "1.4.2",
-                "package_path": "BLUUID_APKS/0090/3f8fe60deb6290d7d78c1257ef37a6939f86c14479dc5a8051f5ec2477461e26/3f8fe60deb6290d7d78c1257ef37a6939f86c14479dc5a8051f5ec2477461e26.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GENERIC_RX`."
-            },
-            {
-                "package_id": "com.affecttherapeutics",
-                "version_code": 975,
-                "version_name": "3.2.0",
-                "package_path": "BLUUID_APKS/0234/114c18bca49298007aef8c512b3e4cd0846e30239d5f58ac1fb7d1f995c76c56/114c18bca49298007aef8c512b3e4cd0846e30239d5f58ac1fb7d1f995c76c56.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f177d`."
-            },
-            {
-                "package_id": "com.bactrack.bactrackviewtest.enterprise",
-                "version_code": 23062013,
-                "version_name": "2.9.2",
-                "package_path": "BLUUID_APKS/0414/eb35b68f812c7f297adb5f75c00fc9a5a14773b2a03a287b40fe588f2c60fe9b/eb35b68f812c7f297adb5f75c00fc9a5a14773b2a03a287b40fe588f2c60fe9b.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f11002e`."
-            },
-            {
-                "package_id": "com.bactrack.bactrack_mobile",
-                "version_code": 23052513,
-                "version_name": "3.1.4",
-                "package_path": "BLUUID_APKS/0714/158ee50586e9166d398138651c30892ff092cb99668134d9c3100aff3d735030/158ee50586e9166d398138651c30892ff092cb99668134d9c3100aff3d735030.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f8994e`."
-            },
-            {
-                "package_id": "com.bactrack.bactrackviewtest.trackGroup",
-                "version_code": 23062015,
-                "version_name": "2.9.2",
-                "package_path": "BLUUID_APKS/0866/673568189a19487f651a32adf9310f8047c79dc2006ed6f8b846b18a76952dc2/673568189a19487f651a32adf9310f8047c79dc2006ed6f8b846b18a76952dc2.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f11005e`."
             }
         ]
     },

@@ -34152,6 +34152,38 @@
         ]
     },
     {
+        "UUID": "a9d2b304-e8d6-4902-8336-352b772d7597",
+        "company": "FUJIFILM Corporation",
+        "UUID_name": "SERVICE_FF_CAMERA_INFORMATION_RED",
+        "UUID_purpose": "Camera-information service of Fujifilm cameras in the app's RED (secure-pairing) mode. The camera advertises it when it can be found for pairing. It holds the camera's product-name, firmware-version, serial-number, MAC-address, wake-up-mode, startup-value, movie-button and BLE-protocol-version characteristics.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.fujifilm_dsc.app.remoteshooter v4.10.2(Build:4.10.2.0) (versionCode 48), in Java field `SERVICE_FF_CAMERA_INFORMATION_RED`. Classification source: field-name:SERVICE_FF_CAMERA_INFORMATION_RED.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.fujifilm_dsc.app.remoteshooter v4.10.2(Build:4.10.2.0): used as a GATT Service. Used in scan filters and callbacks, and returned as the RED service for camera characteristics.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Defined at BTManagerService.java:144. The scan callback (line 216) sends cameras advertising it to analyzeREDPairingScanResult while RED pairing is active. SERVICE_MAP_RED (line 706ff) maps CH_PRODUCTNAME, CH_FIRMWAREVERSION, CH_CAMERA_SERIAL_NUMBER, CH_FF_CAMERA_MAC_ADDRESS, CH_WAKEUPMODE, CH_STARTUP_VALUE, CH_MOVIE_BUTTON and CH_BLE_PROTOCOL_VERSION to it. The non-RED counterpart is 117c4142. FUJIFILM XApp (com.fujifilm.xapp, BTConstansKt) uses the same constant. The open-source furble remote (github.com/gkoh/furble) uses it to detect 'Fujifilm secure' cameras, which it describes as running firmware from about July 2025 on; it calls this UUID SERVICE_UUID, 'Advertised service UUID', in lib/furble/FujifilmSecure.cpp:13. 'RED' is not spelled out in the code. XApp calls the mode isREDCompliant(), so it very likely means the EU Radio Equipment Directive; that reading is an inference.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.fujifilm_dsc.app.remoteshooter",
+                "version_code": 48,
+                "version_name": "4.10.2(Build:4.10.2.0)",
+                "package_path": "AndroZoo/apks/29/com.fujifilm_dsc.app.remoteshooter_29012C1DEA1A7E7FBB1B5A3B85F77041AE3E284BA8CF31746974A40BAFA65E7D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_FF_CAMERA_INFORMATION_RED`."
+            }
+        ]
+    },
+    {
         "UUID": "a68e3f66-0fcc-4395-8d4c-aa980b5877fa",
         "company": "FUJIFILM Corporation",
         "UUID_name": "CHARACTERISTIC_FF_AP_STATE / CH_AP_STATE",
@@ -34541,6 +34573,70 @@
             }
         ],
         "parent_UUID": "ca787e85-0c35-488f-89e0-549ca0225fc1"
+    },
+    {
+        "UUID": "af04",
+        "company": "FindAir Sp. z o.o.",
+        "UUID_name": "fullCounterCharacteristicUUID",
+        "UUID_purpose": "Reports the FindAir ONE's dose counter. Each notification is a new actuation that carries technique flags (too strong, weak, early, late or short; shaken; educational; not measured) and an 80-sample inhalation flow curve.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.coherohealth.breathesmart vBES-P-3.11.3 (versionCode 8826), in Java field `f59y`, declared in Java package `a.a.a.e` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.coherohealth.breathesmart vBES-P-3.11.3: used as a GATT Characteristic. Matched by UUID across all services in onServicesDiscovered, which enables notification on it.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: The obfuscated a.a.a.e.a.f59y is FindAir's BtManager.fullCounterCharacteristicUUID; the unobfuscated eu.findair.findairble BtManager in com.aptar.stallergenes 1.0.8 and in FindAir's own eu.findair_research 1.19 has the same field order. Parser: eu/findair/findairble/services/MainService.java. Bytes 0-3 are the counter, byte 4 holds the flags (bit meanings from Usage.java) and bytes 5-164 hold 80 uint16 flow samples; each notification is saved as a new puff. FCC grantee for FindAir ONE: FindAir Sp. z o.o., Krakow (fccid.io/2BKGVFOMDI10). This is an unassigned 16-bit Bluetooth-base value, and other vendors use neighbouring 0xAF0x values (ISDT/Pivo af01/af02), so collisions are possible.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.coherohealth.breathesmart",
+                "version_code": 8826,
+                "version_name": "BES-P-3.11.3",
+                "package_path": "AndroZoo/apks/26/com.coherohealth.breathesmart_2657CA12A997C84817D257BCDFD9F51B32118F0B20111D30650235A5C9DDAA9F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f59y`."
+            }
+        ]
+    },
+    {
+        "UUID": "af07",
+        "company": "FindAir Sp. z o.o.",
+        "UUID_name": "fullFlowCharacteristicUUID",
+        "UUID_purpose": "Streams live inhalation flow values, plus shake and drug-release events, while the FindAir ONE is in educational (training) mode.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.coherohealth.breathesmart vBES-P-3.11.3 (versionCode 8826), in Java field `f56v`, declared in Java package `a.a.a.e` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.coherohealth.breathesmart vBES-P-3.11.3: used as a GATT Characteristic. Matched by UUID across all services in onServicesDiscovered, which enables notification on it.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: The obfuscated a.a.a.e.a.f56v is FindAir's BtManager.fullFlowCharacteristicUUID (same cross-check as af04). FindAirSDK.turnEducationalMode enables its notifications and turnOffEducationalMode disables them. The parser in FindAirSDK/MainService reads a big-endian int32: -1 is DrugRelease, -2 is Shake, and any other value is a Flow EducationalElement. The 16-bit collision caveat for af04 applies here too.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.coherohealth.breathesmart",
+                "version_code": 8826,
+                "version_name": "BES-P-3.11.3",
+                "package_path": "AndroZoo/apks/26/com.coherohealth.breathesmart_2657CA12A997C84817D257BCDFD9F51B32118F0B20111D30650235A5C9DDAA9F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f56v`."
+            }
+        ]
     },
     {
         "UUID": "a1df929e-ba02-4cf6-9e21-c9fb65d229e6",
@@ -36692,6 +36788,14 @@
             {
                 "description": "Source review of com.aigens.device.app v1.6.0: used as a GATT Characteristic of service a6ed0401-d344-460a-8075-b9e8ec90d71b. Looked up under the DFU service through BlockingBle.queryCharacteristic, which calls getCharacteristic, and then enabled for notifications.",
                 "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.smart.oinvo v2.0.5.1 (versionCode 7206), in Java field `DFU_RECEIVE_CHARACTERISTIC_UUID`, declared in Java package `com.goodix.ble.gr.libdfu.define` (third-party SDK). Classification source: cross-file usage:getCharacteristic(a08ai8A).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.smart.oinvo v2.0.5.1: used as a GATT Characteristic of service a6ed0401-d344-460a-8075-b9e8ec90d71b. DfuConnection gets this characteristic from service 0401 via getCharacteristic and enables notify on it.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -37036,6 +37140,13 @@
                 "version_name": "1.6.0",
                 "package_path": "AndroZoo/apks/25/com.aigens.device.app_255B601D34A1F2DA944B89614FC5A2B8B43134979578B3AAEFA5756429676A47.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `DFU_NOTIFY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "com.smart.oinvo",
+                "version_code": 7206,
+                "version_name": "2.0.5.1",
+                "package_path": "AndroZoo/apks/27/com.smart.oinvo_27F88FEB1C45BC4D6E76F76DA9418DBD4433962A43DBA9F6647388FF55329C64.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `DFU_RECEIVE_CHARACTERISTIC_UUID`."
             }
         ],
         "parent_UUID": "a6ed0401-d344-460a-8075-b9e8ec90d71b"
@@ -37359,6 +37470,14 @@
             },
             {
                 "description": "Source review of com.aigens.device.app v1.6.0: used as a GATT Characteristic of service a6ed0401-d344-460a-8075-b9e8ec90d71b. Looked up under the DFU service through BlockingBle.queryCharacteristic and used as writeChr for write-with-response.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.smart.oinvo v2.0.5.1 (versionCode 7206), in Java field `DFU_WRITE_CHARACTERISTIC_UUID`, declared in Java package `com.goodix.ble.gr.libdfu.define` (third-party SDK). Classification source: cross-file usage:getCharacteristic(aiAA80AA8).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.smart.oinvo v2.0.5.1: used as a GATT Characteristic of service a6ed0401-d344-460a-8075-b9e8ec90d71b. DfuConnection gets this characteristic from service 0401 via getCharacteristic and writes it through i8a8XX.aiAA80AA8.",
                 "submitter": "Claude (Haiku 5.5)"
             }
         ],
@@ -37703,6 +37822,13 @@
                 "version_code": 15,
                 "version_name": "1.6.0",
                 "package_path": "AndroZoo/apks/25/com.aigens.device.app_255B601D34A1F2DA944B89614FC5A2B8B43134979578B3AAEFA5756429676A47.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `DFU_WRITE_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "com.smart.oinvo",
+                "version_code": 7206,
+                "version_name": "2.0.5.1",
+                "package_path": "AndroZoo/apks/27/com.smart.oinvo_27F88FEB1C45BC4D6E76F76DA9418DBD4433962A43DBA9F6647388FF55329C64.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `DFU_WRITE_CHARACTERISTIC_UUID`."
             }
         ],
@@ -52911,6 +53037,71 @@
         ]
     },
     {
+        "UUID": "a6f47a66-2f89-414d-b2b2-638a0698f844",
+        "company": "Hangzhou LifeSmart Technology Co., Ltd.",
+        "UUID_name": "MIX_STATUS_CHARAC",
+        "UUID_purpose": "Notifies the light's combined state. The first 2 bytes update P1 and the remaining bytes update P2, both as TL1 type/value pairs, and the app raises an IDX-changed event.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ilifesmart.quantum v1.2.45 (versionCode 1859), in Java field `MIX_STATUS_CHARAC`. Classification source: field-name:MIX_STATUS_CHARAC.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.ilifesmart.quantum v1.2.45: used as a GATT Characteristic of service 91be3ad5-2c4a-4e82-8a1c-bae9c9116593. Looked up as getService(MIX_SERVICE).getCharacteristic(MIX_STATUS_CHARAC) and subscribed with MIX_SERVICE as the service.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: The app subscribes in handleCharacteristicChanged$lambda$0 and splits the value with take(2)/drop(2). Firmware properties are read and notify (handle 50).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ilifesmart.quantum",
+                "version_code": 1859,
+                "version_name": "1.2.45",
+                "package_path": "AndroZoo/apks/28/com.ilifesmart.quantum_280D6912FB6EEF16C571DB32FC472CF01317C54DDF91511BB037867491FAA19F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MIX_STATUS_CHARAC`."
+            }
+        ],
+        "parent_UUID": "91be3ad5-2c4a-4e82-8a1c-bae9c9116593"
+    },
+    {
+        "UUID": "ac7bc836-6b69-74b6-d64c-451cc52b476e",
+        "company": "Hangzhou LifeSmart Technology Co., Ltd.",
+        "UUID_name": "CharacteristicUUID_BulbWrite",
+        "UUID_purpose": "Receives TL1 control commands from the app for the Cololight light. Each frame is a length byte, 0x00, then up to 127 payload bytes.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ilifesmart.quantum v1.2.45 (versionCode 1859), in Java field `CharacteristicUUID_BulbWrite`. Classification source: field-name:CharacteristicUUID_BulbWrite.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.ilifesmart.quantum v1.2.45: used as a GATT Characteristic. Sent via sendMessageWithCharacteristic into writeCharacteristic(uuid, uuid2), which resolves getService(uuid).getCharacteristic(uuid2); the service is selected by device type.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: The Flutter method 'sendMessage' (cololight_pair_plugin/api/BluetoothApi.java) calls BluetoothMgr.sendMessage. That wraps the payload with packageMessage and writes it to this characteristic under the device-type service. The value is a byte-reversed RFC-4122 v4 UUID (6e472bc5-1c45-4cd6-b674-696b36c87bac reversed). LifeSmart's main app also uses it for its older Bulb service 9FDC9C81-FFFE-51A1-E511-5A38C414C2F9.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ilifesmart.quantum",
+                "version_code": 1859,
+                "version_name": "1.2.45",
+                "package_path": "AndroZoo/apks/28/com.ilifesmart.quantum_280D6912FB6EEF16C571DB32FC472CF01317C54DDF91511BB037867491FAA19F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CharacteristicUUID_BulbWrite`."
+            }
+        ]
+    },
+    {
         "UUID": "a7c55dd8-570c-41e0-8e40-3d2acba8f3b2",
         "company": "Hearing Lab Technology, LLC",
         "UUID_name": "CHARACTERISTIC_AUDIO_MIX_SUPPORT",
@@ -54933,6 +55124,104 @@
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_NAUTILUS_MY14_BIKE_ELLIPTICAL`."
             }
         ]
+    },
+    {
+        "UUID": "a90d0000-4dc3-4e77-9ec2-b0ab30d1e075",
+        "company": "KHN Solutions LLC",
+        "UUID_name": "serialService",
+        "UUID_purpose": "Hosts the BACtrack Z9 breathalyzer's protobuf API channel. The app writes length-prefixed requests to A90D0001 and receives responses and event notifications on A90D0002. The app also uses this UUID as the scan filter that identifies a Z9.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bactrack.bactrack_mobile v4.5.1 (versionCode 23052553) by targeted ASC DEX inspection (droidasc 0.1.2.post4; JADX failed on this build). Classification source: ASC trace. Z9/Haywire service k.d.a. i.x.e calls getService(k.d.a).getCharacteristic(k.a.a) to send protobuf messages, and i.b.a() returns k.d.a for a.f's notification setup. It is also the HAYWIRE ScanFilter UUID. i.x.e line 137; i.b.a line 149; a.a.b lines 221/237. classes.dex (d7b0cf06d608)",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bactrack.bactrack_mobile v4.5.1: used as a GATT Service. Z9/Haywire service k.d.a.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: The SDK device type is 'Haywire' (BACTrackDeviceType_HAYWIRE, class BACtrackAPI_Haywire). In bactrack_mobile 4.5.1 the strings call the product 'BACtrack Z9' and 'Z9 Pro'. The app also finds the Z9 by manufacturer data with company ID 2472 (0x09A8), which the Bluetooth SIG assigns to 'KHN Solutions LLC' (ASC out/a_a.java line 241, c_d.java line 74). KHN Solutions' com.khnsolutions.view declares it (j/c.java). KHN Solutions holds FCC ID S8B-Z9 (https://fccid.io/S8B). 'serialService' is the app's log label.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bactrack.bactrack_mobile",
+                "version_code": 23052553,
+                "version_name": "4.5.1",
+                "package_path": "AndroZoo/apks/26/com.bactrack.bactrack_mobile_26ED5441ABA4407F23D6D8DB0B135454E54A99A21548B365AC839E26C6C8E854.apk",
+                "description": "Detected by targeted ASC DEX inspection; usage 'GATT Service'."
+            }
+        ]
+    },
+    {
+        "UUID": "a90d0001-4dc3-4e77-9ec2-b0ab30d1e075",
+        "company": "KHN Solutions LLC",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Receives length-prefixed protobuf API requests from the app on the BACtrack Z9, written in MTU-sized chunks. The bundled API covers groups such as configuration and authentication, breath testing, alcohol sensor, battery, Bluetooth pairing, history, user settings and system checks.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bactrack.bactrack_mobile v4.5.1 (versionCode 23052553) by targeted ASC DEX inspection (droidasc 0.1.2.post4; JADX failed on this build). Classification source: ASC trace. i.x.e serializes a BreathalyzerSDK.Haywire.API protobuf, prefixes its length and writes MTU-sized chunks to getService(k.d.a=A90D0000).getCharacteristic(k.a.a=A90D0001). i.x.e lines 137-142, 172. classes.dex (d7b0cf06d608)",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bactrack.bactrack_mobile v4.5.1: used as a GATT Characteristic of service a90d0000-4dc3-4e77-9ec2-b0ab30d1e075. i.x.e serializes a BreathalyzerSDK.Haywire.API protobuf, prefixes its length and writes MTU-sized chunks to getService(k.d.a=A90D0000).getCharacteristic(k.a.a=A90D0001).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: com.khnsolutions.view j/a.java field a. BACtrackAPI_Haywire.b(n2) serializes a protobuf message, length-prefixes it and writes it to getService(A90D0000).getCharacteristic(A90D0001). bactrack_mobile 4.5.1 i.x.e writes MTU-sized chunks of a BreathalyzerSDK.Haywire.API message. That API package defines AlcoholSensor, Battery, Bluetooth, BreathDetection, BreathTesting, Config, Display, History, Power, System, SystemHealthCheck, Timekeeping and UserSettings message groups. No vendor name for this characteristic was found, so UUID_name is left unset.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bactrack.bactrack_mobile",
+                "version_code": 23052553,
+                "version_name": "4.5.1",
+                "package_path": "AndroZoo/apks/26/com.bactrack.bactrack_mobile_26ED5441ABA4407F23D6D8DB0B135454E54A99A21548B365AC839E26C6C8E854.apk",
+                "description": "Detected by targeted ASC DEX inspection; usage 'GATT Characteristic'."
+            }
+        ],
+        "parent_UUID": "a90d0000-4dc3-4e77-9ec2-b0ab30d1e075"
+    },
+    {
+        "UUID": "a90d0002-4dc3-4e77-9ec2-b0ab30d1e075",
+        "company": "KHN Solutions LLC",
+        "UUID_name": "serialRxChar",
+        "UUID_purpose": "Notifies the app of protobuf API responses and events from the BACtrack Z9, which the app reassembles from chunks. Examples include configuration, alcohol-sensor, battery, breath-testing, power and history responses.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bactrack.bactrack_mobile v4.5.1 (versionCode 23052553) by targeted ASC DEX inspection (droidasc 0.1.2.post4; JADX failed on this build). Classification source: ASC trace. i.b.q() returns k.a.b, and a.f enables notifications on getService(i.b.a()=A90D0000).getCharacteristic(k.a.b) and writes its CCCD (i.b.e() returns k.b.a=0x2902). i.b.q line 255; i.b.e line 178; a.f.onServicesDiscovered disassembly lines 28-49. classes.dex (d7b0cf06d608)",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bactrack.bactrack_mobile v4.5.1: used as a GATT Characteristic of service a90d0000-4dc3-4e77-9ec2-b0ab30d1e075. i.b.q returns k.a.b, and a.f enables notifications on getService(i.b.a=A90D0000).getCharacteristic(k.a.b) and writes its CCCD (i.b.e returns k.b.a=0x2902).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: com.khnsolutions.view j/a.java field b. BACtrackAPI_Haywire.k() returns it for notification setup. Values go to HaywireMessageAccumulator and then HaywireResponseHandler. That handler decodes RESPONSE messages (API_CONFIG, ALC_SENSOR, BATTERY, BREATH_TESTING, POWER, HISTORY) and NOTIFICATION messages. bactrack_mobile 4.5.1 i.b.q enables notifications on it and writes the 0x2902 CCCD.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bactrack.bactrack_mobile",
+                "version_code": 23052553,
+                "version_name": "4.5.1",
+                "package_path": "AndroZoo/apks/26/com.bactrack.bactrack_mobile_26ED5441ABA4407F23D6D8DB0B135454E54A99A21548B365AC839E26C6C8E854.apk",
+                "description": "Detected by targeted ASC DEX inspection; usage 'GATT Characteristic'."
+            }
+        ],
+        "parent_UUID": "a90d0000-4dc3-4e77-9ec2-b0ab30d1e075"
     },
     {
         "UUID": "a2e86c7a-d961-4091-b74f-2409e72efe26",

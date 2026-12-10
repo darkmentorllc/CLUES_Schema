@@ -61532,6 +61532,39 @@
         ]
     },
     {
+        "UUID": "2edcf977-60ac-49b0-aa2a-ed75abd74ea3",
+        "company": "Hangzhou LifeSmart Technology Co., Ltd.",
+        "UUID_name": "TL1_IDX2_CHARAC",
+        "UUID_purpose": "Holds the light's P2 control value as a TL1 type byte plus a 32-bit little-endian value. The app reads it into the device's p2 state.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ilifesmart.quantum v1.2.45 (versionCode 1859), in Java field `TL1_IDX2_CHARAC`. Classification source: field-name:TL1_IDX2_CHARAC.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.ilifesmart.quantum v1.2.45: used as a GATT Characteristic of service 91be3ad5-2c4a-4e82-8a1c-bae9c9116593. Looked up as getService(MIX_SERVICE).getCharacteristic(TL1_IDX2_CHARAC) in one expression.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: In handleCharacteristicChanged, a value of at least 5 bytes is stored as p2Value, then decoded as {type, val} and emitted with the device map. Firmware properties are read, write and write-without-response (handle 44). The source does not establish what P2 controls (for example colour or effect).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ilifesmart.quantum",
+                "version_code": 1859,
+                "version_name": "1.2.45",
+                "package_path": "AndroZoo/apks/28/com.ilifesmart.quantum_280D6912FB6EEF16C571DB32FC472CF01317C54DDF91511BB037867491FAA19F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `TL1_IDX2_CHARAC`."
+            }
+        ],
+        "parent_UUID": "91be3ad5-2c4a-4e82-8a1c-bae9c9116593"
+    },
+    {
         "UUID": "2d410339-82b6-42aa-b34e-e2e01df8cc1a",
         "company": "Hearing Lab Technology, LLC",
         "UUID_name": "LE_PSM_OUT",
@@ -70375,6 +70408,38 @@
             }
         ],
         "parent_UUID": "831c4071-7bc8-4a9c-a01c-15df25a4adbc"
+    },
+    {
+        "UUID": "2010",
+        "company": "Shenzhen Huiyun Communication Technology Co., Ltd.",
+        "UUID_name": "SERVICE_UUID",
+        "UUID_purpose": "Wi-Fi provisioning service on Huiyun-platform (CareCam) cameras. During Bluetooth setup the app connects to the camera, finds this service and writes one TLV packet to its 0x2C11 characteristic. The packet carries the Wi-Fi SSID, the Wi-Fi password, a cloud bind code, the time zone and the country code, so the camera can join Wi-Fi and bind to the user's account.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.huiyun.care.viewerpro.googleplay v2.9.31 (versionCode 2009311), in Java field `SERVICE_UUID`, declared in Java package `com.chinatelecom.smarthome.viewer.util` (third-party SDK). Classification source: field-name:SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.huiyun.care.viewerpro.googleplay v2.9.31: used as a GATT Service. Standard-branch service UUID for non-'Care' devices, passed from connectDevice into connectBleDevice and matched against bluetoothGatt.getServices UUIDs in setupService.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source: com/chinatelecom/smarthome/viewer/util/BleUtils.java:28 SERVICE_UUID=00002010-0000-1000-8000-00805f9b34fb, with READ_UUID 0x2C10 and WRITE_UUID 0x2C11. api/addDevice/wifi/BleManager.java uses it in connectDevice() (line 591) and setupService() (lines 817-882). The payload comes from BleUtils.getBleWriteData(). Each field is [len][type][value], with types 1 SSID, 2 password, 3 bind code, 6 time zone and 7 country. After the write, the bind result arrives from the cloud through onBindDeviceResult. BleManager.filterBle accepts only devices whose manufacturer data starts with ASCII \"HM\" and that advertise 16-bit UUID 0x0A01 (AD type 0x02 data \"010A\"). Devices named \"Care…\" use FFF0/FFF1/FFF2 instead. The app requires 0x2C10 to be present on this path but never reads it or enables its notifications. The Java namespace is com.chinatelecom, but the SDK is Huiyun's: BuildConfig points to Huiyun's smartcloudcon.com servers (that site's title is 深圳市汇云通讯科技有限公司), the flavor is \"Care\", the SDK class TaskTransitionEntity imports the app's own com.huiyun.care.viewer.preset.model classes, and com.hm.HmSdk wraps ZJViewerSdk. The same SDK, with the same BuildConfig and UUIDs, ships in com.sqcom.shangqing (SQCOM, published by WINNING FULL WORLDWIDE LIMITED). 0x2010 is not SIG-assigned (it is absent from sk/config/sig_assigned_uuid16.json). The camera firmware was not examined. No public page documents this UUID; see the unit notes for search status.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.huiyun.care.viewerpro.googleplay",
+                "version_code": 2009311,
+                "version_name": "2.9.31",
+                "package_path": "AndroZoo/apks/24/com.huiyun.care.viewerpro.googleplay_2443A0AE83B99AB8DC38723299AC7B7A25914217ADA9FCB40D7233DFE1B80678.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
+            }
+        ]
     },
     {
         "UUID": "2080",
@@ -95870,6 +95935,14 @@
             {
                 "description": "Source review of com.atlasrfid.jovix.mobile v2024.06.236: used as a GATT Characteristic of service a2f0037b-4e26-4981-8a2d-eda9e1689868. During service enumeration it is an exact match on getCharacteristics of the service exactly matched as a2f0037b-… (logged as LE_SERIAL_SERVICE).",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.tagit.iceadvance v15.3.15 (versionCode 51), declared in Java package `com.zebra.scannercontrol` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.tagit.iceadvance v15.3.15: used as a GATT Characteristic of service a2f0037b-4e26-4981-8a2d-eda9e1689868. Matched inside the a2f0037b service loop, then passed to setCharacteristicNotification.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -96047,6 +96120,13 @@
                 "version_name": "2024.06.236",
                 "package_path": "AndroZoo/apks/d4/com.atlasrfid.jovix.mobile_D40F828C1F81F2D1E1853D06F3A13660334AD30DD7A295056718213477E39B9C.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.tagit.iceadvance",
+                "version_code": 51,
+                "version_name": "15.3.15",
+                "package_path": "AndroZoo/apks/24/com.tagit.iceadvance_247B89C8EFC76B35342CE664177092E824A3FDF7C0639B7DC1E8B13F46BBE174.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
             }
         ],
         "parent_UUID": "a2f0037b-4e26-4981-8a2d-eda9e1689868"
@@ -96186,6 +96266,14 @@
             {
                 "description": "Source review of com.atlasrfid.jovix.mobile v2024.06.236: used as a GATT Characteristic of service a2f0037b-4e26-4981-8a2d-eda9e1689868. It is an exact match inside the same a2f0037b-… service's characteristic loop.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.tagit.iceadvance v15.3.15 (versionCode 51), declared in Java package `com.zebra.scannercontrol` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.tagit.iceadvance v15.3.15: used as a GATT Characteristic of service a2f0037b-4e26-4981-8a2d-eda9e1689868. Matched inside the a2f0037b service loop, then passed to setCharacteristicNotification.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -96355,6 +96443,13 @@
                 "version_code": 236,
                 "version_name": "2024.06.236",
                 "package_path": "AndroZoo/apks/d4/com.atlasrfid.jovix.mobile_D40F828C1F81F2D1E1853D06F3A13660334AD30DD7A295056718213477E39B9C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.tagit.iceadvance",
+                "version_code": 51,
+                "version_name": "15.3.15",
+                "package_path": "AndroZoo/apks/24/com.tagit.iceadvance_247B89C8EFC76B35342CE664177092E824A3FDF7C0639B7DC1E8B13F46BBE174.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
             }
         ],

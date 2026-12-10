@@ -5079,6 +5079,137 @@
         ]
     },
     {
+        "UUID": "16fe0100-a426-44a6-c34f-93727d1e5dd5",
+        "company": "AptarGroup, Inc.",
+        "UUID_name": "IPUMP_SERVICE_GUID",
+        "UUID_purpose": "Main service of Aptar's iPUMP connected dosing pump for liquid sublingual allergen immunotherapy. It holds the pump's dose-record, battery and clock characteristics.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.coherohealth.breathesmart vBES-P-3.11.3 (versionCode 8826), in Java field `IPUMP_SERVICE_GUID`, declared in Java package `o` (third-party SDK). Classification source: field-name:IPUMP_SERVICE_GUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.coherohealth.breathesmart vBES-P-3.11.3: used as a GATT Service. Matched by UUID in the service discovery loop and stored as service H for characteristic lookups.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: o/a.java (R8 part of com.abcloudz.ipump_sdk) maps this service to version, device_info, record_data, record_info, params, battery, time, reset, activate_test and select_test_mode (16fe0200-16fe2001). Aptar Digital Health developed iPUMP, and Stallergenes Greer launched it (aptar.com press release, 2023-10-24); its Play app com.aptar.stallergenes is published by Stallergenes Greer. ABCloudz wrote the firmware and SDK under contract to Aptar. Byte-reversed, the base is a valid v4 UUID. BreatheSmart ships this code with BuildConfig.ENABLE_INHALER_BLE_IPUMP=false.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.coherohealth.breathesmart",
+                "version_code": 8826,
+                "version_name": "BES-P-3.11.3",
+                "package_path": "AndroZoo/apks/26/com.coherohealth.breathesmart_2657CA12A997C84817D257BCDFD9F51B32118F0B20111D30650235A5C9DDAA9F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `IPUMP_SERVICE_GUID`."
+            }
+        ]
+    },
+    {
+        "UUID": "16fe0300-a426-44a6-c34f-93727d1e5dd5",
+        "company": "AptarGroup, Inc.",
+        "UUID_name": "record_data",
+        "UUID_purpose": "Returns stored iPUMP dose records: record ID, timestamp, stroke type, stroke duration, and battery level and voltage.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.coherohealth.breathesmart vBES-P-3.11.3 (versionCode 8826), declared in Java package `o` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.coherohealth.breathesmart vBES-P-3.11.3: used as a GATT Characteristic of service 16fe0100-a426-44a6-c34f-93727d1e5dd5. Matched by UUID in the 16fe0100 service's characteristics and passed to the c2 helper in h2.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: com.abcloudz.ipump_sdk.ble.g h2 reads it, and o/b.java e() parses it into Pump(recId, recordTime, strokeType, duration, batteryLevel, batteryVoltage), then calls onDoseTaken. The record ID is the low 12 bits of a uint16, the time is a uint32 in seconds, the duration is in 50 ms units and the voltage in 50 mV units. The owner reasoning is the same as for 16fe0100.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.coherohealth.breathesmart",
+                "version_code": 8826,
+                "version_name": "BES-P-3.11.3",
+                "package_path": "AndroZoo/apks/26/com.coherohealth.breathesmart_2657CA12A997C84817D257BCDFD9F51B32118F0B20111D30650235A5C9DDAA9F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            }
+        ],
+        "parent_UUID": "16fe0100-a426-44a6-c34f-93727d1e5dd5"
+    },
+    {
+        "UUID": "16fe0400-a426-44a6-c34f-93727d1e5dd5",
+        "company": "AptarGroup, Inc.",
+        "UUID_name": "battery",
+        "UUID_purpose": "Reports a timestamped iPUMP battery reading (voltage and level).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.coherohealth.breathesmart vBES-P-3.11.3 (versionCode 8826), declared in Java package `o` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.coherohealth.breathesmart vBES-P-3.11.3: used as a GATT Characteristic of service 16fe0100-a426-44a6-c34f-93727d1e5dd5. Matched by UUID in the 16fe0100 service's characteristics and passed to the c2 helper in f2.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: com.abcloudz.ipump_sdk.ble.g f2 reads it, and o/b.java d() parses a uint32 timestamp and a byte 4 voltage in 50 mV units into onBatteryEvent. The value also feeds the firmware updater's low-battery check. The owner reasoning is the same as for 16fe0100.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.coherohealth.breathesmart",
+                "version_code": 8826,
+                "version_name": "BES-P-3.11.3",
+                "package_path": "AndroZoo/apks/26/com.coherohealth.breathesmart_2657CA12A997C84817D257BCDFD9F51B32118F0B20111D30650235A5C9DDAA9F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            }
+        ],
+        "parent_UUID": "16fe0100-a426-44a6-c34f-93727d1e5dd5"
+    },
+    {
+        "UUID": "16fe0401-a426-44a6-c34f-93727d1e5dd5",
+        "company": "AptarGroup, Inc.",
+        "UUID_name": "time",
+        "UUID_purpose": "Sets the iPUMP's clock. The app writes the current time as 4-byte little-endian epoch seconds.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.coherohealth.breathesmart vBES-P-3.11.3 (versionCode 8826), declared in Java package `o` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.coherohealth.breathesmart vBES-P-3.11.3: used as a GATT Characteristic of service 16fe0100-a426-44a6-c34f-93727d1e5dd5. Matched by UUID in the 16fe0100 service's characteristics and passed with bytes to the j2 write helper in q2.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: com.abcloudz.ipump_sdk.ble.g.U builds the reversed 4-byte time value, and q2 writes it through j2. The owner reasoning is the same as for 16fe0100.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.coherohealth.breathesmart",
+                "version_code": 8826,
+                "version_name": "BES-P-3.11.3",
+                "package_path": "AndroZoo/apks/26/com.coherohealth.breathesmart_2657CA12A997C84817D257BCDFD9F51B32118F0B20111D30650235A5C9DDAA9F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            }
+        ],
+        "parent_UUID": "16fe0100-a426-44a6-c34f-93727d1e5dd5"
+    },
+    {
         "UUID": "1342494e-2f31-11e8-93bf-8bb3035e58c7",
         "company": "Apulsetech (inferred from package id)",
         "UUID_name": "Unknown",
@@ -7609,6 +7740,38 @@
             }
         ],
         "parent_UUID": "13094283-3bb4-12ee-9f21-f5cb37b3472a"
+    },
+    {
+        "UUID": "18ff",
+        "company": "Bosch Healthcare Solutions GmbH",
+        "UUID_name": "Exhaled Breath Analysis Service",
+        "UUID_purpose": "Exhaled-breath-analysis service of the Bosch Vivatmo FeNO meter. The app counts and downloads stored FeNO measurement records through it (records are requested via the Record Access Control Point 0x2A52 and arrive as notifications on 0x2B01), and it sets the device's date and time through the service's 0x2B05 command characteristic.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.coherohealth.breathesmart vBES-P-3.11.3 (versionCode 8826), in Java field `uuidFromString`, declared in Java package `com.bosch.vivatmo.sdk.bluetooth.services` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.coherohealth.breathesmart vBES-P-3.11.3: used as a GATT Service. Passed to BleGattService.GattRequest.f and resolved with bluetoothGatt.getService(i).",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Bosch Vivatmo SDK, package com.bosch.vivatmo.sdk.bluetooth.services: a0.java, w.java (RACP stored records plus EbaMeasurement notifications on 2b01), x.java (RACP record count) and z.java (WRITE_DATE_TIME on 2b05). Commands are enumerated in a0/j.java: START_MEASUREMENT, START_AMBIENT_MEASUREMENT, WRITE/READ_DATE_TIME and READ_SERVICE_DATA. The name comes from the SDK's own map (a0/c.java here; com/bosch/vivatmo/sdk/bluetooth/data/c.java unobfuscated in com.coherohealth.respiramas), which also names 0x18FE \"Error Records Service\". Bosch squats these numbers: 0x18FE/0x18FF are unassigned in the SIG service list, and 0x2B01/0x2B05 are now SIG Luminous Intensity/Power. Vivatmo App Store seller: Bosch Healthcare Solutions GmbH (apps.apple.com/de/app/vivatmo/id1236816082).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.coherohealth.breathesmart",
+                "version_code": 8826,
+                "version_name": "BES-P-3.11.3",
+                "package_path": "AndroZoo/apks/26/com.coherohealth.breathesmart_2657CA12A997C84817D257BCDFD9F51B32118F0B20111D30650235A5C9DDAA9F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `uuidFromString`."
+            }
+        ]
     },
     {
         "UUID": "1bf08a0f-124c-4aa1-92dc-dd9f4bdb2fd8",
@@ -18193,6 +18356,38 @@
             }
         ],
         "parent_UUID": "107fc7af-cfad-489f-bac3-b65d5748013e"
+    },
+    {
+        "UUID": "123d8f06-62a1-4935-9322-833c531ee225",
+        "company": "FUJIFILM Corporation",
+        "UUID_name": "SERVICE_FF_CONNECTED_DEVICE_INFORMATION_RED",
+        "UUID_purpose": "Connected-smartphone service of Fujifilm cameras in RED (secure-pairing) mode. The camera advertises it, with its serial number in Fujifilm (0x04D8) manufacturer data, so a phone that is already paired can find it and reconnect. It holds the characteristics the phone uses to register with the camera: device identification number, pairing key, phone name, phone BLE protocol version, image-receive state, disconnect reason and error state.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.fujifilm_dsc.app.remoteshooter v4.10.2(Build:4.10.2.0) (versionCode 48), in Java field `SERVICE_FF_CONNECTED_DEVICE_INFORMATION_RED`. Classification source: field-name:SERVICE_FF_CONNECTED_DEVICE_INFORMATION_RED.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.fujifilm_dsc.app.remoteshooter v4.10.2(Build:4.10.2.0): used as a GATT Service. Used as a scan-filter service UUID and selected for RED cameras, then passed to getService.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Defined at BTManagerService.java:148. The scan callback (line 218) sends cameras advertising it to analyzeREDReConnectScanResult (line 889). That handler parses the manufacturer data with Utils.analyzeREDAdvertisement (company 1240, type 1 plus a 5-byte serial) and starts a RED reconnect for a paired camera. BTCamera.getServiceConnectedDeviceInformation (line 245) and SERVICE_MAP_RED select it in place of 91f1de68. In furble, FujifilmSecure.h names it PAIR_SVC_UUID ('Pairing service UUID'), and its reconnect scan matches this UUID plus the stored serial. XApp has the same constant.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.fujifilm_dsc.app.remoteshooter",
+                "version_code": 48,
+                "version_name": "4.10.2(Build:4.10.2.0)",
+                "package_path": "AndroZoo/apks/29/com.fujifilm_dsc.app.remoteshooter_29012C1DEA1A7E7FBB1B5A3B85F77041AE3E284BA8CF31746974A40BAFA65E7D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_FF_CONNECTED_DEVICE_INFORMATION_RED`."
+            }
+        ]
     },
     {
         "UUID": "117c4142-edd4-4c77-8696-dd18eebb770a",
@@ -53753,6 +53948,22 @@
             {
                 "description": "Source review of com.technogym.mywellness.ucrecsportapp v6.5.14: used as a GATT Characteristic. TGEquipmentConnection calls getCharacteristic(f26269s) on every discovered service, so no parent is fixed.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.usckuleuven v6.7.7 (versionCode 26), in Java field `f27686u`. Classification source: cross-file usage:getCharacteristic(f27686u).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.mywellness.mntraining v6.7.13 (versionCode 20), in Java field `f29789u`. Classification source: cross-file usage:getCharacteristic(f29789u).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.usckuleuven v6.7.7: used as a GATT Characteristic. Identity characteristic is looked up in every GATT service with no service filter, with the label 'Identity Characteristic'.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.mywellness.mntraining v6.7.13: used as a GATT Characteristic. Technogym characteristic looked up across all discovered services and used for notifications during login.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -54840,6 +55051,20 @@
                 "version_name": "6.5.14",
                 "package_path": "AndroZoo/apks/2a/com.technogym.mywellness.ucrecsportapp_2A4337A21099BFF3B386F8AEBC5D88DC7D54C4BDF89608E928A1EE489BA808B0.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26269s`."
+            },
+            {
+                "package_id": "com.technogym.usckuleuven",
+                "version_code": 26,
+                "version_name": "6.7.7",
+                "package_path": "AndroZoo/apks/24/com.technogym.usckuleuven_24B2E3B491B5D413E7A39A4B1F310548C4F22073E2DEF282E9E6FB58A19BE32F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f27686u`."
+            },
+            {
+                "package_id": "com.technogym.mywellness.mntraining",
+                "version_code": 20,
+                "version_name": "6.7.13",
+                "package_path": "AndroZoo/apks/24/com.technogym.mywellness.mntraining_24FF795ED90ED5129A0E998F574E2B8F4E324733A313823CB77D4D0C853BA988.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f29789u`."
             }
         ]
     },
@@ -69234,6 +69459,14 @@
             {
                 "description": "Source review of com.fnk.fnk v1.0.9: used as a GATT Service. Service argument of the 2b23 write and the 2b24 notify pair.",
                 "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.sanelec.smart v2.0.2 (versionCode 8), in Java field `qpppdqb`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.sanelec.smart v2.0.2: used as a GATT Service. Used as the service for a BLE write and for a force=false notify pair.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -71203,6 +71436,13 @@
                 "version_name": "1.0.9",
                 "package_path": "AndroZoo/apks/29/com.fnk.fnk_291C2440802ADB05DE3A8063B98B677054A8A4D8E8DD02EA37BA3BF197C8F947.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `qpppdqb`."
+            },
+            {
+                "package_id": "com.sanelec.smart",
+                "version_code": 8,
+                "version_name": "2.0.2",
+                "package_path": "AndroZoo/apks/24/com.sanelec.smart_24AF0CFC8DAFA31DFE593006C5EBF588515CC5E08199599CEF22B39A935D6FBC.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `qpppdqb`."
             }
         ]
     },
@@ -72481,6 +72721,14 @@
             },
             {
                 "description": "Source review of com.fnk.fnk v1.0.9: used as a GATT Service. Service argument paired with 2b12 at these sites.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.sanelec.smart v2.0.2 (versionCode 8), in Java field `pppbppp`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.sanelec.smart v2.0.2: used as a GATT Service. Set as the XRequest service under SIG-base 1912, distinct from Telink 1912.",
                 "submitter": "Claude (Haiku 5.5)"
             }
         ],
@@ -74444,6 +74692,13 @@
                 "version_name": "1.0.9",
                 "package_path": "AndroZoo/apks/29/com.fnk.fnk_291C2440802ADB05DE3A8063B98B677054A8A4D8E8DD02EA37BA3BF197C8F947.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `pppbppp`."
+            },
+            {
+                "package_id": "com.sanelec.smart",
+                "version_code": 8,
+                "version_name": "2.0.2",
+                "package_path": "AndroZoo/apks/24/com.sanelec.smart_24AF0CFC8DAFA31DFE593006C5EBF588515CC5E08199599CEF22B39A935D6FBC.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `pppbppp`."
             }
         ]
     },
@@ -76013,6 +76268,14 @@
             },
             {
                 "description": "Source review of com.fnk.fnk v1.0.9: used as a GATT Service. Service argument of ThingUUID and XRequest pairs with 2b10 and 2b11.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.sanelec.smart v2.0.2 (versionCode 8), in Java field `bpbbqdb`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.sanelec.smart v2.0.2: used as a GATT Service. Set as the communication service in a ThingUUID pair and as an XRequest service.",
                 "submitter": "Claude (Haiku 5.5)"
             }
         ],
@@ -78401,6 +78664,13 @@
                 "version_name": "1.0.9",
                 "package_path": "AndroZoo/apks/29/com.fnk.fnk_291C2440802ADB05DE3A8063B98B677054A8A4D8E8DD02EA37BA3BF197C8F947.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `bdpdqbp`."
+            },
+            {
+                "package_id": "com.sanelec.smart",
+                "version_code": 8,
+                "version_name": "2.0.2",
+                "package_path": "AndroZoo/apks/24/com.sanelec.smart_24AF0CFC8DAFA31DFE593006C5EBF588515CC5E08199599CEF22B39A935D6FBC.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `bpbbqdb`."
             }
         ]
     },

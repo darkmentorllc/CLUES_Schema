@@ -25289,6 +25289,39 @@
         "parent_UUID": "17d096e0-ea1f-11e5-9dbc-0002a5d5c51b"
     },
     {
+        "UUID": "891e7a8b-4b47-40c9-9e72-784edfeaa7ac",
+        "company": "Hangzhou LifeSmart Technology Co., Ltd.",
+        "UUID_name": "VOLTAGE_CHARAC",
+        "UUID_purpose": "Notifies the MIX Acid's voltage reading (bytes 0-1, 16-bit little-endian) and a power-state byte (byte 2).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.ilifesmart.quantum v1.2.45 (versionCode 1859), in Java field `VOLTAGE_CHARAC`. Classification source: field-name:VOLTAGE_CHARAC.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.ilifesmart.quantum v1.2.45: used as a GATT Characteristic of service 91be3ad5-2c4a-4e82-8a1c-bae9c9116593. Looked up as getService(MIX_SERVICE).getCharacteristic(VOLTAGE_CHARAC) and subscribed with MIX_SERVICE as the service.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: ModelConverter.parseMixVoltage produces {value, state} and the app emits MESH_EVENT_BLE_DEVICE_VOLTAGE_RECEIVED. Firmware properties are read and notify (handle 59). The app has strings for Battery power, Low Power, Charging and Power Cord Supply, so this probably feeds the battery display. That link is inferred, not traced in the Dart code.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.ilifesmart.quantum",
+                "version_code": 1859,
+                "version_name": "1.2.45",
+                "package_path": "AndroZoo/apks/28/com.ilifesmart.quantum_280D6912FB6EEF16C571DB32FC472CF01317C54DDF91511BB037867491FAA19F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `VOLTAGE_CHARAC`."
+            }
+        ],
+        "parent_UUID": "91be3ad5-2c4a-4e82-8a1c-bae9c9116593"
+    },
+    {
         "UUID": "8a97f7c0-8506-11e3-baa7-0800200c9a66",
         "company": "Third-party SDK code (declared in Java package `s2` — distinct from host com.bwt.pwm; Phase-4 identification needed)",
         "UUID_name": "OTAU_SERVICE / OTA_SERVICE",
@@ -31025,6 +31058,93 @@
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
             }
         ]
+    },
+    {
+        "UUID": "862bfff0-7d59-4359-8b59-a96db28bc679",
+        "company": "KHN Solutions LLC",
+        "UUID_name": "serialService",
+        "UUID_purpose": "Hosts the BACtrack C6/C8 breathalyzer's serial communication characteristic 862BFFF1. Through it the app starts breath tests and exchanges readings, use count, battery voltage and unit settings.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.bactrack.bactrack_mobile v4.5.1 (versionCode 23052553) by targeted ASC DEX inspection (droidasc 0.1.2.post4; JADX failed on this build). Classification source: ASC trace. C6/C8 (BACtrackAPI_C6_C8) service e.d.b. d.b.l calls getService(e.d.b).getCharacteristic(e.a.b) for command writes, and d.b.a() returns e.d.b for a.f's notification setup. d.b.l line 36; d.b.a line 263; a.f.onServicesDiscovered disassembly line 18. classes.dex (d7b0cf06d608)",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bactrack.bactrack_mobile v4.5.1: used as a GATT Service. C6/C8 (BACtrackAPI_C6_C8) service e.d.b.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BACtrackAPI/C6/Constants/Services.java SERIAL (com.dxrxmedical.treatalcohol). The C6/C8 advertise d12eFFF0-1243-47a9-952c-f962382d49bb (Services.GENERAL), which the app uses as the scan filter. KHN Solutions' com.khnsolutions.view declares both UUIDs (d/f.java). KHN Solutions holds the FCC IDs S8B-C6 and S8B-C8 (https://fccid.io/S8B). Current UUID_name 'serialService' is an app log label.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.bactrack.bactrack_mobile",
+                "version_code": 23052553,
+                "version_name": "4.5.1",
+                "package_path": "AndroZoo/apks/26/com.bactrack.bactrack_mobile_26ED5441ABA4407F23D6D8DB0B135454E54A99A21548B365AC839E26C6C8E854.apk",
+                "description": "Detected by targeted ASC DEX inspection; usage 'GATT Service'."
+            }
+        ]
+    },
+    {
+        "UUID": "862bfff1-7d59-4359-8b59-a96db28bc679",
+        "company": "KHN Solutions LLC",
+        "UUID_name": "SERIAL_COMM_CHAR",
+        "UUID_purpose": "Exchanges BACtrack C6/C8 breathalyzer commands and results, including starting a breath test, reporting alcohol readings, and querying battery voltage.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "APK source review established this UUID’s function.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "description": "The reviewed apps use this characteristic under the BACtrack service 862bfff0-7d59-4359-8b59-a96db28bc679.",
+                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.bactrack.bactrack_mobile v4.5.1 (versionCode 23052553) by targeted ASC DEX inspection (droidasc 0.1.2.post4; JADX failed on this build). Classification source: ASC trace. C6/C8 serial characteristic e.a.b. d.b.l writes commands to getService(862BFFF0).getCharacteristic(e.a.b); d.b.q() returns it for notifications; d.b.I parses notifications when the UUID equals e.a.b. d.b.l lines 33-40; d.b.q line 427; d.b.I line 107. classes.dex (d7b0cf06d608)",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.bactrack.bactrack_mobile v4.5.1: used as a GATT Characteristic of service 862bfff0-7d59-4359-8b59-a96db28bc679. C6/C8 serial characteristic e.a.b.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BACtrackAPI/C6/Constants/Characteristics.java SERIAL_COMM_CHAR_UUID. BACtrackAPI_C6_C8.sendSerialMessage writes START_TEST {00 01}, GET_BATTERY_VOLTAGE {08}, REQUEST_USE_COUNT {05 0A}, READ_UNITS_FROM_DEVICE {06 09} and unit writes {06 09 u}. Notifications go to doCallbacksForMessageData: BACtrackCountdown, BACtrackStart, BACtrackBlow, BACtrackAnalyzing, BACtrackResults, BACtrackUseCount, BACtrackUnits, BACtrackBatteryVoltage and BACtrackError. This matches the published purpose of this UUID (CLUES_data_LLM_Android_APK_search_8.json, company 'Unknown').",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.Rococo.auth_brac",
+                "version_code": 71,
+                "version_name": "2.0.12",
+                "package_path": "AndroZoo/apks/e3/com.Rococo.auth_brac_E38CD09DFA8A3433289B6216F06F280A93F61BC007A03D68BF9D633529FC9BAA.apk",
+                "description": "Source review confirmed the BACtrack communication characteristic in this app."
+            },
+            {
+                "package_id": "com.dxrxmedical.treatalcohol",
+                "version_code": 40420,
+                "version_name": "4.4.2",
+                "package_path": "AndroZoo/apks/f7/com.dxrxmedical.treatalcohol_F790CE0E73B597C0C4E80F4C281BDA07856B76112E8C59520A48961B8BB27426.apk",
+                "description": "Source review confirmed the BACtrack communication characteristic in this app."
+            },
+            {
+                "package_id": "com.bactrack.bactrack_mobile",
+                "version_code": 23052553,
+                "version_name": "4.5.1",
+                "package_path": "AndroZoo/apks/26/com.bactrack.bactrack_mobile_26ED5441ABA4407F23D6D8DB0B135454E54A99A21548B365AC839E26C6C8E854.apk",
+                "description": "Detected by targeted ASC DEX inspection; usage 'GATT Characteristic'."
+            }
+        ],
+        "parent_UUID": "862bfff0-7d59-4359-8b59-a96db28bc679"
     },
     {
         "UUID": "8c541dd9-7faa-4045-a1b9-749e25dd7114",
@@ -102530,42 +102650,6 @@
                 "description": "Automated extraction found this UUID in the app; its Bluetooth role needs review."
             }
         ]
-    },
-    {
-        "UUID": "862bfff1-7d59-4359-8b59-a96db28bc679",
-        "company": "Unknown",
-        "UUID_name": "SERIAL_COMM_CHAR",
-        "UUID_purpose": "Exchanges BACtrack C6/C8 breathalyzer commands and results, including starting a breath test, reporting alcohol readings, and querying battery voltage.",
-        "UUID_usage_array": [
-            "GATT Characteristic"
-        ],
-        "evidence_array": [
-            {
-                "description": "APK source review established this UUID’s function.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            },
-            {
-                "description": "The reviewed apps use this characteristic under the BACtrack service 862bfff0-7d59-4359-8b59-a96db28bc679.",
-                "submitter": "OpenAI Codex (GPT-6.1 Sol)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.Rococo.auth_brac",
-                "version_code": 71,
-                "version_name": "2.0.12",
-                "package_path": "AndroZoo/apks/e3/com.Rococo.auth_brac_E38CD09DFA8A3433289B6216F06F280A93F61BC007A03D68BF9D633529FC9BAA.apk",
-                "description": "Source review confirmed the BACtrack communication characteristic in this app."
-            },
-            {
-                "package_id": "com.dxrxmedical.treatalcohol",
-                "version_code": 40420,
-                "version_name": "4.4.2",
-                "package_path": "AndroZoo/apks/f7/com.dxrxmedical.treatalcohol_F790CE0E73B597C0C4E80F4C281BDA07856B76112E8C59520A48961B8BB27426.apk",
-                "description": "Source review confirmed the BACtrack communication characteristic in this app."
-            }
-        ],
-        "parent_UUID": "862bfff0-7d59-4359-8b59-a96db28bc679"
     },
     {
         "UUID": "8cb4ec90-cd94-4f69-b963-5473fbd94ec8",
