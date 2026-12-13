@@ -10169,6 +10169,14 @@
             {
                 "description": "Source review of com.bactrack.bactrack_mobile v4.5.1: used as a GATT Service. MCUmgr SMP service in the bundled McuMgr BLE transport (xb.f extends Nordic's no.nordicsemi.android.ble.c).",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of sesam.technology.bold v2.14.4 (versionCode 1182), in Java field `SMP_SERVICE_UUID`, declared in Java package `io.runtime.mcumgr.ble` (third-party SDK). Classification source: field-name:SMP_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of sesam.technology.bold v2.14.4: used as a GATT Service. The default SMP service UUID is passed to getService by McuMgrBleTransport, which FirmwareUpdater constructs with the default config.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -10367,6 +10375,13 @@
                 "version_name": "4.5.1",
                 "package_path": "AndroZoo/apks/26/com.bactrack.bactrack_mobile_26ED5441ABA4407F23D6D8DB0B135454E54A99A21548B365AC839E26C6C8E854.apk",
                 "description": "Detected by targeted ASC DEX inspection; usage 'GATT Service'."
+            },
+            {
+                "package_id": "sesam.technology.bold",
+                "version_code": 1182,
+                "version_name": "2.14.4",
+                "package_path": "AndroZoo/apks/28/sesam.technology.bold_283E1E95D2D63AA4E379F1993C88759FD76A13A2286EA235945A6476C45E9F7C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SMP_SERVICE_UUID`."
             }
         ]
     },
@@ -14814,6 +14829,14 @@
             {
                 "description": "In the µFR reader profile, this characteristic is under service e7f9840b-d767-4169-a3d0-a83b083669df.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of com.wellyx.ssac v1.3.0 (versionCode 31), in Java field `characteristicToWrite`. Classification source: cross-file usage:getCharacteristic(characteristicToWrite).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.wellyx.ssac v1.3.0: used as a GATT Characteristic of service e7f9840b-d767-4169-a3d0-a83b083669df. Used as the getCharacteristic argument on getService(serviceToWrite), then passed to writeCharacteristic; the same pair is bound again in BluetoothHelper.changePinState.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -14830,8 +14853,16 @@
                 "version_name": "1.0",
                 "package_path": "AndroZoo/apks/11/com.dlogic.ufrandroidtool_111A3493B1529B8A69D5D67502AB4EB0F82C11B154FC998B8AAEA41BA4E9575A.apk",
                 "description": "The app uses this UUID to communicate with µFR readers."
+            },
+            {
+                "package_id": "com.wellyx.ssac",
+                "version_code": 31,
+                "version_name": "1.3.0",
+                "package_path": "AndroZoo/apks/24/com.wellyx.ssac_2402FFD7023DC3230BADBE508A33C2B639977FC8566571D7769591902AE1315A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `characteristicToWrite`."
             }
-        ]
+        ],
+        "parent_UUID": "e7f9840b-d767-4169-a3d0-a83b083669df"
     },
     {
         "UUID": "8ec91523-f315-4f60-9fb8-838830daea50",
@@ -23313,6 +23344,14 @@
                 "URL": "https://play.google.com/store/apps/details?id=de.fior_gentz.neurotronic",
                 "description": "Verified current Google Play listing for de.fior_gentz.neurotronic. This listing does not establish that archived APK version 2.2.0 is available to download.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of de.fior_gentz.neurotronic_patient v2.2.0 (versionCode 48), in Java field `hydroStepCounterCharUUID`. Classification source: field-name:hydroStepCounterCharUUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of de.fior_gentz.neurotronic_patient v2.2.0: used as a GATT Characteristic. Read through getHydroServUUID(i) and matched in a hydro callback; the parent varies by controller type.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -23321,6 +23360,13 @@
                 "version_code": 64,
                 "version_name": "2.2.0",
                 "package_path": "AndroZoo/apks/1b/de.fior_gentz.neurotronic_1BCEC693F4E37D591060C3A7FD934B7C86A38B221FD9AEB216F2405F714A23C2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `hydroStepCounterCharUUID`."
+            },
+            {
+                "package_id": "de.fior_gentz.neurotronic_patient",
+                "version_code": 48,
+                "version_name": "2.2.0",
+                "package_path": "AndroZoo/apks/27/de.fior_gentz.neurotronic_patient_27786DA39C5832F8D95C1A87FBFDF6723F1D6708D7E6EF6FEEE050FA54CD149F.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `hydroStepCounterCharUUID`."
             }
         ],
@@ -25873,6 +25919,14 @@
             {
                 "description": "Source review of com.hertz247ie.driverApp v5.08: used as a GATT Service. RCTKeyINVERSModule calls getService with this UUID in startAuthentication and in the command write job.",
                 "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of io.glide.agilauto v5.8.0 (versionCode 580001104). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of io.glide.agilauto v5.8.0: used as a GATT Service. CarControlService ID is passed into the peripheral discovery wrapper and matched against discovered GATT services.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -26183,6 +26237,13 @@
                 "version_name": "5.08",
                 "package_path": "AndroZoo/apks/25/com.hertz247ie.driverApp_25DDD2E30730A8271D1AAD4E96925EDF74A3B5372099EB8CDD8D7EF24BEF03F0.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            },
+            {
+                "package_id": "io.glide.agilauto",
+                "version_code": 580001104,
+                "version_name": "5.8.0",
+                "package_path": "AndroZoo/apks/26/io.glide.agilauto_260C754690DAE6CE22FD89F60ED011B209DD7A2A00996F9AFD1CACABDE76CC54.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
             }
         ]
     },
@@ -26427,6 +26488,14 @@
             {
                 "description": "Source review of com.zemtu.sharecar v3.4: used as a GATT Characteristic. module_447 findCharacteristics compares each ble-plx Characteristic.uuid from characteristicsForService exactly against r(d[4]).AUTHENTICATION_CHARACTERISTIC (d[4] is module 442) and stores the match as…",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of io.glide.agilauto v5.8.0 (versionCode 580001104). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of io.glide.agilauto v5.8.0: used as a GATT Characteristic of service 869cef80-b058-11e4-ab27-00025b03e1f4. AUTHORIZE_PHONE is resolved under the CarControl service and written through the peripheral wrapper; the authorize method is only partly decompiled.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -26751,6 +26820,13 @@
                 "version_name": "3.4",
                 "package_path": "AndroZoo/apks/0d/com.zemtu.sharecar_0DB76D4767C61C359E4FD63A9A99387A4F9B16B459B2DF6C201F2994721077A7.apk",
                 "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding `AUTHENTICATION_CHARACTERISTIC` (name only)."
+            },
+            {
+                "package_id": "io.glide.agilauto",
+                "version_code": 580001104,
+                "version_name": "5.8.0",
+                "package_path": "AndroZoo/apks/26/io.glide.agilauto_260C754690DAE6CE22FD89F60ED011B209DD7A2A00996F9AFD1CACABDE76CC54.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
             }
         ],
         "parent_UUID": "869cef80-b058-11e4-ab27-00025b03e1f4"
@@ -27000,6 +27076,14 @@
             {
                 "description": "Source review of com.zemtu.sharecar v3.4: used as a GATT Characteristic. module_447 findCharacteristics compares each ble-plx Characteristic.uuid from characteristicsForService exactly against module 442's COMMAND_PHONE_CHARACTERISTIC and stores the match as commandPhoneCharacteristic;…",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of io.glide.agilauto v5.8.0 (versionCode 580001104). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of io.glide.agilauto v5.8.0: used as a GATT Characteristic of service 869cef80-b058-11e4-ab27-00025b03e1f4. COMMAND_PHONE is resolved under the CarControl service and written through the peripheral wrapper.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -27331,6 +27415,13 @@
                 "version_name": "3.4",
                 "package_path": "AndroZoo/apks/0d/com.zemtu.sharecar_0DB76D4767C61C359E4FD63A9A99387A4F9B16B459B2DF6C201F2994721077A7.apk",
                 "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding `COMMAND_PHONE_CHARACTERISTIC` (name only)."
+            },
+            {
+                "package_id": "io.glide.agilauto",
+                "version_code": 580001104,
+                "version_name": "5.8.0",
+                "package_path": "AndroZoo/apks/26/io.glide.agilauto_260C754690DAE6CE22FD89F60ED011B209DD7A2A00996F9AFD1CACABDE76CC54.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
             }
         ],
         "parent_UUID": "869cef80-b058-11e4-ab27-00025b03e1f4"
@@ -27538,6 +27629,14 @@
             },
             {
                 "description": "Source review of com.hertz247ie.driverApp v5.08: used as a GATT Service. handleServicesDiscovered calls getService with this CarInformationService UUID.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of io.glide.agilauto v5.8.0 (versionCode 580001104). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of io.glide.agilauto v5.8.0: used as a GATT Service. CarInformationService ID is compared against discovered service UUIDs before the CarInformation characteristics are observed.",
                 "submitter": "Claude (Haiku 5.5)"
             }
         ],
@@ -27842,6 +27941,13 @@
                 "version_name": "5.08",
                 "package_path": "AndroZoo/apks/25/com.hertz247ie.driverApp_25DDD2E30730A8271D1AAD4E96925EDF74A3B5372099EB8CDD8D7EF24BEF03F0.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            },
+            {
+                "package_id": "io.glide.agilauto",
+                "version_code": 580001104,
+                "version_name": "5.8.0",
+                "package_path": "AndroZoo/apks/26/io.glide.agilauto_260C754690DAE6CE22FD89F60ED011B209DD7A2A00996F9AFD1CACABDE76CC54.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
             }
         ]
     },
@@ -28090,6 +28196,14 @@
             {
                 "description": "Source review of com.zemtu.sharecar v3.4: used as a GATT Characteristic. module_447 findCharacteristics compares each ble-plx Characteristic.uuid from characteristicsForService exactly against module 442's COMMAND_CHALLENGE_CHARACTERISTIC and stores the match as…",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of io.glide.agilauto v5.8.0 (versionCode 580001104). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of io.glide.agilauto v5.8.0: used as a GATT Characteristic of service 869cefa0-b058-11e4-ab27-00025b03e1f4. COMMAND_CHALLENGE is matched against discovered characteristics under the CarInformation service and then observed.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -28421,6 +28535,13 @@
                 "version_name": "3.4",
                 "package_path": "AndroZoo/apks/0d/com.zemtu.sharecar_0DB76D4767C61C359E4FD63A9A99387A4F9B16B459B2DF6C201F2994721077A7.apk",
                 "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding `COMMAND_CHALLENGE_CHARACTERISTIC` (name only)."
+            },
+            {
+                "package_id": "io.glide.agilauto",
+                "version_code": 580001104,
+                "version_name": "5.8.0",
+                "package_path": "AndroZoo/apks/26/io.glide.agilauto_260C754690DAE6CE22FD89F60ED011B209DD7A2A00996F9AFD1CACABDE76CC54.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
             }
         ],
         "parent_UUID": "869cefa0-b058-11e4-ab27-00025b03e1f4"
@@ -28551,6 +28672,14 @@
             {
                 "description": "Source review of com.GoCarDev v2.1.8: used as a GATT Characteristic. Its only use is an exact match against BluetoothGattCharacteristic.getUuid in broadcastUpdate, which onCharacteristicChanged and onCharacteristicRead call.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of io.glide.agilauto v5.8.0 (versionCode 580001104). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of io.glide.agilauto v5.8.0: used as a GATT Characteristic of service 869cefa0-b058-11e4-ab27-00025b03e1f4. Listed in the CarInformation characteristic set and emitted by UUID from the observed stream; the GATT call sits in the skipped observeCarInformationCharacteristics body.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -28735,6 +28864,13 @@
                 "version_name": "2.1.8",
                 "package_path": "AndroZoo/apks/2a/com.GoCarDev_2A49E8E92CACFC35559635736F081E9BE5B2AB0E047EC8AD54006ECD3FFB9C7C.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_DRIVING_INFORMATION_1`."
+            },
+            {
+                "package_id": "io.glide.agilauto",
+                "version_code": 580001104,
+                "version_name": "5.8.0",
+                "package_path": "AndroZoo/apks/26/io.glide.agilauto_260C754690DAE6CE22FD89F60ED011B209DD7A2A00996F9AFD1CACABDE76CC54.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
             }
         ],
         "parent_UUID": "869cefa0-b058-11e4-ab27-00025b03e1f4"
@@ -28971,6 +29107,14 @@
             {
                 "description": "Source review of com.zemtu.sharecar v3.4: used as a GATT Characteristic. module_447 findCharacteristics compares each ble-plx Characteristic.uuid from characteristicsForService exactly against module 442's STATUS_1_CHARACTERISTIC and stores the match as statusCharacteristic; characteristics…",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of io.glide.agilauto v5.8.0 (versionCode 580001104), in Java field `STATUS_1`. Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of io.glide.agilauto v5.8.0: used as a GATT Characteristic of service 869cefa0-b058-11e4-ab27-00025b03e1f4. Listed in the CarInformation characteristic set and emitted by UUID from the observed stream; the GATT call sits in the skipped observeCarInformationCharacteristics body.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -29288,6 +29432,13 @@
                 "version_name": "3.4",
                 "package_path": "AndroZoo/apks/0d/com.zemtu.sharecar_0DB76D4767C61C359E4FD63A9A99387A4F9B16B459B2DF6C201F2994721077A7.apk",
                 "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding `STATUS_1_CHARACTERISTIC` (name only)."
+            },
+            {
+                "package_id": "io.glide.agilauto",
+                "version_code": 580001104,
+                "version_name": "5.8.0",
+                "package_path": "AndroZoo/apks/26/io.glide.agilauto_260C754690DAE6CE22FD89F60ED011B209DD7A2A00996F9AFD1CACABDE76CC54.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `STATUS_1`."
             }
         ],
         "parent_UUID": "869cefa0-b058-11e4-ab27-00025b03e1f4"
@@ -29414,6 +29565,14 @@
             {
                 "description": "Source review of com.GoCarDev v2.1.8: used as a GATT Characteristic. Its only use is an exact match against BluetoothGattCharacteristic.getUuid in broadcastUpdate, which onCharacteristicChanged and onCharacteristicRead call.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of io.glide.agilauto v5.8.0 (versionCode 580001104), in Java field `GPS_1`. Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of io.glide.agilauto v5.8.0: used as a GATT Characteristic of service 869cefa0-b058-11e4-ab27-00025b03e1f4. Listed in the CarInformation characteristic set and emitted by UUID from the observed stream; the GATT call sits in the skipped observeCarInformationCharacteristics body.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -29591,6 +29750,13 @@
                 "version_name": "2.1.8",
                 "package_path": "AndroZoo/apks/2a/com.GoCarDev_2A49E8E92CACFC35559635736F081E9BE5B2AB0E047EC8AD54006ECD3FFB9C7C.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_GPS_1`."
+            },
+            {
+                "package_id": "io.glide.agilauto",
+                "version_code": 580001104,
+                "version_name": "5.8.0",
+                "package_path": "AndroZoo/apks/26/io.glide.agilauto_260C754690DAE6CE22FD89F60ED011B209DD7A2A00996F9AFD1CACABDE76CC54.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `GPS_1`."
             }
         ],
         "parent_UUID": "869cefa0-b058-11e4-ab27-00025b03e1f4"
@@ -29807,6 +29973,14 @@
             {
                 "description": "Source review of com.zemtu.sharecar v3.4: used as a GATT Characteristic. module_447 findCharacteristics compares each ble-plx Characteristic.uuid from characteristicsForService exactly against module 442's CARD_MONITORING_CHARACTERISTIC and stores the match as cardMonitoringCharacteristic;…",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of io.glide.agilauto v5.8.0 (versionCode 580001104), in Java field `CARD_MONITORING`. Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of io.glide.agilauto v5.8.0: used as a GATT Characteristic of service 869cefa0-b058-11e4-ab27-00025b03e1f4. Listed in the CarInformation characteristic set and emitted by UUID from the observed stream; the GATT call sits in the skipped observeCarInformationCharacteristics body.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -30117,6 +30291,13 @@
                 "version_name": "3.4",
                 "package_path": "AndroZoo/apks/0d/com.zemtu.sharecar_0DB76D4767C61C359E4FD63A9A99387A4F9B16B459B2DF6C201F2994721077A7.apk",
                 "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding `CARD_MONITORING_CHARACTERISTIC` (name only)."
+            },
+            {
+                "package_id": "io.glide.agilauto",
+                "version_code": 580001104,
+                "version_name": "5.8.0",
+                "package_path": "AndroZoo/apks/26/io.glide.agilauto_260C754690DAE6CE22FD89F60ED011B209DD7A2A00996F9AFD1CACABDE76CC54.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `CARD_MONITORING`."
             }
         ],
         "parent_UUID": "869cefa0-b058-11e4-ab27-00025b03e1f4"
@@ -30143,6 +30324,14 @@
             {
                 "description": "Source review identifies an INVERS vehicle-information characteristic. AndroZoo/apks_jadx/1a/app.getaway.mietbar_1A5AD4D091F49D1C43348870FC0EDCC1EB8512D3387D365724CA456F2021B7C7.apk.jadx.tar.xz!/sources/app/getaway/core/bluetooth/invers/Constants.java:22-57 and BluetoothLeService.java:78-85,237-247.",
                 "submitter": "OpenAI Codex"
+            },
+            {
+                "description": "Found in decompiled DEX of io.glide.agilauto v5.8.0 (versionCode 580001104), in Java field `MODEM_STATUS`. Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of io.glide.agilauto v5.8.0: used as a GATT Characteristic of service 869cefa0-b058-11e4-ab27-00025b03e1f4. Listed in the CarInformation characteristic set and emitted by UUID from the observed stream; the GATT call sits in the skipped observeCarInformationCharacteristics body.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -30187,6 +30376,13 @@
                 "version_name": "2.28.2",
                 "package_path": "AndroZoo/apks/1a/app.getaway.mietbar_1A5AD4D091F49D1C43348870FC0EDCC1EB8512D3387D365724CA456F2021B7C7.apk",
                 "description": "Uses the INVERS vehicle-information characteristic."
+            },
+            {
+                "package_id": "io.glide.agilauto",
+                "version_code": 580001104,
+                "version_name": "5.8.0",
+                "package_path": "AndroZoo/apks/26/io.glide.agilauto_260C754690DAE6CE22FD89F60ED011B209DD7A2A00996F9AFD1CACABDE76CC54.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `MODEM_STATUS`."
             }
         ],
         "parent_UUID": "869cefa0-b058-11e4-ab27-00025b03e1f4"
@@ -30462,6 +30658,14 @@
             },
             {
                 "description": "Source review of com.hertz247ie.driverApp v5.08: used as a GATT Characteristic of service 869cefa0-b058-11e4-ab27-00025b03e1f4. handleServicesDiscovered looks up DEBUG under CarInformationService, and handleCharacteristicChanged compares against it.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of io.glide.agilauto v5.8.0 (versionCode 580001104). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of io.glide.agilauto v5.8.0: used as a GATT Characteristic of service 869cefa0-b058-11e4-ab27-00025b03e1f4. DEBUG is matched against discovered characteristics and observed under the CarInformation service.",
                 "submitter": "Claude (Haiku 5.5)"
             }
         ],
@@ -30751,6 +30955,13 @@
                 "version_code": 565,
                 "version_name": "5.08",
                 "package_path": "AndroZoo/apks/25/com.hertz247ie.driverApp_25DDD2E30730A8271D1AAD4E96925EDF74A3B5372099EB8CDD8D7EF24BEF03F0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
+            },
+            {
+                "package_id": "io.glide.agilauto",
+                "version_code": 580001104,
+                "version_name": "5.8.0",
+                "package_path": "AndroZoo/apks/26/io.glide.agilauto_260C754690DAE6CE22FD89F60ED011B209DD7A2A00996F9AFD1CACABDE76CC54.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'."
             }
         ],
@@ -39591,6 +39802,126 @@
             {
                 "description": "Source review of lt.itoma.kmpapp v1.0.6: used as a GATT Characteristic of service 78b2. observeData calls setListener(this.CUSTOM_FIVE_CHARACTERISTIC_UUID, cb), which passes it as the characteristic to monitorCharacteristicForService(this.SERVICE_UUID (78b2), t...), and decodeData reads the user's height…",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.swimgym v12.4.4 (versionCode 4300888), in Java field `f26026e`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26026e).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.swimgym v12.4.4: used as a GATT Characteristic of service 78b2. : uuid3 = HeightScaleConstant.f26026e (8a82) read from service3 = getService(78b2) at:98; stored in f26008o at:99.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.diversityfitness v12.0.4 (versionCode 4300851), in Java field `f26293e`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26293e).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.fysiofitaal v11.3.11 (versionCode 4300735), in Java field `f13252e`, declared in Java package `com.qingniu.scale.other.medisans.ble` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f13252e).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.adicciondeportiva v12.0.4 (versionCode 4300851), in Java field `f26293e`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26293e).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.onefitnation v11.6.10 (versionCode 4300815), in Java field `e`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(e).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.pampastudio v11.2.5 (versionCode 4300679), in Java field `e`, declared in Java package `com.qingniu.scale.other.medisans.ble` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.sportcentrumcoach v11.6.10 (versionCode 4300815), in Java field `e`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(e).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.bloesemfitness v11.6.10 (versionCode 4300815), in Java field `e`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(e).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.feelsogood v12.0.4 (versionCode 4300851), in Java field `f26293e`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26293e).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.formupgrade v12.0.4 (versionCode 4300851), in Java field `f26293e`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26293e).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa v12.0.4 (versionCode 4300851), in Java field `f26293e`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26293e).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.bodywinsa v12.3.1 (versionCode 4300882), in Java field `f26076e`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26076e).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.thecross v12.4.4 (versionCode 4300888), in Java field `f26026e`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26026e).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.crhcsportsmed v12.4.4 (versionCode 4300888), in Java field `f26026e`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26026e).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.four4seasonsgym v11.6.7 (versionCode 4300809), in Java field `e`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(e).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.diversityfitness v12.0.4: used as a GATT Characteristic of service 78b2. Read from the service returned by getService(78b2) in the t-branch of HeightScaleBleManager.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.fysiofitaal v11.3.11: used as a GATT Characteristic. Looked up under two services, 78b2 in the CP30A branch and f800 in dead Medisans code, so no single parent applies.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.adicciondeportiva v12.0.4: used as a GATT Characteristic of service 78b2. getCharacteristic(8A82) is called on getService(78B2) in the height-scale branch.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.onefitnation v11.6.10: used as a GATT Characteristic of service 78b2. Characteristic read from the 78b2 service on the CP30A path, which is gated by HeightScaleBleManager.s.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.pampastudio v11.2.5: used as a GATT Characteristic. Bound under f800 by Medisans and under 78b2 by HeightScale, so the parent is ambiguous.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.sportcentrumcoach v11.6.10: used as a GATT Characteristic of service 78b2. The height-scale flow A reads this characteristic from the 78b2 service.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.bloesemfitness v11.6.10: used as a GATT Characteristic of service 78b2. Fetched under 78b2 only when the s flag is true.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.feelsogood v12.0.4: used as a GATT Characteristic of service 78b2. Fetched with getCharacteristic from the 78b2 service object in the height-scale connect path.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.formupgrade v12.0.4: used as a GATT Characteristic of service 78b2. Read from the 78b2 service object obtained by getService.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa v12.0.4: used as a GATT Characteristic of service 78b2. getCharacteristic(8a82) is called on the service returned by getService(78b2) at line 98.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.bodywinsa v12.3.1: used as a GATT Characteristic of service 78b2. Characteristic read from service 78b2 in the height-scale branch.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.thecross v12.4.4: used as a GATT Characteristic of service 78b2. HeightScaleBleManager reads this characteristic from the 78b2 service.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.crhcsportsmed v12.4.4: used as a GATT Characteristic of service 78b2. Characteristic read from the 78b2 service in the f26010t branch.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.four4seasonsgym v11.6.7: used as a GATT Characteristic of service 78b2. Characteristic read from the 78b2 service in the height-scale BLE manager.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -42764,6 +43095,111 @@
                 "version_name": "1.0.6",
                 "package_path": "AndroZoo/apks/25/lt.itoma.kmpapp_254E583AA6A4128E19576262C39BF231BF7EFE85F9150A7CF8A8CAA598DE411A.apk",
                 "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding `CUSTOM_FIVE_CHARACTERISTIC_UUID` (helper call)."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.swimgym",
+                "version_code": 4300888,
+                "version_name": "12.4.4",
+                "package_path": "AndroZoo/apks/24/digifit.android.virtuagym.pro.swimgym_242567FD87C8B0EAD507BB284979C28CA9298ADF400127FD796E70185B24AD7A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26026e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.diversityfitness",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/24/digifit.android.virtuagym.pro.diversityfitness_247D864247C5DC63A6B41AAE4049BEE0A1FB21D0CD320DC8252858EDECFA4252.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26293e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.fysiofitaal",
+                "version_code": 4300735,
+                "version_name": "11.3.11",
+                "package_path": "AndroZoo/apks/24/digifit.android.virtuagym.pro.fysiofitaal_24E308386C70DB423A0AA1BCC23B2A4E302B4A169EB54365DEE9BF80C81F4556.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f13252e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.adicciondeportiva",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/25/digifit.android.virtuagym.pro.adicciondeportiva_25C5FB2FEC0A8BAA96ACAEDE5E451804C54F2D76AE1B6CAE506BA0DB0FA5EEC7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26293e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.onefitnation",
+                "version_code": 4300815,
+                "version_name": "11.6.10",
+                "package_path": "AndroZoo/apks/26/digifit.android.virtuagym.pro.onefitnation_2601D6F94528DBA7B1CFD9E499FF61A1D45BD57EDD869AC93A24F26D437C4140.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.pampastudio",
+                "version_code": 4300679,
+                "version_name": "11.2.5",
+                "package_path": "AndroZoo/apks/27/digifit.android.virtuagym.pro.pampastudio_270039F1E976A6B3948A218CADDD4CEFCD6B581249A83F58194D2D0F472FAD62.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.sportcentrumcoach",
+                "version_code": 4300815,
+                "version_name": "11.6.10",
+                "package_path": "AndroZoo/apks/27/digifit.android.virtuagym.pro.sportcentrumcoach_2718244584BE31FF928194E3B5A77B67A36A81493094E534F08A87377183C2C2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.bloesemfitness",
+                "version_code": 4300815,
+                "version_name": "11.6.10",
+                "package_path": "AndroZoo/apks/27/digifit.android.virtuagym.pro.bloesemfitness_27441F67A5434E10507DEB73441C399A25B8CC97DB30471FB9384F90CF8DDE70.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.feelsogood",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/28/digifit.android.virtuagym.pro.feelsogood_2833BB1C7347B5A83822D6D6DBAE858281EA14372491D066531C82D745CACCAF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26293e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.formupgrade",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/28/digifit.android.virtuagym.pro.formupgrade_28BD2BECE169138BFA659DD9EDC23E266D80C1BC0B2A5AD9C6894D85A053A2DA.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26293e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/28/digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa_28E6AA885DE4919B319A183CFE942185F7B2882D1A26F8B392591F3013988BE7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26293e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.bodywinsa",
+                "version_code": 4300882,
+                "version_name": "12.3.1",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.bodywinsa_29148646556C9EAD3A515077B82DC05715F0598DE2833AC649BF7E605E8F4859.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26076e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.thecross",
+                "version_code": 4300888,
+                "version_name": "12.4.4",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.thecross_2921EDE1236461805FF4028872AF87ADC5CF75DC93300B2776376BAD806C0C9C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26026e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.crhcsportsmed",
+                "version_code": 4300888,
+                "version_name": "12.4.4",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.crhcsportsmed_292D97DB6FB70B42FB296B8332C2BEEDE06436B41260D0A6A3123AD61D6C9888.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26026e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.four4seasonsgym",
+                "version_code": 4300809,
+                "version_name": "11.6.7",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.four4seasonsgym_297AD513CD80EE727CDCF098565A0EA1EBE8C5C2105A590391A22C4F22C1947B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `e`."
             }
         ],
         "parent_UUID": "78b2"
@@ -44951,6 +45387,126 @@
             {
                 "description": "Source review of digifit.android.virtuagym.pro.trilogysf v12.2.3: used as a GATT Characteristic of service 78b2. getService(78b2).getCharacteristic(HeightScaleConstant.f25986f) is stored in f25967p.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.swimgym v12.4.4 (versionCode 4300888), in Java field `f26027f`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26027f).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.swimgym v12.4.4: used as a GATT Characteristic of service 78b2. : uuid = HeightScaleConstant.f26027f (8a83); service = getService(78b2) at:102; getCharacteristic at:104; stored in f26009p at:106.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.diversityfitness v12.0.4 (versionCode 4300851), in Java field `f26294f`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26294f).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.fysiofitaal v11.3.11 (versionCode 4300735), in Java field `f`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.adicciondeportiva v12.0.4 (versionCode 4300851), in Java field `f26294f`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26294f).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.onefitnation v11.6.10 (versionCode 4300815), in Java field `f`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.pampastudio v11.2.5 (versionCode 4300679), in Java field `f`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.sportcentrumcoach v11.6.10 (versionCode 4300815), in Java field `f`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.bloesemfitness v11.6.10 (versionCode 4300815), in Java field `f`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.feelsogood v12.0.4 (versionCode 4300851), in Java field `f26294f`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26294f).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.formupgrade v12.0.4 (versionCode 4300851), in Java field `f26294f`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26294f).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa v12.0.4 (versionCode 4300851), in Java field `f26294f`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26294f).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.bodywinsa v12.3.1 (versionCode 4300882), in Java field `f26077f`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26077f).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.thecross v12.4.4 (versionCode 4300888), in Java field `f26027f`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26027f).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.crhcsportsmed v12.4.4 (versionCode 4300888), in Java field `f26027f`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26027f).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.four4seasonsgym v11.6.7 (versionCode 4300809), in Java field `f`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.diversityfitness v12.0.4: used as a GATT Characteristic of service 78b2. Read from the same 78b2 service in the t-branch of HeightScaleBleManager.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.fysiofitaal v11.3.11: used as a GATT Characteristic of service 78b2. Looked up on the 78b2 service in the CP30A branch, which is gated by a parcel-only flag.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.adicciondeportiva v12.0.4: used as a GATT Characteristic of service 78b2. getCharacteristic(8A83) is called on getService(78B2) in the height-scale branch.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.onefitnation v11.6.10: used as a GATT Characteristic of service 78b2. Characteristic read from the 78b2 service on the CP30A path, which is gated by HeightScaleBleManager.s.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.pampastudio v11.2.5: used as a GATT Characteristic of service 78b2. Bound under 78b2 through BleManager.e.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.sportcentrumcoach v11.6.10: used as a GATT Characteristic of service 78b2. The height-scale flow A reads this characteristic from the 78b2 service.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.bloesemfitness v11.6.10: used as a GATT Characteristic of service 78b2. Fetched under 78b2 only when the s flag is true.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.feelsogood v12.0.4: used as a GATT Characteristic of service 78b2. Fetched with getCharacteristic from the 78b2 service object in the height-scale connect path.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.formupgrade v12.0.4: used as a GATT Characteristic of service 78b2. Read from the 78b2 service object obtained at line 102.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa v12.0.4: used as a GATT Characteristic of service 78b2. getCharacteristic(8a83) is called on the service returned by getService(78b2) at line 102.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.bodywinsa v12.3.1: used as a GATT Characteristic of service 78b2. Characteristic read from service 78b2 in the height-scale branch.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.thecross v12.4.4: used as a GATT Characteristic of service 78b2. HeightScaleBleManager reads this characteristic from the 78b2 service.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.crhcsportsmed v12.4.4: used as a GATT Characteristic of service 78b2. Characteristic read from the 78b2 service in the f26010t branch.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.four4seasonsgym v11.6.7: used as a GATT Characteristic of service 78b2. Characteristic read from the 78b2 service in the height-scale BLE manager.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -47641,6 +48197,111 @@
                 "version_name": "12.2.3",
                 "package_path": "AndroZoo/apks/2a/digifit.android.virtuagym.pro.trilogysf_2A7FE0BC16CD4F252C0DE1DF351F152F28757D88931D866F40534E670A2B5D2F.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f25986f`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.swimgym",
+                "version_code": 4300888,
+                "version_name": "12.4.4",
+                "package_path": "AndroZoo/apks/24/digifit.android.virtuagym.pro.swimgym_242567FD87C8B0EAD507BB284979C28CA9298ADF400127FD796E70185B24AD7A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26027f`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.diversityfitness",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/24/digifit.android.virtuagym.pro.diversityfitness_247D864247C5DC63A6B41AAE4049BEE0A1FB21D0CD320DC8252858EDECFA4252.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26294f`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.fysiofitaal",
+                "version_code": 4300735,
+                "version_name": "11.3.11",
+                "package_path": "AndroZoo/apks/24/digifit.android.virtuagym.pro.fysiofitaal_24E308386C70DB423A0AA1BCC23B2A4E302B4A169EB54365DEE9BF80C81F4556.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.adicciondeportiva",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/25/digifit.android.virtuagym.pro.adicciondeportiva_25C5FB2FEC0A8BAA96ACAEDE5E451804C54F2D76AE1B6CAE506BA0DB0FA5EEC7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26294f`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.onefitnation",
+                "version_code": 4300815,
+                "version_name": "11.6.10",
+                "package_path": "AndroZoo/apks/26/digifit.android.virtuagym.pro.onefitnation_2601D6F94528DBA7B1CFD9E499FF61A1D45BD57EDD869AC93A24F26D437C4140.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.pampastudio",
+                "version_code": 4300679,
+                "version_name": "11.2.5",
+                "package_path": "AndroZoo/apks/27/digifit.android.virtuagym.pro.pampastudio_270039F1E976A6B3948A218CADDD4CEFCD6B581249A83F58194D2D0F472FAD62.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.sportcentrumcoach",
+                "version_code": 4300815,
+                "version_name": "11.6.10",
+                "package_path": "AndroZoo/apks/27/digifit.android.virtuagym.pro.sportcentrumcoach_2718244584BE31FF928194E3B5A77B67A36A81493094E534F08A87377183C2C2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.bloesemfitness",
+                "version_code": 4300815,
+                "version_name": "11.6.10",
+                "package_path": "AndroZoo/apks/27/digifit.android.virtuagym.pro.bloesemfitness_27441F67A5434E10507DEB73441C399A25B8CC97DB30471FB9384F90CF8DDE70.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.feelsogood",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/28/digifit.android.virtuagym.pro.feelsogood_2833BB1C7347B5A83822D6D6DBAE858281EA14372491D066531C82D745CACCAF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26294f`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.formupgrade",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/28/digifit.android.virtuagym.pro.formupgrade_28BD2BECE169138BFA659DD9EDC23E266D80C1BC0B2A5AD9C6894D85A053A2DA.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26294f`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/28/digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa_28E6AA885DE4919B319A183CFE942185F7B2882D1A26F8B392591F3013988BE7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26294f`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.bodywinsa",
+                "version_code": 4300882,
+                "version_name": "12.3.1",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.bodywinsa_29148646556C9EAD3A515077B82DC05715F0598DE2833AC649BF7E605E8F4859.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26077f`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.thecross",
+                "version_code": 4300888,
+                "version_name": "12.4.4",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.thecross_2921EDE1236461805FF4028872AF87ADC5CF75DC93300B2776376BAD806C0C9C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26027f`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.crhcsportsmed",
+                "version_code": 4300888,
+                "version_name": "12.4.4",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.crhcsportsmed_292D97DB6FB70B42FB296B8332C2BEEDE06436B41260D0A6A3123AD61D6C9888.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26027f`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.four4seasonsgym",
+                "version_code": 4300809,
+                "version_name": "11.6.7",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.four4seasonsgym_297AD513CD80EE727CDCF098565A0EA1EBE8C5C2105A590391A22C4F22C1947B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f`."
             }
         ],
         "parent_UUID": "78b2"
@@ -49740,6 +50401,126 @@
             {
                 "description": "Source review of digifit.android.virtuagym.pro.trilogysf v12.2.3: used as a GATT Service. OTAConst.f26174a is passed to gatt.getService in both WSP managers, and OTA characteristics 8020-8023 are fetched from it.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.swimgym v12.4.4 (versionCode 4300888), in Java field `f26219a`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getService(f26219a).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.swimgym v12.4.4: used as a GATT Service. : uuid = OTAConst.f26219a (8018), then bluetoothGatt.getService(uuid).",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.diversityfitness v12.0.4 (versionCode 4300851), in Java field `f26484a`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getService(f26484a).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.fysiofitaal v11.3.11 (versionCode 4300735), in Java field `f13349a`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getService(f13349a).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.adicciondeportiva v12.0.4 (versionCode 4300851), in Java field `f26484a`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getService(f26484a).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.onefitnation v11.6.10 (versionCode 4300815), in Java field `a`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getService(a).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.pampastudio v11.2.5 (versionCode 4300679), in Java field `f12303a`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getService(f12303a).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.sportcentrumcoach v11.6.10 (versionCode 4300815), in Java field `a`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getService(a).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.bloesemfitness v11.6.10 (versionCode 4300815), in Java field `a`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getService(a).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.feelsogood v12.0.4 (versionCode 4300851), in Java field `f26484a`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getService(f26484a).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.formupgrade v12.0.4 (versionCode 4300851), in Java field `f26484a`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getService(f26484a).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa v12.0.4 (versionCode 4300851), in Java field `f26484a`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getService(f26484a).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.bodywinsa v12.3.1 (versionCode 4300882), in Java field `f26270a`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getService(f26270a).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.thecross v12.4.4 (versionCode 4300888), in Java field `f26219a`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getService(f26219a).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.crhcsportsmed v12.4.4 (versionCode 4300888), in Java field `f26219a`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getService(f26219a).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.four4seasonsgym v11.6.7 (versionCode 4300809), in Java field `a`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getService(a).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.diversityfitness v12.0.4: used as a GATT Service. Passed to getService in both Qingniu WSP managers, and the 8020 to 8023 characteristics are read beneath it.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.fysiofitaal v11.3.11: used as a GATT Service. OTA service passed to getService in the WSP and NewWSP managers, which are reached only when r0 is 140 with parcel-supplied o0 values 131-133.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.adicciondeportiva v12.0.4: used as a GATT Service. getService(OTAConst 8018) supplies the OTA characteristics in both WSP managers.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.onefitnation v11.6.10: used as a GATT Service. OTA service fetched with getService in both WSP managers.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.pampastudio v11.2.5: used as a GATT Service. OTA service fetched directly in both WSP managers.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.sportcentrumcoach v11.6.10: used as a GATT Service. The Qingniu WSP and new WSP OTA paths call getService on OTAConst.a, which holds this UUID, before reading 8020 to 8023.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.bloesemfitness v11.6.10: used as a GATT Service. OTA service fetched via getService in the WSP scale manager.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.feelsogood v12.0.4: used as a GATT Service. Passed to getService for the OTA service in the WSP service manager, with 8020 to 8023 fetched from it.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.formupgrade v12.0.4: used as a GATT Service. Obtained by getService and parent of OTA characteristics 8020 to 8023.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa v12.0.4: used as a GATT Service. getService(8018) runs in the WSP GATT callback, and characteristics 8020 to 8023 are read from that service.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.bodywinsa v12.3.1: used as a GATT Service. Service that holds the 8020-8023 OTA characteristics.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.thecross v12.4.4: used as a GATT Service. Both Qingniu WSP managers pass the OTA service constant to getService.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.crhcsportsmed v12.4.4: used as a GATT Service. OTA service obtained with getService in both WSP managers.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.four4seasonsgym v11.6.7: used as a GATT Service. OTA service fetched with getService in both WSP managers.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -52325,6 +53106,111 @@
                 "version_name": "12.2.3",
                 "package_path": "AndroZoo/apks/2a/digifit.android.virtuagym.pro.trilogysf_2A7FE0BC16CD4F252C0DE1DF351F152F28757D88931D866F40534E670A2B5D2F.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f26174a`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.swimgym",
+                "version_code": 4300888,
+                "version_name": "12.4.4",
+                "package_path": "AndroZoo/apks/24/digifit.android.virtuagym.pro.swimgym_242567FD87C8B0EAD507BB284979C28CA9298ADF400127FD796E70185B24AD7A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f26219a`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.diversityfitness",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/24/digifit.android.virtuagym.pro.diversityfitness_247D864247C5DC63A6B41AAE4049BEE0A1FB21D0CD320DC8252858EDECFA4252.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f26484a`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.fysiofitaal",
+                "version_code": 4300735,
+                "version_name": "11.3.11",
+                "package_path": "AndroZoo/apks/24/digifit.android.virtuagym.pro.fysiofitaal_24E308386C70DB423A0AA1BCC23B2A4E302B4A169EB54365DEE9BF80C81F4556.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f13349a`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.adicciondeportiva",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/25/digifit.android.virtuagym.pro.adicciondeportiva_25C5FB2FEC0A8BAA96ACAEDE5E451804C54F2D76AE1B6CAE506BA0DB0FA5EEC7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f26484a`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.onefitnation",
+                "version_code": 4300815,
+                "version_name": "11.6.10",
+                "package_path": "AndroZoo/apks/26/digifit.android.virtuagym.pro.onefitnation_2601D6F94528DBA7B1CFD9E499FF61A1D45BD57EDD869AC93A24F26D437C4140.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `a`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.pampastudio",
+                "version_code": 4300679,
+                "version_name": "11.2.5",
+                "package_path": "AndroZoo/apks/27/digifit.android.virtuagym.pro.pampastudio_270039F1E976A6B3948A218CADDD4CEFCD6B581249A83F58194D2D0F472FAD62.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f12303a`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.sportcentrumcoach",
+                "version_code": 4300815,
+                "version_name": "11.6.10",
+                "package_path": "AndroZoo/apks/27/digifit.android.virtuagym.pro.sportcentrumcoach_2718244584BE31FF928194E3B5A77B67A36A81493094E534F08A87377183C2C2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `a`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.bloesemfitness",
+                "version_code": 4300815,
+                "version_name": "11.6.10",
+                "package_path": "AndroZoo/apks/27/digifit.android.virtuagym.pro.bloesemfitness_27441F67A5434E10507DEB73441C399A25B8CC97DB30471FB9384F90CF8DDE70.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `a`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.feelsogood",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/28/digifit.android.virtuagym.pro.feelsogood_2833BB1C7347B5A83822D6D6DBAE858281EA14372491D066531C82D745CACCAF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f26484a`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.formupgrade",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/28/digifit.android.virtuagym.pro.formupgrade_28BD2BECE169138BFA659DD9EDC23E266D80C1BC0B2A5AD9C6894D85A053A2DA.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f26484a`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/28/digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa_28E6AA885DE4919B319A183CFE942185F7B2882D1A26F8B392591F3013988BE7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f26484a`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.bodywinsa",
+                "version_code": 4300882,
+                "version_name": "12.3.1",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.bodywinsa_29148646556C9EAD3A515077B82DC05715F0598DE2833AC649BF7E605E8F4859.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f26270a`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.thecross",
+                "version_code": 4300888,
+                "version_name": "12.4.4",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.thecross_2921EDE1236461805FF4028872AF87ADC5CF75DC93300B2776376BAD806C0C9C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f26219a`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.crhcsportsmed",
+                "version_code": 4300888,
+                "version_name": "12.4.4",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.crhcsportsmed_292D97DB6FB70B42FB296B8332C2BEEDE06436B41260D0A6A3123AD61D6C9888.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f26219a`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.four4seasonsgym",
+                "version_code": 4300809,
+                "version_name": "11.6.7",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.four4seasonsgym_297AD513CD80EE727CDCF098565A0EA1EBE8C5C2105A590391A22C4F22C1947B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `a`."
             }
         ]
     },
@@ -54432,6 +55318,126 @@
             {
                 "description": "Source review of digifit.android.virtuagym.pro.trilogysf v12.2.3: used as a GATT Characteristic of service 8018. It is bound with getService(8018).getCharacteristic(OTAConst.f26175b) and gets notifications enabled.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.swimgym v12.4.4 (versionCode 4300888), in Java field `f26220b`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26220b).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.swimgym v12.4.4: used as a GATT Characteristic of service 8018. : OTAConst.f26220b (8020) read via service3.getCharacteristic, where service3 = getService(8018) at:478.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.diversityfitness v12.0.4 (versionCode 4300851), in Java field `f26485b`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26485b).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.fysiofitaal v11.3.11 (versionCode 4300735), in Java field `b`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(b).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.adicciondeportiva v12.0.4 (versionCode 4300851), in Java field `f26485b`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26485b).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.onefitnation v11.6.10 (versionCode 4300815), in Java field `f9123b`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f9123b).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.pampastudio v11.2.5 (versionCode 4300679), in Java field `b`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.sportcentrumcoach v11.6.10 (versionCode 4300815), in Java field `f9123b`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f9123b).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.bloesemfitness v11.6.10 (versionCode 4300815), in Java field `f9123b`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f9123b).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.feelsogood v12.0.4 (versionCode 4300851), in Java field `f26485b`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26485b).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.formupgrade v12.0.4 (versionCode 4300851), in Java field `f26485b`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26485b).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa v12.0.4 (versionCode 4300851), in Java field `f26485b`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26485b).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.bodywinsa v12.3.1 (versionCode 4300882), in Java field `f26271b`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26271b).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.thecross v12.4.4 (versionCode 4300888), in Java field `f26220b`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26220b).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.crhcsportsmed v12.4.4 (versionCode 4300888), in Java field `f26220b`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26220b).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.four4seasonsgym v11.6.7 (versionCode 4300809), in Java field `f9123b`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f9123b).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.diversityfitness v12.0.4: used as a GATT Characteristic of service 8018. Read from the 8018 service in both Qingniu WSP managers.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.fysiofitaal v11.3.11: used as a GATT Characteristic of service 8018. Looked up on the 8018 OTA service in the WSP and NewWSP managers, which need the parcel-only r0 140 path.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.adicciondeportiva v12.0.4: used as a GATT Characteristic of service 8018. getCharacteristic(8020) is called on getService(8018) in the OTA callback.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.onefitnation v11.6.10: used as a GATT Characteristic of service 8018. OTA characteristic read from the 8018 service in both WSP managers.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.pampastudio v11.2.5: used as a GATT Characteristic of service 8018. OTA characteristic bound under 8018 through BleManager.e.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.sportcentrumcoach v11.6.10: used as a GATT Characteristic of service 8018. The Qingniu OTA paths read this characteristic from the 8018 service.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.bloesemfitness v11.6.10: used as a GATT Characteristic of service 8018. OTA characteristic fetched under 8018 in the WSP scale manager.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.feelsogood v12.0.4: used as a GATT Characteristic of service 8018. Fetched with getCharacteristic from the 8018 service object in the WSP service manager.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.formupgrade v12.0.4: used as a GATT Characteristic of service 8018. Read from the 8018 service object obtained by getService.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa v12.0.4: used as a GATT Characteristic of service 8018. getCharacteristic(8020) is called on the service returned by getService(8018) at line 480.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.bodywinsa v12.3.1: used as a GATT Characteristic of service 8018. Characteristic read from service 8018 in the OTA path.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.thecross v12.4.4: used as a GATT Characteristic of service 8018. The characteristic is read from the 8018 service in both WSP managers.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.crhcsportsmed v12.4.4: used as a GATT Characteristic of service 8018. OTA characteristic read from the 8018 service in both WSP managers.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.four4seasonsgym v11.6.7: used as a GATT Characteristic of service 8018. Characteristic read from the 8018 OTA service in both WSP managers.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -57023,6 +58029,111 @@
                 "version_name": "12.2.3",
                 "package_path": "AndroZoo/apks/2a/digifit.android.virtuagym.pro.trilogysf_2A7FE0BC16CD4F252C0DE1DF351F152F28757D88931D866F40534E670A2B5D2F.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26175b`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.swimgym",
+                "version_code": 4300888,
+                "version_name": "12.4.4",
+                "package_path": "AndroZoo/apks/24/digifit.android.virtuagym.pro.swimgym_242567FD87C8B0EAD507BB284979C28CA9298ADF400127FD796E70185B24AD7A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26220b`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.diversityfitness",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/24/digifit.android.virtuagym.pro.diversityfitness_247D864247C5DC63A6B41AAE4049BEE0A1FB21D0CD320DC8252858EDECFA4252.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26485b`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.fysiofitaal",
+                "version_code": 4300735,
+                "version_name": "11.3.11",
+                "package_path": "AndroZoo/apks/24/digifit.android.virtuagym.pro.fysiofitaal_24E308386C70DB423A0AA1BCC23B2A4E302B4A169EB54365DEE9BF80C81F4556.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `b`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.adicciondeportiva",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/25/digifit.android.virtuagym.pro.adicciondeportiva_25C5FB2FEC0A8BAA96ACAEDE5E451804C54F2D76AE1B6CAE506BA0DB0FA5EEC7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26485b`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.onefitnation",
+                "version_code": 4300815,
+                "version_name": "11.6.10",
+                "package_path": "AndroZoo/apks/26/digifit.android.virtuagym.pro.onefitnation_2601D6F94528DBA7B1CFD9E499FF61A1D45BD57EDD869AC93A24F26D437C4140.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f9123b`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.pampastudio",
+                "version_code": 4300679,
+                "version_name": "11.2.5",
+                "package_path": "AndroZoo/apks/27/digifit.android.virtuagym.pro.pampastudio_270039F1E976A6B3948A218CADDD4CEFCD6B581249A83F58194D2D0F472FAD62.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `b`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.sportcentrumcoach",
+                "version_code": 4300815,
+                "version_name": "11.6.10",
+                "package_path": "AndroZoo/apks/27/digifit.android.virtuagym.pro.sportcentrumcoach_2718244584BE31FF928194E3B5A77B67A36A81493094E534F08A87377183C2C2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f9123b`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.bloesemfitness",
+                "version_code": 4300815,
+                "version_name": "11.6.10",
+                "package_path": "AndroZoo/apks/27/digifit.android.virtuagym.pro.bloesemfitness_27441F67A5434E10507DEB73441C399A25B8CC97DB30471FB9384F90CF8DDE70.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f9123b`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.feelsogood",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/28/digifit.android.virtuagym.pro.feelsogood_2833BB1C7347B5A83822D6D6DBAE858281EA14372491D066531C82D745CACCAF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26485b`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.formupgrade",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/28/digifit.android.virtuagym.pro.formupgrade_28BD2BECE169138BFA659DD9EDC23E266D80C1BC0B2A5AD9C6894D85A053A2DA.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26485b`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/28/digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa_28E6AA885DE4919B319A183CFE942185F7B2882D1A26F8B392591F3013988BE7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26485b`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.bodywinsa",
+                "version_code": 4300882,
+                "version_name": "12.3.1",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.bodywinsa_29148646556C9EAD3A515077B82DC05715F0598DE2833AC649BF7E605E8F4859.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26271b`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.thecross",
+                "version_code": 4300888,
+                "version_name": "12.4.4",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.thecross_2921EDE1236461805FF4028872AF87ADC5CF75DC93300B2776376BAD806C0C9C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26220b`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.crhcsportsmed",
+                "version_code": 4300888,
+                "version_name": "12.4.4",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.crhcsportsmed_292D97DB6FB70B42FB296B8332C2BEEDE06436B41260D0A6A3123AD61D6C9888.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26220b`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.four4seasonsgym",
+                "version_code": 4300809,
+                "version_name": "11.6.7",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.four4seasonsgym_297AD513CD80EE727CDCF098565A0EA1EBE8C5C2105A590391A22C4F22C1947B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f9123b`."
             }
         ],
         "parent_UUID": "8018"
@@ -59126,6 +60237,126 @@
             {
                 "description": "Source review of digifit.android.virtuagym.pro.trilogysf v12.2.3: used as a GATT Characteristic of service 8018. Both WSP managers bind it with getService(8018).getCharacteristic(OTAConst.f26176c).",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.swimgym v12.4.4 (versionCode 4300888), in Java field `f26221c`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26221c).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.swimgym v12.4.4: used as a GATT Characteristic of service 8018. : OTAConst.f26221c (8021) read via service4.getCharacteristic, where service4 = getService(8018) at:481.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.diversityfitness v12.0.4 (versionCode 4300851), in Java field `f26486c`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26486c).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.fysiofitaal v11.3.11 (versionCode 4300735), in Java field `c`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(c).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.adicciondeportiva v12.0.4 (versionCode 4300851), in Java field `f26486c`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26486c).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.onefitnation v11.6.10 (versionCode 4300815), in Java field `c`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(c).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.pampastudio v11.2.5 (versionCode 4300679), in Java field `f12304c`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.sportcentrumcoach v11.6.10 (versionCode 4300815), in Java field `c`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(c).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.bloesemfitness v11.6.10 (versionCode 4300815), in Java field `c`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(c).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.feelsogood v12.0.4 (versionCode 4300851), in Java field `f26486c`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26486c).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.formupgrade v12.0.4 (versionCode 4300851), in Java field `f26486c`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26486c).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa v12.0.4 (versionCode 4300851), in Java field `f26486c`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26486c).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.bodywinsa v12.3.1 (versionCode 4300882), in Java field `f26272c`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26272c).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.thecross v12.4.4 (versionCode 4300888), in Java field `f26221c`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26221c).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.crhcsportsmed v12.4.4 (versionCode 4300888), in Java field `f26221c`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26221c).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.four4seasonsgym v11.6.7 (versionCode 4300809), in Java field `c`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(c).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.diversityfitness v12.0.4: used as a GATT Characteristic of service 8018. Read from the 8018 service in both Qingniu WSP managers.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.fysiofitaal v11.3.11: used as a GATT Characteristic of service 8018. Looked up on the 8018 OTA service in the WSP and NewWSP managers, which need the parcel-only r0 140 path.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.adicciondeportiva v12.0.4: used as a GATT Characteristic of service 8018. getCharacteristic(8021) is called on getService(8018) in the OTA callback.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.onefitnation v11.6.10: used as a GATT Characteristic of service 8018. OTA characteristic read from the 8018 service in both WSP managers.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.pampastudio v11.2.5: used as a GATT Characteristic of service 8018. OTA characteristic bound under 8018 through BleManager.e.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.sportcentrumcoach v11.6.10: used as a GATT Characteristic of service 8018. The Qingniu OTA paths read this characteristic from the 8018 service.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.bloesemfitness v11.6.10: used as a GATT Characteristic of service 8018. OTA characteristic fetched under 8018 in the WSP scale manager.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.feelsogood v12.0.4: used as a GATT Characteristic of service 8018. Fetched with getCharacteristic from the 8018 service object in the WSP service manager.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.formupgrade v12.0.4: used as a GATT Characteristic of service 8018. Read from the 8018 service object obtained by getService.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa v12.0.4: used as a GATT Characteristic of service 8018. getCharacteristic(8021) is called on the service returned by getService(8018) at line 483.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.bodywinsa v12.3.1: used as a GATT Characteristic of service 8018. Characteristic read from service 8018 in the OTA path.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.thecross v12.4.4: used as a GATT Characteristic of service 8018. The characteristic is read from the 8018 service in both WSP managers.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.crhcsportsmed v12.4.4: used as a GATT Characteristic of service 8018. OTA characteristic read from the 8018 service in both WSP managers.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.four4seasonsgym v11.6.7: used as a GATT Characteristic of service 8018. Characteristic read from the 8018 OTA service in both WSP managers.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -61717,6 +62948,111 @@
                 "version_name": "12.2.3",
                 "package_path": "AndroZoo/apks/2a/digifit.android.virtuagym.pro.trilogysf_2A7FE0BC16CD4F252C0DE1DF351F152F28757D88931D866F40534E670A2B5D2F.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26176c`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.swimgym",
+                "version_code": 4300888,
+                "version_name": "12.4.4",
+                "package_path": "AndroZoo/apks/24/digifit.android.virtuagym.pro.swimgym_242567FD87C8B0EAD507BB284979C28CA9298ADF400127FD796E70185B24AD7A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26221c`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.diversityfitness",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/24/digifit.android.virtuagym.pro.diversityfitness_247D864247C5DC63A6B41AAE4049BEE0A1FB21D0CD320DC8252858EDECFA4252.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26486c`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.fysiofitaal",
+                "version_code": 4300735,
+                "version_name": "11.3.11",
+                "package_path": "AndroZoo/apks/24/digifit.android.virtuagym.pro.fysiofitaal_24E308386C70DB423A0AA1BCC23B2A4E302B4A169EB54365DEE9BF80C81F4556.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `c`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.adicciondeportiva",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/25/digifit.android.virtuagym.pro.adicciondeportiva_25C5FB2FEC0A8BAA96ACAEDE5E451804C54F2D76AE1B6CAE506BA0DB0FA5EEC7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26486c`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.onefitnation",
+                "version_code": 4300815,
+                "version_name": "11.6.10",
+                "package_path": "AndroZoo/apks/26/digifit.android.virtuagym.pro.onefitnation_2601D6F94528DBA7B1CFD9E499FF61A1D45BD57EDD869AC93A24F26D437C4140.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `c`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.pampastudio",
+                "version_code": 4300679,
+                "version_name": "11.2.5",
+                "package_path": "AndroZoo/apks/27/digifit.android.virtuagym.pro.pampastudio_270039F1E976A6B3948A218CADDD4CEFCD6B581249A83F58194D2D0F472FAD62.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f12304c`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.sportcentrumcoach",
+                "version_code": 4300815,
+                "version_name": "11.6.10",
+                "package_path": "AndroZoo/apks/27/digifit.android.virtuagym.pro.sportcentrumcoach_2718244584BE31FF928194E3B5A77B67A36A81493094E534F08A87377183C2C2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `c`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.bloesemfitness",
+                "version_code": 4300815,
+                "version_name": "11.6.10",
+                "package_path": "AndroZoo/apks/27/digifit.android.virtuagym.pro.bloesemfitness_27441F67A5434E10507DEB73441C399A25B8CC97DB30471FB9384F90CF8DDE70.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `c`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.feelsogood",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/28/digifit.android.virtuagym.pro.feelsogood_2833BB1C7347B5A83822D6D6DBAE858281EA14372491D066531C82D745CACCAF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26486c`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.formupgrade",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/28/digifit.android.virtuagym.pro.formupgrade_28BD2BECE169138BFA659DD9EDC23E266D80C1BC0B2A5AD9C6894D85A053A2DA.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26486c`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/28/digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa_28E6AA885DE4919B319A183CFE942185F7B2882D1A26F8B392591F3013988BE7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26486c`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.bodywinsa",
+                "version_code": 4300882,
+                "version_name": "12.3.1",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.bodywinsa_29148646556C9EAD3A515077B82DC05715F0598DE2833AC649BF7E605E8F4859.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26272c`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.thecross",
+                "version_code": 4300888,
+                "version_name": "12.4.4",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.thecross_2921EDE1236461805FF4028872AF87ADC5CF75DC93300B2776376BAD806C0C9C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26221c`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.crhcsportsmed",
+                "version_code": 4300888,
+                "version_name": "12.4.4",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.crhcsportsmed_292D97DB6FB70B42FB296B8332C2BEEDE06436B41260D0A6A3123AD61D6C9888.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26221c`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.four4seasonsgym",
+                "version_code": 4300809,
+                "version_name": "11.6.7",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.four4seasonsgym_297AD513CD80EE727CDCF098565A0EA1EBE8C5C2105A590391A22C4F22C1947B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `c`."
             }
         ],
         "parent_UUID": "8018"
@@ -63825,6 +65161,126 @@
             {
                 "description": "Source review of digifit.android.virtuagym.pro.trilogysf v12.2.3: used as a GATT Characteristic of service 8018. Both WSP managers bind it with getService(8018).getCharacteristic(OTAConst.f26177d).",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.swimgym v12.4.4 (versionCode 4300888), in Java field `f26222d`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26222d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.swimgym v12.4.4: used as a GATT Characteristic of service 8018. : OTAConst.f26222d (8022) read via service5.getCharacteristic, where service5 = getService(8018) at:484.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.diversityfitness v12.0.4 (versionCode 4300851), in Java field `f26487d`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26487d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.fysiofitaal v11.3.11 (versionCode 4300735), in Java field `f13350d`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f13350d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.adicciondeportiva v12.0.4 (versionCode 4300851), in Java field `f26487d`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26487d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.onefitnation v11.6.10 (versionCode 4300815), in Java field `d`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.pampastudio v11.2.5 (versionCode 4300679), in Java field `d`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.sportcentrumcoach v11.6.10 (versionCode 4300815), in Java field `d`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.bloesemfitness v11.6.10 (versionCode 4300815), in Java field `d`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.feelsogood v12.0.4 (versionCode 4300851), in Java field `f26487d`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26487d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.formupgrade v12.0.4 (versionCode 4300851), in Java field `f26487d`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26487d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa v12.0.4 (versionCode 4300851), in Java field `f26487d`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26487d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.bodywinsa v12.3.1 (versionCode 4300882), in Java field `f26273d`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26273d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.thecross v12.4.4 (versionCode 4300888), in Java field `f26222d`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26222d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.crhcsportsmed v12.4.4 (versionCode 4300888), in Java field `f26222d`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26222d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.four4seasonsgym v11.6.7 (versionCode 4300809), in Java field `d`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.diversityfitness v12.0.4: used as a GATT Characteristic of service 8018. Read from the 8018 service in both Qingniu WSP managers.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.fysiofitaal v11.3.11: used as a GATT Characteristic of service 8018. Looked up on the 8018 OTA service in the WSP and NewWSP managers, which need the parcel-only r0 140 path.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.adicciondeportiva v12.0.4: used as a GATT Characteristic of service 8018. getCharacteristic(8022) is called on getService(8018) in the OTA callback.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.onefitnation v11.6.10: used as a GATT Characteristic of service 8018. OTA characteristic read from the 8018 service in both WSP managers.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.pampastudio v11.2.5: used as a GATT Characteristic of service 8018. OTA characteristic bound under 8018 through BleManager.e.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.sportcentrumcoach v11.6.10: used as a GATT Characteristic of service 8018. The Qingniu OTA paths read this characteristic from the 8018 service.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.bloesemfitness v11.6.10: used as a GATT Characteristic of service 8018. OTA characteristic fetched under 8018 in the WSP scale manager.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.feelsogood v12.0.4: used as a GATT Characteristic of service 8018. Fetched with getCharacteristic from the 8018 service object in the WSP service manager.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.formupgrade v12.0.4: used as a GATT Characteristic of service 8018. Read from the 8018 service object obtained by getService.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa v12.0.4: used as a GATT Characteristic of service 8018. getCharacteristic(8022) is called on the service returned by getService(8018) at line 486.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.bodywinsa v12.3.1: used as a GATT Characteristic of service 8018. Characteristic read from service 8018 in the OTA path.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.thecross v12.4.4: used as a GATT Characteristic of service 8018. The characteristic is read from the 8018 service in both WSP managers.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.crhcsportsmed v12.4.4: used as a GATT Characteristic of service 8018. OTA characteristic read from the 8018 service in both WSP managers.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.four4seasonsgym v11.6.7: used as a GATT Characteristic of service 8018. Characteristic read from the 8018 OTA service in both WSP managers.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -66416,6 +67872,111 @@
                 "version_name": "12.2.3",
                 "package_path": "AndroZoo/apks/2a/digifit.android.virtuagym.pro.trilogysf_2A7FE0BC16CD4F252C0DE1DF351F152F28757D88931D866F40534E670A2B5D2F.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26177d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.swimgym",
+                "version_code": 4300888,
+                "version_name": "12.4.4",
+                "package_path": "AndroZoo/apks/24/digifit.android.virtuagym.pro.swimgym_242567FD87C8B0EAD507BB284979C28CA9298ADF400127FD796E70185B24AD7A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26222d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.diversityfitness",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/24/digifit.android.virtuagym.pro.diversityfitness_247D864247C5DC63A6B41AAE4049BEE0A1FB21D0CD320DC8252858EDECFA4252.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26487d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.fysiofitaal",
+                "version_code": 4300735,
+                "version_name": "11.3.11",
+                "package_path": "AndroZoo/apks/24/digifit.android.virtuagym.pro.fysiofitaal_24E308386C70DB423A0AA1BCC23B2A4E302B4A169EB54365DEE9BF80C81F4556.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f13350d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.adicciondeportiva",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/25/digifit.android.virtuagym.pro.adicciondeportiva_25C5FB2FEC0A8BAA96ACAEDE5E451804C54F2D76AE1B6CAE506BA0DB0FA5EEC7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26487d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.onefitnation",
+                "version_code": 4300815,
+                "version_name": "11.6.10",
+                "package_path": "AndroZoo/apks/26/digifit.android.virtuagym.pro.onefitnation_2601D6F94528DBA7B1CFD9E499FF61A1D45BD57EDD869AC93A24F26D437C4140.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.pampastudio",
+                "version_code": 4300679,
+                "version_name": "11.2.5",
+                "package_path": "AndroZoo/apks/27/digifit.android.virtuagym.pro.pampastudio_270039F1E976A6B3948A218CADDD4CEFCD6B581249A83F58194D2D0F472FAD62.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.sportcentrumcoach",
+                "version_code": 4300815,
+                "version_name": "11.6.10",
+                "package_path": "AndroZoo/apks/27/digifit.android.virtuagym.pro.sportcentrumcoach_2718244584BE31FF928194E3B5A77B67A36A81493094E534F08A87377183C2C2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.bloesemfitness",
+                "version_code": 4300815,
+                "version_name": "11.6.10",
+                "package_path": "AndroZoo/apks/27/digifit.android.virtuagym.pro.bloesemfitness_27441F67A5434E10507DEB73441C399A25B8CC97DB30471FB9384F90CF8DDE70.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.feelsogood",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/28/digifit.android.virtuagym.pro.feelsogood_2833BB1C7347B5A83822D6D6DBAE858281EA14372491D066531C82D745CACCAF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26487d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.formupgrade",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/28/digifit.android.virtuagym.pro.formupgrade_28BD2BECE169138BFA659DD9EDC23E266D80C1BC0B2A5AD9C6894D85A053A2DA.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26487d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/28/digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa_28E6AA885DE4919B319A183CFE942185F7B2882D1A26F8B392591F3013988BE7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26487d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.bodywinsa",
+                "version_code": 4300882,
+                "version_name": "12.3.1",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.bodywinsa_29148646556C9EAD3A515077B82DC05715F0598DE2833AC649BF7E605E8F4859.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26273d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.thecross",
+                "version_code": 4300888,
+                "version_name": "12.4.4",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.thecross_2921EDE1236461805FF4028872AF87ADC5CF75DC93300B2776376BAD806C0C9C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26222d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.crhcsportsmed",
+                "version_code": 4300888,
+                "version_name": "12.4.4",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.crhcsportsmed_292D97DB6FB70B42FB296B8332C2BEEDE06436B41260D0A6A3123AD61D6C9888.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26222d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.four4seasonsgym",
+                "version_code": 4300809,
+                "version_name": "11.6.7",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.four4seasonsgym_297AD513CD80EE727CDCF098565A0EA1EBE8C5C2105A590391A22C4F22C1947B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `d`."
             }
         ],
         "parent_UUID": "8018"
@@ -68524,6 +70085,126 @@
             {
                 "description": "Source review of digifit.android.virtuagym.pro.trilogysf v12.2.3: used as a GATT Characteristic of service 8018. Both WSP managers bind it with getService(8018).getCharacteristic(OTAConst.f26178e) and enable notifications on it.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.swimgym v12.4.4 (versionCode 4300888), in Java field `f26223e`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26223e).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.swimgym v12.4.4: used as a GATT Characteristic of service 8018. : OTAConst.f26223e (8023) read via service6.getCharacteristic, where service6 = getService(8018) at:487.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.diversityfitness v12.0.4 (versionCode 4300851), in Java field `f26488e`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26488e).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.fysiofitaal v11.3.11 (versionCode 4300735), in Java field `f13351e`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f13351e).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.adicciondeportiva v12.0.4 (versionCode 4300851), in Java field `f26488e`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26488e).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.onefitnation v11.6.10 (versionCode 4300815), in Java field `e`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(e).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.pampastudio v11.2.5 (versionCode 4300679), in Java field `e`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.sportcentrumcoach v11.6.10 (versionCode 4300815), in Java field `e`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(e).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.bloesemfitness v11.6.10 (versionCode 4300815), in Java field `e`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(e).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.feelsogood v12.0.4 (versionCode 4300851), in Java field `f26488e`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26488e).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.formupgrade v12.0.4 (versionCode 4300851), in Java field `f26488e`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26488e).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa v12.0.4 (versionCode 4300851), in Java field `f26488e`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26488e).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.bodywinsa v12.3.1 (versionCode 4300882), in Java field `f26274e`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26274e).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.thecross v12.4.4 (versionCode 4300888), in Java field `f26223e`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26223e).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.crhcsportsmed v12.4.4 (versionCode 4300888), in Java field `f26223e`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f26223e).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.four4seasonsgym v11.6.7 (versionCode 4300809), in Java field `e`, declared in Java package `com.qingniu.scale.constant` (third-party SDK). Classification source: cross-file usage:getCharacteristic(e).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.diversityfitness v12.0.4: used as a GATT Characteristic of service 8018. Read from the 8018 service in both Qingniu WSP managers.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.fysiofitaal v11.3.11: used as a GATT Characteristic of service 8018. Looked up on the 8018 OTA service in the WSP and NewWSP managers, which need the parcel-only r0 140 path.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.adicciondeportiva v12.0.4: used as a GATT Characteristic of service 8018. getCharacteristic(8023) is called on getService(8018) in the OTA callback.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.onefitnation v11.6.10: used as a GATT Characteristic of service 8018. OTA characteristic read from the 8018 service in both WSP managers.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.pampastudio v11.2.5: used as a GATT Characteristic of service 8018. OTA characteristic bound under 8018 through BleManager.e.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.sportcentrumcoach v11.6.10: used as a GATT Characteristic of service 8018. The Qingniu OTA paths read this characteristic from the 8018 service.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.bloesemfitness v11.6.10: used as a GATT Characteristic of service 8018. OTA characteristic fetched under 8018 in the WSP scale manager.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.feelsogood v12.0.4: used as a GATT Characteristic of service 8018. Fetched with getCharacteristic from the 8018 service object in the WSP service manager.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.formupgrade v12.0.4: used as a GATT Characteristic of service 8018. Read from the 8018 service object obtained by getService.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa v12.0.4: used as a GATT Characteristic of service 8018. getCharacteristic(8023) is called on the service returned by getService(8018) at line 489.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.bodywinsa v12.3.1: used as a GATT Characteristic of service 8018. Characteristic read from service 8018 in the OTA path.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.thecross v12.4.4: used as a GATT Characteristic of service 8018. The characteristic is read from the 8018 service in both WSP managers.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.crhcsportsmed v12.4.4: used as a GATT Characteristic of service 8018. OTA characteristic read from the 8018 service in both WSP managers.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.four4seasonsgym v11.6.7: used as a GATT Characteristic of service 8018. Characteristic read from the 8018 OTA service in both WSP managers.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -71115,6 +72796,111 @@
                 "version_name": "12.2.3",
                 "package_path": "AndroZoo/apks/2a/digifit.android.virtuagym.pro.trilogysf_2A7FE0BC16CD4F252C0DE1DF351F152F28757D88931D866F40534E670A2B5D2F.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26178e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.swimgym",
+                "version_code": 4300888,
+                "version_name": "12.4.4",
+                "package_path": "AndroZoo/apks/24/digifit.android.virtuagym.pro.swimgym_242567FD87C8B0EAD507BB284979C28CA9298ADF400127FD796E70185B24AD7A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26223e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.diversityfitness",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/24/digifit.android.virtuagym.pro.diversityfitness_247D864247C5DC63A6B41AAE4049BEE0A1FB21D0CD320DC8252858EDECFA4252.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26488e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.fysiofitaal",
+                "version_code": 4300735,
+                "version_name": "11.3.11",
+                "package_path": "AndroZoo/apks/24/digifit.android.virtuagym.pro.fysiofitaal_24E308386C70DB423A0AA1BCC23B2A4E302B4A169EB54365DEE9BF80C81F4556.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f13351e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.adicciondeportiva",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/25/digifit.android.virtuagym.pro.adicciondeportiva_25C5FB2FEC0A8BAA96ACAEDE5E451804C54F2D76AE1B6CAE506BA0DB0FA5EEC7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26488e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.onefitnation",
+                "version_code": 4300815,
+                "version_name": "11.6.10",
+                "package_path": "AndroZoo/apks/26/digifit.android.virtuagym.pro.onefitnation_2601D6F94528DBA7B1CFD9E499FF61A1D45BD57EDD869AC93A24F26D437C4140.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.pampastudio",
+                "version_code": 4300679,
+                "version_name": "11.2.5",
+                "package_path": "AndroZoo/apks/27/digifit.android.virtuagym.pro.pampastudio_270039F1E976A6B3948A218CADDD4CEFCD6B581249A83F58194D2D0F472FAD62.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.sportcentrumcoach",
+                "version_code": 4300815,
+                "version_name": "11.6.10",
+                "package_path": "AndroZoo/apks/27/digifit.android.virtuagym.pro.sportcentrumcoach_2718244584BE31FF928194E3B5A77B67A36A81493094E534F08A87377183C2C2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.bloesemfitness",
+                "version_code": 4300815,
+                "version_name": "11.6.10",
+                "package_path": "AndroZoo/apks/27/digifit.android.virtuagym.pro.bloesemfitness_27441F67A5434E10507DEB73441C399A25B8CC97DB30471FB9384F90CF8DDE70.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.feelsogood",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/28/digifit.android.virtuagym.pro.feelsogood_2833BB1C7347B5A83822D6D6DBAE858281EA14372491D066531C82D745CACCAF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26488e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.formupgrade",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/28/digifit.android.virtuagym.pro.formupgrade_28BD2BECE169138BFA659DD9EDC23E266D80C1BC0B2A5AD9C6894D85A053A2DA.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26488e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/28/digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa_28E6AA885DE4919B319A183CFE942185F7B2882D1A26F8B392591F3013988BE7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26488e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.bodywinsa",
+                "version_code": 4300882,
+                "version_name": "12.3.1",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.bodywinsa_29148646556C9EAD3A515077B82DC05715F0598DE2833AC649BF7E605E8F4859.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26274e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.thecross",
+                "version_code": 4300888,
+                "version_name": "12.4.4",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.thecross_2921EDE1236461805FF4028872AF87ADC5CF75DC93300B2776376BAD806C0C9C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26223e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.crhcsportsmed",
+                "version_code": 4300888,
+                "version_name": "12.4.4",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.crhcsportsmed_292D97DB6FB70B42FB296B8332C2BEEDE06436B41260D0A6A3123AD61D6C9888.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f26223e`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.four4seasonsgym",
+                "version_code": 4300809,
+                "version_name": "11.6.7",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.four4seasonsgym_297AD513CD80EE727CDCF098565A0EA1EBE8C5C2105A590391A22C4F22C1947B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `e`."
             }
         ],
         "parent_UUID": "8018"
@@ -72817,6 +74603,22 @@
             {
                 "description": "Source review of lt.itoma.kmpapp v1.0.6: used as a GATT Characteristic of service 78b2. ScaleDevice.getData reads this characteristic with bleDevice.readCharacteristicForService(this.SERVICE_UUID (78b2), this.FEATURE_CHARACTERISTIC).",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.fysiofitaal v11.3.11 (versionCode 4300735), declared in Java package `com.qingniu.scale.other.medisans.ble` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.pampastudio v11.2.5 (versionCode 4300679), declared in Java package `com.qingniu.scale.other.medisans.ble` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.fysiofitaal v11.3.11: used as a GATT Characteristic of service f800. Looked up on the f800 service in Medisans BLE code whose service manager has no external instantiation, so it is dead code.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.pampastudio v11.2.5: used as a GATT Characteristic of service f800. Read directly from the f800 service with an inline UUID literal.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -74876,6 +76678,20 @@
                 "version_name": "1.0.6",
                 "package_path": "AndroZoo/apks/25/lt.itoma.kmpapp_254E583AA6A4128E19576262C39BF231BF7EFE85F9150A7CF8A8CAA598DE411A.apk",
                 "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding `FEATURE_CHARACTERISTIC` (typed call)."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.fysiofitaal",
+                "version_code": 4300735,
+                "version_name": "11.3.11",
+                "package_path": "AndroZoo/apks/24/digifit.android.virtuagym.pro.fysiofitaal_24E308386C70DB423A0AA1BCC23B2A4E302B4A169EB54365DEE9BF80C81F4556.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.pampastudio",
+                "version_code": 4300679,
+                "version_name": "11.2.5",
+                "package_path": "AndroZoo/apks/27/digifit.android.virtuagym.pro.pampastudio_270039F1E976A6B3948A218CADDD4CEFCD6B581249A83F58194D2D0F472FAD62.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
             }
         ],
         "parent_UUID": "f800"
@@ -76701,6 +78517,22 @@
             {
                 "description": "Source review of lt.itoma.kmpapp v1.0.6: used as a GATT Characteristic of service 78b2. observeData calls setListener(this.WEIGHT_CHARACTERISTIC_UUID, cb), whose first parameter t becomes the characteristic in monitorCharacteristicForService(this.SERVICE_UUID (78b2), t...), and decodeData parses that data…",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.fysiofitaal v11.3.11 (versionCode 4300735), declared in Java package `com.qingniu.scale.other.medisans.ble` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.pampastudio v11.2.5 (versionCode 4300679), declared in Java package `com.qingniu.scale.other.medisans.ble` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.fysiofitaal v11.3.11: used as a GATT Characteristic of service f800. Looked up on the f800 service in Medisans BLE code whose service manager has no external instantiation, so it is dead code.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.pampastudio v11.2.5: used as a GATT Characteristic of service f800. Read directly from the f800 service with an inline UUID literal.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -78872,6 +80704,20 @@
                 "version_name": "1.0.6",
                 "package_path": "AndroZoo/apks/25/lt.itoma.kmpapp_254E583AA6A4128E19576262C39BF231BF7EFE85F9150A7CF8A8CAA598DE411A.apk",
                 "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding `WEIGHT_CHARACTERISTIC_UUID` (helper call)."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.fysiofitaal",
+                "version_code": 4300735,
+                "version_name": "11.3.11",
+                "package_path": "AndroZoo/apks/24/digifit.android.virtuagym.pro.fysiofitaal_24E308386C70DB423A0AA1BCC23B2A4E302B4A169EB54365DEE9BF80C81F4556.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.pampastudio",
+                "version_code": 4300679,
+                "version_name": "11.2.5",
+                "package_path": "AndroZoo/apks/27/digifit.android.virtuagym.pro.pampastudio_270039F1E976A6B3948A218CADDD4CEFCD6B581249A83F58194D2D0F472FAD62.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
             }
         ],
         "parent_UUID": "f800"
@@ -80853,6 +82699,22 @@
             {
                 "description": "Source review of lt.itoma.kmpapp v1.0.6: used as a GATT Characteristic of service 78b2. observeData calls setListener(this.BODY_CHARACTERISTIC_UUID, cb), which passes it as the characteristic to monitorCharacteristicForService(this.SERVICE_UUID (78b2), t...), and decodeData parses fat and muscle…",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.fysiofitaal v11.3.11 (versionCode 4300735), declared in Java package `com.qingniu.scale.other.medisans.ble` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.pampastudio v11.2.5 (versionCode 4300679), declared in Java package `com.qingniu.scale.other.medisans.ble` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.fysiofitaal v11.3.11: used as a GATT Characteristic of service f800. Looked up on the f800 service in Medisans BLE code whose service manager has no external instantiation, so it is dead code.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.pampastudio v11.2.5: used as a GATT Characteristic of service f800. Read directly from the f800 service with an inline UUID literal.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -83262,6 +85124,20 @@
                 "version_name": "1.0.6",
                 "package_path": "AndroZoo/apks/25/lt.itoma.kmpapp_254E583AA6A4128E19576262C39BF231BF7EFE85F9150A7CF8A8CAA598DE411A.apk",
                 "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding `BODY_CHARACTERISTIC_UUID` (helper call)."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.fysiofitaal",
+                "version_code": 4300735,
+                "version_name": "11.3.11",
+                "package_path": "AndroZoo/apks/24/digifit.android.virtuagym.pro.fysiofitaal_24E308386C70DB423A0AA1BCC23B2A4E302B4A169EB54365DEE9BF80C81F4556.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.pampastudio",
+                "version_code": 4300679,
+                "version_name": "11.2.5",
+                "package_path": "AndroZoo/apks/27/digifit.android.virtuagym.pro.pampastudio_270039F1E976A6B3948A218CADDD4CEFCD6B581249A83F58194D2D0F472FAD62.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
             }
         ],
         "parent_UUID": "f800"
@@ -85382,6 +87258,22 @@
             {
                 "description": "Source review of lt.itoma.kmpapp v1.0.6: used as a GATT Characteristic of service 78b2. ScaleDevice.getData sends the 0x02+timestamp command with writeCharacteristicWithResponseForService(this.SERVICE_UUID (78b2), this.WRITE_COMMAND_UUID...).",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.fysiofitaal v11.3.11 (versionCode 4300735), declared in Java package `com.qingniu.scale.other.medisans.ble` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.pampastudio v11.2.5 (versionCode 4300679), declared in Java package `com.qingniu.scale.other.medisans.ble` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.fysiofitaal v11.3.11: used as a GATT Characteristic of service f800. Looked up on the f800 service in Medisans BLE code whose service manager has no external instantiation, so it is dead code.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.pampastudio v11.2.5: used as a GATT Characteristic of service f800. Read directly from the f800 service with an inline UUID literal.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -87931,6 +89823,20 @@
                 "version_name": "1.0.6",
                 "package_path": "AndroZoo/apks/25/lt.itoma.kmpapp_254E583AA6A4128E19576262C39BF231BF7EFE85F9150A7CF8A8CAA598DE411A.apk",
                 "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding `WRITE_COMMAND_UUID` (typed call)."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.fysiofitaal",
+                "version_code": 4300735,
+                "version_name": "11.3.11",
+                "package_path": "AndroZoo/apks/24/digifit.android.virtuagym.pro.fysiofitaal_24E308386C70DB423A0AA1BCC23B2A4E302B4A169EB54365DEE9BF80C81F4556.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.pampastudio",
+                "version_code": 4300679,
+                "version_name": "11.2.5",
+                "package_path": "AndroZoo/apks/27/digifit.android.virtuagym.pro.pampastudio_270039F1E976A6B3948A218CADDD4CEFCD6B581249A83F58194D2D0F472FAD62.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
             }
         ],
         "parent_UUID": "f800"
@@ -106151,6 +108057,22 @@
             {
                 "description": "Source review of com.mielooandalexander.asset v4.9-16-g2d8dfa3: used as a GATT Characteristic of service a2f0037b-4e26-4981-8a2d-eda9e1689868. Exact equals match inside the LE_SERIAL_SERVICE branch, then setCharacteristicNotification; the field is written via setOutCharacteristicCredit and writeCharacteristic.",
                 "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.BVM.BVM vUnknown (versionCode 79), in Java field `UUID_CREDIT_OUTPUT`, declared in Java package `com.zebra.scannercontrol` (third-party SDK). Classification source: cross-file usage:getCharacteristic(UUID_CREDIT_OUTPUT).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.assetinfinity v5.8.44 (versionCode 200), in Java field `UUID_CREDIT_OUTPUT`, declared in Java package `com.zebra.scannercontrol` (third-party SDK). Classification source: cross-file usage:getCharacteristic(UUID_CREDIT_OUTPUT).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.BVM.BVM vUnknown: used as a GATT Characteristic of service a2f0037b-4e26-4981-8a2d-eda9e1689868. Matched inside the LE_SERIAL_SERVICE branch and assigned as the scanner's credit-output characteristic, which is written at line 1487.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.assetinfinity v5.8.44: used as a GATT Characteristic of service a2f0037b-4e26-4981-8a2d-eda9e1689868. Matched among the LE Serial Service characteristics, set for notification, and written by the scanner as the credit output.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -106264,6 +108186,20 @@
                 "version_code": 1792,
                 "version_name": "4.9-16-g2d8dfa3",
                 "package_path": "AndroZoo/apks/26/com.mielooandalexander.asset_26DDFBC28BDAC91CA59D60EBD0D97E5A9C0C83A8C1E508962843AAC84A0D05D6.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_CREDIT_OUTPUT`."
+            },
+            {
+                "package_id": "com.BVM.BVM",
+                "version_code": 79,
+                "version_name": "Unknown",
+                "package_path": "AndroZoo/apks/27/com.BVM.BVM_2786B24A50A36924CD3A61A212D017893F09FD64227F1B7FDD4A8742A0BB8EAF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_CREDIT_OUTPUT`."
+            },
+            {
+                "package_id": "com.assetinfinity",
+                "version_code": 200,
+                "version_name": "5.8.44",
+                "package_path": "AndroZoo/apks/28/com.assetinfinity_280039FC1A8EFCEEE64A37F11103F4426D1154DF0EA5848C4E52B769D4EAE5C0.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_CREDIT_OUTPUT`."
             }
         ],
@@ -107097,6 +109033,14 @@
             {
                 "description": "Source review of com.bes.besall v20260203.01: used as a GATT Service. Passed as the service argument to getWriteCharacteristic, which calls getService, and set in a serviceList triple for notification setup.",
                 "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of tws.vision.viaim.headset v2.1.0 (versionCode 1152), in Java field `f73831e`, declared in Java package `p346y8` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of tws.vision.viaim.headset v2.1.0: used as a GATT Service. Written as CONNECT_SERVICE for the BES tota BLE config, read back in the BLE connect path, and passed to getService in u.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -107134,6 +109078,13 @@
                 "version_name": "20260203.01",
                 "package_path": "AndroZoo/apks/26/com.bes.besall_265EE0289858817B912EBCC395926FCB937CC4CCD920BF69AE070A1444871B37.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BES_TOTA_SERVICE_OTA_UUID`."
+            },
+            {
+                "package_id": "tws.vision.viaim.headset",
+                "version_code": 1152,
+                "version_name": "2.1.0",
+                "package_path": "AndroZoo/apks/28/tws.vision.viaim.headset_28CFA5FDD052FBDA1F3421716035B03042230B8F9C10CEB3C0EA091EEE0925F0.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f73831e`."
             }
         ]
     },

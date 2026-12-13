@@ -7030,6 +7030,14 @@
             {
                 "description": "Source review identified this as a gatt characteristic in com.fozento.haylou.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of com.volkano.tempopulse v2.2.4 (versionCode 26081808), in Java field `f2193u`, declared in Java package `com.cqkct.fundo.dfu` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.volkano.tempopulse v2.2.4: used as a GATT Characteristic. Characteristic is fetched with getCharacteristic when the 65ff selector matches.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -7270,6 +7278,13 @@
                 "version_name": "1.0.2",
                 "package_path": "AndroZoo/apks/c7/com.fozento.haylou_C7ABAD458D2A8706CDAD1FE131E46025C1E1DD277412F194FE690C561EB0432C.apk",
                 "description": "Source review identified a gatt characteristic in this app."
+            },
+            {
+                "package_id": "com.volkano.tempopulse",
+                "version_code": 26081808,
+                "version_name": "2.2.4",
+                "package_path": "AndroZoo/apks/29/com.volkano.tempopulse_2956B851CFB5F27C7EF075A7ED7C7225CFD21D51166633C9C3A10D68C2346BAF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f2193u`."
             }
         ],
         "parent_UUID": "00000000-0000-0000-0099-aabbccddeeff"
@@ -11173,6 +11188,14 @@
                 "description": "This is the project's OTA Control characteristic. Company: the ESP32 BLE OTA open-source project by Michael Angerer (github.com/michael-angerer/esp32_ble_ota). Its esp/main/gatt_svr.h defines the OTA Service with the comment d6f1d96d-594c-4c53-b1c6-244a1dfde6d8, but its byte array writes that byte as the octal literal 024 (0x14), so firmware built from it advertises d6f1d96d-594c-4c53-b1c6-144a1dfde6d8. The same header defines the OTA Control characteristic 7ad671aa-21c0-46a4-b722-270e3ae3d830 and the OTA Data characteristic 23408888-1f40-4cd8-9b89-ca8d45f8a5b0, and the project's Python client ble_client/main.py uses those two UUIDs.",
                 "URL": "https://github.com/michael-angerer/esp32_ble_ota",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.neomatica.adm_ble_configurator v2.25.2 (versionCode 252), in Java field `f1628S`, declared in Java package `D7` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.neomatica.adm_ble_configurator v2.25.2: used as a GATT Characteristic of service d6f1d96d-594c-4c53-b1c6-144a1dfde6d8. Passed as the charID argument, with service c, in the firmware START ({1}) and END ({4}) writes, then forwarded to getCharacteristic(uuid2).",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -11182,8 +11205,16 @@
                 "version_name": "2.7",
                 "package_path": "BLUUID_APKS/0246/504c6ae297a240ac122aa8e2f4932787a60871a80396ef16144be23bc214e33b/504c6ae297a240ac122aa8e2f4932787a60871a80396ef16144be23bc214e33b.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `OTA_CONTROL_UUID`."
+            },
+            {
+                "package_id": "com.neomatica.adm_ble_configurator",
+                "version_code": 252,
+                "version_name": "2.25.2",
+                "package_path": "AndroZoo/apks/27/com.neomatica.adm_ble_configurator_27230801372B0BE509C0FDDD1CECB7F6B6807975785FD8CF5C52796E69C23552.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f1628S`."
             }
-        ]
+        ],
+        "parent_UUID": "d6f1d96d-594c-4c53-b1c6-144a1dfde6d8"
     },
     {
         "UUID": "712f0003-6ce1-4447-994c-d85e078f6bf5",
@@ -25761,6 +25792,14 @@
                 "URL": "https://play.google.com/store/apps/details?id=de.fior_gentz.neurotronic",
                 "description": "Verified current Google Play listing for de.fior_gentz.neurotronic. This listing does not establish that archived APK version 2.2.0 is available to download.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of de.fior_gentz.neurotronic_patient v2.2.0 (versionCode 48), in Java field `devInfoSoftwareRevUUID_ET3860`. Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of de.fior_gentz.neurotronic_patient v2.2.0: used as a GATT Characteristic of service d474d4dc-2d5e-459c-9b34-00ab073ab5f3. Read on d474d4dc through get_devInfoSoftwareRevUUID only in the ET3860 branch, and matched in the devInfo callback gate.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -25769,6 +25808,13 @@
                 "version_code": 64,
                 "version_name": "2.2.0",
                 "package_path": "AndroZoo/apks/1b/de.fior_gentz.neurotronic_1BCEC693F4E37D591060C3A7FD934B7C86A38B221FD9AEB216F2405F714A23C2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `devInfoSoftwareRevUUID_ET3860`."
+            },
+            {
+                "package_id": "de.fior_gentz.neurotronic_patient",
+                "version_code": 48,
+                "version_name": "2.2.0",
+                "package_path": "AndroZoo/apks/27/de.fior_gentz.neurotronic_patient_27786DA39C5832F8D95C1A87FBFDF6723F1D6708D7E6EF6FEEE050FA54CD149F.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `devInfoSoftwareRevUUID_ET3860`."
             }
         ],
@@ -25791,6 +25837,14 @@
                 "URL": "https://play.google.com/store/apps/details?id=de.fior_gentz.neurotronic",
                 "description": "Verified current Google Play listing for de.fior_gentz.neurotronic. This listing does not establish that archived APK version 2.2.0 is available to download.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of de.fior_gentz.neurotronic_patient v2.2.0 (versionCode 48), in Java field `updaterAuthCharUUID`. Classification source: field-name:updaterAuthCharUUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of de.fior_gentz.neurotronic_patient v2.2.0: used as a GATT Characteristic of service 4130e783-8809-419a-aec1-308b651a66f0. Matched by equals to a GATT characteristic UUID only inside the updater service callback gates, with no issued operation.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -25799,6 +25853,13 @@
                 "version_code": 64,
                 "version_name": "2.2.0",
                 "package_path": "AndroZoo/apks/1b/de.fior_gentz.neurotronic_1BCEC693F4E37D591060C3A7FD934B7C86A38B221FD9AEB216F2405F714A23C2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `updaterAuthCharUUID`."
+            },
+            {
+                "package_id": "de.fior_gentz.neurotronic_patient",
+                "version_code": 48,
+                "version_name": "2.2.0",
+                "package_path": "AndroZoo/apks/27/de.fior_gentz.neurotronic_patient_27786DA39C5832F8D95C1A87FBFDF6723F1D6708D7E6EF6FEEE050FA54CD149F.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `updaterAuthCharUUID`."
             }
         ],
@@ -28407,6 +28468,14 @@
             {
                 "description": "Found in decompiled DEX of net.universia.unileon v6.19.3 (versionCode 2012310168), in Java field `CHARACT_UUID`. Classification source: field-name:CHARACT_UUID.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of net.universia.uclm v7.21.6 (versionCode 2012310230), in Java field `CHARACT_UUID`. Classification source: cross-file usage:getCharacteristic(CHARACT_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of net.universia.uclm v7.21.6: used as a GATT Characteristic of service 1e74eb3a-50ee-4ec8-a85f-e535af269649. Host code calls getCharacteristic(CHARACT_UUID) on the getService(SERVICE_UUID) result in the same expression.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -28786,6 +28855,13 @@
                 "version_code": 2012310168,
                 "version_name": "6.19.3",
                 "package_path": "BLUUID_APKS/0993/d0326bcc71b4afc5a38ebfb8f99bc29ad5bb8548a2a0d59265b1268da9f9db0e/d0326bcc71b4afc5a38ebfb8f99bc29ad5bb8548a2a0d59265b1268da9f9db0e.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CHARACT_UUID`."
+            },
+            {
+                "package_id": "net.universia.uclm",
+                "version_code": 2012310230,
+                "version_name": "7.21.6",
+                "package_path": "AndroZoo/apks/27/net.universia.uclm_270E55AEF5D7A1EE695BE4878E008F4E07051CC5218915FE0CC94431F475F8AA.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CHARACT_UUID`."
             }
         ],
@@ -33956,6 +34032,14 @@
             {
                 "description": "Source review of lt.itoma.kmpapp v1.0.6: used as a GATT Service. The SpirometerDevice (module 1321) field SERVICE_UUID is the service argument of all of that class's monitorCharacteristicForService and writeCharacteristicWith(out)ResponseForService calls.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of nl.curavista.apps.spirogram v2.3.4 (versionCode 286), in Java field `UUID_Service`, declared in Java package `com.spirometry.spirobanksmartsdk` (third-party SDK). Classification source: field-name:UUID_Service.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of nl.curavista.apps.spirogram v2.3.4: used as a GATT Service. Compared against service UUIDs from bluetoothGatt.getServices in onServicesDiscovered, then used to enumerate getCharacteristics.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -34231,6 +34315,13 @@
                 "version_name": "1.0.6",
                 "package_path": "AndroZoo/apks/25/lt.itoma.kmpapp_254E583AA6A4128E19576262C39BF231BF7EFE85F9150A7CF8A8CAA598DE411A.apk",
                 "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Service'; JS binding `SERVICE_UUID` (typed call)."
+            },
+            {
+                "package_id": "nl.curavista.apps.spirogram",
+                "version_code": 286,
+                "version_name": "2.3.4",
+                "package_path": "AndroZoo/apks/28/nl.curavista.apps.spirogram_2845C086D291F3FCC7D6D09BA66F7CA99B1327D2213A06F89159595FD2B9E945.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_Service`."
             }
         ]
     },
@@ -34534,6 +34625,14 @@
             {
                 "description": "Source review of lt.itoma.kmpapp v1.0.6: used as a GATT Characteristic of service 7f04f3f0-b665-11e3-a5e2-0800200c9a66. SpirometerDevice (module 1321) monitors NOTIFY_CHARACTERISTIC_UUID with monitorCharacteristicForService(this.SERVICE_UUID (7f04f3f0-...)...) and parses PEF/FEV1 results from it.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of nl.curavista.apps.spirogram v2.3.4 (versionCode 286), in Java field `UUID_In`, declared in Java package `com.spirometry.spirobanksmartsdk` (third-party SDK). Classification source: cross-file usage:getCharacteristic(UUID_In).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of nl.curavista.apps.spirogram v2.3.4: used as a GATT Characteristic of service 7f04f3f0-b665-11e3-a5e2-0800200c9a66. Matched among UUID_Service's characteristics, then enabled with setCharacteristicNotification and used as the notify source in onCharacteristicChanged.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -34830,6 +34929,13 @@
                 "version_name": "1.0.6",
                 "package_path": "AndroZoo/apks/25/lt.itoma.kmpapp_254E583AA6A4128E19576262C39BF231BF7EFE85F9150A7CF8A8CAA598DE411A.apk",
                 "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding `NOTIFY_CHARACTERISTIC_UUID` (typed call)."
+            },
+            {
+                "package_id": "nl.curavista.apps.spirogram",
+                "version_code": 286,
+                "version_name": "2.3.4",
+                "package_path": "AndroZoo/apks/28/nl.curavista.apps.spirogram_2845C086D291F3FCC7D6D09BA66F7CA99B1327D2213A06F89159595FD2B9E945.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_In`."
             }
         ],
         "parent_UUID": "7f04f3f0-b665-11e3-a5e2-0800200c9a66"
@@ -45860,6 +45966,126 @@
             {
                 "description": "Source review of lt.itoma.kmpapp v1.0.6: used as a GATT Service. The ScaleDevice field SERVICE_UUID='000078b2-...' is the service argument of the ble-plx Device calls readCharacteristicForService, writeCharacteristicWithResponseForService and monitorCharacteristicForService.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.swimgym v12.4.4 (versionCode 4300888), in Java field `f26025d`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getService(f26025d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.swimgym v12.4.4: used as a GATT Service. : getService(HeightScaleConstant.f26025d) (78b2).",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.diversityfitness v12.0.4 (versionCode 4300851), in Java field `f26292d`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getService(f26292d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.fysiofitaal v11.3.11 (versionCode 4300735), in Java field `f13251d`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getService(f13251d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.adicciondeportiva v12.0.4 (versionCode 4300851), in Java field `f26292d`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getService(f26292d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.onefitnation v11.6.10 (versionCode 4300815), in Java field `d`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getService(d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.pampastudio v11.2.5 (versionCode 4300679), in Java field `d`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getService(d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.sportcentrumcoach v11.6.10 (versionCode 4300815), in Java field `d`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getService(d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.bloesemfitness v11.6.10 (versionCode 4300815), in Java field `d`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getService(d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.feelsogood v12.0.4 (versionCode 4300851), in Java field `f26292d`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getService(f26292d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.formupgrade v12.0.4 (versionCode 4300851), in Java field `f26292d`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getService(f26292d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa v12.0.4 (versionCode 4300851), in Java field `f26292d`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getService(f26292d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.bodywinsa v12.3.1 (versionCode 4300882), in Java field `f26075d`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getService(f26075d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.thecross v12.4.4 (versionCode 4300888), in Java field `f26025d`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getService(f26025d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.crhcsportsmed v12.4.4 (versionCode 4300888), in Java field `f26025d`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getService(f26025d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of digifit.android.virtuagym.pro.four4seasonsgym v11.6.7 (versionCode 4300809), in Java field `d`, declared in Java package `com.qingniu.heightscale.constant` (third-party SDK). Classification source: cross-file usage:getService(d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.diversityfitness v12.0.4: used as a GATT Service. Passed to getService in the t-branch of HeightScaleBleManager, and the returned service supplies the 8a82 and 8a83 lookups.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.fysiofitaal v11.3.11: used as a GATT Service. Passed to getService only in the CP30A branch, which is gated by HeightScaleBleManager flag f13245p; that flag is set from bleScale.m0, which is parcel-only.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.adicciondeportiva v12.0.4: used as a GATT Service. getService(78B2) opens the height-scale branch and supplies the 8A82 and 8A83 characteristics.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.onefitnation v11.6.10: used as a GATT Service. Service for the CP30A height-scale path, which runs only when HeightScaleBleManager.s is true.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.pampastudio v11.2.5: used as a GATT Service. Service fetched directly, with 8a82 and 8a83 bound under it.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.sportcentrumcoach v11.6.10: used as a GATT Service. The Qingniu height-scale flow A calls getService on this UUID before reading 8a82 and 8a83.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.bloesemfitness v11.6.10: used as a GATT Service. Fetched via getService when the s flag is true in the height-scale connect flow.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.feelsogood v12.0.4: used as a GATT Service. Passed to getService in the height-scale connect path and also matched in scan advertisements.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.formupgrade v12.0.4: used as a GATT Service. Obtained by getService and parent of 8a82 and 8a83, also matched in an advertisement list.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa v12.0.4: used as a GATT Service. getService(78b2) runs in the height-scale GATT callback, and 8a82 and 8a83 are read from that service.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.bodywinsa v12.3.1: used as a GATT Service. Service passed to getService in the height-scale branch.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.thecross v12.4.4: used as a GATT Service. HeightScaleBleManager passes this constant to getService.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.crhcsportsmed v12.4.4: used as a GATT Service. Height-scale service obtained with getService in the f26010t branch.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of digifit.android.virtuagym.pro.four4seasonsgym v11.6.7: used as a GATT Service. Service fetched directly with getService in the height-scale BLE manager.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -48459,6 +48685,111 @@
                 "version_name": "1.0.6",
                 "package_path": "AndroZoo/apks/25/lt.itoma.kmpapp_254E583AA6A4128E19576262C39BF231BF7EFE85F9150A7CF8A8CAA598DE411A.apk",
                 "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Service'; JS binding `SERVICE_UUID` (typed call)."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.swimgym",
+                "version_code": 4300888,
+                "version_name": "12.4.4",
+                "package_path": "AndroZoo/apks/24/digifit.android.virtuagym.pro.swimgym_242567FD87C8B0EAD507BB284979C28CA9298ADF400127FD796E70185B24AD7A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f26025d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.diversityfitness",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/24/digifit.android.virtuagym.pro.diversityfitness_247D864247C5DC63A6B41AAE4049BEE0A1FB21D0CD320DC8252858EDECFA4252.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f26292d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.fysiofitaal",
+                "version_code": 4300735,
+                "version_name": "11.3.11",
+                "package_path": "AndroZoo/apks/24/digifit.android.virtuagym.pro.fysiofitaal_24E308386C70DB423A0AA1BCC23B2A4E302B4A169EB54365DEE9BF80C81F4556.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f13251d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.adicciondeportiva",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/25/digifit.android.virtuagym.pro.adicciondeportiva_25C5FB2FEC0A8BAA96ACAEDE5E451804C54F2D76AE1B6CAE506BA0DB0FA5EEC7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f26292d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.onefitnation",
+                "version_code": 4300815,
+                "version_name": "11.6.10",
+                "package_path": "AndroZoo/apks/26/digifit.android.virtuagym.pro.onefitnation_2601D6F94528DBA7B1CFD9E499FF61A1D45BD57EDD869AC93A24F26D437C4140.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.pampastudio",
+                "version_code": 4300679,
+                "version_name": "11.2.5",
+                "package_path": "AndroZoo/apks/27/digifit.android.virtuagym.pro.pampastudio_270039F1E976A6B3948A218CADDD4CEFCD6B581249A83F58194D2D0F472FAD62.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.sportcentrumcoach",
+                "version_code": 4300815,
+                "version_name": "11.6.10",
+                "package_path": "AndroZoo/apks/27/digifit.android.virtuagym.pro.sportcentrumcoach_2718244584BE31FF928194E3B5A77B67A36A81493094E534F08A87377183C2C2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.bloesemfitness",
+                "version_code": 4300815,
+                "version_name": "11.6.10",
+                "package_path": "AndroZoo/apks/27/digifit.android.virtuagym.pro.bloesemfitness_27441F67A5434E10507DEB73441C399A25B8CC97DB30471FB9384F90CF8DDE70.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.feelsogood",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/28/digifit.android.virtuagym.pro.feelsogood_2833BB1C7347B5A83822D6D6DBAE858281EA14372491D066531C82D745CACCAF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f26292d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.formupgrade",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/28/digifit.android.virtuagym.pro.formupgrade_28BD2BECE169138BFA659DD9EDC23E266D80C1BC0B2A5AD9C6894D85A053A2DA.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f26292d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa",
+                "version_code": 4300851,
+                "version_name": "12.0.4",
+                "package_path": "AndroZoo/apks/28/digifit.android.virtuagym.pro.fundaciondeportivamunicipalailladearousa_28E6AA885DE4919B319A183CFE942185F7B2882D1A26F8B392591F3013988BE7.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f26292d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.bodywinsa",
+                "version_code": 4300882,
+                "version_name": "12.3.1",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.bodywinsa_29148646556C9EAD3A515077B82DC05715F0598DE2833AC649BF7E605E8F4859.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f26075d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.thecross",
+                "version_code": 4300888,
+                "version_name": "12.4.4",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.thecross_2921EDE1236461805FF4028872AF87ADC5CF75DC93300B2776376BAD806C0C9C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f26025d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.crhcsportsmed",
+                "version_code": 4300888,
+                "version_name": "12.4.4",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.crhcsportsmed_292D97DB6FB70B42FB296B8332C2BEEDE06436B41260D0A6A3123AD61D6C9888.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f26025d`."
+            },
+            {
+                "package_id": "digifit.android.virtuagym.pro.four4seasonsgym",
+                "version_code": 4300809,
+                "version_name": "11.6.7",
+                "package_path": "AndroZoo/apks/29/digifit.android.virtuagym.pro.four4seasonsgym_297AD513CD80EE727CDCF098565A0EA1EBE8C5C2105A590391A22C4F22C1947B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `d`."
             }
         ]
     },
@@ -49188,6 +49519,22 @@
             {
                 "description": "Source review of com.biosystem.lock v2.9.0: used as a GATT Service. Device.SERVICE_UUID is copied into the Telink command object and passed to Peripheral's getService call; the 128-bit value spells sc + 0x1912 + ienerisfirst.",
                 "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.fitplusint v26.7.10 (versionCode 426040901), in Java field `SERVICE_UUID`, declared in Java package `com.ttlock.bl.sdk.telink.ble` (third-party SDK). Classification source: field-name:SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of de.fitplusint v26.7.10: used as a GATT Service. Default service passed to getService for Telink devices, which discovery can overwrite.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.fightdepartment v3.25.49.0 (versionCode 353254900), in Java field `SERVICE_UUID`, declared in Java package `com.ttlock.bl.sdk.telink.ble` (third-party SDK). Classification source: field-name:SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of de.fightdepartment v3.25.49.0: used as a GATT Service. Telink Device sets SERVICE_UUID into each Command, and Peripheral passes it to getService for read and write.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -49455,6 +49802,20 @@
                 "version_name": "2.9.0",
                 "package_path": "AndroZoo/apks/26/com.biosystem.lock_262EBBADCFBAE6AE20AD505BAE26FF724A0CDA65551EEC77E6E02E727EB0C4D2.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
+            },
+            {
+                "package_id": "de.fitplusint",
+                "version_code": 426040901,
+                "version_name": "26.7.10",
+                "package_path": "AndroZoo/apks/24/de.fitplusint_2417650C839286C47B44143369596CA96190650F93F88E3521BC96011D922C14.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
+            },
+            {
+                "package_id": "de.fightdepartment",
+                "version_code": 353254900,
+                "version_name": "3.25.49.0",
+                "package_path": "AndroZoo/apks/26/de.fightdepartment_26FE9142F7E9FB61F93C6E651F0EF4A4BD5C9AFDD396786CF8B68D664081DA11.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
             }
         ]
     },
@@ -49653,6 +50014,22 @@
             },
             {
                 "description": "Source review of com.biosystem.lock v2.9.0: used as a GATT Characteristic. Device.CHARACTERISTIC_UUID_WRITE is copied into the command and used by Peripheral.writeCharacteristic; the parent is null because update activities overwrite SERVICE_UUID at runtime.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.fitplusint v26.7.10 (versionCode 426040901), in Java field `CHARACTERISTIC_UUID_WRITE`, declared in Java package `com.ttlock.bl.sdk.telink.ble` (third-party SDK). Classification source: field-name:CHARACTERISTIC_UUID_WRITE.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of de.fitplusint v26.7.10: used as a GATT Characteristic. Telink write characteristic used by writeCharacteristic and matched during discovery.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.fightdepartment v3.25.49.0 (versionCode 353254900), in Java field `CHARACTERISTIC_UUID_WRITE`, declared in Java package `com.ttlock.bl.sdk.telink.ble` (third-party SDK). Classification source: field-name:CHARACTERISTIC_UUID_WRITE.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of de.fightdepartment v3.25.49.0: used as a GATT Characteristic of service 73631912-6965-6e65-7269-736669727374. Telink Device pairs this characteristic with SERVICE_UUID in each Command, and Peripheral looks it up under that service.",
                 "submitter": "Claude (Haiku 5.5)"
             }
         ],
@@ -49926,6 +50303,20 @@
                 "version_code": 36,
                 "version_name": "2.9.0",
                 "package_path": "AndroZoo/apks/26/com.biosystem.lock_262EBBADCFBAE6AE20AD505BAE26FF724A0CDA65551EEC77E6E02E727EB0C4D2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CHARACTERISTIC_UUID_WRITE`."
+            },
+            {
+                "package_id": "de.fitplusint",
+                "version_code": 426040901,
+                "version_name": "26.7.10",
+                "package_path": "AndroZoo/apks/24/de.fitplusint_2417650C839286C47B44143369596CA96190650F93F88E3521BC96011D922C14.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CHARACTERISTIC_UUID_WRITE`."
+            },
+            {
+                "package_id": "de.fightdepartment",
+                "version_code": 353254900,
+                "version_name": "3.25.49.0",
+                "package_path": "AndroZoo/apks/26/de.fightdepartment_26FE9142F7E9FB61F93C6E651F0EF4A4BD5C9AFDD396786CF8B68D664081DA11.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CHARACTERISTIC_UUID_WRITE`."
             }
         ],
@@ -55417,6 +55808,30 @@
             {
                 "description": "Source review of com.sanelec.smart v2.0.2: used as a GATT Service. Used as a CommandBean service and in the fast-provisioning notify binding; app-level entry not traced.",
                 "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.zeylink.com v1.0.3 (versionCode 4), in Java field `pbddddb`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.voc.smartlock v1.3.1 (versionCode 23), in Java field `pbddddb`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of next_promaid.android v1.0.3 (versionCode 4), in Java field `pbddddb`, declared in Java package `com.thingclips.sdk.bluetooth` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.zeylink.com v1.0.3: used as a GATT Service. Service 7fdd is set on CommandBean builders with characteristics 2add and 2ade, and the cited lines contain no Telink string supporting the extractor's label.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of com.voc.smartlock v1.3.1: used as a GATT Service. Used as the serviceUUID of Tuya CommandBeans; it is not in the Telink registry.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Source review of next_promaid.android v1.0.3: used as a GATT Service. Service in CommandBeans with characteristics 2add and 2ade.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -57518,6 +57933,27 @@
                 "version_code": 8,
                 "version_name": "2.0.2",
                 "package_path": "AndroZoo/apks/24/com.sanelec.smart_24AF0CFC8DAFA31DFE593006C5EBF588515CC5E08199599CEF22B39A935D6FBC.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `pbddddb`."
+            },
+            {
+                "package_id": "com.zeylink.com",
+                "version_code": 4,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/24/com.zeylink.com_2499F35AB9E5500FA8FD4A55A1F99CDDA80B8B453096C27DCCF4217B19284CF9.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `pbddddb`."
+            },
+            {
+                "package_id": "com.voc.smartlock",
+                "version_code": 23,
+                "version_name": "1.3.1",
+                "package_path": "AndroZoo/apks/27/com.voc.smartlock_27DFC588FD10009A65873F94A093B77D076E0F4D9873A02B328C7F4E856B490B.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `pbddddb`."
+            },
+            {
+                "package_id": "next_promaid.android",
+                "version_code": 4,
+                "version_name": "1.0.3",
+                "package_path": "AndroZoo/apks/29/next_promaid.android_292CF64FBBABCAA9FCCC0AF97BB2EEC6964495DFC026FBCEA1D49CAABBB2FFCE.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `pbddddb`."
             }
         ]

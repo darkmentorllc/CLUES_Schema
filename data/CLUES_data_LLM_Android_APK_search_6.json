@@ -19303,6 +19303,14 @@
             {
                 "description": "Exact KCT/Fundo field and helper tracing places 65FF in the response-characteristic slot; the ALDI historical service claim matched an unrelated short field name. In the DFU fallback profile, its parent is service 4859.",
                 "submitter": "GPT-6.1 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of com.volkano.tempopulse v2.2.4 (versionCode 26081808), in Java field `f2194v`, declared in Java package `com.cqkct.fundo.dfu` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.volkano.tempopulse v2.2.4: used as a GATT Characteristic. Selector characteristic UUID is compared with getUuid inside the service loop.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -19543,6 +19551,13 @@
                 "version_name": "3.3.2",
                 "package_path": "AndroZoo/apks/f7/com.intersales.denverbfh14_F76CAFAC22D33D360326DC855BADAC4C0892062F6B0F1267F0C2C0533EB670F3.apk",
                 "description": "Source review identified a gatt characteristic in this app."
+            },
+            {
+                "package_id": "com.volkano.tempopulse",
+                "version_code": 26081808,
+                "version_name": "2.2.4",
+                "package_path": "AndroZoo/apks/29/com.volkano.tempopulse_2956B851CFB5F27C7EF075A7ED7C7225CFD21D51166633C9C3A10D68C2346BAF.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f2194v`."
             }
         ]
     },
@@ -20522,6 +20537,14 @@
             {
                 "description": "Source review of com.zhapp.infowearpro v9.5.0: used as a GATT Service. Under the BERRY_RING protocol branch, service discovery matches this UUID and retrieves two characteristics from the service.",
                 "submitter": "GPT-6 Luna (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.zhapp.zerolifestyle v5.7.0 (versionCode 57), in Java field `UUID_BERRY_RING_PROTOBUF_SERVICE`. Classification source: cross-file usage:getService(UUID_BERRY_RING_PROTOBUF_SERVICE).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.zhapp.zerolifestyle v5.7.0: used as a GATT Service. Service-discovery loop matches 6666 with exact getUuid.equals, and getService(6666) is called directly in the write path.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -20572,6 +20595,13 @@
                 "version_code": 95,
                 "version_name": "9.5.0",
                 "package_path": "AndroZoo/apks/28/com.zhapp.infowearpro_286266282FF7EC75F8EFCC16778F271A541C39255565D749AF4E5FBFA43AE085.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_BERRY_RING_PROTOBUF_SERVICE`."
+            },
+            {
+                "package_id": "com.zhapp.zerolifestyle",
+                "version_code": 57,
+                "version_name": "5.7.0",
+                "package_path": "AndroZoo/apks/28/com.zhapp.zerolifestyle_28A2D239626AA7B2C117B70AB1442D97D6C7D99A7C588AA8850F5238D8DA5C89.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_BERRY_RING_PROTOBUF_SERVICE`."
             }
         ]
@@ -30162,6 +30192,14 @@
             {
                 "description": "Phase-5 UUID-name resolution: Source-reviewed in the same DOMBleManager.kt. service.getCharacteristic(67c8f7da-...) fills the field that the app's BleFailReason enum calls the sensor characteristic. ENABLE_SENSOR_CHARACTERISTIC ('Error on enabling sensor characteristic') reports a failed enableNotifications on this field, and WRITE_SENSOR_CHARACTERISTIC ('Error on writing sensor characteristic') reports a failed write to it. The UUID_name comes from these strings. The notification callback merges packets until the first byte (chunk number) equals the second (chunk count). It then passes the payload through BluetoothDeviceSession ('Message received %s') and BleDomDeviceProtocol to ServiceAgent. ServiceAgent parses the payload as a DOM Layer-4 transport frame (CRC32, counter, signature and shared-key checks) that wraps a Layer-7 frame such as FirstAliveRequestFrame, GetAliveResponseFrame or a Layer7Response status. This characteristic is the app's only inbound BLE data path. The app then writes Data.opCode(0x0F) to it. That write's success callback clears the session's busy flag and sends the next queued message, so 0x0F appears to be an acknowledgement, although the code does not name it. Parent: 0adfc203-f627-4aae-b3bf-c21ebfadbfa7, or the 0xFD23 service when 0adfc203 is absent. 'Sensor' is the app's label for this endpoint; nothing in the code indicates a physical sensor.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.dom.service v2.4.0.1155 (versionCode 204001155), in Java field `DTS_SENSOR_CHARACTERISTIC_UUID`. Classification source: field-name:DTS_SENSOR_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of de.dom.service v2.4.0.1155: used as a GATT Characteristic. Exact-UUID match among the characteristics of the discovered DTS service, later wrapped for sensor write and notify use; parent is 0adfc203 or 0000fd23, so null.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -30171,6 +30209,13 @@
                 "version_name": "1.3.0.0.557",
                 "package_path": "AndroZoo/apks/27/de.dom.android.service_27722242A95C8C7C95B721CA78EEA0BA4EE049B6E0BE46575B1A33C240A75724.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f12079Z`."
+            },
+            {
+                "package_id": "de.dom.service",
+                "version_code": 204001155,
+                "version_name": "2.4.0.1155",
+                "package_path": "AndroZoo/apks/24/de.dom.service_2482DCBB5913336FAC3A3F5D42E91A816443FE6216BDFD5815E68E16AFEB0332.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `DTS_SENSOR_CHARACTERISTIC_UUID`."
             }
         ]
     },
@@ -57215,6 +57260,14 @@
                 "URL": "https://play.google.com/store/apps/details?id=de.fior_gentz.neurotronic",
                 "description": "Verified current Google Play listing for de.fior_gentz.neurotronic. This listing does not establish that archived APK version 2.2.0 is available to download.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of de.fior_gentz.neurotronic_patient v2.2.0 (versionCode 48), in Java field `updaterReadWriteCharUUID`. Classification source: field-name:updaterReadWriteCharUUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of de.fior_gentz.neurotronic_patient v2.2.0: used as a GATT Characteristic of service 4130e783-8809-419a-aec1-308b651a66f0. Matched by equals to a GATT characteristic UUID only inside the updater service callback gates, with no issued operation.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -57223,6 +57276,13 @@
                 "version_code": 64,
                 "version_name": "2.2.0",
                 "package_path": "AndroZoo/apks/1b/de.fior_gentz.neurotronic_1BCEC693F4E37D591060C3A7FD934B7C86A38B221FD9AEB216F2405F714A23C2.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `updaterReadWriteCharUUID`."
+            },
+            {
+                "package_id": "de.fior_gentz.neurotronic_patient",
+                "version_code": 48,
+                "version_name": "2.2.0",
+                "package_path": "AndroZoo/apks/27/de.fior_gentz.neurotronic_patient_27786DA39C5832F8D95C1A87FBFDF6723F1D6708D7E6EF6FEEE050FA54CD149F.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `updaterReadWriteCharUUID`."
             }
         ],
@@ -73642,6 +73702,22 @@
             {
                 "description": "Source review of de.selfyfitness v2.23.29.0: used as a GATT Service. It is a GATT_SERVICES_MAP key compared against each BluetoothGattService UUID returned by RxAndroidBle discoverServices; on a match, getCharacteristic is called on that service for the NG write and notify…",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.fitplusint v26.7.10 (versionCode 426040901), in Java field `NG_SERVICE_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:NG_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of de.fitplusint v26.7.10: used as a GATT Service. NG service key in the Movesense GATT map and matched during discovery.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.fightdepartment v3.25.49.0 (versionCode 353254900), in Java field `NG_SERVICE_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:NG_SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of de.fightdepartment v3.25.49.0: used as a GATT Service. Discovered services are matched against the Movesense map key before the NG write and notify characteristics are looked up.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -73833,6 +73909,20 @@
                 "version_name": "2.23.29.0",
                 "package_path": "AndroZoo/apks/2a/de.selfyfitness_2A4E5745BF6DD03CE9AAB5F34859F0DF9244B46781C48799D88C7AE95CF006FB.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `NG_SERVICE_UUID`."
+            },
+            {
+                "package_id": "de.fitplusint",
+                "version_code": 426040901,
+                "version_name": "26.7.10",
+                "package_path": "AndroZoo/apks/24/de.fitplusint_2417650C839286C47B44143369596CA96190650F93F88E3521BC96011D922C14.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `NG_SERVICE_UUID`."
+            },
+            {
+                "package_id": "de.fightdepartment",
+                "version_code": 353254900,
+                "version_name": "3.25.49.0",
+                "package_path": "AndroZoo/apks/26/de.fightdepartment_26FE9142F7E9FB61F93C6E651F0EF4A4BD5C9AFDD396786CF8B68D664081DA11.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `NG_SERVICE_UUID`."
             }
         ]
     },
@@ -73966,6 +74056,22 @@
             {
                 "description": "Source review of de.selfyfitness v2.23.29.0: used as a GATT Characteristic of service fdf3. It is the first (write) WbBleGattService argument under the MOVESENSE_SERVICE key (0000FDF3-0000-1000-8000-00805F9B34FB); after the service match, next.getCharacteristic(getWriteCharacteristicUuid) returns the…",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.fitplusint v26.7.10 (versionCode 426040901), in Java field `MOVESENSE_WRITE_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_WRITE_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of de.fitplusint v26.7.10: used as a GATT Characteristic of service fdf3. Movesense write characteristic bound to MOVESENSE_SERVICE in the GATT map.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.fightdepartment v3.25.49.0 (versionCode 353254900), in Java field `MOVESENSE_WRITE_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_WRITE_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of de.fightdepartment v3.25.49.0: used as a GATT Characteristic of service fdf3. The Movesense map binds this write characteristic to service 0000fdf3, and the connection code looks it up with getCharacteristic on that service.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -74163,6 +74269,20 @@
                 "version_name": "2.23.29.0",
                 "package_path": "AndroZoo/apks/2a/de.selfyfitness_2A4E5745BF6DD03CE9AAB5F34859F0DF9244B46781C48799D88C7AE95CF006FB.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_WRITE_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "de.fitplusint",
+                "version_code": 426040901,
+                "version_name": "26.7.10",
+                "package_path": "AndroZoo/apks/24/de.fitplusint_2417650C839286C47B44143369596CA96190650F93F88E3521BC96011D922C14.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_WRITE_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "de.fightdepartment",
+                "version_code": 353254900,
+                "version_name": "3.25.49.0",
+                "package_path": "AndroZoo/apks/26/de.fightdepartment_26FE9142F7E9FB61F93C6E651F0EF4A4BD5C9AFDD396786CF8B68D664081DA11.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_WRITE_CHARACTERISTIC_UUID`."
             }
         ],
         "parent_UUID": "fdf3"
@@ -74297,6 +74417,22 @@
             {
                 "description": "Source review of de.selfyfitness v2.23.29.0: used as a GATT Characteristic of service fdf3. It is the second (notify) WbBleGattService argument under the MOVESENSE_SERVICE (0xFDF3) key; it is fetched with getCharacteristic(getNotifyCharacteristicUuid) on the matched service and passed to…",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.fitplusint v26.7.10 (versionCode 426040901), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of de.fitplusint v26.7.10: used as a GATT Characteristic of service fdf3. Movesense notify characteristic bound to MOVESENSE_SERVICE in the GATT map.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of de.fightdepartment v3.25.49.0 (versionCode 353254900), in Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`, declared in Java package `com.movesense.mds.internal.connectivity` (third-party SDK). Classification source: field-name:MOVESENSE_NOTIFY_CHARACTERISTIC_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of de.fightdepartment v3.25.49.0: used as a GATT Characteristic of service fdf3. The Movesense map binds this notify characteristic to service 0000fdf3, and the connection code looks it up with getCharacteristic on that service.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -74493,6 +74629,20 @@
                 "version_code": 332232900,
                 "version_name": "2.23.29.0",
                 "package_path": "AndroZoo/apks/2a/de.selfyfitness_2A4E5745BF6DD03CE9AAB5F34859F0DF9244B46781C48799D88C7AE95CF006FB.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "de.fitplusint",
+                "version_code": 426040901,
+                "version_name": "26.7.10",
+                "package_path": "AndroZoo/apks/24/de.fitplusint_2417650C839286C47B44143369596CA96190650F93F88E3521BC96011D922C14.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "de.fightdepartment",
+                "version_code": 353254900,
+                "version_name": "3.25.49.0",
+                "package_path": "AndroZoo/apks/26/de.fightdepartment_26FE9142F7E9FB61F93C6E651F0EF4A4BD5C9AFDD396786CF8B68D664081DA11.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MOVESENSE_NOTIFY_CHARACTERISTIC_UUID`."
             }
         ],
@@ -75357,6 +75507,14 @@
             },
             {
                 "description": "Source review of com.technogym.mywellness.mntraining v6.7.13: used as a GATT Service. Garmin-named heart-rate service accepted alongside 180d in GATT service checks.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.mywellness.valeas v6.7.13 (versionCode 14), in Java field `SERVICE_HEART_RATE_GARMIN_UUID`, declared in Java package `wv` (third-party SDK). Classification source: cross-file usage:getService(f29731t).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.mywellness.valeas v6.7.13: used as a GATT Service. Compared with getUuid on discovered services to select the heart-rate service; also in the advertisement match.",
                 "submitter": "Claude (Haiku 5.5)"
             }
         ],
@@ -76564,6 +76722,13 @@
                 "version_name": "6.7.13",
                 "package_path": "AndroZoo/apks/24/com.technogym.mywellness.mntraining_24FF795ED90ED5129A0E998F574E2B8F4E324733A313823CB77D4D0C853BA988.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_HEART_RATE_GARMIN_UUID`."
+            },
+            {
+                "package_id": "com.technogym.mywellness.valeas",
+                "version_code": 14,
+                "version_name": "6.7.13",
+                "package_path": "AndroZoo/apks/28/com.technogym.mywellness.valeas_28B5A7F9788D60D06A667FFEBEB3DD5FCD3850E982D5211698131394AF8025D8.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_HEART_RATE_GARMIN_UUID`."
             }
         ]
     },
@@ -77341,6 +77506,14 @@
             },
             {
                 "description": "Source review of com.technogym.mywellness.mntraining v6.7.13: used as a GATT Characteristic. Garmin-named heart-rate measurement characteristic enabled for notifications and matched in change handling.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.technogym.mywellness.valeas v6.7.13 (versionCode 14), in Java field `CHARACTERISTIC_HEART_RATE_MEASUREMENT_GARMIN_UUID`, declared in Java package `wv` (third-party SDK). Classification source: ambiguous-usage.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.technogym.mywellness.valeas v6.7.13: used as a GATT Characteristic. Compared with getUuid inside the heart-rate service loop before notifications are enabled; parent is 180d or 6a4e2500 depending on the matched service.",
                 "submitter": "Claude (Haiku 5.5)"
             }
         ],
@@ -78561,6 +78734,13 @@
                 "version_code": 20,
                 "version_name": "6.7.13",
                 "package_path": "AndroZoo/apks/24/com.technogym.mywellness.mntraining_24FF795ED90ED5129A0E998F574E2B8F4E324733A313823CB77D4D0C853BA988.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CHARACTERISTIC_HEART_RATE_MEASUREMENT_GARMIN_UUID`."
+            },
+            {
+                "package_id": "com.technogym.mywellness.valeas",
+                "version_code": 14,
+                "version_name": "6.7.13",
+                "package_path": "AndroZoo/apks/28/com.technogym.mywellness.valeas_28B5A7F9788D60D06A667FFEBEB3DD5FCD3850E982D5211698131394AF8025D8.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CHARACTERISTIC_HEART_RATE_MEASUREMENT_GARMIN_UUID`."
             }
         ],
@@ -112543,6 +112723,14 @@
             {
                 "description": "Source review of com.zydtech.epowerfun v1.5.0: used as a GATT Service. PRIVATE_UUIDS row 2 places this UUID at index 0, which is matched against discovered BluetoothGattService UUIDs before the same service reaches the profile handler.",
                 "submitter": "GPT-6.1 Sol (High)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.wind.canfit v1.2.4 (versionCode 31), in Java field `S`, declared in Java package `sdk.cy.part_sdk.manager.core` (third-party SDK). Classification source: cross-file usage:getService(S).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.wind.canfit v1.2.4: used as a GATT Service. Class d.a.d.a.a.g.c matches this UUID against discovered services, and BleConnManagerImpl.f passes the configured service to getService.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -112629,6 +112817,13 @@
                 "version_name": "1.5.0",
                 "package_path": "AndroZoo/apks/28/com.zydtech.epowerfun_286A4745FDFC342879EF44B721ED8D06F5C0FB41326FA359DD92083AF9089C2E.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `TR_SERVICE`."
+            },
+            {
+                "package_id": "com.wind.canfit",
+                "version_code": 31,
+                "version_name": "1.2.4",
+                "package_path": "AndroZoo/apks/28/com.wind.canfit_2895C40B7A43EDEAEF4F54D24EC64E370ABA69919B516BD7F9042FD5842BD01D.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `S`."
             }
         ]
     },
@@ -119155,6 +119350,14 @@
             {
                 "description": "Company changed from a placeholder (3P-SDK) to Tapkey GmbH in the placeholder-company audit of 2026-12-12: same UUID credited in web-search/human-verified data (1 of 1). The re-credit was decided by Claude Mythos 5.2 on the user's behalf on 2026-12-12.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.matrixic.android v1.7.4 (versionCode 46), in Java field `V1BluetoothServiceId`, declared in Java package `net.tpky.mc` (third-party SDK). Classification source: field-name:V1BluetoothServiceId.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.matrixic.android v1.7.4: used as a GATT Service. The default V1 format passes this UUID to the connection's getService call, but the host always installs a V2-only format, so that branch does not run in this APK.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -119170,6 +119373,13 @@
                 "version_code": 12,
                 "version_name": "1.1",
                 "package_path": "AndroZoo/apks/01/com.kadans.android_018A6D59ABE2F458DF8D4B8490D502B6D14561209CB91AEE49B005C655B6D3C5.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `V1BluetoothServiceId`."
+            },
+            {
+                "package_id": "com.matrixic.android",
+                "version_code": 46,
+                "version_name": "1.7.4",
+                "package_path": "AndroZoo/apks/26/com.matrixic.android_267B5F260560ADA3DEAF1CA114739B60A906F3E2ACE3410ABECFB7A2C8998470.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `V1BluetoothServiceId`."
             }
         ]
@@ -120637,6 +120847,14 @@
             {
                 "description": "Source review of com.sharetronic.sharefitpro v1.3.1: used as a GATT Characteristic. UTE utesdk passes utencase.utennew to a write-by-UUID helper that scans every service and calls writeCharacteristic; the write callback maps it to onSuloseWrite(60).",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.yc.weoflyfit2 v1.0.9 (versionCode 9), in Java field `uterknew`, declared in Java package `uterkif` (third-party SDK). Classification source: cross-file usage:getCharacteristic(uterknew).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.yc.weoflyfit2 v1.0.9: used as a GATT Characteristic. Matched in the generic uuid write loop that UTE calls with the uterknew constant, and received in the callback.",
+                "submitter": "Claude (Haiku 5.5)"
             }
         ],
         "android_info_array": [
@@ -120800,6 +121018,13 @@
                 "version_name": "1.3.1",
                 "package_path": "AndroZoo/apks/2a/com.sharetronic.sharefitpro_2AD78BD0E9A6E94F87C8E194FF7E97EDA5AAB4B2D9476421B3FD10FA467D8167.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `utennew`."
+            },
+            {
+                "package_id": "com.yc.weoflyfit2",
+                "version_code": 9,
+                "version_name": "1.0.9",
+                "package_path": "AndroZoo/apks/28/com.yc.weoflyfit2_28F04B151376DA9A4F465E24E25F68721EBE67834AC61A941A78987640EEB182.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `uterknew`."
             }
         ],
         "parent_UUID": "00006587-3c17-d293-8e48-14fe2e4da212"
