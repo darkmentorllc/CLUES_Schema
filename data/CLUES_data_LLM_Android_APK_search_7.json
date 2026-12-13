@@ -36621,6 +36621,71 @@
         ]
     },
     {
+        "UUID": "74ed8258-1c53-45d4-9225-0915aadfabc5",
+        "company": "Mito Red Light LLC",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Control service advertised by MitoPRO X red/near-infrared light therapy panels (BLE name prefix 'MITOP'). The app connects only to a device whose scan record and discovered services include this UUID, then sends its ASCII 'qx+' session commands to characteristic 74ed8258-1c53-45d4-9225-0915aadfabc6 in this service.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.mitoredlight v2.1.1 (versionCode 22), in Java field `f7827c`, declared in Java package `p044i3` (third-party SDK). Classification source: cross-file usage:getService(f7827c).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.mitoredlight v2.1.1: used as a GATT Service. Pro-panel service: BluetoothGatt.getService(f7827c) runs when g0.f10214w is true, and discovered services are matched against it.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: The source code is the host app's own obfuscated Kotlin. The Phase-4 marker saying 'third-party SDK p044i3' is wrong: the class holds the null-check text 'MitoDataStoreManager…SERVICE_UUID', and MainActivity builds p044i3.o. The constant is defined at r.java:30. It is selected when the 'pro_panel_set' flag (o3/g0.f10214w) is true: scan filter on name prefix MITOP plus this UUID in the scan record (C1064u0.java:70-89), discovery check (p.java:84), getService (q.java:93). The UI calls the two panel types 'MitoPRO X' (E2/f.java:1731) and 'MitoADAPT 2.0' (E2/f.java:1427). Ownership evidence: (1) The openFDA registration listing for Shenzhen Sungrow LED Technology Co.,Ltd (SGROW, FEI 3016171836, type 'Manufacture Medical Device') names 'MitoPRO X series' and MitoPRO 300X/750X/1500X/MEGAX/ELITEX/ULTIMATEX. Mito Red Light LLC (Scottsdale AZ, FEI 3015313684) lists 'MitoPRO X Series' as 'Develop Specifications But Do Not Manufacture At This Facility'. So Sungrow is the contract manufacturer and Mito wrote the specification. (2) Sungrow's own Bluetooth panels use a different interface. Its BlockBlueLight uni-app (uni.UNIF86FA96, which says 'Pair Sgrow' and filters on device names containing 'BLOCK') picks its characteristics at runtime and sends binary frames (responses start with 0x2A 0x01 and end with 0x0A). github.com/aitjcize/ha-blockbluelight (const.py, analysis/BLE_PROTOCOL_ANALYSIS.md) documents service FFF0, FFF2 write and FFF1 notify, with frames of the form '3A 01 <cmd> … checksum 0A'. (3) The Mito panel made by IDEA, the MitoADAPT, uses IDEA's 9a66X5cf family. The Pro X reuses IDEA's 'qx+' command grammar under this new UUID, so one Mito app can drive both panels. (4) No other source has this family: web, GitHub, Sourcegraph, the corpus scan and CLUES/run data all came up empty. Conclusion: the UUID belongs to Mito's MitoPRO X interface. Which party actually generated it (Mito, its app developer, or Sungrow's firmware engineer) is not documented, so confidence is medium. 'Shenzhen Sungrow LED Technology Co., Ltd.' would be the alternative if a curator credits OEM firmware. UUID_name was left out because the original code name is the generic SERVICE_UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.mitoredlight",
+                "version_code": 22,
+                "version_name": "2.1.1",
+                "package_path": "AndroZoo/apks/25/com.mitoredlight_256D6CF07598E8C6C384EFC58EA9E7048FCFB46C87B4A6DBAEC8867BBE17B97F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f7827c`."
+            }
+        ]
+    },
+    {
+        "UUID": "74ed8258-1c53-45d4-9225-0915aadfabc6",
+        "company": "Mito Red Light LLC",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Receives the app's ASCII session commands for MitoPRO X panels. 'qx+start=(channel,minutes,brightness[,…])\\r\\n' starts light output; a list of such steps runs the gradual sunrise/sunset and red/NIR interval programs. 'qx+stop\\r\\n' stops a running interval program.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.mitoredlight v2.1.1 (versionCode 22), in Java field `f7828d`, declared in Java package `p044i3` (third-party SDK). Classification source: cross-file usage:getCharacteristic(f7828d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.mitoredlight v2.1.1: used as a GATT Characteristic of service 74ed8258-1c53-45d4-9225-0915aadfabc5. Read via getCharacteristic on the f7827c service only in the Pro-panel branch, then written with writeCharacteristic.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Defined at r.java:33. Fetched with getCharacteristic only in the Pro branch (q.java:97) and written with WRITE_TYPE_NO_RESPONSE (q.java:106-112). The commands are built in p044i3/o.java:200 (qx+stop) and 594-605 (qx+start variants). The app never reads this characteristic or subscribes to it. It is the child of service 74ed8258-…abc5, and the owner reasoning is the same as for that service: FDA lists Mito Red Light LLC as specification developer and Shenzhen Sungrow LED as manufacturer, Sungrow's own panels use FFF0/FFF1/FFF2 with binary frames, and the UUID appears nowhere else. Medium confidence.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.mitoredlight",
+                "version_code": 22,
+                "version_name": "2.1.1",
+                "package_path": "AndroZoo/apks/25/com.mitoredlight_256D6CF07598E8C6C384EFC58EA9E7048FCFB46C87B4A6DBAEC8867BBE17B97F.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f7828d`."
+            }
+        ],
+        "parent_UUID": "74ed8258-1c53-45d4-9225-0915aadfabc5"
+    },
+    {
         "UUID": "799e3b22-e797-11e6-bf01-fe55135034f3",
         "company": "Mitsubishi Electric Corporation",
         "UUID_name": "Controller interface version",
@@ -50872,6 +50937,38 @@
                 "version_name": "1.0.3",
                 "package_path": "AndroZoo/apks/29/com.tamobykeapp.tamobyke_294BB630ED24C565F11AE085A22E40297F627DA5EB4FBB7455631619FA1DF902.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `readUUID`."
+            }
+        ]
+    },
+    {
+        "UUID": "721d12b9-3bba-4d55-a71d-2c577fc2001d",
+        "company": "Shenzhen XFT Medical Limited",
+        "UUID_name": "SERVICE_UUID",
+        "UUID_purpose": "Carries the app's command and report protocol with XFT foot-drop stimulators that expose it. The app scans for this advertised service. Through its single 81eb77bd write/notify characteristic, the app sends AA AA-framed commands: walk and training stimulation parameters (mode, intensity, frequency, pulse width, tilt-angle triggers, ramp rise/fall, duration), clock sync and device lock. Over the same characteristic it receives AA AF-framed reports: battery, firmware version, tilt, step and EMG data, evaluation results and training records.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.xft.footdroprehab v1.2.12 (versionCode 912), in Java field `SERVICE_UUID`. Classification source: field-name:SERVICE_UUID.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.xft.footdroprehab v1.2.12: used as a GATT Service. Exact UUID.equals match on discovered GATT services whose characteristics are then iterated; the same UUID is also a ScanFilter service filter (not GATT).",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Code (v1.2.12, vc 912): declared only in host class com/xft/footdroprehab/bluetooth/BluetoothConstants.java:12, with no third-party SDK involved. BluetoothService.java:604 passes it to an RxAndroidBle ScanFilter.setServiceUuid. BluetoothService.java:775-786 matches it among discovered services, then takes char 81EB77BD-89B8-4494-8A09-7F83D986DDC7 as the write char (props&12) and the notify char (props&16). Writes go out through writeToDevice in 20-byte chunks. Notifications are accepted only if they start with AA AF (line 583), are split by length byte+5 (splitInstructions) and parsed in handlerInstruction (lines 297-559) into DeviceBattery, DeviceVersionInfo, DeviceTiltData, DeviceStepData, DeviceEMGData, DeviceEvaluation, DeviceRecord and related classes. The commands are built in PhoneWalk (EvaluationActivity.java:266), PhoneTraining (TrainingActivity.java:331), PhoneTime (ScanDeviceListActivity.java:186) and PhoneSetLocked (ActivateDeviceActivity.java:59).\n\nOwnership: the tail 001d matches the model XFT-2001D. FDA 510(k) K162718 (https://www.accessdata.fda.gov/cdrh_docs/pdf16/K162718.pdf) lists Shenzhen XFT Medical Limited as submitter and manufacturer of the XFT-2001D Foot Drop System, with 'Blue tooth 4.0'. The same base with tail fff0 (FILTER_UUID_MN) is XFT's scan filter for builds that use a Minew module, so XFT reuses this base as its own. No other app in the corpus contains 721d12b9 or 2c577fc2.\n\nSearches: WebSearch on the dashed form (also restricted to github.com and gist.github.com), the undashed form 721D12B93BBA4D55A71D2C577FC2001D, the fully reversed undashed form 1D00C27F572C1DA7554DBA3BB9121D72, the reversed C array with spaces {0x1D, 0x00, 0xC2, 0x7F, 0x57, 0x2C, 0x1D, 0xA7, 0x55, 0x4D, 0xBA, 0x3B, 0xB9, 0x12, 0x1D, 0x72} and without spaces, and a family query ('721d12b9' OR '2c577fc2001d' OR '2c577fc2fff0' bluetooth). All returned only unrelated pages. Chrome was not available. Sourcegraph was blocked: the Nordic UART control query got HTTP 429 with cf-mitigated: challenge at 16:48:59 UTC on 2026-12-13 and again on the 60 s retry, so none of the dashed, undashed, reversed or C-array queries ran. grep.app returned a 429 Vercel challenge. A UUID16 short-form search does not apply because this is not a Bluetooth-base UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.xft.footdroprehab",
+                "version_code": 912,
+                "version_name": "1.2.12",
+                "package_path": "AndroZoo/apks/28/com.xft.footdroprehab_28BAFE4C020E765A5C5C0343ECBDDED89DBF2B84846A9629E0F79F1910E73D48.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
             }
         ]
     },
@@ -87796,6 +87893,104 @@
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BRAZE_API_KEY_QA`."
             }
         ]
+    },
+    {
+        "UUID": "7fc3ba00-9b89-4052-8015-d50c5895afa8",
+        "company": "nCase Inc.",
+        "UUID_name": "serviceUUID2 / SERVICE_V2",
+        "UUID_purpose": "Carries the messaging link between the app and an nCase clear-aligner SmartCase V2. The case reports lid, aligner-presence, battery and button events on 7fc3ba01, and the app writes commands such as handshake, set time, get UUID, locate and OTA start to 7fc3ba02. The app also uses this service to identify a second-generation case.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of io.ncase.mobile v0.9.73 (versionCode 425), in Java field `serviceUUID2 / SERVICE_V2`. Classification source: field-name:serviceUUID2.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of io.ncase.mobile v0.9.73: used as a GATT Service. Declared at.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Declared as SERVICE_V2 in nCase's own SDK (io/ncase/SDK/BleDeviceKt.java:13; BluetoothManagerBase.java:53 serviceUUID2). BleDevice._onInfoDiscover (BleDevice.java:2505-2560) uppercases each discovered service UUID and compares it to SERVICE_V2. On a match it sets SmartDeviceModel.nCaseV2, or sdcV1 when the device name is 'tac', and firmware 2.0.0. SERVICE_V1 is SIG member UUID 0xFE84 (RF Digital Corp, i.e. Simblee), which marks nCaseV1. keyFor(address, SERVICE_V2, write 7FC3BA02, read 7FC3BA01) is at BleDevice.java:830. No public page or code repository mentions this UUID; see notes for the searches.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "io.ncase.mobile",
+                "version_code": 425,
+                "version_name": "0.9.73",
+                "package_path": "AndroZoo/apks/26/io.ncase.mobile_263C29B5503A464F26B009AA3AC4CE32C981B1406AA5657EA697034A663DBD30.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `serviceUUID2 / SERVICE_V2`."
+            }
+        ]
+    },
+    {
+        "UUID": "7fc3ba01-9b89-4052-8015-d50c5895afa8",
+        "company": "nCase Inc.",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Notifies the app of the SmartCase's tag-framed, sequence-numbered ASCII messages. These include lid open/closed (7,0/7,1), aligner placed in or removed from the case (6,0/6,1), charging and battery state (13,x), button presses (55,x), firmware version, temperature and queued event-log transfers (start/end queue). It also returns the case's UUID during pairing and its locate response.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of io.ncase.mobile v0.9.73 (versionCode 425). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of io.ncase.mobile v0.9.73: used as a GATT Characteristic of service 7fc3ba00-9b89-4052-8015-d50c5895afa8. Read slot of the SERVICE_V2 keyFor at.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: This is the read slot of the SERVICE_V2 keyFor (BleDevice.java:830). getReadWriteChar (BleDevice.java:3542-3619) enables notifications on it through CCCD 0x2902. BleDevice_GattKt.java:117-127 passes onCharacteristicChanged to BleDevice._onReadValue (BleDevice.java:2647-2783). _onReadValue reassembles '<tag>…</tag>' frames into BleReadComm, which is mapped to the LogReceiveEvent and BleReadCommand enums. In pairing mode it parses a 32-character UUID; in locate mode it parses a 50-byte base64 payload. The code has no constant name for it, so no UUID_name is given. Caveat: JADX's null-guards in getReadWriteChar look inverted, so this role rests on the keyFor argument order and the _onReadValue path. The V1 equivalent is Simblee 2d30c082.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "io.ncase.mobile",
+                "version_code": 425,
+                "version_name": "0.9.73",
+                "package_path": "AndroZoo/apks/26/io.ncase.mobile_263C29B5503A464F26B009AA3AC4CE32C981B1406AA5657EA697034A663DBD30.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ],
+        "parent_UUID": "7fc3ba00-9b89-4052-8015-d50c5895afa8"
+    },
+    {
+        "UUID": "7fc3ba02-9b89-4052-8015-d50c5895afa8",
+        "company": "nCase Inc.",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Receives the app's tag-framed ASCII commands to the SmartCase. Examples: handshake (1), get power status (8), set time (18), set TX power (32), ping (43), restart (44), get or clear the event queue (45/46), get the case UUID for pairing (48), locate the case (50) and start the OTA bootloader (37).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of io.ncase.mobile v0.9.73 (versionCode 425). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of io.ncase.mobile v0.9.73: used as a GATT Characteristic of service 7fc3ba00-9b89-4052-8015-d50c5895afa8. Write slot of the SERVICE_V2 keyFor at.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: This is the write slot of the SERVICE_V2 keyFor (BleDevice.java:830). _onWriteDiscover sets it as _write_char (BleDevice.java:2795-2808). BleDevice.write (BleDevice.java:4671-4701 and the lambda at 2198-2283) prefixes command codes from the BleWriteCommand enum, wraps the payload in open/close tags, splits it into chunks and queues it. _sendData calls writeCharacteristic (BleDevice.java:3099-3117). The code has no constant name for it, so no UUID_name is given. The V1 equivalent is Simblee 2d30c083.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "io.ncase.mobile",
+                "version_code": 425,
+                "version_name": "0.9.73",
+                "package_path": "AndroZoo/apks/26/io.ncase.mobile_263C29B5503A464F26B009AA3AC4CE32C981B1406AA5657EA697034A663DBD30.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
+            }
+        ],
+        "parent_UUID": "7fc3ba00-9b89-4052-8015-d50c5895afa8"
     },
     {
         "UUID": "7f510004-b5a3-f393-e0a9-e50e24dcca9e",

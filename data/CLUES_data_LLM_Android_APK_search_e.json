@@ -915,6 +915,137 @@
         "parent_UUID": "00001530-1212-efde-1523-785feabcd123"
     },
     {
+        "UUID": "e6f15502-0ad1-481e-9236-977aecc9ce1a",
+        "company": "ABT Sportsline GmbH",
+        "UUID_name": "FLASH_LINK_SERVICE",
+        "UUID_purpose": "Hosts the command, notification and challenge characteristics of the ABT Flasher (\"Flash Link\") dongle. The myABT app uses them to read vehicle/ECU data, handle the SFD diagnostic lock and flash ABT engine software.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of de.abtsportsline.myabt v5.4 (versionCode 2608010), in Java field `FLASH_LINK_SERVICE`. Classification source: field-name:FLASH_LINK_SERVICE.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of de.abtsportsline.myabt v5.4: used as a GATT Service. Service discovery for the ABT Flasher matches the upper-cased service UUID and fetches E6F15503/04/05 from it.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BluetoothManager.java:103 (device name \"ABT Flasher\") and 114. gattCallback$1.java:1889-1913 matches the upper-cased service UUID and binds E6F15503/04/05. The last group really is 977AECC9CE1A while the characteristics use A77AECC9CE1A; keep both as written. The app connects only after matching this exact string, so the asymmetry appears intentional, not a typo. Random v4 family; no other corpus app or published record uses it. The Flash Link backend is ABT's own (force.abt-sportsline.de /api/v1/sfd, /fst, /efs-order).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "de.abtsportsline.myabt",
+                "version_code": 2608010,
+                "version_name": "5.4",
+                "package_path": "AndroZoo/apks/24/de.abtsportsline.myabt_24286B3D97E798F61F1419ACCC05F684F62226BE5A5BF2FB7BAA07930AAB2247.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `FLASH_LINK_SERVICE`."
+            }
+        ]
+    },
+    {
+        "UUID": "e6f15503-0ad1-481e-9236-a77aecc9ce1a",
+        "company": "ABT Sportsline GmbH",
+        "UUID_name": "FLASH_LINK_WRITE_CHARACTERISTIC",
+        "UUID_purpose": "Takes the app's commands to the ABT Flasher dongle: admin-data request (70 00), SFD lock-state query (80 00), FST read (84 00), and flash start (90 01 xx), where xx selects the original or ABT dataset with or without the level-control and eAWS options.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of de.abtsportsline.myabt v5.4 (versionCode 2608010), in Java field `FLASH_LINK_WRITE_CHARACTERISTIC`. Classification source: field-name:FLASH_LINK_WRITE_CHARACTERISTIC.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of de.abtsportsline.myabt v5.4: used as a GATT Characteristic of service e6f15502-0ad1-481e-9236-977aecc9ce1a. Fetched with getCharacteristic on the E6F15502 service, stored as writeCharacteristicAbtFlashLink, and written with writeCharacteristic.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BluetoothManager.java:1185 getAdminDataFlashLink, 1223 getFST, 1272 getSFDStatus, 1575-1594 sendFlashCommand. writeType is set to 2 at gattCallback$1.java:1913. sendSFDToken failed to decompile, so the token write target is unverified. splitArray (BluetoothManager.java:1844) builds 0x82-prefixed 17-byte token chunks.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "de.abtsportsline.myabt",
+                "version_code": 2608010,
+                "version_name": "5.4",
+                "package_path": "AndroZoo/apks/24/de.abtsportsline.myabt_24286B3D97E798F61F1419ACCC05F684F62226BE5A5BF2FB7BAA07930AAB2247.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `FLASH_LINK_WRITE_CHARACTERISTIC`."
+            }
+        ],
+        "parent_UUID": "e6f15502-0ad1-481e-9236-977aecc9ce1a"
+    },
+    {
+        "UUID": "e6f15504-0ad1-481e-9236-a77aecc9ce1a",
+        "company": "ABT Sportsline GmbH",
+        "UUID_name": "FLASH_LINK_READ_CHARACTERISTIC",
+        "UUID_purpose": "Notifies the app with ABT Flasher replies: admin-data blocks (0x71: VIN, ECU number, software version, engine code, flash count, system identification, ABT and original dataset IDs), SFD lock state (0x81), FST blocks (0x85), completion and acknowledgement markers (00 01 70/80/83/84/90 for flash complete), and error codes.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of de.abtsportsline.myabt v5.4 (versionCode 2608010), in Java field `FLASH_LINK_READ_CHARACTERISTIC`. Classification source: field-name:FLASH_LINK_READ_CHARACTERISTIC.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of de.abtsportsline.myabt v5.4: used as a GATT Characteristic of service e6f15502-0ad1-481e-9236-977aecc9ce1a. Fetched from the E6F15502 service and passed to setCharacteristicNotification, which calls getDescriptor(2902) and writeDescriptor.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: gattCallback$1.java:231-312 (\"Incoming Message from Dongle\"); parseAdminDataFlashLink in BluetoothManager.java:733-795; error table in flashlink/ErrorCodes.java.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "de.abtsportsline.myabt",
+                "version_code": 2608010,
+                "version_name": "5.4",
+                "package_path": "AndroZoo/apks/24/de.abtsportsline.myabt_24286B3D97E798F61F1419ACCC05F684F62226BE5A5BF2FB7BAA07930AAB2247.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `FLASH_LINK_READ_CHARACTERISTIC`."
+            }
+        ],
+        "parent_UUID": "e6f15502-0ad1-481e-9236-977aecc9ce1a"
+    },
+    {
+        "UUID": "e6f15505-0ad1-481e-9236-a77aecc9ce1a",
+        "company": "ABT Sportsline GmbH",
+        "UUID_name": "FLASH_LINK_CHALLENGE_CHARACTERISTIC",
+        "UUID_purpose": "Authenticates the app to the ABT Flasher dongle. The app reads a salt from it and writes back the first 8 bytes of SHA-256(fixed app salt + dongle salt + upper-cased user-entered serial number). The dongle notifies 00 00 00 00 00 EE on success.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of de.abtsportsline.myabt v5.4 (versionCode 2608010), in Java field `FLASH_LINK_CHALLENGE_CHARACTERISTIC`. Classification source: field-name:FLASH_LINK_CHALLENGE_CHARACTERISTIC.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of de.abtsportsline.myabt v5.4: used as a GATT Characteristic of service e6f15502-0ad1-481e-9236-977aecc9ce1a. Fetched from the E6F15502 service into challengeCharacteristicAbtFlashLink, then read with readCharacteristic and written with writeCharacteristic.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: BluetoothManager.java:707-713 getChallengeFromAbtFlashLink (readCharacteristic) and 807-827 sendFlashLinkChallenge (16-byte efsSalt constant + salt + serial, SHA-256, take 8). gattCallback$1.java:1483-1491 (read callback) and 200-226 (success/failure).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "de.abtsportsline.myabt",
+                "version_code": 2608010,
+                "version_name": "5.4",
+                "package_path": "AndroZoo/apks/24/de.abtsportsline.myabt_24286B3D97E798F61F1419ACCC05F684F62226BE5A5BF2FB7BAA07930AAB2247.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `FLASH_LINK_CHALLENGE_CHARACTERISTIC`."
+            }
+        ],
+        "parent_UUID": "e6f15502-0ad1-481e-9236-977aecc9ce1a"
+    },
+    {
         "UUID": "e5fcc151-e968-4eeb-9864-3a10c0ed49f6",
         "company": "ADT LLC ®",
         "UUID_name": "V5_BASE_AUTHENTICATION_CHAR",

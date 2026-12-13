@@ -48344,6 +48344,38 @@
         ]
     },
     {
+        "UUID": "c0b49b3b-420e-59f6-ab08-9adeee6a8a31",
+        "company": "Quantic Cloud Technologies Private Limited",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Primary service of Quantic's school bell controller. The app scans for it to find bells, reads bell info from 52fe06d2 and sends JSON commands to a93924ab.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of digital.dd v0.0.351 (versionCode 351), in Java field `e`, declared in Java package `defpackage` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digital.dd v0.0.351: used as a GATT Service. Host-app service UUID passed as the Bell device service argument.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: q11.e (defpackage/q11.java:31). It is the service argument of SyncBellPlanDeviceViewModel (DeviceCode TTSB_V1, edu/screen/bell/syncPlan/SyncBellPlanDeviceViewModel.java:31) and BellDeviceViewModel (syncPlanV2/BellDeviceViewModel.java:51), and the scan filter in BleDeviceBaseViewModel$startScan$1. It is not in the public quanticcloud repo, which holds attendance firmware only. It is attributed to Quantic because only Quantic's own code defines it, next to the firmware-confirmed 586fac78 family, and it is a v5 UUID like its siblings.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "digital.dd",
+                "version_code": 351,
+                "version_name": "0.0.351",
+                "package_path": "AndroZoo/apks/27/digital.dd_27DA09951D49835BA2E939B4DD4790A4E8703F304BF56333E9943C2C026B290A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `e`."
+            }
+        ]
+    },
+    {
         "UUID": "cdab1852-676f-6c6f-6e68-636554515352",
         "company": "RSQ-Technologies",
         "UUID_name": "QUATERNION_SERVICE",

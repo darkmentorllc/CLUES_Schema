@@ -64505,6 +64505,169 @@
         ]
     },
     {
+        "UUID": "5903",
+        "company": "Jiangsu Yuyue Medical Equipment & Supply Co., Ltd.",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "AT-command service of the device's communication module. The app sends commands through its 0x5904 characteristic and receives the replies on its 0x5905 characteristic. It is required, together with 0x5901, for BreathCare PAP and Yuwell CM100 devices.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.yuwell.respirator2 v1.0.2.5 (versionCode 44), in Java field `f16665x`. Classification source: cross-file usage:getService(f16665x).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.yuwell.respirator2 v1.0.2.5: used as a GATT Service. Passed to getService in the BC_PAP or Yuwell CM100 branch, and characteristics 5904 and 5905 are taken from the returned service.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Code: RespiratorManager.java:68 (f16665x). In isRequiredServiceSupported (lines 123-128), getService(5903) supplies 0x5904 (f16669p) and 0x5905 (f16670q). The same use appears in com.yuwell.respirator4eu and com.yuwell.healthmanager (k4/b.java:42-45, where it is also used for Yuwell YE699). There is no Realtek or other third-party SDK code around it. Ownership is reasoned as for 5901.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.yuwell.respirator2",
+                "version_code": 44,
+                "version_name": "1.0.2.5",
+                "package_path": "AndroZoo/apks/27/com.yuwell.respirator2_27688B23A6174BC243792D9702B6CA47FE050461E2DFAB206FB77EE92E2D84E9.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f16665x`."
+            }
+        ]
+    },
+    {
+        "UUID": "5904",
+        "company": "Jiangsu Yuyue Medical Equipment & Supply Co., Ltd.",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Receives ASCII AT commands from the app: AT$M2MSN? queries the device serial number, AT$WIFICFG switches the module into Wi-Fi configuration mode before setup runs over 0x5902, and AT$M2MBTGET=1 requests therapy data (that last command is defined in the app but never called in this build).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.yuwell.respirator2 v1.0.2.5 (versionCode 44), in Java field `f16666y`. Classification source: cross-file usage:getCharacteristic(f16666y).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.yuwell.respirator2 v1.0.2.5: used as a GATT Characteristic of service 5903. Taken from the 5903 service into f16669p and used for AT command writes via writeCharacteristic.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Code: RespiratorManager.java:71 (f16666y) is held in f16669p. writeCharacteristic sends \"AT$M2MSN?\" in readDeviceSN (line 385), \"AT$M2MBTGET=1\" in readTreatmentData (line 393) and \"AT$WIFICFG\" in startWifiConfig (line 435). The Chinese log at line 432 reads 'send the AT$WIFICFG command to the module'. Flow in WiFiConfigActivity.java:348-381: onDeviceReady → readDeviceSN → onDeviceSN → startWifiConfig → queryWLANBand on 0x5902. readTreatmentData has no caller in respirator2, respirator4eu or healthmanager. Web searches for the AT$ strings found no module vendor that documents them.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.yuwell.respirator2",
+                "version_code": 44,
+                "version_name": "1.0.2.5",
+                "package_path": "AndroZoo/apks/27/com.yuwell.respirator2_27688B23A6174BC243792D9702B6CA47FE050461E2DFAB206FB77EE92E2D84E9.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f16666y`."
+            }
+        ],
+        "parent_UUID": "5903"
+    },
+    {
+        "UUID": "5905",
+        "company": "Jiangsu Yuyue Medical Equipment & Supply Co., Ltd.",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Notifies the module's replies to commands written to 0x5904. The app reads the device serial number string from it and then starts Wi-Fi configuration. The app also has a parser for the CPAP therapy-session record returned for AT$M2MBTGET=1 (start and end time, mode, ramp, set/min/max pressures, humidifier level, EPR, apnea and hypopnea indices, RERA, leak, serial number, usage counts, error), but this build never requests it.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.yuwell.respirator2 v1.0.2.5 (versionCode 44), in Java field `f16667z`. Classification source: cross-file usage:getCharacteristic(f16667z).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.yuwell.respirator2 v1.0.2.5: used as a GATT Characteristic of service 5903. Taken from the 5903 service into f16670q, which initialize passes to setNotificationCallback and enableNotifications.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Code: RespiratorManager.java:74 (f16667z) is held in f16670q. initialize() (lines 95-107) requests MTU 185, then calls setNotificationCallback and enableNotifications on this characteristic. The callback Y1 (lines 84-92) passes data.getStringValue(0) to onDeviceSN when the state is 6, and passes new TreatmentData(value) when the state is 7. TreatmentData.java parses bytes after a 0xFA marker: start/end date-time, mod, ramp, pint, pset, pmax, pmin, heat, erp, oais, his, cais, si, rera, pb, leak (2 bytes), p, did, a 16-byte GB2312 sn, Tcount, Ttreat and error. onTreatmentData is empty in WiFiConfigActivity (line 425) and in HealthCare+ (healthmanager/view/service/b.java:128).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.yuwell.respirator2",
+                "version_code": 44,
+                "version_name": "1.0.2.5",
+                "package_path": "AndroZoo/apks/27/com.yuwell.respirator2_27688B23A6174BC243792D9702B6CA47FE050461E2DFAB206FB77EE92E2D84E9.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f16667z`."
+            }
+        ],
+        "parent_UUID": "5903"
+    },
+    {
+        "UUID": "5901",
+        "company": "Jiangsu Yuyue Medical Equipment & Supply Co., Ltd.",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Wi-Fi provisioning service on the communication module of Yuwell BreathCare PAP devices and the Yuwell CM100. Its only characteristic, 0x5902, carries the Realtek BT Config Wi-Fi setup exchange. The app requires this service, together with 0x5903, before it will configure the device's Wi-Fi.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.yuwell.respirator2 v1.0.2.5 (versionCode 44), in Java field `f16663v`. Classification source: cross-file usage:getService(f16663v).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.yuwell.respirator2 v1.0.2.5: used as a GATT Service. Passed to getService in the BC_PAP or Yuwell CM100 branch of isRequiredServiceSupported.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Code: RespiratorManager.java:62 declares the UUID (obfuscated field f16663v). isRequiredServiceSupported (lines 110-129) calls getService(5901) only when the device name starts with \"BC_PAP\" or \"Yuwell CM100\", then takes characteristic 0x5902 from it. The device is rejected unless both 5901 and 5903 are present. connectable() (line 181) accepts names that start with BC_PAP or contain Ameba or Yuwell CM100. For other devices (the \"Ameba\" name branch) the app uses service 0xFF01 with characteristic 0x2A0D instead. Those two values are Realtek's stock BT Config profile, defined in Ameba-AIoT/ameba-arduino-d bt_config_config.h as GATT_UUID_BT_CONFIG_PROFILE 0xFF01 and GATT_UUID_CHAR_BTCONFIG_READ_WRITE 0x2A0D (https://raw.githubusercontent.com/Ameba-AIoT/ameba-arduino-d/master/Arduino_package/hardware/system/component/common/bluetooth/realtek/sdk/example/bt_config/bt_config_config.h), and Realtek's BLEWifiConfigService advertises FF01 under the name Ameba_XXXXXX. So 5901 is the Yuwell module's renumbered copy of that profile, not a Realtek value. The BreathCare PAP manual says the device appears as \"BC_PAPXXX\" in the Breathcare+ app (manualshive.com/manual/yuwell/breathcare-pap/3752465, seen through search snippets because the page is bot-walled). The same five UUIDs and the same RespiratorManager class are in the sibling builds com.yuwell.respirator4eu v1.0.2 and com.yuwell.healthmanager v2.0.0.5. HealthCare+ (k4/b.java:29-45) also routes \"Yuwell YE699\", which is in its blood-pressure model set (BpMeasure YE698/YE699). The module profile therefore spans Yuwell product lines, so the group parent and brand owner is named here. Firmware or spec confirmation of who wrote the module firmware was not found, so a design-partner origin cannot be fully excluded. Not SIG-assigned (absent from sig_assigned_uuid16.json).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.yuwell.respirator2",
+                "version_code": 44,
+                "version_name": "1.0.2.5",
+                "package_path": "AndroZoo/apks/27/com.yuwell.respirator2_27688B23A6174BC243792D9702B6CA47FE050461E2DFAB206FB77EE92E2D84E9.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f16663v`."
+            }
+        ]
+    },
+    {
+        "UUID": "5902",
+        "company": "Jiangsu Yuyue Medical Equipment & Supply Co., Ltd.",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Carries Wi-Fi setup commands and replies. The app writes Realtek BT Config commands to it: query supported Wi-Fi bands, start a 2.4 GHz or 5 GHz network scan, send the chosen network's SSID, BSSID, security type and password, and query the connection status. After each write it reads back the result: band support, the scanned network list, the credential acknowledgement, or the connection status, including a wrong-password result (status 15).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.yuwell.respirator2 v1.0.2.5 (versionCode 44), in Java field `f16664w`. Classification source: cross-file usage:getCharacteristic(f16664w).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.yuwell.respirator2 v1.0.2.5: used as a GATT Characteristic of service 5901. Taken from the 5901 service via getCharacteristic in the same branch and used for read and write operations.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Code: RespiratorManager.java:65 (f16664w) is taken from service 0x5901 into f16668o (line 121), which is the same slot the stock Realtek characteristic 0x2A0D fills for Ameba devices. Writes: queryWLANBand (construct_get_wlan_band_cmd, line 372), scanWifi (construct_site_survery_2G/5G_cmd, line 402), sendAPProfile (construct_AP_profile_cmd over a 104-byte band/encryption/SSID/BSSID/password block, lines 161-174 and 412-429) and queryRepeaterStatus (construct_check_repeater_status_cmd, line 359). After each write, F() calls readCharacteristic on this characteristic (line 186). The reply is parsed by com.rtk.libbtconfigutil.BTConfigUtil: parse_wlan_band_reply, parse_AP_results_2G_reply_GATT, parse_AP_profile_ACK_reply and parse_repeater_status_reply (lines 194-283). WiFiConfigActivity.java:402-404 treats connect status 15 as a wrong password. The payload library is Realtek's, but the UUID value is the Yuwell module's own (see 5901).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.yuwell.respirator2",
+                "version_code": 44,
+                "version_name": "1.0.2.5",
+                "package_path": "AndroZoo/apks/27/com.yuwell.respirator2_27688B23A6174BC243792D9702B6CA47FE050461E2DFAB206FB77EE92E2D84E9.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `f16664w`."
+            }
+        ],
+        "parent_UUID": "5901"
+    },
+    {
         "UUID": "54a8e920-d061-43b6-9f9b-10ced5c90126",
         "company": "Johnson Health Tech Trading inc.",
         "UUID_name": "Negotiated MTU",
@@ -74160,6 +74323,71 @@
             }
         ],
         "parent_UUID": "4e7777fb-78c4-4bc7-a8ac-3a95dcdbb041"
+    },
+    {
+        "UUID": "586fac78-17c0-5426-8355-2d3542af6717",
+        "company": "Quantic Cloud Technologies Private Limited",
+        "UUID_name": "attandance_svc_uuid",
+        "UUID_purpose": "Primary service of Quantic's ESP32 QR attendance device. The app scans for it, reads device info from 9be3c6fd and sends JSON setup commands to 33ae49f9. The app also uses this service for its Xero EV vehicle IoT units and as the scan filter for charging sockets.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of digital.dd v0.0.351 (versionCode 351), in Java field `h`, declared in Java package `defpackage` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digital.dd v0.0.351: used as a GATT Service. Host-app service UUID that parents 33ae49f9 and 9be3c6fd by constructor argument order.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Quantic's public NimBLE firmware (github.com/quanticcloud/iot-dd-attendance-pub, main/src/gatt_svc.c, device name QR_ATT_AAA, log tag TTAD_GATT) defines attandance_svc_uuid (vendor spelling) as reversed bytes 0x17, 0x67, 0xaf ... 0x6f, 0x58. In the app it is q11.a/q11.h (defpackage/q11.java:26,34). It is the service argument of SyncQrAttendanceDeviceViewModel (DeviceCode TTAM_V1), XeroVehicleControlViewModel (TTXEROBLE) and XeroIotDeviceManagementViewModel (TTXEROIOT). It is also the ScanFilter in module/chargingSocket/vm/BleViewModel.java:84 and module/common/a.java t0(). q11 sits in R8's defpackage, but only com.quantic.mob code uses it, so this is host code, not a third-party SDK. RFC 4122 v5 (name-based) UUID, used as a real GATT service.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "digital.dd",
+                "version_code": 351,
+                "version_name": "0.0.351",
+                "package_path": "AndroZoo/apks/27/digital.dd_27DA09951D49835BA2E939B4DD4790A4E8703F304BF56333E9943C2C026B290A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `h`."
+            }
+        ]
+    },
+    {
+        "UUID": "52fe06d2-28c6-5dfc-9c4d-39bfaeccd218",
+        "company": "Quantic Cloud Technologies Private Limited",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Returns the school bell controller's JSON info (ID, model, model ID, mode, MAC and firmware version), which the app reads after connecting.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of digital.dd v0.0.351 (versionCode 351), in Java field `f`, declared in Java package `defpackage` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digital.dd v0.0.351: used as a GATT Characteristic of service c0b49b3b-420e-59f6-ab08-9adeee6a8a31. Host-app characteristic under c0b49b3b, read through the BLE router in the Bell sync flow.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: q11.f is the info-characteristic argument i of the bell view models. It is read via e11.m1 (syncPlanV2/c.java:241). g11.java:120-121 parses the reply as IotBellDeviceDto (id, mode, model, modelId; extends IotDeviceDto mac, ver) for TTSB_V1.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "digital.dd",
+                "version_code": 351,
+                "version_name": "0.0.351",
+                "package_path": "AndroZoo/apks/27/digital.dd_27DA09951D49835BA2E939B4DD4790A4E8703F304BF56333E9943C2C026B290A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f`."
+            }
+        ],
+        "parent_UUID": "c0b49b3b-420e-59f6-ab08-9adeee6a8a31"
     },
     {
         "UUID": "52534300-6822-5570-6886-123456789000",

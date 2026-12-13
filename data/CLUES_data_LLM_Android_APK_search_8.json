@@ -13724,6 +13724,72 @@
         "parent_UUID": "6e400001-b5a3-f393-e0a9-e50e24dcca9e"
     },
     {
+        "UUID": "8215dd0f-cc20-4d2a-8b64-73907ec4bd16",
+        "company": "COMWORKS CORE GmbH",
+        "UUID_name": "SuperSense Data Channel",
+        "UUID_purpose": "Reports the box's four sensor-channel fill-level readings as 8 bytes: four BCD-encoded 2-byte values, with 9999 meaning no reading. The app reads it on connect and subscribes to it. On each notification it converts each channel's value, using that tank's settings, into the displayed fill level.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of de.comworks.supersense v2.12.119 (versionCode 119), in Java field `b`, declared in Java package `defpackage` (third-party SDK). Classification source: cross-file usage:getCharacteristic(b).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of de.comworks.supersense v2.12.119: used as a GATT Characteristic of service a0eeb190-6b2a-45fb-966e-d8e49323691f. Looked up as getService(yy0.a).getCharacteristic(yy0.b) with READ and NOTIFY checks, then used for an optional read and a notification enable.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: App code: re1 requires READ and NOTIFY. j1.c() sets un0 as the data callback, optionally reads the characteristic, then enables notifications. un0.b() rejects payloads that are not 8 bytes and decodes each byte pair as Integer.parseInt(String.format(\"%02x%02x\"), 10). dm.q() stores the result as TankSensorInfo.lastLevel (r90, channels 1–4). FluidLevelFragment reads r90.a(channel) for each DeviceTankSensor(deviceId, channel). For SSAS motion detectors (hj1/gj1) the same four values map to Left/Right/Front/Back, but that consumer is stubbed out in this build. The brewie12 README (live SuperSense Laser Pro) calls it the 'Data channel' (read+notify, 8-byte BCD reading, 9999 sentinel). That README says field 0 is water height in 0.1 mm and field 1 is temperature in 0.1 °C on that hardware, while the app treats all four fields as channel levels. adahmen const.py labels it CHAR_WRITE_UUID ('Befehle senden'), which the app's property checks contradict.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "de.comworks.supersense",
+                "version_code": 119,
+                "version_name": "2.12.119",
+                "package_path": "AndroZoo/apks/26/de.comworks.supersense_26BAE001DBF45D5D3DFB72773967B985F4838485AD8E22BAD14A031DE7A695EA.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `b`."
+            }
+        ],
+        "parent_UUID": "a0eeb190-6b2a-45fb-966e-d8e49323691f"
+    },
+    {
+        "UUID": "8d81b2f7-e56f-44bf-94ee-94083f5ea6d7",
+        "company": "COMWORKS CORE GmbH",
+        "UUID_name": "SuperSense Command Channel",
+        "UUID_purpose": "Triggers a fresh measurement when the app writes the fixed command 0E 01 02 03 04 05 06 right after connecting, before it reads and subscribes to the data channel.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of de.comworks.supersense v2.12.119 (versionCode 119), in Java field `c`, declared in Java package `defpackage` (third-party SDK). Classification source: cross-file usage:getCharacteristic(c).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of de.comworks.supersense v2.12.119: used as a GATT Characteristic of service a0eeb190-6b2a-45fb-966e-d8e49323691f. Looked up as getService(yy0.a).getCharacteristic(yy0.c) with a WRITE check, then written with the yy0.e payload.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: App code: re1 requires the WRITE property. j1.c() (DigiCamper vb/a.java p()) writes yy0.e = {14,1,2,3,4,5,6} once per session, after a 1000 ms delay. The app writes nothing else to this characteristic. The 'fresh laser measurement' effect comes from the README of https://github.com/brewie12/supersense-laser-pro-ha (a Home Assistant integration tested on a SuperSense Laser Pro), not from the app. That README also subscribes to notifications on this characteristic. adahmen const.py mislabels it CHAR_TEMP_UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "de.comworks.supersense",
+                "version_code": 119,
+                "version_name": "2.12.119",
+                "package_path": "AndroZoo/apks/26/de.comworks.supersense_26BAE001DBF45D5D3DFB72773967B985F4838485AD8E22BAD14A031DE7A695EA.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `c`."
+            }
+        ],
+        "parent_UUID": "a0eeb190-6b2a-45fb-966e-d8e49323691f"
+    },
+    {
         "UUID": "804cdcc8-666f-445d-bb41-ab9cb4a8541f",
         "company": "Casio",
         "UUID_name": "MT_ELEVATION_CHARACTERISTICS",
@@ -93455,6 +93521,68 @@
         ]
     },
     {
+        "UUID": "81eb77bd-89b8-4494-8a09-7f83d986ddc7",
+        "company": "Shenzhen XFT Medical Limited",
+        "UUID_name": "CHOLESTEROL_READ",
+        "UUID_purpose": "GATT Service observed in Android app com.viatom.vihealth but declared in third-party SDK package `com.lepu.blepro.ble` as Java field `uuidFromString2`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
+        "UUID_usage_array": [
+            "GATT Service",
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.viatom.vihealth v2.75.66 (versionCode 334), in Java field `uuidFromString2`, declared in Java package `com.lepu.blepro.ble` (third-party SDK). Classification source: naming-convention.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of com.yuwell.uhealth v3.1.13 (versionCode 3113), in Java field `CHOLESTEROL_READ`. Classification source: file-level-default.",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.viatom.vihealth",
+                "description": "Verified current Google Play listing for com.viatom.vihealth. This listing does not establish that archived APK version 2.75.66 is available to download.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.yuwell.uhealth",
+                "description": "Verified current Google Play listing for com.yuwell.uhealth. This listing does not establish that archived APK version 3.1.13 is available to download.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of com.xft.footdroprehab v1.2.12 (versionCode 912), in Java field `NOTIFY_UUID`. Classification source: naming-convention.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.xft.footdroprehab v1.2.12: used as a GATT Characteristic of service 721d12b9-3bba-4d55-a71d-2c577fc2001d. Literal matched only among characteristics of the 721d12b9-...-2c577fc2001d service, with write and notify property gates, then passed to writeCharacteristic and setupNotification.",
+                "submitter": "Claude (Haiku 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.viatom.vihealth",
+                "version_code": 334,
+                "version_name": "2.75.66",
+                "package_path": "AndroZoo/apks/f8/com.viatom.vihealth_F87F0B9E9C2AAFF011214DACEF495E65FCA89549FEB7FFBD28ED1D2A9EE8A2F3.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `uuidFromString2`."
+            },
+            {
+                "package_id": "com.yuwell.uhealth",
+                "version_code": 3113,
+                "version_name": "3.1.13",
+                "package_path": "AndroZoo/apks/7f/com.yuwell.uhealth_7FE7C134C78C4CD18867815A1C0C825EC64C077CF854D12EA107999ABAF0F682.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `CHOLESTEROL_READ`."
+            },
+            {
+                "package_id": "com.xft.footdroprehab",
+                "version_code": 912,
+                "version_name": "1.2.12",
+                "package_path": "AndroZoo/apks/28/com.xft.footdroprehab_28BAFE4C020E765A5C5C0343ECBDDED89DBF2B84846A9629E0F79F1910E73D48.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `NOTIFY_UUID`."
+            }
+        ],
+        "parent_UUID": "721d12b9-3bba-4d55-a71d-2c577fc2001d"
+    },
+    {
         "UUID": "833a2364-bca0-4647-8113-478e1fc449ba",
         "company": "Third-party SDK code (declared in Java package `com.socketmobile.ble` — distinct from host com.shopify.pos; Phase-4 identification needed)",
         "UUID_name": "D600_SCAN_CONTROL_CHARACTERISTIC_UUID_STR",
@@ -98675,51 +98803,6 @@
                 "version_name": "1.1",
                 "package_path": "BLUUID_APKS/0987/efa00894fc188671db02ced75c210e43c32ee879f89f982379bf62b98f123731/efa00894fc188671db02ced75c210e43c32ee879f89f982379bf62b98f123731.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `CommandService`."
-            }
-        ]
-    },
-    {
-        "UUID": "81eb77bd-89b8-4494-8a09-7f83d986ddc7",
-        "company": "Third-party SDK code (declared in Java package `com.lepu.blepro.ble` — distinct from host com.viatom.vihealth; Phase-4 identification needed)",
-        "UUID_name": "CHOLESTEROL_READ",
-        "UUID_purpose": "GATT Service observed in Android app com.viatom.vihealth but declared in third-party SDK package `com.lepu.blepro.ble` as Java field `uuidFromString2`. The host APK's vendor is NOT the UUID owner; the SDK author is. Classification source: naming-convention.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.viatom.vihealth v2.75.66 (versionCode 334), in Java field `uuidFromString2`, declared in Java package `com.lepu.blepro.ble` (third-party SDK). Classification source: naming-convention.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "description": "Found in decompiled DEX of com.yuwell.uhealth v3.1.13 (versionCode 3113), in Java field `CHOLESTEROL_READ`. Classification source: file-level-default.",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=com.viatom.vihealth",
-                "description": "Verified current Google Play listing for com.viatom.vihealth. This listing does not establish that archived APK version 2.75.66 is available to download.",
-                "submitter": "GPT-6 Luna"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=com.yuwell.uhealth",
-                "description": "Verified current Google Play listing for com.yuwell.uhealth. This listing does not establish that archived APK version 3.1.13 is available to download.",
-                "submitter": "GPT-6 Luna"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.viatom.vihealth",
-                "version_code": 334,
-                "version_name": "2.75.66",
-                "package_path": "AndroZoo/apks/f8/com.viatom.vihealth_F87F0B9E9C2AAFF011214DACEF495E65FCA89549FEB7FFBD28ED1D2A9EE8A2F3.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `uuidFromString2`."
-            },
-            {
-                "package_id": "com.yuwell.uhealth",
-                "version_code": 3113,
-                "version_name": "3.1.13",
-                "package_path": "AndroZoo/apks/7f/com.yuwell.uhealth_7FE7C134C78C4CD18867815A1C0C825EC64C077CF854D12EA107999ABAF0F682.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `CHOLESTEROL_READ`."
             }
         ]
     },

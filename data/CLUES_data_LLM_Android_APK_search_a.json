@@ -28337,6 +28337,38 @@
         "parent_UUID": "6e400001-b5a3-f393-e0a9-e50e24dcca9e"
     },
     {
+        "UUID": "a0eeb190-6b2a-45fb-966e-d8e49323691f",
+        "company": "COMWORKS CORE GmbH",
+        "UUID_name": "SuperSense Service",
+        "UUID_purpose": "The app's discovery scan filters on this advertised service to find SuperSense Bluetooth Boxes (named SSBT…) and motion detectors (SSAS…). The app then uses the service's characteristics to trigger measurements and to receive fill-level and temperature readings for up to four tank sensors.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of de.comworks.supersense v2.12.119 (versionCode 119), in Java field `a`, declared in Java package `defpackage` (third-party SDK). Classification source: cross-file usage:getService(a).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of de.comworks.supersense v2.12.119: used as a GATT Service. Used as the service in getService(yy0.a) on both connection paths; its scan-filter use is not a characteristic role.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: The 'defpackage' SDK placeholder is wrong. yy0 is R8-flattened host code: it is implemented by the app's own BLE manager (l1, with subclasses wn0 FluidTank and hj1 MotionDetector) and its scanner classes (rm2, ko0). rm2 adds a scan filter on ParcelUuid(yy0.a). The onServicesDiscovered handler re1 rejects any device that lacks this service, write characteristic 8d81b2f7, or read+notify characteristic 8215dd0f ('Device %s is unsupported'). Name prefixes SSBT and SSAS map to FluidTank and MotionDetector in rm2.java and in DigiCamper vb/c0.java. The same UUID table is in the sibling COMWORKS app de.comworks.digicamper 1.16.062 (vb/t.java). comworks.de says the Bluetooth-Box or SuperSense Display connects up to four fill-level sensors. Two third-party Home Assistant integrations list this as the service UUID: https://github.com/brewie12/supersense-laser-pro-ha and https://github.com/adahmen/supersense-homeassistant (const.py SERVICE_UUID).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "de.comworks.supersense",
+                "version_code": 119,
+                "version_name": "2.12.119",
+                "package_path": "AndroZoo/apks/26/de.comworks.supersense_26BAE001DBF45D5D3DFB72773967B985F4838485AD8E22BAD14A031DE7A695EA.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `a`."
+            }
+        ]
+    },
+    {
         "UUID": "adf70001-6b99-45e9-98e6-df67a4c3d291",
         "company": "COROS Wearables Inc.",
         "UUID_name": "Unknown",
@@ -56725,6 +56757,39 @@
                 "description": "Detected by apk-clues-extract managed-code scan; usage 'GATT Characteristic'; C# binding `RadioDataCountCharactUuid`."
             }
         ]
+    },
+    {
+        "UUID": "a75b1f95-a4a1-75a4-2871-6daedc8e5ca0",
+        "company": "Jiangxi Yiqi Industrial Co., Ltd.",
+        "UUID_name": "MODE_STATE",
+        "UUID_purpose": "Holds the fitness machine's workout-goal mode and target as a 4-byte value. Byte 0 flags which goal modes the machine supports: bit 0 time, bit 1 distance, bit 2 calories, bit 3 count. Byte 1 is the active mode: 1 time, 2 distance, 3 calories, 4 count. Bytes 2–3 are the goal target, little-endian. The app reads the value or takes notifications to learn the current goal mode and target. To set a time, distance, calorie or count goal it writes [0x00, mode, target LE16]; this write path is exposed for indoor bikes and rowing machines.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.yqzz.eqisports v1.7.1 (versionCode 171), in Java field `MODE_STATE`, declared in Java package `com.shc.library_equipment.ble.ftms` (third-party SDK). Classification source: nested-type:FTMS_CHARACTERISTIC.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.yqzz.eqisports v1.7.1: used as a GATT Characteristic of service 1826. Declared as MODE_STATE and notified and read under FITNESS_MACHINE_SERVICE.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: This is a real GATT characteristic and is not SIG-assigned. It sits inside the SIG Fitness Machine Service 0x1826. Its version nibble is 7 and its variant bits are NCS, so the value looks hand-made rather than RFC 4122. It is not a hash of its field name (MD5/SHA of MODE_STATE and variants checked).\n\nCode, v1.7.1 jadx:\n- `com/shc/library_equipment/ble/ftms/UUIDConstants.java:16` declares it in `FTMS_CHARACTERISTIC`.\n- `a/a/a/c/b/b/a.java` (imports android.bluetooth.BluetoothGattCharacteristic, uses fastble):\n  - `notifyModeState` (152–153) subscribes to it under FITNESS_MACHINE_SERVICE; `readModeState` (203–204) reads it.\n  - The notify parser (428–434) and read parser (662–668) only accept 4 bytes. They build `ModeStateSupportBean(bArr[0])` (time/distance/calorie/count support bits), map `bArr[1]` to `SportModeState` via `a.a.a.c.b.a.m265`, and read the target `HexUtils.getIntValueLittleEndian(bArr,3,2)`. The log labels it 模式状态 / 目标值 (mode state / target value).\n  - `writeModeState` (894–899) sends \"00\"+mode+target LE16.\n- `setModeState` is exposed by the IndoorBikeManager impl (`a/a/a/c/b/b/e.java:195`) and the RowingMachineManager impl (`h.java:195`). The treadmill facade (`i.java:270/313`) exposes only inquire/notify.\n- Neither EQiSports (`NewSdkRunningAc:705`) nor Costway Gymax (`TreadRunningActivity:1287`) calls inquire/notify/setModeState. Both leave `onModeState` as the default no-op. The device-side behaviour therefore comes from the SDK's parser and writer only. The target's units are not established.\n\nAttribution:\n- The declaring package `com.shc.library_equipment` calls itself \"EQiSDK\": `EquipmentApp.LOG_TAG=\"EQiSDK\"`, and `EQIApplication` calls `initEQiSDK`. The SDK's scan-name lists cover EQi's own modules (ESLinker, ESangLinker, EQi TM Linker, EQI-Treadmill-V1) and its OEM brands (AKSO, WELLFIT, GEARSTONE, CITYSPORTS).\n- ESANG/伊尚 is the treadmill brand of 江西伊启实业有限公司 (https://cn.chinadaily.com.cn/a/202108/04/WS610a0a51a3101e7ce975d248.html). eqismart.com titles the company JIANGXI EQI INDUSTRIAL CO., LTD.\n- The same SDK with this exact UUID and parser is in Costway's Gymax v1.3.3 (com.costway.gymax). That app's backend is EQi's: gw-us/iot-us/h5-us.eqisports.com and pk.eqismart.com.\n- Earlier SDK builds without MODE_STATE are in GEARSTONE v1.2.1 (com.citysports.gearstone, same EQiSports codebase) and AKSO A FITNESS v1.1.3 (com.shc.afitness, uses the esang-global OSS bucket).\n- The com.shc namespace maps to no separately identifiable vendor, so the owner is the device/SDK maker EQi.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.yqzz.eqisports",
+                "version_code": 171,
+                "version_name": "1.7.1",
+                "package_path": "AndroZoo/apks/29/com.yqzz.eqisports_29EC88EB60BCD507AC9FE5742FC80BDF580802BAAADB4901D67AA738B2843A60.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `MODE_STATE`."
+            }
+        ],
+        "parent_UUID": "1826"
     },
     {
         "UUID": "ad0cbc8f-c353-427a-b479-37b5efcff6be",
@@ -102092,6 +102157,39 @@
         "parent_UUID": "ab00"
     },
     {
+        "UUID": "a93924ab-e845-56c7-8b00-469d7aabe8fc",
+        "company": "Quantic Cloud Technologies Private Limited",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Takes auth-keyed JSON commands for the school bell controller: auth, getSound (list stored sounds), playSound, rtcUpdate (set its clock), btClassic (switch Bluetooth Classic audio) and server (start the Wi-Fi file server used for HTTP schedule and firmware uploads). The app reads the JSON status reply back from the same characteristic.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of digital.dd v0.0.351 (versionCode 351), in Java field `g`, declared in Java package `defpackage` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digital.dd v0.0.351: used as a GATT Characteristic of service c0b49b3b-420e-59f6-ab08-9adeee6a8a31. Host-app characteristic under c0b49b3b, written through the BLE router.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: q11.g is the command argument j. Writes: syncPlanV2/c.java:225-228 (auth), :372-391 (playSound, btClassic, server) and defpackage/fy0.java:39-52 (getSound, rtcUpdate). g11.java:166-240 parses replies by obj. Bell plans and OTA images go over HTTP to 192.168.4.1 (/upload, /upload-bin; BellDeviceViewModel$pushPlanToDevice$1, $pushOtaToDevice$1), not over BLE.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "digital.dd",
+                "version_code": 351,
+                "version_name": "0.0.351",
+                "package_path": "AndroZoo/apks/27/digital.dd_27DA09951D49835BA2E939B4DD4790A4E8703F304BF56333E9943C2C026B290A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `g`."
+            }
+        ],
+        "parent_UUID": "c0b49b3b-420e-59f6-ab08-9adeee6a8a31"
+    },
+    {
         "UUID": "a26ab4cb-63f6-40b8-a644-6c0f3d23c385",
         "company": "REMware, Inc.",
         "UUID_name": "Last connection error",
@@ -105900,6 +105998,38 @@
                 "version_name": "1.0.25",
                 "package_path": "AndroZoo/apks/28/com.onecoder.onebiker_28583D43E76575860E574030C69D2A3B63E3986E18EC33BA777113832E63ECEE.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_ARMBAND_WRITEA2`."
+            }
+        ]
+    },
+    {
+        "UUID": "a800",
+        "company": "Shenzhen Personal Motion & Physical Data Co., Ltd.",
+        "UUID_name": "MAIN_SERVICE",
+        "UUID_purpose": "Main proprietary service of the hybrid watch. It holds the characteristics the app uses for watch commands and responses (a801, or a802 on older-protocol watches), for downloading stored history data (a802/a803), and for firmware updates (a803/a804).",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.kangshuo.lenovo.smart v3.0.0 (versionCode 300), in Java field `MAIN_SERVICE`, declared in Java package `com.pmpd.protocol.ble` (third-party SDK). Classification source: field-name:MAIN_SERVICE.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.kangshuo.lenovo.smart v3.0.0: used as a GATT Service. Every pmpd BleWriteListener returns BleChannel.MAIN_SERVICE as its send service, and BleHelper passes it to BluetoothGatt.getService.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source code: BleChannel.MAIN_SERVICE is returned by BaseBleWriteListener.getSendBleService(). BleHelper.checkBleCharacteristicWhenWrite resolves it with BluetoothGatt.getService before every characteristic write or notify-enable. Owner: the declaring package is com.pmpd, the same name as the original Lenovo Watch app (com.pmpd.dmap.lenovo; iOS twin bundle com.pmpd.lenovo, seller lenovo(chengdu) limited, privacy policy at manage.ipowerful.cn). The SDK defaults the watch name to \"iPowerful\" (com/pmpd/util/bluetooth/DeviceMessage.java). Its SslHelper truststore (assets/truststore.bks) pins test.api.app.ipowerful.cn, and its client certificate (client.bks) is for my.app.ipmpd.com. The iPowerful app (Play smart.p0000) is published by \"Shenzhen Personal Motion & Physical Data Co., Ltd.\", which expands to PMPD (https://apkpure.com/ipowerful/smart.p0000). Its App Store seller is \"Shenzhen Personal Data Managment and Service Co., Ltd\" / 深圳个人数据管理服务有限公司, site ipowerful.cn (https://web.archive.org/web/20191106081249/https://apps.apple.com/us/app/ipowerful/id1334494216). Hardware: DeviceCompat recognises model codes C001–C007, H001 and F001, and the protocol packages are named c001/c007. These match SMART MOVT Technology Co., Ltd (Shenzhen) smart-movement series (https://www.prnewswire.com/news-releases/smart-movt-launches-revolutionary-smart-watch-movement-at-baselworld-watch-and-jewelry-show-300238193.html). A Lenovo Watch 9 review names Smart Movt as the watch maker (https://mysku.club/blog/jd/63479.html). Public confirmation: Gadgetbridge defines a800 as UUID_SERVICE_WATCH9 / UUID_SERVICE_WATCHXPLUS (https://github.com/Freeyourgadget/Gadgetbridge/blob/master/app/src/main/java/nodomain/freeyourgadget/gadgetbridge/devices/lenovo/watchxplus/WatchXPlusConstants.java). No other vendor using a800 was found; HTC's RE camera uses service 0000a000. Credited to the SDK vendor per the unit rule. Smart Movt (module maker) and Lenovo (watch brand) are the alternatives a curator may prefer.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.kangshuo.lenovo.smart",
+                "version_code": 300,
+                "version_name": "3.0.0",
+                "package_path": "AndroZoo/apks/29/com.kangshuo.lenovo.smart_29F39C7200C80C98C9694442830649E2CEFD09BD85CBA8027BDED7D5748B7B6C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `MAIN_SERVICE`."
             }
         ]
     },

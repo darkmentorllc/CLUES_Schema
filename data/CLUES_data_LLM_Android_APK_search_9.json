@@ -207186,6 +207186,39 @@
         ]
     },
     {
+        "UUID": "9be3c6fd-6e6e-5841-9465-ec2dbd7e9773",
+        "company": "Quantic Cloud Technologies Private Limited",
+        "UUID_name": "attandance_chr_uuid",
+        "UUID_purpose": "Returns the device's JSON info, which the app reads after connecting and after setup. On the QR attendance device it holds the ID, name, Wi-Fi state, SSID, signal strength and RTC time. On Xero vehicle units it holds the ID, key, battery, odometer, GPS position, speed and time.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of digital.dd v0.0.351 (versionCode 351), in Java field `b`, declared in Java package `defpackage` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digital.dd v0.0.351: used as a GATT Characteristic of service 586fac78-17c0-5426-8355-2d3542af6717. Host-app characteristic under 586fac78, read through the BLE router.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Firmware: attandance_chr_uuid, flags READ|NOTIFY under attandance_svc_uuid (gatt_svc.c). App: q11.b/q11.i, read via e11.m1 -> BluetoothGatt.readCharacteristic, called from module/common/a.java G(). b11.java:85-149 parses the reply as IotQRDeviceDto for TTAM_V1 or TelematicDeviceInfo for TTXEROBLE/TTXEROIOT. The public firmware's notify path only sends a test counter every 8 s, so the field list comes from the app's parsers.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "digital.dd",
+                "version_code": 351,
+                "version_name": "0.0.351",
+                "package_path": "AndroZoo/apks/27/digital.dd_27DA09951D49835BA2E939B4DD4790A4E8703F304BF56333E9943C2C026B290A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `b`."
+            }
+        ],
+        "parent_UUID": "586fac78-17c0-5426-8355-2d3542af6717"
+    },
+    {
         "UUID": "9049e890-fb9a-4c60-ab5f-7be669496208",
         "company": "REMware, Inc.",
         "UUID_name": "Sleep-study chest channel",

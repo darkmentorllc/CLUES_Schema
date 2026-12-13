@@ -57927,6 +57927,170 @@
         "parent_UUID": "730aede3-de22-4e15-9eab-323e18fbe489"
     },
     {
+        "UUID": "6e4000b1-b5a3-f393-e0a9-e50e24dcca9e",
+        "company": "Fujian Newland Auto-ID Tech. Co., Ltd.",
+        "UUID_name": "BT_SERVICE",
+        "UUID_purpose": "Newland Bluetooth UHF RFID reader service. The SDK counts the reader as paired only once it finds this service. The service holds two channel pairs: a pass-through data channel (b2 write / b3 notify) to the reader's UHF RFID module, and a UFC command channel (b4 write / b5 notify) for device control and status reports.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.xpansa.merp.warehouse v3.0.9 (versionCode 172), in Java field `BT_SERVICE_UUID`, declared in Java package `aidc.uhf.pda.args_comm.nls_ble_impl` (third-party SDK). Classification source: cross-file usage:getService(BT_SERVICE_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.xpansa.merp.warehouse v3.0.9: used as a GATT Service. Declared as BT_SERVICE_UUID, assigned from getService at, and every characteristic lookup in NlsBleInst is made under this service.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: This is third-party SDK code in package aidc.uhf.pda.args_comm (NLApisModule, log tags \"NLS-SDK\"/\"NLS-BLE-SDK\", V1.0.3 dated 2026/02/04, native lib aidc_uhf_pda), bundled with Newland's com.nlscan.uhf.lib v12.6. Newland is the vendor for four reasons. (1) NLUrmBleSerialNetDescT.mac_addr defaults to A4:E8:A3:03:20:3A, and IEEE OUI A4-E8-A3 is registered to Fujian Newland Auto-ID Tech Co.,Ltd. (2) The only caller is com.nlscan.uhf.lib.adapters.newland.urm300.v2.NLUrm300V2BleAdapter, through NLApisModule.urmBleCommonOpen → urmBleOpenUR95 (phyIFace 5 = IURM_BLE_SERIAL_NET). (3) UHFConstants names these readers NEWLAND_MODULE_NAME_URM500/URM300/URF520/URF100/URF120. (4) Web search confirms nlscan.com is Newland Auto-ID's official site. The company name follows Bluetooth SIG company ID 0x0B5D. On connect (NlsBleInst.java:586) the SDK bonds, requests MTU 247 and drops the link if it gets anything else, prefers the 2M PHY, then enables CMD-RX and DATA-RX notifications. The UUID reuses the Nordic UART base (6e40xxxx-b5a3-f393-e0a9-e50e24dcca9e) with vendor-chosen slots 00b1–00b5, so it is not a Nordic-defined NUS UUID. No public product page names the BLE reader; \"UR95\" appears only as a function name. Searches: Chrome tools are unavailable in this environment. Sourcegraph returned HTTP 429 with cf-mitigated: challenge on the NUS control, both first and after a 60 s retry, so every code-search form is blocked. WebSearch for the canonical dashed and undashed forms, the fully byte-reversed undashed form 9ECADC240EE5A9E093F3A3B5B100406E, and the reversed C arrays with and without spaces found no relevant pages. A GitHub-restricted search returned only standard NUS 6e400001-3 pages; the top 4 hits were spot-checked. No Bluetooth-base UUID16 short form exists because this is a vendor 128-bit UUID. A product-context search (Newland UHF RFID + 6E4000B1) found nothing.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.xpansa.merp.warehouse",
+                "version_code": 172,
+                "version_name": "3.0.9",
+                "package_path": "AndroZoo/apks/29/com.xpansa.merp.warehouse_292AC08E3C3C97CA220594168BA3C18A8D2582DAE500CAD5C665CAD0B462D23C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BT_SERVICE_UUID`."
+            }
+        ]
+    },
+    {
+        "UUID": "6e4000b2-b5a3-f393-e0a9-e50e24dcca9e",
+        "company": "Fujian Newland Auto-ID Tech. Co., Ltd.",
+        "UUID_name": "BT_DATA_TX_CHARACTERISTIC",
+        "UUID_purpose": "Writes pass-through (transparent) data from the SDK's native UHF reader-module library to the Bluetooth RFID reader, split into chunks of up to 220 bytes. This is the transmit half of the BLE serial link that carries the reader-module API traffic.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.xpansa.merp.warehouse v3.0.9 (versionCode 172), in Java field `BT_DATA_TX_CHARACTERISTIC_UUID`, declared in Java package `aidc.uhf.pda.args_comm.nls_ble_impl` (third-party SDK). Classification source: cross-file usage:getCharacteristic(BT_DATA_TX_CHARACTERISTIC_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.xpansa.merp.warehouse v3.0.9: used as a GATT Characteristic of service 6e4000b1-b5a3-f393-e0a9-e50e24dcca9e. Looked up with getCharacteristic under the BT_SERVICE service and written with writeCharacteristic in urmSendData.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: NlsBleInst.urmSendData writes it with WRITE_TYPE_DEFAULT and waits for onCharacteristicWrite. It is called only from NLApisModule.cbBleSerialNetSend, which has no Java callers, so it is a JNI callback from libaidc_uhf_pda. That callback serves the device opened with phyIFace 5 (BLE serial net) by urmBleOpenUR95 → nlUrmOpen. The native library is not in this base APK (no .so files), so the frame format and the exact operations sent here (presumably the nlUFC*/nlUrm* calls such as inventory and tag access) cannot be checked. The Newland attribution evidence is under 6e4000b1. Exact-form web and GitHub searches found nothing, and Sourcegraph was blocked.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.xpansa.merp.warehouse",
+                "version_code": 172,
+                "version_name": "3.0.9",
+                "package_path": "AndroZoo/apks/29/com.xpansa.merp.warehouse_292AC08E3C3C97CA220594168BA3C18A8D2582DAE500CAD5C665CAD0B462D23C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BT_DATA_TX_CHARACTERISTIC_UUID`."
+            }
+        ],
+        "parent_UUID": "6e4000b1-b5a3-f393-e0a9-e50e24dcca9e"
+    },
+    {
+        "UUID": "6e4000b3-b5a3-f393-e0a9-e50e24dcca9e",
+        "company": "Fujian Newland Auto-ID Tech. Co., Ltd.",
+        "UUID_name": "BT_DATA_RX_CHARACTERISTIC",
+        "UUID_purpose": "Notifies pass-through data from the reader's UHF RFID module to the SDK. Each frame starts with 0x5D 0xCC, has the payload length at byte 4 and the payload from byte 7, and is payload + 9 bytes long. The SDK hands the payload to its native library (nlBleOnDataArrive).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.xpansa.merp.warehouse v3.0.9 (versionCode 172), in Java field `BT_DATA_RX_CHARACTERISTIC_UUID`, declared in Java package `aidc.uhf.pda.args_comm.nls_ble_impl` (third-party SDK). Classification source: cross-file usage:getCharacteristic(BT_DATA_RX_CHARACTERISTIC_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.xpansa.merp.warehouse v3.0.9: used as a GATT Characteristic of service 6e4000b1-b5a3-f393-e0a9-e50e24dcca9e. Looked up with getCharacteristic under the BT_SERVICE service and used to enable notifications through BleFuncUtils.enableNotification.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: NlsBleInst.postAction_cfgBleConnEnNotifyData enables notifications through CCCD 2902. The onCharacteristicChanged/onCharacteristicRead → onDataArrived path checks DATA_RECVED_START_PACKET_HEX {0x5D,0xCC} and the length, and logs \"透传数据不完整(长度不够), 丢弃\" (\"pass-through data incomplete, discarded\"). The SDK's com.nlscan NewlandUUIDS uses the same 5DCC packet marker. The meaning of the payload is inside the absent native library. The Newland attribution evidence is under 6e4000b1.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.xpansa.merp.warehouse",
+                "version_code": 172,
+                "version_name": "3.0.9",
+                "package_path": "AndroZoo/apks/29/com.xpansa.merp.warehouse_292AC08E3C3C97CA220594168BA3C18A8D2582DAE500CAD5C665CAD0B462D23C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BT_DATA_RX_CHARACTERISTIC_UUID`."
+            }
+        ],
+        "parent_UUID": "6e4000b1-b5a3-f393-e0a9-e50e24dcca9e"
+    },
+    {
+        "UUID": "6e4000b4-b5a3-f393-e0a9-e50e24dcca9e",
+        "company": "Fujian Newland Auto-ID Tech. Co., Ltd.",
+        "UUID_name": "BT_CMD_TX_CHARACTERISTIC",
+        "UUID_purpose": "Writes Newland UFC text commands framed \"~<SOH>0000#…;<ETX>\" to the Bluetooth RFID reader. Commands include URFEXT91T (peripheral power on/off), URFEXT93T (device info: SN, MID, date, SKU, hardware version, name, module), URFEXT94T (buzzer), URFEXT95T (enter sleep) and URFEXT96T, which binds the trigger key to the URFIST1/URFIST0 inventory start/stop commands.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.xpansa.merp.warehouse v3.0.9 (versionCode 172), in Java field `BT_CMD_TX_CHARACTERISTIC_UUID`, declared in Java package `aidc.uhf.pda.args_comm.nls_ble_impl` (third-party SDK). Classification source: cross-file usage:getCharacteristic(BT_CMD_TX_CHARACTERISTIC_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.xpansa.merp.warehouse v3.0.9: used as a GATT Characteristic of service 6e4000b1-b5a3-f393-e0a9-e50e24dcca9e. Looked up with getCharacteristic under the BT_SERVICE service and written with writeCharacteristic in urmSendCtrl.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: NlsBleInst.urmSendCtrl writes it (WRITE_TYPE_DEFAULT, chunks of up to 220 bytes). It is called from NLApisModule.bleSerialNetQA, whose frames come from UfcParser.genUFCRequest (UFC_HEADER 7E 01 30 30 30 30, tail 3B 03). The callers are urmBleCommonPeripheralPower, urmBleGetDevInfo, urmBleCommonBuzz, urmBleCommonEnterSleep and urmBleSetKeyInstuction. The last one runs during connection setup (postAction_UrmBleCfgX1500), and its hex payload decodes to \"~\\x010000@URFIEC0T0N0R,IST1;\\x03|…IST0…\". URFIST with data 1/0 is StartInvAsync/StopInvAsync in Newland's URF520CMDs. Which trigger action (press or release) maps to start and which to stop is not established. The Newland attribution evidence is under 6e4000b1.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.xpansa.merp.warehouse",
+                "version_code": 172,
+                "version_name": "3.0.9",
+                "package_path": "AndroZoo/apks/29/com.xpansa.merp.warehouse_292AC08E3C3C97CA220594168BA3C18A8D2582DAE500CAD5C665CAD0B462D23C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BT_CMD_TX_CHARACTERISTIC_UUID`."
+            }
+        ],
+        "parent_UUID": "6e4000b1-b5a3-f393-e0a9-e50e24dcca9e"
+    },
+    {
+        "UUID": "6e4000b5-b5a3-f393-e0a9-e50e24dcca9e",
+        "company": "Fujian Newland Auto-ID Tech. Co., Ltd.",
+        "UUID_name": "BT_CMD_RX_CHARACTERISTIC",
+        "UUID_purpose": "Notifies the reader's UFC replies and status reports, framed with 0x5D 0xCD and \"<STX><SOH>0000…;<ETX>\". These carry ACK/NAK answers to the command channel and unsolicited reports: trigger-key events (90T), device ready (92T), battery capacity (97T), charging state (98T), battery temperature (99T), inventory state (URF IST), GPI level changes, and AA55BBCC-framed tag-inventory data (EPC, TID, RSSI, antenna, frequency and more).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.xpansa.merp.warehouse v3.0.9 (versionCode 172), in Java field `BT_CMD_RX_CHARACTERISTIC_UUID`, declared in Java package `aidc.uhf.pda.args_comm.nls_ble_impl` (third-party SDK). Classification source: cross-file usage:getCharacteristic(BT_CMD_RX_CHARACTERISTIC_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.xpansa.merp.warehouse v3.0.9: used as a GATT Characteristic of service 6e4000b1-b5a3-f393-e0a9-e50e24dcca9e. Looked up with getCharacteristic under the BT_SERVICE service and used to enable command notifications through BleFuncUtils.enableNotification.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: NlsBleInst.postAction_cfgBleConnEnNotifyCmd enables notifications through CCCD 2902. reStartReadCmdChannel also re-reads the characteristic after every read. onCmdArrived checks CMD_RECVED_START_PACKET_HEX {0x5D,0xCD} and passes the payload to NLApisModule.nlBleOnCmdArrive → UfcParser.appendRaw → parseOneCmdItem/isBleReport and procAsyncReportData. The report codes map to the SDK constants DTURM_BT_KEY_EVENT 38, DTURM_BT_BATTTERY_CAPACITY 34, _CHARGING 35 and _TEMPERATURE 37. A 92T report triggers postAction_onBleReady, which fetches the UHF module ID (URM500/URM300V2) and sets up the trigger key. The Newland attribution evidence is under 6e4000b1.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.xpansa.merp.warehouse",
+                "version_code": 172,
+                "version_name": "3.0.9",
+                "package_path": "AndroZoo/apks/29/com.xpansa.merp.warehouse_292AC08E3C3C97CA220594168BA3C18A8D2582DAE500CAD5C665CAD0B462D23C.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `BT_CMD_RX_CHARACTERISTIC_UUID`."
+            }
+        ],
+        "parent_UUID": "6e4000b1-b5a3-f393-e0a9-e50e24dcca9e"
+    },
+    {
         "UUID": "64b4e8b5-0de5-401b-a21d-acc8db3b913a",
         "company": "Hangzhou Dashi Wisdom Technology Co., Ltd.",
         "UUID_name": "SUOTA_VERSION",
@@ -68411,6 +68575,104 @@
             }
         ],
         "parent_UUID": "6e400011-b5a3-f393-e0a9-e50e24dcca9e"
+    },
+    {
+        "UUID": "60910001-eef7-4b20-a0be-cf7a163415fc",
+        "company": "Intellicar Telematics Private Limited",
+        "UUID_name": "CONNECTION_SERVICE_UUID",
+        "UUID_purpose": "BLE service of Intellicar's Flash vehicle telematics device. The Flash SDK scans for it, then uses its write/notify characteristic pair to exchange chunked command and response sessions with the device. The commands include immobilize/mobilize, output control, start charging, KLE lock/unlock and GPS/CAN/GSM/device-info requests.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of digital.dd v0.0.351 (versionCode 351), in Java field `a`, declared in Java package `com.intellicar.flash.Flash.BleScanManager` (third-party SDK). Classification source: cross-file usage:getService(a).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digital.dd v0.0.351: used as a GATT Service. Intellicar service UUID used as a scan filter and in device connection.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Named CONNECTION_SERVICE_UUID in Intellicar's own unobfuscated com/intellicar/flash/Flash/Config$Ble (corpus APK com.intellicar.intellicarnewble, Intellicar Ace, Play developer INTELLICAR TELEMATICS PRIVATE LIMITED, Bengaluru). It is serviceUuids in Intellicar's public iOS SDK: https://github.com/intellicar/lafm_ios_sdk/blob/main/LAFM.framework/Headers/BleConfig.swift. In digital.dd: v62.java:14 (an obfuscated copy of Config.Ble), the ScanFilter in com/intellicar/flash/Flash/BleScanManager/a.java:53, and getService in l11.java:111 and BleManager$sendDataToDevice$1.java:73. DeviceCode is ITLCFLASH. The command list is at https://docs.intellicar.in/flash-mobile-sdk/android-sdk.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "digital.dd",
+                "version_code": 351,
+                "version_name": "0.0.351",
+                "package_path": "AndroZoo/apks/27/digital.dd_27DA09951D49835BA2E939B4DD4790A4E8703F304BF56333E9943C2C026B290A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `a`."
+            }
+        ]
+    },
+    {
+        "UUID": "60910002-eef7-4b20-a0be-cf7a163415fc",
+        "company": "Intellicar Telematics Private Limited",
+        "UUID_name": "WRITE_CHARACTERISTIC_UUID",
+        "UUID_purpose": "Receives the app's commands and session acknowledgements for the Intellicar Flash device as 20-byte raw-beacon chunks (write without response), framed by SESSION_START/CHUNK/SESSION_END opcodes.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of digital.dd v0.0.351 (versionCode 351), in Java field `c`, declared in Java package `defpackage` (third-party SDK). Classification source: cross-file usage:getCharacteristic(c).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digital.dd v0.0.351: used as a GATT Characteristic of service 60910001-eef7-4b20-a0be-cf7a163415fc. Intellicar characteristic under 60910001, written by the BLE sender.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: WRITE_CHARACTERISTIC_UUID in Intellicar's Config$Ble and write in lafm_ios_sdk BleConfig.swift. In digital.dd it is v62.c. BleManager$sendDataToDevice$1.java:74-90 writes the raw beacon with setWriteType(1). RawBeaconManager/a.java d() sends SESSION_END and response chunks through the same path. The commands come from com/intellicar/flash/Flash/a.java (output_1/2_enable/disable, io_board_immobilize/mobilize, io_board_kle_unlock, mosfet_cmd, start_charging, get_gps/can/gsm/acc/device_info/sys_info).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "digital.dd",
+                "version_code": 351,
+                "version_name": "0.0.351",
+                "package_path": "AndroZoo/apks/27/digital.dd_27DA09951D49835BA2E939B4DD4790A4E8703F304BF56333E9943C2C026B290A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `c`."
+            }
+        ],
+        "parent_UUID": "60910001-eef7-4b20-a0be-cf7a163415fc"
+    },
+    {
+        "UUID": "60910003-eef7-4b20-a0be-cf7a163415fc",
+        "company": "Intellicar Telematics Private Limited",
+        "UUID_name": "READ_CHARACTERISTIC_UUID",
+        "UUID_purpose": "Notifies the app with the Intellicar Flash device's raw-beacon session chunks (command responses and device data, in sessions of up to 2,304 bytes). The SDK reassembles them and acknowledges over the write characteristic.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of digital.dd v0.0.351 (versionCode 351), in Java field `b`, declared in Java package `defpackage` (third-party SDK). Classification source: cross-file usage:getCharacteristic(b).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digital.dd v0.0.351: used as a GATT Characteristic of service 60910001-eef7-4b20-a0be-cf7a163415fc. Intellicar notify characteristic under 60910001, with the CCCD written on it.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: READ_CHARACTERISTIC_UUID in Intellicar's Config$Ble and read in lafm_ios_sdk BleConfig.swift. In digital.dd it is v62.b. l11.java:113-125 reads it, enables notifications and writes the 0x2902 CCCD. onCharacteristicChanged goes to j11, then RawBeaconManager.d(), which parses the opcodes (SESSION_START, SESSION_ACK, CHUNK, CHUNK_REQUEST, SESSION_STATUS_REQUEST, SESSION_END) and rejects sessions over 2304 bytes.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "digital.dd",
+                "version_code": 351,
+                "version_name": "0.0.351",
+                "package_path": "AndroZoo/apks/27/digital.dd_27DA09951D49835BA2E939B4DD4790A4E8703F304BF56333E9943C2C026B290A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `b`."
+            }
+        ],
+        "parent_UUID": "60910001-eef7-4b20-a0be-cf7a163415fc"
     },
     {
         "UUID": "669a0c20-0008-6c91-e411-7645801a32d7",
@@ -113188,6 +113450,38 @@
             }
         ],
         "parent_UUID": "4e7777fb-78c4-4bc7-a8ac-3a95dcdbb041"
+    },
+    {
+        "UUID": "65764386-c0c4-5896-abec-d08151f92013",
+        "company": "Quantic Cloud Technologies Private Limited",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Delivers a JSON id record for each QR code scanned on the attendance device. The app's live attendance screen timestamps each record and marks that student or staff member present.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of digital.dd v0.0.351 (versionCode 351), in Java field `k`, declared in Java package `defpackage` (third-party SDK). Classification source: file-level-default.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of digital.dd v0.0.351: used as a GATT Characteristic. Characteristic UUID carried in the BLE message DTO and forwarded by the BLE router; subscription path untraced.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: q11.k. b11.java:246-254 and g11.java:248 forward its value to the core-service PublishSubject r (com/quantic/mob/core/service/b.java:86). LiveStudentAttendanceViewModel subscribes to it (this.g = bVar.r), and its startReadingDeviceResponses parses BleAttendanceVo{id} into QrScanData and runs updateData. The parent service is not established. The q11 field order (h=586fac78, i, j, k) suggests the attendance service, but the public firmware defines only two characteristics.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "digital.dd",
+                "version_code": 351,
+                "version_name": "0.0.351",
+                "package_path": "AndroZoo/apks/27/digital.dd_27DA09951D49835BA2E939B4DD4790A4E8703F304BF56333E9943C2C026B290A.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `k`."
+            }
+        ]
     },
     {
         "UUID": "6e800004-b5a3-f393-e0a9-e50e24dcca9e",

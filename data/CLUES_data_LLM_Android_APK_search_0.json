@@ -17646,6 +17646,137 @@
         "parent_UUID": "fdc9"
     },
     {
+        "UUID": "00005500-d102-11e1-9b23-10025b00a5a5",
+        "company": "ABT Sportsline GmbH",
+        "UUID_name": "SERVICE_UUID",
+        "UUID_purpose": "Hosts the myABT app's command, data-notification and serial-number challenge channel on ABT Engine Control performance modules (BLE names AECV3/AECV4) and the ABT Sound Control module (ASCV1). The app also filters its BLE scan on this UUID to find these units.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of de.abtsportsline.myabt v5.4 (versionCode 2608010), in Java field `SERVICE_UUID`. Classification source: field-name:AEC_SERVICE.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of de.abtsportsline.myabt v5.4: used as a GATT Service. Service discovery matches getUuid to this UUID and then fetches 5501/5502/5503 from it in the AEC and ASC branches; it is also a ScanFilter service filter.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Host code, not an SDK. BluetoothManager.java:108 AEC_SERVICE; ConnectDeviceActivity.java:40 SERVICE_UUID is passed to startScanning as a ScanFilter (lines 166/182). gattCallback$1.java:1811/1853 matches the service and binds 5501-5503 in the AEC and ASC branches. The base is a CSR uEnergy look-alike: its node is 10:02:5B:00:A5:A5, while CSR/Qualcomm use 00:02:5B:00:A5:A5. That is one nibble apart, so this is not the CSR/Qualcomm 00005500 value. No other corpus app and no published CLUES record uses this node. The staged UUID_name is \"SERVICE_UUID\"; the curator should rename it to AEC_SERVICE, because names are applied only over \"Unknown\".",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "de.abtsportsline.myabt",
+                "version_code": 2608010,
+                "version_name": "5.4",
+                "package_path": "AndroZoo/apks/24/de.abtsportsline.myabt_24286B3D97E798F61F1419ACCC05F684F62226BE5A5BF2FB7BAA07930AAB2247.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
+            }
+        ]
+    },
+    {
+        "UUID": "00005501-d102-11e1-9b23-10025b00a5a5",
+        "company": "ABT Sportsline GmbH",
+        "UUID_name": "AEC_WRITE_CHARACTERISTIC",
+        "UUID_purpose": "Receives the app's one-byte commands to the ABT Engine Control: admin/meta data requests (0x20/0x21), live-data start/stop (0x22/0x23), fault-memory read/clear (0x24/0x25), Charisma driving-mode IDs, the Vmax override (0x52 + date, start speed, factor), IWI water-injection status/error/clear/maintenance-reset and venting-routine requests (0x70-0x77), and control-unit firmware updates (0x10 start, data packets, 0x12 finish). On ABT Sound Control it requests admin data (0x20) and sets sound RPM/load values (0x50).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of de.abtsportsline.myabt v5.4 (versionCode 2608010), in Java field `AEC_WRITE_CHARACTERISTIC`. Classification source: field-name:AEC_WRITE_CHARACTERISTIC.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of de.abtsportsline.myabt v5.4: used as a GATT Characteristic of service 00005500-d102-11e1-9b23-10025b00a5a5. Fetched with getCharacteristic on the 5500 service in the AEC and ASC discovery branches, stored as writeChara/writeCharacteristicASC, and written with BluetoothGatt.writeCharacteristic.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Write calls are in BluetoothManager.java: getAdminDataFromAEC/ASC 697/703, getMetaData 723, clearErrorCodes 1049, clearIwiErrorCodes 1056, getIwiErrorBlock/getIwiStatus 1231/1239, getPeriodicalData 1249, venting 1316/1365, readErrorCodes 1540, requestFlashStart 1558, resetIwiMaintenance 1566, setCharisma 1704, setVmax 1819, stopPeriodicalData 1892, updateSoundControlValues 1917, writeFlashComplete/writeFlashPackage 1936/1945.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "de.abtsportsline.myabt",
+                "version_code": 2608010,
+                "version_name": "5.4",
+                "package_path": "AndroZoo/apks/24/de.abtsportsline.myabt_24286B3D97E798F61F1419ACCC05F684F62226BE5A5BF2FB7BAA07930AAB2247.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `AEC_WRITE_CHARACTERISTIC`."
+            }
+        ],
+        "parent_UUID": "00005500-d102-11e1-9b23-10025b00a5a5"
+    },
+    {
+        "UUID": "00005502-d102-11e1-9b23-10025b00a5a5",
+        "company": "ABT Sportsline GmbH",
+        "UUID_name": "AEC_READ_CHARACTERISTIC",
+        "UUID_purpose": "Notifies the app with ABT Engine Control replies: admin data (VIN, ECU and software numbers, engine code/type, main/CAN software versions), live engine values (ignition, speed, RPM, coolant/oil temperature, boost pressure, battery voltage, intake-air temperature, ABT added power/torque), fault codes, IWI status/errors, venting-routine data and Charisma acknowledgements. On ABT Sound Control it reports the VIN, device type (active sound vs body sound), RPM/load settings and software/hardware versions.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of de.abtsportsline.myabt v5.4 (versionCode 2608010), in Java field `AEC_READ_CHARACTERISTIC`. Classification source: field-name:AEC_READ_CHARACTERISTIC.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of de.abtsportsline.myabt v5.4: used as a GATT Characteristic of service 00005500-d102-11e1-9b23-10025b00a5a5. Fetched from the 5500 service in both branches and passed to setCharacteristicNotification, which calls getDescriptor(2902) and writeDescriptor.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: gattCallback$1.java genericOnCharacteristicChanged: ASC branch 317-375; AEC 0x30 admin blocks 382-490; 0x31 value-availability flags 517-616; 0x32 live data 783+; 0x34 errors 1002-1053; admin/meta/venting/Charisma acks 1067-1169. Notifications are enabled through CCCD 2902 (BluetoothManager.java:846).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "de.abtsportsline.myabt",
+                "version_code": 2608010,
+                "version_name": "5.4",
+                "package_path": "AndroZoo/apks/24/de.abtsportsline.myabt_24286B3D97E798F61F1419ACCC05F684F62226BE5A5BF2FB7BAA07930AAB2247.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `AEC_READ_CHARACTERISTIC`."
+            }
+        ],
+        "parent_UUID": "00005500-d102-11e1-9b23-10025b00a5a5"
+    },
+    {
+        "UUID": "00005503-d102-11e1-9b23-10025b00a5a5",
+        "company": "ABT Sportsline GmbH",
+        "UUID_name": "AEC_CHALLENGE_CHARACTERISTIC",
+        "UUID_purpose": "Authenticates the app to an ABT Engine Control or ABT Sound Control unit. The app enables notifications, writes the unit's user-entered serial number as UTF-8, and the module notifies 00 EE (accepted; the app then requests admin data) or 00 FF (rejected).",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of de.abtsportsline.myabt v5.4 (versionCode 2608010), in Java field `AEC_CHALLENGE_CHARACTERISTIC`. Classification source: field-name:AEC_CHALLENGE_CHARACTERISTIC.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of de.abtsportsline.myabt v5.4: used as a GATT Characteristic of service 00005500-d102-11e1-9b23-10025b00a5a5. Fetched from the 5500 service into challengeChara and passed to setCharacteristicNotification from onDescriptorWrite; onCharacteristicChanged parses its replies as challenge responses.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: gattCallback$1.java:1497-1530 writes the serial number (entered in ConnectDeviceActivity.java:164/181); 123-187 parses the 00 EE / 00 FF replies and stores the serial and device address; 1733-1776 enables its notifications after 5502.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "de.abtsportsline.myabt",
+                "version_code": 2608010,
+                "version_name": "5.4",
+                "package_path": "AndroZoo/apks/24/de.abtsportsline.myabt_24286B3D97E798F61F1419ACCC05F684F62226BE5A5BF2FB7BAA07930AAB2247.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `AEC_CHALLENGE_CHARACTERISTIC`."
+            }
+        ],
+        "parent_UUID": "00005500-d102-11e1-9b23-10025b00a5a5"
+    },
+    {
         "UUID": "03780e00-7fad-465f-ba06-f012cdc657f4",
         "company": "EVN Bulgaria",
         "UUID_name": "ONESIGNAL_APP_ID",
@@ -60468,6 +60599,105 @@
         "parent_UUID": "04315100-0000-ffff-2621-3775edc659ad"
     },
     {
+        "UUID": "0050",
+        "company": "Chongqing Zhouhai Intelligent Technology Co., Ltd.",
+        "UUID_name": "UUID_BERRY_RING_PROTOBUF_PROTOCOL_READ",
+        "UUID_purpose": "Reports the smart ring's Berry protocol version. After service discovery the app reads it, takes bytes 8.7.6 as the version and continues only if it is 1.0.0. Otherwise it reports 'protocol not supported' and drops and re-establishes the connection.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.zhapp.zerolifestyle v5.7.0 (versionCode 57), in Java field `UUID_BERRY_RING_PROTOBUF_PROTOCOL_READ`. Classification source: cross-file usage:getCharacteristic(UUID_BERRY_RING_PROTOBUF_PROTOCOL_READ).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.zhapp.zerolifestyle v5.7.0: used as a GATT Characteristic of service 6666. getCharacteristic is called inside the 6666 service branch under the BERRY_RING protocol, and the UUID is matched again in a characteristic handler.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source is com.zhapp.zerolifestyle 5.7.0, Zhouhai's own com.zhapp.ble SDK.\n- UuidUtils.java:41 defines this UUID beside UUID_BERRY_RING_PROTOBUF_SERVICE 0x6666 (:40).\n- BerryRingService.java:299-301 takes it from service 6666 only when the bound protocol is 'Berry-Ring' and queues it for readCharacteristic (:313-335).\n- characteristicRead (:847 onward) builds value[8].value[7].value[6] and compares it with BerryParsing.PROTOCOL_VERSION '1.0.0' (parsing/BerryParsing.java:203).\n- On a mismatch it raises BerryConnectionFailureCallBack SDK_PROTOCOL_NOT_SUPPORT, and connectBleRXError calls disconnect() then connect() (:1618-1621).\nThe same constant is in 14 Zhouhai-built corpus APKs. No other vendor's use is known, but code search was blocked (see notes).",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.zhapp.zerolifestyle",
+                "version_code": 57,
+                "version_name": "5.7.0",
+                "package_path": "AndroZoo/apks/28/com.zhapp.zerolifestyle_28A2D239626AA7B2C117B70AB1442D97D6C7D99A7C588AA8850F5238D8DA5C89.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_BERRY_RING_PROTOBUF_PROTOCOL_READ`."
+            }
+        ],
+        "parent_UUID": "6666"
+    },
+    {
+        "UUID": "005e",
+        "company": "Chongqing Zhouhai Intelligent Technology Co., Ltd.",
+        "UUID_name": "UUID_BERRY_RING_PROTOBUF_CHAR_READ",
+        "UUID_purpose": "Sends the smart ring's messages to the app as notifications: acknowledgements, protobuf command replies and ring-initiated requests, and bulk daily-activity, sport-record and log data. The app reassembles and parses them.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.zhapp.zerolifestyle v5.7.0 (versionCode 57), in Java field `UUID_BERRY_RING_PROTOBUF_CHAR_READ`. Classification source: cross-file usage:getCharacteristic(UUID_BERRY_RING_PROTOBUF_CHAR_READ).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.zhapp.zerolifestyle v5.7.0: used as a GATT Characteristic of service 6666. getCharacteristic is called inside the 6666 service branch, and the UUID is matched in onParseData.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source (all in BerryRingService.java unless noted):\n- UuidUtils.java:42 defines it.\n- :302 adds it to the notification list from service 6666 under 'Berry-Ring'. enableNotificationBoolean turns notifications on (:956), then the app requests MTU 517.\n- onCharacteristicChanged leads to onParseData (:1091-1097), parsingBerryBleData and splittingData (:1366 onward).\n- splittingData splits frames on 'HZ' (0x48 0x5A) headers from BleCommonAttributes.java:70-79. 99 99 48 5A is an 8-byte ASK acknowledgement. 66 66 48 5A and 88 88 48 5A are app-request and device-request frames with a length in bytes 7-8. 22, 33 and 44 48 5A start daily, sport and log large-file data.\n- processingData acknowledges each frame through replyAsk (:1362), which writes to 005f, and passes event-1 frames to BerryParsing.parsingProtobuf.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.zhapp.zerolifestyle",
+                "version_code": 57,
+                "version_name": "5.7.0",
+                "package_path": "AndroZoo/apks/28/com.zhapp.zerolifestyle_28A2D239626AA7B2C117B70AB1442D97D6C7D99A7C588AA8850F5238D8DA5C89.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_BERRY_RING_PROTOBUF_CHAR_READ`."
+            }
+        ],
+        "parent_UUID": "6666"
+    },
+    {
+        "UUID": "005f",
+        "company": "Chongqing Zhouhai Intelligent Technology Co., Ltd.",
+        "UUID_name": "UUID_BERRY_RING_PROTOBUF_CHAR_WRITE",
+        "UUID_purpose": "Receives the app's writes to the smart ring, split into MTU-sized chunks: protobuf commands (for example the user ID, profile settings and daily or sport history-data requests), acknowledgements of the ring's messages, and large-file transfers such as firmware (OTA) images.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.zhapp.zerolifestyle v5.7.0 (versionCode 57), in Java field `UUID_BERRY_RING_PROTOBUF_CHAR_WRITE`. Classification source: cross-file usage:getCharacteristic(UUID_BERRY_RING_PROTOBUF_CHAR_WRITE).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.zhapp.zerolifestyle v5.7.0: used as a GATT Characteristic of service 6666. service = getService(6666) is followed by service.getCharacteristic(005f) in the same block.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source:\n- UuidUtils.java:43 defines it.\n- BerryRingService.writeCharacteristic (:1674-1741) gets getService(6666).getCharacteristic(005f) for 'Berry-Ring' (:1685/:1689). Berry-Test uses aa01/aa04 instead.\n- writeData (:1752-1767) splits payloads into MTU-sized chunks, and writeCmd (:1744) queues commands.\n- Callers: BluetoothService.writeBerryCmd (:2916-2920), reached from the ControlBleTools Berry-Ring branches. These are setUserId (:5703-5704), getDailyHistoryData c(11,143,15) (:2248-2250), the sport-data request c(11,143,7) (:2781-2783) and daily/sport data by id (:315-326).\n- Also replyAsk acknowledgements (:1362), and BerryLargeFileManager.java:962/1053/1127/1216 slices sent by startUploadBigDataByBerry (ControlBleTools.java:5939-5955). That path accepts ota, LTO/AGPS and watch-face types; which types a ring accepts is not shown.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.zhapp.zerolifestyle",
+                "version_code": 57,
+                "version_name": "5.7.0",
+                "package_path": "AndroZoo/apks/28/com.zhapp.zerolifestyle_28A2D239626AA7B2C117B70AB1442D97D6C7D99A7C588AA8850F5238D8DA5C89.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_BERRY_RING_PROTOBUF_CHAR_WRITE`."
+            }
+        ],
+        "parent_UUID": "6666"
+    },
+    {
         "UUID": "00003802-0000-1000-8000-00805f9b34fc",
         "company": "Ant Group",
         "UUID_name": "NOTIFICATION_FEEDBACK_SERVICE",
@@ -73154,6 +73384,39 @@
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SECURITY_SERVICE`."
             }
         ]
+    },
+    {
+        "UUID": "0bd4c5d4-62e3-4946-82ea-d7643834d368",
+        "company": "COMWORKS CORE GmbH",
+        "UUID_name": "SuperSense Temperature Data",
+        "UUID_purpose": "Reports the box's four sensor-channel temperature readings as 8 bytes: four BCD-encoded raw ADC values, with 9999 meaning none. The app converts each to °C as raw × 5/1023 × 100 − 50 and shows it with that tank's fill level.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of de.comworks.supersense v2.12.119 (versionCode 119), in Java field `d`, declared in Java package `defpackage` (third-party SDK). Classification source: cross-file usage:getCharacteristic(d).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of de.comworks.supersense v2.12.119: used as a GATT Characteristic of service a0eeb190-6b2a-45fb-966e-d8e49323691f. Looked up as getService(yy0.a).getCharacteristic(yy0.d), then enabled for notifications via queued op 13.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: App code: only the FluidTank session uses it. vn0.d() requires READ and NOTIFY, and vn0.c() enables notifications with un0 type 1, whose error log reads 'Invalid temperature data received' (logger ble_fluid). dm.s() stores TankSensorInfo.lastTemperatureLevel (aa0). rk1.j() computes raw*0.004887585532746823*100-50 per channel. FluidLevelFragment passes the result into each tank's list item (et2). The brewie12 README reports this characteristic as always empty on the SuperSense Laser Pro, so the temperatures probably come only from Bluetooth-Box channels with temperature-capable sensors (unverified). adahmen const.py mislabels it as the level+temperature notify characteristic.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "de.comworks.supersense",
+                "version_code": 119,
+                "version_name": "2.12.119",
+                "package_path": "AndroZoo/apks/26/de.comworks.supersense_26BAE001DBF45D5D3DFB72773967B985F4838485AD8E22BAD14A031DE7A695EA.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `d`."
+            }
+        ],
+        "parent_UUID": "a0eeb190-6b2a-45fb-966e-d8e49323691f"
     },
     {
         "UUID": "00001010-d102-11e1-9b23-00025b00a5a5",
@@ -303949,6 +304212,138 @@
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f1589c`."
             }
         ]
+    },
+    {
+        "UUID": "0cab4efe-9da4-11ee-8c90-0242ac120002",
+        "company": "Universal Devices, Inc.",
+        "UUID_name": "NETWORK_STATUS_CHARACTERISTIC / EISY_PRIMARY_SERVICE",
+        "UUID_purpose": "Primary GATT service for Bluetooth Wi-Fi setup of the eisy home-automation controller. The same UUID is also its network-status characteristic: UD Mobile writes setup commands to it (\"setup.wifi\" after writing the SSID and passphrase, then \"disable.wifi\" or \"wifi.done\" to leave setup), and eisy reports its Wi-Fi connection state on it (\"connected\", \"disconnected\", \"error-1\", \"error-2\").",
+        "UUID_usage_array": [
+            "GATT Service",
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.universaldevices.udmobile v1.6.2 (versionCode 376), in Java field `NETWORK_STATUS_CHARACTERISTIC / EISY_PRIMARY_SERVICE`, declared in Java package `jq` (third-party SDK). Classification source: ambiguous-role-conflict.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.universaldevices.udmobile v1.6.2: used as a GATT Service and Characteristic. Same UUID is fetched as the EISY service and separately matched, written and type-checked as the NETWORK_STATUS characteristic.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Decompiled UD Mobile 1.6.2: hq/a.java EISY_PRIMARY_SERVICE and jq/a.java NETWORK_STATUS_CHARACTERISTIC hold the same string. hq/f.java f() calls gatt.getService(EISY_PRIMARY_SERVICE) and then picks the characteristic by its jq.a UUID; iq/a.java fails with couldNotGetEisyPrimaryService when the service is missing. oq/d.java writes the SSID, the passphrase, then lq.b setupWifi \"setup.wifi\" to this characteristic and waits up to 50 s for its update. lq/d.java parses that update ('Characteristic type is not EisyNetworkStats') into the lq/c.java states. b4/a.java and fh/k.java write \"disable.wifi \" (with a trailing space in lq/b.java) and \"wifi.done\". All values are plain UTF-8 strings (hq/o.java setValue(String)). The Phase-4 marker ('third-party SDK in package jq') is wrong: jq/hq/lq/oq are R8-renamed UD Mobile classes used by com.universaldevices.udmobile...bleWifiConfig.FragBleWifiConfig. Owner: eisy is Universal Devices' controller. tq/a.java finds it by the BLE name 'eisy<6 hex>' and maps that to MAC 00:21:b9:xx:xx:xx; IEEE OUI 00-21-B9 is Universal Devices Inc. This is a v1 UUID dated 2023-12-18 12:50:40.781 UTC, from the same burst as its three siblings. Its node 0242ac120002 is a Docker-container MAC that many unrelated vendors' CLUES UUIDs share (Whoop, Amazon, Garmin, Nanoleaf...), so it is not owner evidence.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.universaldevices.udmobile",
+                "version_code": 376,
+                "version_name": "1.6.2",
+                "package_path": "AndroZoo/apks/24/com.universaldevices.udmobile_2475A05FA249553B0088D6C743DD686B2A15A36ACBF6DB4641758576B0E78470.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `NETWORK_STATUS_CHARACTERISTIC / EISY_PRIMARY_SERVICE`."
+            }
+        ]
+    },
+    {
+        "UUID": "0cab53fe-9da4-11ee-8c90-0242ac120002",
+        "company": "Universal Devices, Inc.",
+        "UUID_name": "SSID_CHARACTERISTIC",
+        "UUID_purpose": "Holds the eisy controller's Wi-Fi network name (SSID). UD Mobile reads it to pre-fill the network eisy is currently set to, and writes the user's home Wi-Fi SSID to it during Bluetooth Wi-Fi setup.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.universaldevices.udmobile v1.6.2 (versionCode 376), in Java field `SSID_CHARACTERISTIC`, declared in Java package `jq` (third-party SDK). Classification source: field-name:SSID_CHARACTERISTIC.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.universaldevices.udmobile v1.6.2: used as a GATT Characteristic of service 0cab4efe-9da4-11ee-8c90-0242ac120002. Looked up under the EISY service and written via the hq.o helper, and observed SSID events are mapped back to it.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: oq/d.java writes the SSID first, after checking 'Network name (SSID) is empty'. FragBleWifiConfig.java handles the value read back as 'Observed SSID' and stores it in the form state (switch map in bleWifiConfig/c.java). Readable characteristics are read on connect in a9/h.java case 16. The SSID is written as a plain UTF-8 string.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.universaldevices.udmobile",
+                "version_code": 376,
+                "version_name": "1.6.2",
+                "package_path": "AndroZoo/apks/24/com.universaldevices.udmobile_2475A05FA249553B0088D6C743DD686B2A15A36ACBF6DB4641758576B0E78470.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `SSID_CHARACTERISTIC`."
+            }
+        ],
+        "parent_UUID": "0cab4efe-9da4-11ee-8c90-0242ac120002"
+    },
+    {
+        "UUID": "0cab5516-9da4-11ee-8c90-0242ac120002",
+        "company": "Universal Devices, Inc.",
+        "UUID_name": "PASSPHRASE_CHARACTERISTIC",
+        "UUID_purpose": "Receives the home Wi-Fi passphrase that UD Mobile writes to the eisy controller during Bluetooth Wi-Fi setup.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.universaldevices.udmobile v1.6.2 (versionCode 376), in Java field `PASSPHRASE_CHARACTERISTIC`, declared in Java package `jq` (third-party SDK). Classification source: field-name:PASSPHRASE_CHARACTERISTIC.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.universaldevices.udmobile v1.6.2: used as a GATT Characteristic of service 0cab4efe-9da4-11ee-8c90-0242ac120002. Looked up under the EISY service via the hq.f helper and written via the hq.o string branch.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: oq/d.java writes it after the SSID and before the \"setup.wifi\" command, after checking 'Network passphrase is empty'. It is written as a plain UTF-8 string through hq/o.java setValue(String). The app never parses a value from it: the FragBleWifiConfig observer handles only the SSID and network-interface characteristics.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.universaldevices.udmobile",
+                "version_code": 376,
+                "version_name": "1.6.2",
+                "package_path": "AndroZoo/apks/24/com.universaldevices.udmobile_2475A05FA249553B0088D6C743DD686B2A15A36ACBF6DB4641758576B0E78470.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `PASSPHRASE_CHARACTERISTIC`."
+            }
+        ],
+        "parent_UUID": "0cab4efe-9da4-11ee-8c90-0242ac120002"
+    },
+    {
+        "UUID": "0cab562e-9da4-11ee-8c90-0242ac120002",
+        "company": "Universal Devices, Inc.",
+        "UUID_name": "NETWORK_INTERFACE_CHARACTERISTIC",
+        "UUID_purpose": "Reports the eisy controller's active network connection as JSON (nic, ip, status, count, nr). UD Mobile reads it to warn that eisy is already on Ethernet (nic \"re0\") or Wi-Fi (nic \"wlan0\") before Wi-Fi credentials are reset, and to get eisy's IP address after Wi-Fi setup so the controller can be added.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.universaldevices.udmobile v1.6.2 (versionCode 376), in Java field `NETWORK_INTERFACE_CHARACTERISTIC`, declared in Java package `jq` (third-party SDK). Classification source: field-name:NETWORK_INTERFACE_CHARACTERISTIC.",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of com.universaldevices.udmobile v1.6.2: used as a GATT Characteristic of service 0cab4efe-9da4-11ee-8c90-0242ac120002. Looked up under the EISY service, read via the hq.m helper, and parsed as JSON.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: gz/a.java and b4/a.java read it and parse nic, ip, status, count and nr ('Could not convert Eisy Bluetooth Status Characteristic to JSON'). When status is not 'disconnected', FragBleWifiConfig.java shows 'Eisy connected to ethernet...' for re0 and 'Eisy is currently connected to WiFi...' for wlan0. After setup, the ip value is returned as ip_string together with the eisy uuid. The meaning of count and nr is not established.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.universaldevices.udmobile",
+                "version_code": 376,
+                "version_name": "1.6.2",
+                "package_path": "AndroZoo/apks/24/com.universaldevices.udmobile_2475A05FA249553B0088D6C743DD686B2A15A36ACBF6DB4641758576B0E78470.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `NETWORK_INTERFACE_CHARACTERISTIC`."
+            }
+        ],
+        "parent_UUID": "0cab4efe-9da4-11ee-8c90-0242ac120002"
     },
     {
         "UUID": "00002940-9b4a-11e8-bfe4-dc4a3e13c140",
