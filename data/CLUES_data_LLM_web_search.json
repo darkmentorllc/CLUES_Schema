@@ -5122,9 +5122,9 @@
     },
     {
         "UUID": "000002fd-3c17-d293-8e48-14fe2e4da212",
-        "company": "Nokia",
-        "UUID_name": "GC5000 Gamepad Vendor-Specific Service",
-        "UUID_purpose": "Vendor-specific BLE GATT service exposed by the Nokia GC5000 / 'Nokia 5000 Game Controller' gamepad. Base xxxxxxxx-3c17-d293-8e48-14fe2e4da212. Sibling members include 00006287-..., 0000d0ff-..., 0000d1ff-... NOTE: Sibling 010002fd-3c17-... was also seen attributed to an OEM 'STYLE' smartwatch line, so this base may be shared across multiple Chinese-OEM products using the same BLE template (or one of the attributions is mistaken).",
+        "company": "Realtek Semiconductor Corp.",
+        "UUID_name": "BBPro",
+        "UUID_purpose": "Vendor GATT service of Realtek's RealSil BBPro (Bee Pro) SDK, declared as BBPRO_SERVICE_UUID in com.realsil.sdk.bbpro.core.gatt. Devices built on Realtek chips expose it, for example the Nokia GC5000 gamepad and Audio-Technica ATH-M50xBT2 headphones; those device makers do not own it.",
         "UUID_usage_array": [
             "GATT Service"
         ],
@@ -5133,6 +5133,14 @@
                 "URL": "https://raw.githubusercontent.com/caniswim/ath-m50xbt2-eq/HEAD/README.md",
                 "description": "Literal UUID present in this file (verified via curl+grep, 2026-05-18 audit). UUID literally appears on this page as `000002fd-3c17-d293-8e48-14fe2e4da212`.",
                 "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Company changed from \"Nokia\" to Realtek Semiconductor Corp. in the 2026-12-13 follow-up to the placeholder-company audit: The service is BBPRO_SERVICE_UUID from Realtek's RealSil BBPro SDK (com.realsil.sdk.bbpro.core.gatt, 37 Android host apps). The Nokia GC5000 gamepad and the Audio-Technica ATH-M50xBT2 expose it because they run Realtek chips; the gamepad also exposes Realtek's RealSil DFU/OTA services (00006287, 0000d0ff) on the same base. Decided by the user on 2026-12-13.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "UUID_name \"GC5000 Gamepad Vendor-Specific Service\" -> \"BBPro\"; UUID_purpose rewritten in the 2026-12-13 follow-up to the placeholder-company audit: renamed from \"GC5000 Gamepad Vendor-Specific Service\" because the UUID belongs to Realtek's SDK, not to the gamepad. Decided by the user on 2026-12-13.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ]
     },
@@ -6905,7 +6913,7 @@
     },
     {
         "UUID": "932c32bd-0001-47a2-835a-a8d455b859dd",
-        "company": "Signify",
+        "company": "Signify Netherlands B.V.",
         "UUID_name": "Unknown configuration characteristic",
         "UUID_purpose": "Characteristic in Philips Hue Light Control Service 932c32bd-0000-47a2-835a-a8d455b859dd. Function not fully documented; likely a configuration or capability register.",
         "UUID_usage_array": [
@@ -6926,7 +6934,7 @@
     },
     {
         "UUID": "932c32bd-1005-47a2-835a-a8d455b859dd",
-        "company": "Signify",
+        "company": "Signify Netherlands B.V.",
         "UUID_name": "Power-loss default state",
         "UUID_purpose": "Characteristic in Philips Hue Light Control Service that stores the bulb's default state after power loss (off/last-state/specific value).",
         "UUID_usage_array": [
@@ -6947,7 +6955,7 @@
     },
     {
         "UUID": "9da2ddf1-0001-44d0-909c-3f3d3cb34a7b",
-        "company": "Signify",
+        "company": "Signify Netherlands B.V.",
         "UUID_name": "Schedule Management characteristic",
         "UUID_purpose": "Characteristic in Philips Hue Schedule Management Service used to enumerate and manage on-bulb schedules.",
         "UUID_usage_array": [
@@ -6968,7 +6976,7 @@
     },
     {
         "UUID": "b8843add-0002-4aa1-8794-c3f462030bda",
-        "company": "Signify",
+        "company": "Signify Netherlands B.V.",
         "UUID_name": "Firmware Update characteristic 2",
         "UUID_purpose": "Characteristic in Philips Hue firmware-update service (b8843add-0000-4aa1-8794-c3f462030bda).",
         "UUID_usage_array": [
@@ -6989,7 +6997,7 @@
     },
     {
         "UUID": "b8843add-0003-4aa1-8794-c3f462030bda",
-        "company": "Signify",
+        "company": "Signify Netherlands B.V.",
         "UUID_name": "Firmware Update characteristic 3",
         "UUID_purpose": "Characteristic in Philips Hue firmware-update service (b8843add-0000-4aa1-8794-c3f462030bda).",
         "UUID_usage_array": [
@@ -7010,7 +7018,7 @@
     },
     {
         "UUID": "b8843add-0004-4aa1-8794-c3f462030bda",
-        "company": "Signify",
+        "company": "Signify Netherlands B.V.",
         "UUID_name": "Firmware Update characteristic 4",
         "UUID_purpose": "Characteristic in Philips Hue firmware-update service (b8843add-0000-4aa1-8794-c3f462030bda).",
         "UUID_usage_array": [
@@ -7031,7 +7039,7 @@
     },
     {
         "UUID": "97fe6561-0004-4f62-86e9-b71ee2da3d22",
-        "company": "Signify",
+        "company": "Signify Netherlands B.V.",
         "UUID_name": "Possible factory reset",
         "UUID_purpose": "Characteristic under Philips device-configuration service 0000fe0f on Hue BLE-capable bulbs; likely factory-reset trigger.",
         "UUID_usage_array": [
@@ -7052,7 +7060,7 @@
     },
     {
         "UUID": "97fe6561-0003-4f62-86e9-b71ee2da3d22",
-        "company": "Signify",
+        "company": "Signify Netherlands B.V.",
         "UUID_name": "User-defined device name",
         "UUID_purpose": "Characteristic under Philips device-configuration service 0000fe0f that stores the human-readable bulb name (e.g. 'bedroom'). Used by Philips Hue BLE-capable bulbs.",
         "UUID_usage_array": [
@@ -7073,7 +7081,7 @@
     },
     {
         "UUID": "b8843add-0001-4aa1-8794-c3f462030bda",
-        "company": "Signify",
+        "company": "Signify Netherlands B.V.",
         "UUID_name": "Firmware Update characteristic 1",
         "UUID_purpose": "First characteristic in Philips Hue firmware-update service; observed to contain color/state data per Mic92/hue-ble-ctl notes.",
         "UUID_usage_array": [
@@ -7094,7 +7102,7 @@
     },
     {
         "UUID": "932c32bd-0000-47a2-835a-a8d455b859dd",
-        "company": "Signify",
+        "company": "Signify Netherlands B.V.",
         "UUID_name": "Light Control Service",
         "UUID_purpose": "Primary vendor-specific GATT service on Philips Hue BLE-capable bulbs (Bluetooth-enabled Hue White/Ambiance/Color models). Contains characteristics for power, brightness, color temperature, and color control.",
         "UUID_usage_array": [
@@ -7115,7 +7123,7 @@
     },
     {
         "UUID": "97fe6561-xxxx-4f62-86e9-b71ee2da3d22",
-        "company": "Signify",
+        "company": "Signify Netherlands B.V.",
         "UUID_name": "Hue 97fe6561 config family (regex)",
         "UUID_purpose": "Regex pattern for Philips device-configuration characteristics (Zigbee address, device name, factory reset, write-only config) on BLE-capable Hue bulbs.",
         "UUID_usage_array": [
@@ -7137,7 +7145,7 @@
     },
     {
         "UUID": "932c32bd-xxxx-47a2-835a-a8d455b859dd",
-        "company": "Signify",
+        "company": "Signify Netherlands B.V.",
         "UUID_name": "Hue Light Control family (regex)",
         "UUID_purpose": "Regex pattern for the Philips Hue Light Control Service and its characteristics. Used to identify Hue BLE-capable bulbs.",
         "UUID_usage_array": [
@@ -7160,7 +7168,7 @@
     },
     {
         "UUID": "9da2ddf1-xxxx-44d0-909c-3f3d3cb34a7b",
-        "company": "Signify",
+        "company": "Signify Netherlands B.V.",
         "UUID_name": "Hue Schedule Management family (regex)",
         "UUID_purpose": "Regex pattern for the Philips Hue Schedule Management service on BLE-capable Hue bulbs.",
         "UUID_usage_array": [
@@ -7183,7 +7191,7 @@
     },
     {
         "UUID": "b8843add-xxxx-4aa1-8794-c3f462030bda",
-        "company": "Signify",
+        "company": "Signify Netherlands B.V.",
         "UUID_name": "Hue Firmware Update family (regex)",
         "UUID_purpose": "Regex pattern for the Philips Hue firmware-update service and its four characteristics on BLE-capable Hue bulbs.",
         "UUID_usage_array": [
@@ -7206,7 +7214,7 @@
     },
     {
         "UUID": "9da2ddf1-0000-44d0-909c-3f3d3cb34a7b",
-        "company": "Signify",
+        "company": "Signify Netherlands B.V.",
         "UUID_name": "Schedule Management Service",
         "UUID_purpose": "Vendor-specific GATT service on Philips Hue BLE bulbs that manages wake/sleep schedules with create/read/update/delete operations.",
         "UUID_usage_array": [
@@ -7227,7 +7235,7 @@
     },
     {
         "UUID": "b8843add-0000-4aa1-8794-c3f462030bda",
-        "company": "Signify",
+        "company": "Signify Netherlands B.V.",
         "UUID_name": "Firmware Update Service",
         "UUID_purpose": "Vendor-specific GATT service on Philips Hue BLE bulbs used for firmware update / OTA. Hosts characteristics b8843add-0001..0004 for control/data/state transfer.",
         "UUID_usage_array": [
@@ -7248,7 +7256,7 @@
     },
     {
         "UUID": "932c32bd-0007-47a2-835a-a8d455b859dd",
-        "company": "Signify",
+        "company": "Signify Netherlands B.V.",
         "UUID_name": "Combined color + brightness control",
         "UUID_purpose": "Writable characteristic in Philips Hue Light Control Service that sets color and brightness in a single transaction (referenced as COLOR_UUID in some Hue BLE tools).",
         "UUID_usage_array": [
@@ -7269,7 +7277,7 @@
     },
     {
         "UUID": "932c32bd-0005-47a2-835a-a8d455b859dd",
-        "company": "Signify",
+        "company": "Signify Netherlands B.V.",
         "UUID_name": "Color",
         "UUID_purpose": "Writable characteristic in Philips Hue Light Control Service that sets the bulb's RGB/CIE color.",
         "UUID_usage_array": [
@@ -7290,7 +7298,7 @@
     },
     {
         "UUID": "932c32bd-0004-47a2-835a-a8d455b859dd",
-        "company": "Signify",
+        "company": "Signify Netherlands B.V.",
         "UUID_name": "Color Temperature",
         "UUID_purpose": "Writable characteristic in Philips Hue Light Control Service that sets the bulb's color temperature (warm/cool white).",
         "UUID_usage_array": [
@@ -7311,7 +7319,7 @@
     },
     {
         "UUID": "932c32bd-0006-47a2-835a-a8d455b859dd",
-        "company": "Signify",
+        "company": "Signify Netherlands B.V.",
         "UUID_name": "Flash / animation mode",
         "UUID_purpose": "Write-only characteristic in Philips Hue Light Control Service that triggers built-in flash/animation effects.",
         "UUID_usage_array": [
@@ -7332,7 +7340,7 @@
     },
     {
         "UUID": "97fe6561-2001-4f62-86e9-b71ee2da3d22",
-        "company": "Signify",
+        "company": "Signify Netherlands B.V.",
         "UUID_name": "Configuration (write-only) 2001",
         "UUID_purpose": "Write-only configuration characteristic under Philips device-configuration service 0000fe0f on Hue BLE-capable bulbs.",
         "UUID_usage_array": [
@@ -7353,7 +7361,7 @@
     },
     {
         "UUID": "97fe6561-2002-4f62-86e9-b71ee2da3d22",
-        "company": "Signify",
+        "company": "Signify Netherlands B.V.",
         "UUID_name": "Configuration (write-only) 2002",
         "UUID_purpose": "Write-only configuration characteristic under Philips device-configuration service 0000fe0f on Hue BLE-capable bulbs.",
         "UUID_usage_array": [
@@ -7374,7 +7382,7 @@
     },
     {
         "UUID": "97fe6561-2004-4f62-86e9-b71ee2da3d22",
-        "company": "Signify",
+        "company": "Signify Netherlands B.V.",
         "UUID_name": "Configuration (write-only) 2004",
         "UUID_purpose": "Write-only configuration characteristic under Philips device-configuration service 0000fe0f on Hue BLE-capable bulbs.",
         "UUID_usage_array": [
@@ -7395,7 +7403,7 @@
     },
     {
         "UUID": "97fe6561-a001-4f62-86e9-b71ee2da3d22",
-        "company": "Signify",
+        "company": "Signify Netherlands B.V.",
         "UUID_name": "Configuration (write-only) a001",
         "UUID_purpose": "Write-only configuration characteristic under Philips device-configuration service 0000fe0f on Hue BLE-capable bulbs.",
         "UUID_usage_array": [
