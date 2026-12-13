@@ -20926,6 +20926,101 @@
         "parent_UUID": "02fa99fd-91d7-4b41-9afe-2cb8f1e6e369"
     },
     {
+        "UUID": "1000",
+        "company": "Selladore Inc.",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "On the Bioland blood glucose meter (BLE name \"Bioland-BGM\"), the GATT service the app uses to sync readings. The app writes 0x5A-framed commands to the service's characteristic 1001: the clock-setting info request (5A 0A 00 + date and time) and the stored-records request (5A 0A 03). The meter sends its 0x55-framed replies as notifications on characteristic 1002: device info, test countdown, glucose results with date and time, and end of transfer.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.coachcare.ieweightlossreactnative v2.38.910 (versionCode 3384638), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_2726.js` line 814 col 53: UUID string passed as the service argument of `ble-plx` `monitorCharacteristicForDevice` in function `monitorGlucometerResponse`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.coachcare.ieweightlossreactnative v2.38.910: used as a GATT Service. Serves as the serviceUUID argument to ble-plx BleModule.monitorCharacteristicForDevice (with characteristic 1002) in monitorGlucometerResponse and to writeCharacteristicForDevice (with characteristic 1001) in…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.coachcare.silhouetteclinic v2.45.130 (versionCode 245130), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_4055.js` line 814 col 53: UUID string passed as the service argument of `ble-plx` `monitorCharacteristicForDevice` in function `monitorGlucometerResponse`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.coachcare.silhouetteclinic v2.45.130: used as a GATT Service. The literal '00001000-...' is the serviceUUID argument of ble-plx BleModule.monitorCharacteristicForDevice in monitorGlucometerResponse (characteristic 1002) and of writeCharacteristicForDevice in…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: COMPANY NULL. 0x1000 is not a vendor UUID. It is the Bluetooth SIG's Classic SDP class ServiceDiscoveryServerServiceClassID (service_class.yaml, fetched from bitbucket.org/bluetooth-SIG/public). Here it is reused as a proprietary GATT service through real react-native-ble-plx calls, so not_ble is false. Unrelated products in the corpus use the same number. The com.android.eldbox_api ELD SDK (ge.HoursOfServiceVT7, fl.HoursOfService) uses the identical 1000 + 1001/1002/1004/1005 set, which suggests a BLE-module default rather than a Bioland assignment. au.com.holmanindustries.igardener and the BeneCheck branch of the XiaoYun SDK (com.imedic.patient) also use it. Those records are held as 'company unresolved' in final/box2a_finish and final/B.\n\nCURATOR FLAG. The staged record's company 'Selladore Inc.' is only the Play publisher of the CoachCare white-label apps (developer?id=Selladore+Inc.), not the UUID owner. It is not a placeholder, so this unit's null cannot replace it. Both source reviews confirm the GATT Service role, so unless someone holds or clears it by hand, the record will reach merge_ready under Selladore. finalize's SIG hold does not catch it: 1000 is listed in sig_assigned_uuid16 role_uuid16.sdp_services, but the hold checks only gatt_services and gatt_characteristics.\n\nAPK EVIDENCE. com.coachcare.ieweightlossreactnative 2.38.910:\n- module_2882.js:8-12 declares GlucometerServiceUUID = 00001000-…, GlucometerLocalName 'Bioland-BGM' and the reply fingerprints [85,18,0], [85,6,2] and [85,12,3].\n- The glucometer screen scans for that name, connects and discovers services. It then calls monitorGlucometerResponse (module_2726.js:814: service 1000, characteristic 1002) and setGlucometerTime (module_2726.js:823: writes 5A 0A 00 YY MM DD hh mm 00 + (sum+2) to 1001).\n- Module 2725 holds the parsers: glucometerInfoReading (client-code table, 1 = 'bioland'), glucometerCountdown (byte 4) and glucometerFinalMeasurement (date, time and glucose).\n\ncom.coachcare.silhouetteclinic 2.45.130 does the same (module_4055.js:814 and :841; module_4067.js:9-17). It also adds fetchAdditionalGlucometerRecord (module_4055.js:828, writes 5A 0A 03 … to 1001) and the end packet [85,5,5].\n\nPUBLIC CONFIRMATION. https://github.com/sivulich/AppiaGlucometers (Appia Care Inc., 2020) is a driver for the Bioland G-500. Its README says it was built from Bioland's official protocol documentation.\n- BiolandManager.java defines BIOLAND_SERVICE_UUID = 00001000-…, RX 1001 (write) and TX 1002 (notify). The same service also has 1004/1005 register characteristics, and there is a second FF00/FF01 service.\n- ProtocolV32.java has the same 5A 0A 00 and 5A 0A 03 requests, the 55 12 00 / 55 06 02 / 55 0C 03 / 55 05 05 replies, and CHECKSUM_OFFSET 2, which is CoachCare's sum+2.\n- The meter maker is Bioland Technology, Ltd. (FDA 510(k) K191657, Bioland Blood Glucose Monitoring System, Bluetooth).\nI first saw this repo in the parallel uuid:1002 unit's scratch files, then fetched and checked it independently here (api.github.com and raw.githubusercontent.com).\n\nNAME. UUID_name is null because the code names fit only this meter: CoachCare's GlucometerServiceUUID and Appia's BIOLAND_SERVICE_UUID. The merged 0x1000 record covers unrelated devices.\n\nSEARCHES (forms from UUID_Search_Permutations.py). Chrome tools are not available in this unit.\n- Sourcegraph: the Nordic UART control got HTTP 429 with cf-mitigated: challenge at about 02:47 UTC on 2026-12-13, and again on a re-probe at 02:48. Every form is therefore blocked, not a negative result: dashed 00001000-0000-1000-8000-00805F9B34FB, undashed 0000100000001000800000805F9B34FB, reversed undashed FB349B5F800000800010000000100000, the reversed C arrays {0xFB, 0x34, 0x9B, 0x5F, 0x80, 0x00, 0x00, 0x80, 0x00, 0x10, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00} with and without spaces, the BIOLAND_SERVICE_UUID identifier, and a bioland + 1002 keyword query.\n- grep.app returned a 429 Vercel challenge.\n- WebSearch: dashed form + 'Bioland' found only Bioland product pages and K191657. The dashed form restricted to GitHub with glucometer terms found unrelated meters. 'Bioland-BGM' found MedM's G-427B page and K191657. The undashed, reversed and C-array forms returned noise. BIOLAND_SERVICE_UUID with 1002 found only SIG UUID tables. The UUID16 short form with product context ('Bioland … service 0x1000 characteristic 0x1001 0x1002 0x5A 0x55') found only SIG Glucose-profile documents.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.coachcare.ieweightlossreactnative",
+                "version_code": 3384638,
+                "version_name": "2.38.910",
+                "package_path": "AndroZoo/apks/25/com.coachcare.ieweightlossreactnative_25FAB60B7B4A613062D0E3CE2E47514176431B01CCB269F7C4A75D3F4710EE85.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Service'; JS binding a UUID string (typed call)."
+            },
+            {
+                "package_id": "com.coachcare.silhouetteclinic",
+                "version_code": 245130,
+                "version_name": "2.45.130",
+                "package_path": "AndroZoo/apks/10/com.coachcare.silhouetteclinic_1040EFCB76361D4BE2545B3D3E77752A6058B8ADDBA258100BA490A4759F55AB.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Service'; JS binding a UUID string (typed call)."
+            }
+        ]
+    },
+    {
+        "UUID": "1002",
+        "company": "Selladore Inc.",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "On the Bioland blood glucose meter (BLE name \"Bioland-BGM\"), sends the meter's 0x55-framed replies to the phone as notifications: device info (55 12 00), the test countdown in seconds (55 06 02), each glucose result with its date, time and mg/dL value (55 0C 03), and end of transfer (55 05 05). These answer 0x5A commands that the app writes to characteristic 1001 in service 1000, such as the set-clock command.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.coachcare.ieweightlossreactnative v2.38.910 (versionCode 3384638), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_2726.js` line 814 col 53: UUID string passed as the characteristic argument of `ble-plx` `monitorCharacteristicForDevice` in function `monitorGlucometerResponse`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.coachcare.ieweightlossreactnative v2.38.910: used as a GATT Characteristic of service 1000. Serves as the characteristicUUID, with service 00001000-…, in BleModule.monitorCharacteristicForDevice inside BleManager.monitorGlucometerResponse.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.coachcare.silhouetteclinic v2.45.130 (versionCode 245130), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_4055.js` line 814 col 53: UUID string passed as the characteristic argument of `ble-plx` `monitorCharacteristicForDevice` in function `monitorGlucometerResponse`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.coachcare.silhouetteclinic v2.45.130: used as a GATT Characteristic of service 1000. monitorGlucometerResponse passes '00001002-...' as the characteristicUUID, after service '00001000-...', to BleModule.monitorCharacteristicForDevice(deviceId, service, characteristic, txId).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Company is null because this is not a vendor UUID. 0x1002 is the Bluetooth SIG's SDP number PublicBrowseRoot (Bluetooth Base UUID), used here as a GATT notify characteristic. CoachCare (Selladore Inc.) only hosts the meter integration, so 'Selladore Inc.' must not be stamped on this record. Unrelated products reuse 1002: BeneCheck (XiaoYun SDK), the com.android.eldbox_api ELD box and Holman iGardener (both already held as 'company unresolved' in final/box2a_finish and final/B), Smartbed beds (kristofferR/ha-adjustable-bed 'standard' profile notify), Pavlok 2 'beep' (ztrayl3/PyPav2) and louiswilliams/ph517 batt_current. APK evidence, com.coachcare.ieweightlossreactnative 2.38.910: module_2726 line 814, monitorGlucometerResponse monitors service 00001000-…, characteristic 00001002-…. module_2882 sets GlucometerLocalName 'Bioland-BGM' and the packet fingerprints [85,18,0], [85,6,2] and [85,12,3]. listenForGlucometerResponse ignores the info packet, shows the countdown from byte 4, and parses the result (YY MM DD hh mm + glucose). saveGlucometer then posts it to the CoachCare API as fastingGlucose (device 15). setGlucometerTime writes 5A 0A 00 YY MM DD hh mm 00 + checksum (sum+2) to 1001. com.coachcare.silhouetteclinic 2.45.130 does the same, but reads glucose as a little-endian 16-bit mg/dL value at bytes 9–10 and ends the sync on 55 05 05. Public confirmation: github.com/sivulich/AppiaGlucometers BiolandManager.java defines BIOLAND_SERVICE_UUID 1000, RX 1001 and BIOLAND_TX_CHARACTERISTIC_UUID 1002, and enables notifications on 1002. Its ProtocolV32.java has the same info, timing, result and end packets, with CHECKSUM_OFFSET 2. The meter maker is Bioland Technology, Ltd. (FDA 510(k) K191657). UUID_name is null because the APK uses an inline literal, and the driver's name only fits Bioland. Searches (forms from UUID_Search_Permutations.py): Chrome tools are not available in this unit. On Sourcegraph, the Nordic UART control got HTTP 429 with cf-mitigated: challenge at 02:42 UTC on 2026-12-13, and again after a 60 s retry. All forms are therefore blocked, not negative: dashed 00001002-0000-1000-8000-00805F9B34FB, undashed 0000100200001000800000805F9B34FB, reversed undashed FB349B5F800000800010000002100000, and the reversed C arrays {0xFB, 0x34, 0x9B, 0x5F, 0x80, 0x00, 0x00, 0x80, 0x00, 0x10, 0x00, 0x00, 0x02, 0x10, 0x00, 0x00} with and without spaces. grep.app returned a 429 Vercel checkpoint, so it is blocked too. WebSearch results: the dashed form restricted to GitHub found the SIG tables plus the reusers above. The dashed, undashed, reversed and spaced C-array forms on the open web returned only noise. 'Bioland-BGM' found MedM G-427B and FDA K191657. A GitHub-restricted search for the Bioland 0x1000/0x1001/0x1002 protocol found AppiaGlucometers. UUID16 '0x1002' with Bioland G-500/G-427B context found nothing specific.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.coachcare.ieweightlossreactnative",
+                "version_code": 3384638,
+                "version_name": "2.38.910",
+                "package_path": "AndroZoo/apks/25/com.coachcare.ieweightlossreactnative_25FAB60B7B4A613062D0E3CE2E47514176431B01CCB269F7C4A75D3F4710EE85.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding a UUID string (typed call)."
+            },
+            {
+                "package_id": "com.coachcare.silhouetteclinic",
+                "version_code": 245130,
+                "version_name": "2.45.130",
+                "package_path": "AndroZoo/apks/10/com.coachcare.silhouetteclinic_1040EFCB76361D4BE2545B3D3E77752A6058B8ADDBA258100BA490A4759F55AB.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding a UUID string (typed call)."
+            }
+        ],
+        "parent_UUID": "1000"
+    },
+    {
         "UUID": "1003",
         "company": "Heatstore",
         "UUID_name": "Heater target temperature",
@@ -23231,6 +23326,39 @@
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'."
             }
         ]
+    },
+    {
+        "UUID": "1ea6acce-d87b-45ef-a9f7-fde6dccf21f7",
+        "company": "Kazam EV Tech Private Limited",
+        "UUID_name": "Kazam Charger Configuration",
+        "UUID_purpose": "Receives plaintext JSON configuration for the charger: the app writes {\"wifi\": {\"ssid\": ..., \"pass\": ...}} to give the charger the Wi-Fi network name and password, and Kazam's own app also writes {\"cmd\":\"restart\"} here to reboot the charger after writing a BLE tag to it.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.esyncservices.ev v1.5 (versionCode 15), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_3251.js` line 231 col 103: UUID string passed as the characteristic argument of `ble-plx` `writeCharacteristicWithResponseForDevice` in function `anonymous function`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.esyncservices.ev v1.5: used as a GATT Characteristic of service 98f02484-d6aa-4a25-bd5b-7e2498175823. Inline literal passed as the 3rd argument (characteristicUUID) of ble-plx BleManager.writeCharacteristicWithResponseForDevice(deviceId, serviceUUID 98f02484…, charUUID, base64, txId).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: The eSync Wi-Fi setup screen (module 3251) writes the unencrypted base64 JSON with response and then alerts 'Sent Successfully!'. Its 5th argument, 'txd_Id_kazamdasd', is the ble-plx transactionId, not a UUID. com.kazam.ev 6.10.3 writes the same Wi-Fi JSON ('Wifi configuration successful.'). Its writeBleRestartCommand/connectAndWriteBleTag also sends {\"cmd\":\"restart\"} here after writing a BLE-tag MAC payload ('ble_writing_mac_id') and treats the link drop that follows as expected. For OCPP chargers whose vendor is Kazam, com.kazam.ev instead uses the ESP32 Arduino example service 4fafc201-1fb5-459e-8fcc-c5c9c331914b with characteristic 7bca8f94-c7aa-4fc1-896e-b00951cd4395. 'Configuration' is a descriptive name, and what a 'BLE tag' is remains undocumented.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.esyncservices.ev",
+                "version_code": 15,
+                "version_name": "1.5",
+                "package_path": "AndroZoo/apks/06/com.esyncservices.ev_0602B87016C20937A50045AE8E5F329D457826D3A54BB2204B46D0C6CB1C1104.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding a UUID string (typed call)."
+            }
+        ],
+        "parent_UUID": "98f02484-d6aa-4a25-bd5b-7e2498175823"
     },
     {
         "UUID": "17faa784-ddc8-428b-a9cb-d5a989c9002b",
@@ -38355,6 +38483,49 @@
                 "version_code": 82,
                 "version_name": "2.4.6",
                 "package_path": "AndroZoo/apks/1a/com.seedonk.android.androidisecurityplus_1A648496D78E525D257915F96683CBC243A2E425643B70B8B0B89F5692A76B83.apk"
+            }
+        ]
+    },
+    {
+        "UUID": "18f0",
+        "company": "Selladore Inc.",
+        "UUID_name": "BloodPressureServiceUUID",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.coachcare.ieweightlossreactnative v2.38.910 (versionCode 3384638), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_2867.js` line 126 col 58: UUID string (constant `BloodPressureServiceUUID` at module_2882 line 5 col 28) passed as the service filter argument of `ble-plx` `startDeviceScan` in function `anonymous function`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.coachcare.ieweightlossreactnative v2.38.910: used as a GATT Service. The module-level D='000018f0-…' is the serviceUUID for the blood-pressure command writes to characteristic 2af1 and for the monitorBloodPressureResponse notification on 2af0.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.coachcare.silhouetteclinic v2.45.130 (versionCode 245130), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_4198.js` line 187 col 46: UUID string (constant `BloodPressureServiceUUID` at module_4067 line 6 col 28) passed as the service filter argument of `ble-plx` `startDeviceScan` in function `anonymous function`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.coachcare.silhouetteclinic v2.45.130: used as a GATT Service. The module-level variable w='000018f0-...' is the serviceUUID for BleModule.writeCharacteristicForDevice to 2af1 (BP commands and time, lines 748-800) and for monitorCharacteristicForDevice on 2af0.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.coachcare.ieweightlossreactnative",
+                "version_code": 3384638,
+                "version_name": "2.38.910",
+                "package_path": "AndroZoo/apks/25/com.coachcare.ieweightlossreactnative_25FAB60B7B4A613062D0E3CE2E47514176431B01CCB269F7C4A75D3F4710EE85.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Service'; JS binding `BloodPressureServiceUUID` (typed call)."
+            },
+            {
+                "package_id": "com.coachcare.silhouetteclinic",
+                "version_code": 245130,
+                "version_name": "2.45.130",
+                "package_path": "AndroZoo/apks/10/com.coachcare.silhouetteclinic_1040EFCB76361D4BE2545B3D3E77752A6058B8ADDBA258100BA490A4759F55AB.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Service'; JS binding `BloodPressureServiceUUID` (typed call)."
             }
         ]
     },

@@ -70133,6 +70133,54 @@
         ]
     },
     {
+        "UUID": "24b76875-d362-417f-9909-ffd09f51398b",
+        "company": "Shenzhen Senergy Technology Co., Ltd.",
+        "UUID_name": "SSIDCharacteristicUUID",
+        "UUID_purpose": "Holds the Wi-Fi network name (SSID) for the ESP32 communication module. The app writes the user-entered SSID as 32 zero-padded ASCII bytes, then the Wi-Fi password to the companion password characteristic, to join the module to the router. It reads the value back as ASCII to show which network the module is on.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.riello.e v6.11.14 (versionCode 93), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_1509.js` line 111 col 12: UUID string (constant `SSIDCharacteristicUUID` at module_1509 line 22 col 436) passed as the characteristic argument of `ble-manager` `read` in function `_getIOSESP32SSID`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.riello.e v6.11.14: used as a GATT Characteristic of service f3c9b733-e512-4590-ba98-6b7d4d27e966. The field SSIDCharacteristicUUID is passed as the characteristic argument of react-native-ble-manager (module 1054) read(device.id, this.serviceUUID, this.SSIDCharacteristicUUID), with serviceUUID set to f3c9b733 in the…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.supasol.e v1.4.0 (versionCode 9), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_2149.js` line 115 col 12: UUID string (constant `SSIDCharacteristicUUID` at module_2149 line 26 col 420) passed as the characteristic argument of `ble-manager` `read` in function `_getIOSESP32SSID`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.supasol.e v1.4.0: used as a GATT Characteristic of service f3c9b733-e512-4590-ba98-6b7d4d27e966. The constant field SSIDCharacteristicUUID is passed as the characteristic argument of the ble-manager (module 1084) call read(deviceId, this.serviceUUID='f3c9b733-…', SSIDCharacteristicUUID) on both the iOS and Android…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Field SSIDCharacteristicUUID. Write path: _setAndroidESP32SSID/_setIOSESP32SSID call writessid(id, f3c9b733, SSIDCharacteristicUUID, setESP32WifiSSID(data[0] 'settings.normal.wifiSSID')). setESP32WifiSSID calls setESP32LargeDataItem(SET_WIFI_SSID=12384/0x3060, str3ascii(ssid)), and sendESP32LargeDataRequest calls KostalcreateVariousPacket, which emits only the 32 raw bytes with no Modbus header. On Android the password write to 69e51ee8 follows 1 s later. Read path: _getAndroidESP32SSID/_getIOSESP32SSID decode the value to ASCII as ConnectSSID (module_2149.js:115-154). Owner evidence as for f3c9b733.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.riello.e",
+                "version_code": 93,
+                "version_name": "6.11.14",
+                "package_path": "AndroZoo/apks/20/com.riello.e_20BE9F1420C6A47F70DCB8543A4BC3E3FDCFC1360519A74B235A99A9039DA69A.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding `SSIDCharacteristicUUID` (typed call)."
+            },
+            {
+                "package_id": "com.supasol.e",
+                "version_code": 9,
+                "version_name": "1.4.0",
+                "package_path": "AndroZoo/apks/11/com.supasol.e_11C504E725E367C9EC8E77920D4242D8BD02C932CA38107925BC4B54E438ECCD.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding `SSIDCharacteristicUUID` (typed call)."
+            }
+        ],
+        "parent_UUID": "f3c9b733-e512-4590-ba98-6b7d4d27e966"
+    },
+    {
         "UUID": "23d33996-e604-4f8b-baf7-547944030552",
         "company": "Third-party SDK code (declared in Java package `com.socketmobile.ble` — distinct from host com.shopify.pos; Phase-4 identification needed)",
         "UUID_name": "S550_DIRECT_EVENT_CHARACTERISTIC_STR",
@@ -94004,6 +94052,39 @@
             }
         ],
         "parent_UUID": "250fec6f-9600-408a-bd9d-9a9dfd582e5a"
+    },
+    {
+        "UUID": "20976106-420e-44d7-9c66-8b7c2caa2f60",
+        "company": "Vahaa Dikey Tarım Çözümleri ve Teknoloji A.Ş.",
+        "UUID_name": "OTA_CHARECTERISTICS",
+        "UUID_purpose": "Offers and triggers firmware updates for the Vahaa Smart Garden. A non-zero value (read on connect or notified) is an ASCII firmware version that the app shows as 'New update version …'. Choosing Update writes JSON {\"t\":\"0\"}.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.vahaa.app v1.4.9 (versionCode 25), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_3540.js` line 201 col 41: UUID string (constant `OTA_CHARECTERISTICS_UUID` at module_3248 line 8 col 28) passed as the characteristic argument of `ble-plx` `readCharacteristicForService` in function `anonymous function`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.vahaa.app v1.4.9: used as a GATT Characteristic of service dc396b1e-c7ba-4938-acad-94e66f9a7000. OTA_CHARECTERISTICS_UUID is read with l.readCharacteristicForService(SERVICE_UUID, OTA_CHARECTERISTICS_UUID) and monitored through st('ota',…)→monitorCharacteristicForService(SERVICE_UUID,u,…).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: In module_3540, mt() reads it. If the value is not 'AA==' (0x00), it decodes ASCII, sets the update flag and calls it(version), an alert whose Update button dispatches writeOtaData(…, OTA_CHARECTERISTICS_UUID, 0). st('ota') monitors it the same way. module_3561 writeOtaData writes '{\"t\":\"'+0+'\"}' with response. The firmware's action after {\"t\":\"0\"} (download or apply) is not visible in the app.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.vahaa.app",
+                "version_code": 25,
+                "version_name": "1.4.9",
+                "package_path": "AndroZoo/apks/29/com.vahaa.app_2902D49FE3638BA6D32798769F830A6CFED9896C9C5A01951834C04A8D1C27C6.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding `OTA_CHARECTERISTICS_UUID` (typed call)."
+            }
+        ],
+        "parent_UUID": "dc396b1e-c7ba-4938-acad-94e66f9a7000"
     },
     {
         "UUID": "2fce4890-0197-47e0-a825-d4777b9a5d67",

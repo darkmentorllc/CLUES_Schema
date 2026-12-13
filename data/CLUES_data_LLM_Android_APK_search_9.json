@@ -203155,6 +203155,38 @@
         ]
     },
     {
+        "UUID": "98f02484-d6aa-4a25-bd5b-7e2498175823",
+        "company": "Kazam EV Tech Private Limited",
+        "UUID_name": "Kazam Charger Service",
+        "UUID_purpose": "Primary GATT service of Kazam EV chargers, which advertise as \"KAZAM<charger id>\". Its characteristics let the app set the charger's Wi-Fi network, start and stop charging sessions, and read charging status and session usage over Bluetooth when the charger cannot be reached through Kazam's cloud.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.esyncservices.ev v1.5 (versionCode 15), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_3104.js` line 342 col 10: UUID string passed as the service argument of `ble-plx` `writeCharacteristicWithResponseForDevice` in function `stopBLEActions`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.esyncservices.ev v1.5: used as a GATT Service. Inline literal passed as the 2nd argument (serviceUUID) of every ble-plx readCharacteristicForDevice and writeCharacteristicWithResponseForDevice call in the app.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Service argument of every react-native-ble-plx read/write in the plain-JS bundle (assets/index.android.bundle modules 3104, 3251, 3267). The app connects only to a scanned device named 'KAZAM'+cp_id, and it takes the BLE path only when the charger is offline in the cloud (!isAvailable) and its device_group includes 'ble'. Kazam's own app com.kazam.ev 6.10.3 (Hermes v96 bundle, disassembled with hermes-dec) uses the same service and exports it as BLE_TAG_SERVICE_UUID, next to BLE_TAG_CHARACTERISTIC_UUID add00000-0000-1000-8000-00805f9b34fb. The name is descriptive because Kazam publishes no GATT documentation. kazam.energy/products/mini lists WiFi/BLE/GSM connectivity for the Kazam Mini charger. Random v4 UUID with no public code or web hits.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.esyncservices.ev",
+                "version_code": 15,
+                "version_name": "1.5",
+                "package_path": "AndroZoo/apks/06/com.esyncservices.ev_0602B87016C20937A50045AE8E5F329D457826D3A54BB2204B46D0C6CB1C1104.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Service'; JS binding a UUID string (typed call)."
+            }
+        ]
+    },
+    {
         "UUID": "93d95b97-bfd2-41ff-ac02-f1bd29b71be4",
         "company": "Kegtron",
         "UUID_name": "Tap name",
@@ -203730,6 +203762,14 @@
             {
                 "description": "Source review identified this as a gatt characteristic in com.MagicBullet.ProjectBreatheApp. In this app, the characteristic belongs to service 7f04f3f0-b665-11e3-a5e2-0800200c9a66.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of lt.itoma.kmpapp v1.0.6 (versionCode 32), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_1319.js` line 65 col 85: UUID string (constant `WRTCMD_CHARACTERISTIC_UUID` at module_1321 line 38 col 193) passed as the characteristic argument of `ble-plx` `writeCharacteristicWithoutResponseForService` in function `anonymous function`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of lt.itoma.kmpapp v1.0.6: used as a GATT Characteristic of service 7f04f3f0-b665-11e3-a5e2-0800200c9a66. SpirometerDevice writes CMD_START_TEST and CMD_STOP_TEST to WRTCMD_CHARACTERISTIC_UUID with writeCharacteristicWith(out)ResponseForService(this.SERVICE_UUID (7f04f3f0-...)...).",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -204026,6 +204066,13 @@
                 "version_name": "5.0.0",
                 "package_path": "AndroZoo/apks/e3/com.MagicBullet.ProjectBreatheApp_E3E5A24D81BB03FB9773B0B33529A54C9AAED346D7E73D34BC2BAA4BB1791FE1.apk",
                 "description": "Source review identified a gatt characteristic in this app."
+            },
+            {
+                "package_id": "lt.itoma.kmpapp",
+                "version_code": 32,
+                "version_name": "1.0.6",
+                "package_path": "AndroZoo/apks/25/lt.itoma.kmpapp_254E583AA6A4128E19576262C39BF231BF7EFE85F9150A7CF8A8CAA598DE411A.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding `WRTCMD_CHARACTERISTIC_UUID` (typed call)."
             }
         ],
         "parent_UUID": "7f04f3f0-b665-11e3-a5e2-0800200c9a66"
@@ -208932,6 +208979,54 @@
         "parent_UUID": "9a6665cf-3d58-4059-a881-084b6e9b50c6"
     },
     {
+        "UUID": "9f98c655-53b5-4ffb-9336-b737af9f08f0",
+        "company": "Shenzhen Senergy Technology Co., Ltd.",
+        "UUID_name": "VerCharacteristicUUID",
+        "UUID_purpose": "Returns the ESP32 communication module's firmware version as an ASCII string. The app shows the text after the last '@' as the 'ESP32 Version' row of the inverter maintenance screen, and the raw value in a hidden diagnostics alert on the Wi-Fi setup screen.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.riello.e v6.11.14 (versionCode 93), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_1509.js` line 90 col 333: UUID string (constant `VerCharacteristicUUID` at module_1509 line 22 col 623) passed as the characteristic argument of `ble-manager` `read` in function `componentDidMount`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.riello.e v6.11.14: used as a GATT Characteristic of service 30140356-fd95-40c7-8f6c-c257612e0ce9. The field VerCharacteristicUUID is passed as the characteristic argument of ble-manager read(device.id, this.VerserviceUUID=30140356, this.VerCharacteristicUUID), and the value is decoded as the ESP32 version string.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.supasol.e v1.4.0 (versionCode 9), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_2149.js` line 94 col 278: UUID string (constant `VerCharacteristicUUID` at module_2149 line 26 col 607) passed as the characteristic argument of `ble-manager` `read` in function `componentDidMount`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.supasol.e v1.4.0: used as a GATT Characteristic of service 30140356-fd95-40c7-8f6c-c257612e0ce9. The constant field VerCharacteristicUUID is paired with VerserviceUUID as the characteristic argument of the ble-manager read call, and the result is stored as ESP32Version;…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Field VerCharacteristicUUID, read under 30140356. Maintenance screen (module_2157): Android bytes go through String.fromCharCode and iOS hex through ASCII; u.substring(u.lastIndexOf('@')+1) is stored in data[8] 'inverter.maintain.normal.eps32Version', whose English text is 'ESP32 Version'. Wi-Fi screen (module_2149.js:94): stored as ESP32Version and shown by _clickten after 10 taps on the globe icon. Owner evidence as for f3c9b733.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.riello.e",
+                "version_code": 93,
+                "version_name": "6.11.14",
+                "package_path": "AndroZoo/apks/20/com.riello.e_20BE9F1420C6A47F70DCB8543A4BC3E3FDCFC1360519A74B235A99A9039DA69A.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding `VerCharacteristicUUID` (typed call)."
+            },
+            {
+                "package_id": "com.supasol.e",
+                "version_code": 9,
+                "version_name": "1.4.0",
+                "package_path": "AndroZoo/apks/11/com.supasol.e_11C504E725E367C9EC8E77920D4242D8BD02C932CA38107925BC4B54E438ECCD.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding `VerCharacteristicUUID` (typed call)."
+            }
+        ],
+        "parent_UUID": "30140356-fd95-40c7-8f6c-c257612e0ce9"
+    },
+    {
         "UUID": "94382d3f-fd0f-4ee4-998c-046a6cdc67d6",
         "company": "Third-party SDK code (declared in Java package `com.socketmobile.ble` — distinct from host com.shopify.pos; Phase-4 identification needed)",
         "UUID_name": "S550_DIRECT_RESPONSE_CHARACTERISTIC_STR",
@@ -210298,6 +210393,38 @@
                 "version_name": "8.8.2",
                 "package_path": "BLUUID_APKS/0545/8df016dc4b6a6e8e0c9e3dd07fc342249c7883932403c194418ed1657b8e71cd/8df016dc4b6a6e8e0c9e3dd07fc342249c7883932403c194418ed1657b8e71cd.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `PHONE_NUMBER_REQUIREMENT_DISABLED_ON_JOIN_TO_SPACE`."
+            }
+        ]
+    },
+    {
+        "UUID": "92200200-344d-4f44-5370-61726b6c696e",
+        "company": "Sparklin SAS",
+        "UUID_name": "SocketAuthUUID",
+        "UUID_purpose": "Identifies Sparklin connected EV-charging sockets over BLE during commissioning. The installer app scans for devices advertising this service to list nearby sockets, and filters already-connected devices by it so it can reconnect to or disconnect from a socket. It then authenticates by writing the installer's socket auth token and writes a temporary configuration code.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of io.sparklininstaller.app v1.1.2 (versionCode 65), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_1863.js` line 63 col 14: UUID string (constant `SocketAuthUUID` at module_1857 line 10 col 18) passed as the service filter argument of `ble-plx` `connectedDevices` in function `anonymous function`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of io.sparklininstaller.app v1.1.2: used as a GATT Service. The app declares the constant SocketAuthUUID and passes it to two react-native-ble-plx methods on `h=new s.BleManager` (s=r(d[5]), module 1864).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source: RN bundle module_1857.js:10 declares e.SocketAuthUUID. In module_1863.js it is the ble-plx startDeviceScan service filter in scanSockets (:85), getConnectedSocketFromId (:112) and resetConnectedSocketProcess (:127). It is also the connectedDevices filter in disconnectAllSockets (:63) and getConnectedSocketFromId (:105). connectToSocket (:51-56) connects with MTU 200, discovers all services and writes installerData.socketAuthToken (hex to base64) to SocketCharacteristics.AUTHENTICATION.USER_ID. The commissioning thunk later writes AUTHENTICATION.CONFIG_CODE at step TempCodeWrittenInSocket, then waits for the socket to reach the backend. UI strings confirm the flow: 'Appairage en Bluetooth à la prise', 'La LED de la prise clignote-t-elle ?', 'La connexion Bluetooth est nécessaire à la mise en service d'une prise'. Uncertainty: characteristics are picked by index (services()[i].characteristics()[j], i-2 on iOS), and the app contains no characteristic UUIDs. That this UUID is the AUTHENTICATION service itself (USER_ID/ERROR_CODE/SOCKET_ID/CONFIG_CODE) therefore rests only on the constant name. The '0200' 16-bit slot would fit a second custom service but is unproven. This is a real BLE UUID (BleManager scan and connected-device filter), not an RFC-4122 random id: bytes 4-15 are ASCII '4MODSparklin'. 4MOD Technology SAS (SIREN 501 537 500) shares Sparklin's Nantes address; its head, Laurent Stéphan, co-founded Sparklin, and its GitHub org '4MOD' keeps Sparklin branches of mongoose and l8w8jwt. 4MOD is therefore the sister design house that most likely chose the UUID. Sparklin SAS is credited as owner of the socket product. No public code or web page quotes the UUID.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "io.sparklininstaller.app",
+                "version_code": 65,
+                "version_name": "1.1.2",
+                "package_path": "AndroZoo/apks/1b/io.sparklininstaller.app_1BA8616FE722E72F0BC4C874B8C993F7A725E96E5B824ECA743F8ECDF8A1AC99.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Service'; JS binding `SocketAuthUUID` (typed call)."
             }
         ]
     },

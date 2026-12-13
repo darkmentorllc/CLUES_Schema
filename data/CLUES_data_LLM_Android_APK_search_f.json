@@ -83697,7 +83697,8 @@
         "UUID_usage_array": [
             "GATT Characteristic",
             "Advertisement",
-            "SDP Service"
+            "SDP Service",
+            "GATT Service"
         ],
         "evidence_array": [
             {
@@ -88562,6 +88563,34 @@
             {
                 "description": "Source review of com.kiosoft.coinmeter v3.12.6.0: used as a GATT Characteristic of service ffe0. CHARACTERISTIC_UUID is looked up only on the service field set to getService(SERVICE_UUID) in the m==2 or l==2 branch, then written and set for notification.",
                 "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of ch.rentabike v0.3.2 (versionCode 18), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_1170.js` line 6 col 23: UUID string in constant `CHARACTERISTIC_UUID` (module_1170 line 6 col 23); the characteristic role comes from the name. module_1162 reads `CHARACTERISTIC_UUID` and calls retrieveServices, startNotification, but the path to a call argument was not resolved. Binding strength: name only.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of ch.rentabike v0.3.2 (versionCode 18), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_1170.js` line 5 col 16: UUID string in constant `SERVICE_UUID` (module_1170 line 5 col 16); the service role comes from the name. module_1162 reads `SERVICE_UUID` and calls retrieveServices, startNotification, but the path to a call argument was not resolved. Binding strength: name only.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of ch.rentabike v0.3.2: used as a GATT Service and Characteristic. Module 1170 exports two constants, SERVICE_UUID and CHARACTERISTIC_UUID, and both are '0000FFE1-0000-1000-8000-00805F9B34FB' (lines 5–6).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.axcoder v1.2 (versionCode 3), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_657.js` line 322 col 106: UUID string passed as the characteristic argument of `ble-manager` `startNotification` in function `I`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.axcoder v1.2: used as a GATT Characteristic of service ffe0. Passed as the characteristicUUID argument, always with service 'FFE0', to react-native-ble-manager startNotification (replies come back through BleManagerDidUpdateValueForCharacteristic) and write (0x53...",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.gowali v3.7 (versionCode 65), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_1686.js` line 85 col 10: UUID string passed as argument 2 of helper `scan` (module_1687), which forwards it as the characteristic argument of `ble-manager` `write`; call in function `conectarBle`. Binding strength: helper call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.gowali v3.7: used as a GATT Characteristic of service ffe0. In the same chain (scan → connect → write), 'FFE1' arrives as the characteristic argument of ble-plx writeCharacteristicWithResponseForService and monitorCharacteristicForService, paired with the literal service…",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -95501,6 +95530,27 @@
                 "version_name": "3.12.6.0",
                 "package_path": "AndroZoo/apks/29/com.kiosoft.coinmeter_294C1B28D6F9515509511ADD8C1E9923C7B4C8EA1709EFE83A195A6F20632A2D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CHARACTERISTIC_UUID`."
+            },
+            {
+                "package_id": "ch.rentabike",
+                "version_code": 18,
+                "version_name": "0.3.2",
+                "package_path": "AndroZoo/apks/17/ch.rentabike_173C46E961F8FE33AEB83A178C4A5A2E8F543C9541FC457512DC27C98579F0C3.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding `CHARACTERISTIC_UUID` (name only)."
+            },
+            {
+                "package_id": "com.axcoder",
+                "version_code": 3,
+                "version_name": "1.2",
+                "package_path": "AndroZoo/apks/08/com.axcoder_080870851F16B201D35F9E71DB6605601D5EEA468A309C44060E38D3409EB31B.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding a UUID string (typed call)."
+            },
+            {
+                "package_id": "com.gowali",
+                "version_code": 65,
+                "version_name": "3.7",
+                "package_path": "AndroZoo/apks/0b/com.gowali_0BF3702FD0B725E9BF2BD925E4D74A2D07AF67401D022E38E93D0BB78E24D009.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding a UUID string (helper call)."
             }
         ],
         "parent_UUID": "ffe0"
@@ -151340,6 +151390,38 @@
             {
                 "description": "Source review of com.techmi.hearingaid v1.3.2: used as a GATT Service. NordicBleManager passes the fff0 constant to gatt.getService, and j5 uses it as the service for its fff1 subscription.",
                 "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.coachcare.silhouetteclinic v2.45.130 (versionCode 245130), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_4475.js` line 33 col 46: UUID string (constant `TrackerServiceUUID` at module_4067 line 10 col 22) passed as the service filter argument of `ble-plx` `startDeviceScan` in function `anonymous function`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.coachcare.silhouetteclinic v2.45.130: used as a GATT Service. The module-level variables d and p (both '0000fff0-...') are the serviceUUID for BleModule writes and monitors of tracker characteristics fff6/fff7 and scale characteristics fff1-fff4.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.jsr_1 v1.1.2 (versionCode 16), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_1129.js` line 523 col 42: UUID string passed as the service argument of `ble-plx` `monitorCharacteristicForDevice` in function `monitor`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.jsr_1 v1.1.2: used as a GATT Service. The inline literal '0000fff0-0000-1000-8000-00805f9b34fb' is the serviceUUID (2nd argument) of react-native-ble-plx BleManager.monitorCharacteristicForDevice(deviceId, serviceUUID, characteristicUUID, listener,…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.regenpanel.RegenPanel v1.0.8 (versionCode 8), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_747.js` line 51 col 2: UUID string passed as the service argument of `ble-plx` `writeCharacteristicWithoutResponseForDevice` in function `anonymous function`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.regenpanel.RegenPanel v1.0.8: used as a GATT Service. The full literal 0000fff0-0000-1000-8000-00805f9b34fb is the serviceUUID (2nd) argument of BleManager.writeCharacteristicWithoutResponseForDevice(deviceId, serviceUUID, characteristicUUID, base64Value).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of lt.itoma.kmpapp v1.0.6 (versionCode 32), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_1319.js` line 65 col 85: UUID string (constant `SERVICE_UUID` at module_1319 line 33 col 57) passed as the service argument of `ble-plx` `writeCharacteristicWithoutResponseForService` in function `anonymous function`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of lt.itoma.kmpapp v1.0.6: used as a GATT Service. SERVICE_UUID='0000fff0-...' is the service argument of the ble-plx write...ForService and monitorCharacteristicForService calls in both PedometerDevice (module 1319) and BloodPressureDevice (module 1322), and is also…",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -160274,6 +160356,34 @@
                 "version_name": "1.3.2",
                 "package_path": "AndroZoo/apks/29/com.techmi.hearingaid_296427253A86C1EFEB87108728F713362B19CE8F5FDAC11C356C5FC5F75BE891.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.coachcare.silhouetteclinic",
+                "version_code": 245130,
+                "version_name": "2.45.130",
+                "package_path": "AndroZoo/apks/10/com.coachcare.silhouetteclinic_1040EFCB76361D4BE2545B3D3E77752A6058B8ADDBA258100BA490A4759F55AB.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Service'; JS binding `TrackerServiceUUID` (typed call)."
+            },
+            {
+                "package_id": "com.jsr_1",
+                "version_code": 16,
+                "version_name": "1.1.2",
+                "package_path": "AndroZoo/apks/1b/com.jsr_1_1B4C1CFD8F1FDC765CA6B77E562651887A50F546CB10C1D457DCB57F6E531DA4.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Service'; JS binding a UUID string (typed call)."
+            },
+            {
+                "package_id": "com.regenpanel.RegenPanel",
+                "version_code": 8,
+                "version_name": "1.0.8",
+                "package_path": "AndroZoo/apks/0a/com.regenpanel.RegenPanel_0A075947026429F770B68AB54EADA83D0011D2D9A11C4FD6AF7B262F07ADC259.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Service'; JS binding a UUID string (typed call)."
+            },
+            {
+                "package_id": "lt.itoma.kmpapp",
+                "version_code": 32,
+                "version_name": "1.0.6",
+                "package_path": "AndroZoo/apks/25/lt.itoma.kmpapp_254E583AA6A4128E19576262C39BF231BF7EFE85F9150A7CF8A8CAA598DE411A.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Service'; JS binding `SERVICE_UUID` (typed call)."
             }
         ],
         "parent_UUID": "ff00"
@@ -161668,6 +161778,14 @@
             {
                 "description": "Source review of com.strong.energy v1.7.0: used as a GATT Service. Service selected in SNJ mode, and set as the mode flag when a discovered service has this UUID.",
                 "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of se.svab.quantumproduction v3.25.4 (versionCode 128), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_741.js` line 5 col 940: UUID string in constant `MACHINE_SERVICE` (module_741 line 5 col 940); the service role comes from the name. module_739 reads `MACHINE_SERVICE` and calls readCharacteristicForService, writeCharacteristicWithResponseForService, but the path to a call argument was not resolved. Binding strength: name only.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of se.svab.quantumproduction v3.25.4: used as a GATT Service. It is declared as '0000FF10-0000-1000-8000-00805F9B34FB'.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -161852,6 +161970,13 @@
                 "version_name": "1.7.0",
                 "package_path": "AndroZoo/apks/28/com.strong.energy_28FD582A478207F805EFD7155E1E2398C1B5B875F952B69D60A2F404987A8D60.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_SERVICE_SNJ`."
+            },
+            {
+                "package_id": "se.svab.quantumproduction",
+                "version_code": 128,
+                "version_name": "3.25.4",
+                "package_path": "AndroZoo/apks/07/se.svab.quantumproduction_0769693256BE24B13CCBF946033B65FB1C65C29EE5A27C008B1FE56CF7730F03.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Service'; JS binding `MACHINE_SERVICE` (name only)."
             }
         ]
     },
@@ -163182,6 +163307,164 @@
                 "version_name": "1.0.5",
                 "package_path": "BLUUID_APKS/0361/f4003aafd773f74710dc4132b29d66f0e9a1867e941f71228ed5cffb366f520d/f4003aafd773f74710dc4132b29d66f0e9a1867e941f71228ed5cffb366f520d.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `kSnapPetsSettingsChargingStatusChracteristicUUID`."
+            }
+        ],
+        "parent_UUID": "ff10"
+    },
+    {
+        "UUID": "ff20",
+        "company": "WowWee Group Limited",
+        "UUID_name": "kSnapPetsSecurityService / BAND_SERVICE_MAIN_NEW",
+        "UUID_purpose": "Custom GATT Service observed in Android app com.wowwee.chip, declared as Java field `kSnapPetsSecurityServiceUUID`. Classification determined by field-name:kSnapPetsSecurityServiceUUID.",
+        "UUID_usage_array": [
+            "GATT Service",
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in decompiled DEX of com.wowwee.chip v1.0.20 (versionCode 21), in Java field `kSnapPetsSecurityServiceUUID`. Classification source: field-name:kSnapPetsSecurityServiceUUID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.wowwee.snappets v1.0.5 (versionCode 11), in Java field `kSnapPetsSecurityServiceUUID`. Classification source: field-name:kSnapPetsSecurityServiceUUID.",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.abudhabicricket.application v2.8 (versionCode 20), in Java field `BAND_SERVICE_MAIN_NEW`, declared in Java package `com.zeroner.android_zeroner_ble.common` (third-party SDK). Classification source: cross-file usage:getService(BAND_SERVICE_MAIN_NEW).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "https://apkpure.net/wowwee/com.wowwee.chip/download/1.0.20",
+                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
+                "submitter": "Claude (Opus 4.7)"
+            },
+            {
+                "URL": "None",
+                "submitter": "Claude (Opus 4.7)",
+                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (Hong Kong toy/robotics maker; RoboRemoteBlue Android app for BLE-controlled WowWee robotic toys)"
+            },
+            {
+                "description": "Found in decompiled DEX of com.chi.chi_patient_app v2.0.22 (versionCode 2022), in Java field `f22828b`, declared in Java package `q9` (third-party SDK). Classification source: cross-file usage:getService(f22828b).",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of com.chi.patientapp.clinic v1.2.3 (versionCode 1023), in Java field `f3385b`, declared in Java package `w8` (third-party SDK). Classification source: cross-file usage:getService(f3385b).",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of com.chi.patientapp.dev v3.2.18-000 (versionCode 197138), in Java field `f3941b`, declared in Java package `b.p.a.h.h` (third-party SDK). Classification source: cross-file usage:getService(f3941b).",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "description": "Found in decompiled DEX of jp.co.arkray.android.SmarteSMBPJPN v0.0.6 (versionCode 6), in Java field `f2963b`, declared in Java package `d0` (third-party SDK). Classification source: cross-file usage:getService(f2963b).",
+                "submitter": "GPT-6 Sol"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.chi.patientapp.clinic",
+                "description": "Verified current Google Play listing for com.chi.patientapp.clinic. This listing does not establish that archived APK version 1.2.3 is available to download.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=com.chi.patientapp.dev",
+                "description": "Verified current Google Play listing for com.chi.patientapp.dev. This listing does not establish that archived APK version 3.2.18-000 is available to download.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "URL": "https://play.google.com/store/apps/details?id=jp.co.arkray.android.SmarteSMBPJPN",
+                "description": "Verified current Google Play listing for jp.co.arkray.android.SmarteSMBPJPN. This listing does not establish that archived APK version 0.0.6 is available to download.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Source review identified this as a gatt service in com.boAt.hearables.",
+                "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in decompiled DEX of cn.ubia.ubox v1.1.366 (versionCode 7211), in Java field `OTA_SERVICE_UUID`. Classification source: cross-file usage:getService(OTA_SERVICE_UUID).",
+                "submitter": "Claude (Sonnet 5.5)"
+            },
+            {
+                "description": "Source review of cn.ubia.ubox v1.1.366: used as a GATT Service. Passed to bluetoothGatt.getService in findCharacteristics and stored as gattService.",
+                "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of se.svab.quantumproduction v3.25.4 (versionCode 128), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_741.js` line 5 col 1015: UUID string in constant `MACHINE_USAGE_TIME_CHARACTERISTIC` (module_741 line 5 col 1015); the characteristic role comes from the name. module_739 reads `MACHINE_USAGE_TIME_CHARACTERISTIC` and calls readCharacteristicForService, writeCharacteristicWithResponseForService, but the path to a call argument was not resolved. Binding strength: name only.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of se.svab.quantumproduction v3.25.4: used as a GATT Characteristic of service ff10. It is declared as '0000FF20-0000-1000-8000-00805F9B34FB'.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.wowwee.chip",
+                "version_code": 21,
+                "version_name": "1.0.20",
+                "package_path": "BLUUID_APKS/0253/4bcd23d833c86f67ce245067637066e603c71e3a4b0824af655748739e0a440f/4bcd23d833c86f67ce245067637066e603c71e3a4b0824af655748739e0a440f.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `kSnapPetsSecurityServiceUUID`."
+            },
+            {
+                "package_id": "com.wowwee.snappets",
+                "version_code": 11,
+                "version_name": "1.0.5",
+                "package_path": "BLUUID_APKS/0361/f4003aafd773f74710dc4132b29d66f0e9a1867e941f71228ed5cffb366f520d/f4003aafd773f74710dc4132b29d66f0e9a1867e941f71228ed5cffb366f520d.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `kSnapPetsSecurityServiceUUID`."
+            },
+            {
+                "package_id": "com.abudhabicricket.application",
+                "version_code": 20,
+                "version_name": "2.8",
+                "package_path": "BLUUID_APKS/0691/fec59445c49536b92021381527e2d075cfdc6e1d836c5ad25478d87aca2e161c/fec59445c49536b92021381527e2d075cfdc6e1d836c5ad25478d87aca2e161c.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BAND_SERVICE_MAIN_NEW`."
+            },
+            {
+                "package_id": "com.chi.chi_patient_app",
+                "version_code": 2022,
+                "version_name": "2.0.22",
+                "package_path": "AndroZoo/apks/54/com.chi.chi_patient_app_54327BEE8E4AC2C3EF65B9D8C9C226ABF395E395541A4E85A005694FA4DBF32E.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f22828b`."
+            },
+            {
+                "package_id": "com.chi.patientapp.clinic",
+                "version_code": 1023,
+                "version_name": "1.2.3",
+                "package_path": "AndroZoo/apks/a4/com.chi.patientapp.clinic_A45FC5A8B02EF0AD8EAD951A4897B2DC2E71CADA42BEB7CA41EA726B25B85D62.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f3385b`."
+            },
+            {
+                "package_id": "com.chi.patientapp.dev",
+                "version_code": 197138,
+                "version_name": "3.2.18-000",
+                "package_path": "AndroZoo/apks/a2/com.chi.patientapp.dev_A231A035887825CDE4DD2C5259891BE15811646AF5CF7DD8B3C63E001EF0208E.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f3941b`."
+            },
+            {
+                "package_id": "jp.co.arkray.android.SmarteSMBPJPN",
+                "version_code": 6,
+                "version_name": "0.0.6",
+                "package_path": "AndroZoo/apks/0a/jp.co.arkray.android.SmarteSMBPJPN_0AB29289E3D1C3DADCF2E0F1CA5A0343D5F9D7FA7B7A595B363EF6283BFB9902.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f2963b`."
+            },
+            {
+                "package_id": "com.boAt.hearables",
+                "version_code": 208,
+                "version_name": "1.8.4",
+                "package_path": "AndroZoo/apks/c7/com.boAt.hearables_C7E1B2D30556BCD268C697D148FE575E4B2F260FBAD2FDD3A159BBAD0681DBD7.apk",
+                "description": "Source review identified a gatt service in this app."
+            },
+            {
+                "package_id": "cn.ubia.ubox",
+                "version_code": 7211,
+                "version_name": "1.1.366",
+                "package_path": "AndroZoo/apks/29/cn.ubia.ubox_29A59EAED7C393A6DA8FB55FC268C1BCF3C4E83CBE5373A6B8BB186AD127CBB9.apk",
+                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `OTA_SERVICE_UUID`."
+            },
+            {
+                "package_id": "se.svab.quantumproduction",
+                "version_code": 128,
+                "version_name": "3.25.4",
+                "package_path": "AndroZoo/apks/07/se.svab.quantumproduction_0769693256BE24B13CCBF946033B65FB1C65C29EE5A27C008B1FE56CF7730F03.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding `MACHINE_USAGE_TIME_CHARACTERISTIC` (name only)."
             }
         ],
         "parent_UUID": "ff10"
@@ -183426,147 +183709,6 @@
         ]
     },
     {
-        "UUID": "ff20",
-        "company": "WowWee Group Limited",
-        "UUID_name": "kSnapPetsSecurityService / BAND_SERVICE_MAIN_NEW",
-        "UUID_purpose": "Custom GATT Service observed in Android app com.wowwee.chip, declared as Java field `kSnapPetsSecurityServiceUUID`. Classification determined by field-name:kSnapPetsSecurityServiceUUID.",
-        "UUID_usage_array": [
-            "GATT Service"
-        ],
-        "evidence_array": [
-            {
-                "description": "Found in decompiled DEX of com.wowwee.chip v1.0.20 (versionCode 21), in Java field `kSnapPetsSecurityServiceUUID`. Classification source: field-name:kSnapPetsSecurityServiceUUID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.wowwee.snappets v1.0.5 (versionCode 11), in Java field `kSnapPetsSecurityServiceUUID`. Classification source: field-name:kSnapPetsSecurityServiceUUID.",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.abudhabicricket.application v2.8 (versionCode 20), in Java field `BAND_SERVICE_MAIN_NEW`, declared in Java package `com.zeroner.android_zeroner_ble.common` (third-party SDK). Classification source: cross-file usage:getService(BAND_SERVICE_MAIN_NEW).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "https://apkpure.net/wowwee/com.wowwee.chip/download/1.0.20",
-                "description": "APK at this package + version is downloadable from apkpure.net; URL verified (status=ok, direct_download=False).",
-                "submitter": "Claude (Opus 4.7)"
-            },
-            {
-                "URL": "None",
-                "submitter": "Claude (Opus 4.7)",
-                "description": "Original 'company'-field commentary moved here (company field is now the bare company name): (Hong Kong toy/robotics maker; RoboRemoteBlue Android app for BLE-controlled WowWee robotic toys)"
-            },
-            {
-                "description": "Found in decompiled DEX of com.chi.chi_patient_app v2.0.22 (versionCode 2022), in Java field `f22828b`, declared in Java package `q9` (third-party SDK). Classification source: cross-file usage:getService(f22828b).",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "description": "Found in decompiled DEX of com.chi.patientapp.clinic v1.2.3 (versionCode 1023), in Java field `f3385b`, declared in Java package `w8` (third-party SDK). Classification source: cross-file usage:getService(f3385b).",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "description": "Found in decompiled DEX of com.chi.patientapp.dev v3.2.18-000 (versionCode 197138), in Java field `f3941b`, declared in Java package `b.p.a.h.h` (third-party SDK). Classification source: cross-file usage:getService(f3941b).",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "description": "Found in decompiled DEX of jp.co.arkray.android.SmarteSMBPJPN v0.0.6 (versionCode 6), in Java field `f2963b`, declared in Java package `d0` (third-party SDK). Classification source: cross-file usage:getService(f2963b).",
-                "submitter": "GPT-6 Sol"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=com.chi.patientapp.clinic",
-                "description": "Verified current Google Play listing for com.chi.patientapp.clinic. This listing does not establish that archived APK version 1.2.3 is available to download.",
-                "submitter": "GPT-6 Luna"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=com.chi.patientapp.dev",
-                "description": "Verified current Google Play listing for com.chi.patientapp.dev. This listing does not establish that archived APK version 3.2.18-000 is available to download.",
-                "submitter": "GPT-6 Luna"
-            },
-            {
-                "URL": "https://play.google.com/store/apps/details?id=jp.co.arkray.android.SmarteSMBPJPN",
-                "description": "Verified current Google Play listing for jp.co.arkray.android.SmarteSMBPJPN. This listing does not establish that archived APK version 0.0.6 is available to download.",
-                "submitter": "GPT-6 Luna"
-            },
-            {
-                "description": "Source review identified this as a gatt service in com.boAt.hearables.",
-                "submitter": "GPT-6 Luna"
-            },
-            {
-                "description": "Found in decompiled DEX of cn.ubia.ubox v1.1.366 (versionCode 7211), in Java field `OTA_SERVICE_UUID`. Classification source: cross-file usage:getService(OTA_SERVICE_UUID).",
-                "submitter": "Claude (Sonnet 5.5)"
-            },
-            {
-                "description": "Source review of cn.ubia.ubox v1.1.366: used as a GATT Service. Passed to bluetoothGatt.getService in findCharacteristics and stored as gattService.",
-                "submitter": "Claude (Haiku 5.5)"
-            }
-        ],
-        "android_info_array": [
-            {
-                "package_id": "com.wowwee.chip",
-                "version_code": 21,
-                "version_name": "1.0.20",
-                "package_path": "BLUUID_APKS/0253/4bcd23d833c86f67ce245067637066e603c71e3a4b0824af655748739e0a440f/4bcd23d833c86f67ce245067637066e603c71e3a4b0824af655748739e0a440f.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `kSnapPetsSecurityServiceUUID`."
-            },
-            {
-                "package_id": "com.wowwee.snappets",
-                "version_code": 11,
-                "version_name": "1.0.5",
-                "package_path": "BLUUID_APKS/0361/f4003aafd773f74710dc4132b29d66f0e9a1867e941f71228ed5cffb366f520d/f4003aafd773f74710dc4132b29d66f0e9a1867e941f71228ed5cffb366f520d.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `kSnapPetsSecurityServiceUUID`."
-            },
-            {
-                "package_id": "com.abudhabicricket.application",
-                "version_code": 20,
-                "version_name": "2.8",
-                "package_path": "BLUUID_APKS/0691/fec59445c49536b92021381527e2d075cfdc6e1d836c5ad25478d87aca2e161c/fec59445c49536b92021381527e2d075cfdc6e1d836c5ad25478d87aca2e161c.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `BAND_SERVICE_MAIN_NEW`."
-            },
-            {
-                "package_id": "com.chi.chi_patient_app",
-                "version_code": 2022,
-                "version_name": "2.0.22",
-                "package_path": "AndroZoo/apks/54/com.chi.chi_patient_app_54327BEE8E4AC2C3EF65B9D8C9C226ABF395E395541A4E85A005694FA4DBF32E.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f22828b`."
-            },
-            {
-                "package_id": "com.chi.patientapp.clinic",
-                "version_code": 1023,
-                "version_name": "1.2.3",
-                "package_path": "AndroZoo/apks/a4/com.chi.patientapp.clinic_A45FC5A8B02EF0AD8EAD951A4897B2DC2E71CADA42BEB7CA41EA726B25B85D62.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f3385b`."
-            },
-            {
-                "package_id": "com.chi.patientapp.dev",
-                "version_code": 197138,
-                "version_name": "3.2.18-000",
-                "package_path": "AndroZoo/apks/a2/com.chi.patientapp.dev_A231A035887825CDE4DD2C5259891BE15811646AF5CF7DD8B3C63E001EF0208E.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f3941b`."
-            },
-            {
-                "package_id": "jp.co.arkray.android.SmarteSMBPJPN",
-                "version_code": 6,
-                "version_name": "0.0.6",
-                "package_path": "AndroZoo/apks/0a/jp.co.arkray.android.SmarteSMBPJPN_0AB29289E3D1C3DADCF2E0F1CA5A0343D5F9D7FA7B7A595B363EF6283BFB9902.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f2963b`."
-            },
-            {
-                "package_id": "com.boAt.hearables",
-                "version_code": 208,
-                "version_name": "1.8.4",
-                "package_path": "AndroZoo/apks/c7/com.boAt.hearables_C7E1B2D30556BCD268C697D148FE575E4B2F260FBAD2FDD3A159BBAD0681DBD7.apk",
-                "description": "Source review identified a gatt service in this app."
-            },
-            {
-                "package_id": "cn.ubia.ubox",
-                "version_code": 7211,
-                "version_name": "1.1.366",
-                "package_path": "AndroZoo/apks/29/cn.ubia.ubox_29A59EAED7C393A6DA8FB55FC268C1BCF3C4E83CBE5373A6B8BB186AD127CBB9.apk",
-                "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `OTA_SERVICE_UUID`."
-            }
-        ]
-    },
-    {
         "UUID": "ff22",
         "company": "Gaoncompany (NuniQ app context)",
         "UUID_name": "kSnapPetsSecuritySetAsciiCodeChracteristic / OTA_READ / BAND_CHARACTERISTIC_NEW_NOTIFY",
@@ -203350,6 +203492,22 @@
             {
                 "description": "Source review of com.kiosoft.coinmeter v3.12.6.0: used as a GATT Service. SERVICE_UUID is passed to BluetoothGatt.getService and stored in a BluetoothGattService field, used as the fallback when the ME51 service is absent.",
                 "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.axcoder v1.2 (versionCode 3), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_657.js` line 322 col 58: UUID string passed as the service filter argument of `ble-manager` `retrieveServices` in function `I`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.axcoder v1.2: used as a GATT Service. Passed as the serviceUUID argument of react-native-ble-manager startNotification(id,'FFE0','FFE1'), write(O,'FFE0','FFE1',data) and stopNotification, and as the retrieveServices filter, in the app's own component I…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.gowali v3.7 (versionCode 65), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_1816.js` line 106 col 5: UUID string passed as argument 1 of helper `scan` (module_1687), which forwards it as the service argument of `ble-manager` `write`; call in function `bleStart`. Binding strength: helper call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.gowali v3.7: used as a GATT Service. The Bluetooth test screen passes the literal '0000ffe0-0000-1000-8000-00805f9b34fb' as argument 1 of its own scan.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -210100,6 +210258,20 @@
                 "version_name": "3.12.6.0",
                 "package_path": "AndroZoo/apks/29/com.kiosoft.coinmeter_294C1B28D6F9515509511ADD8C1E9923C7B4C8EA1709EFE83A195A6F20632A2D.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `SERVICE_UUID`."
+            },
+            {
+                "package_id": "com.axcoder",
+                "version_code": 3,
+                "version_name": "1.2",
+                "package_path": "AndroZoo/apks/08/com.axcoder_080870851F16B201D35F9E71DB6605601D5EEA468A309C44060E38D3409EB31B.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Service'; JS binding a UUID string (typed call)."
+            },
+            {
+                "package_id": "com.gowali",
+                "version_code": 65,
+                "version_name": "3.7",
+                "package_path": "AndroZoo/apks/0b/com.gowali_0BF3702FD0B725E9BF2BD925E4D74A2D07AF67401D022E38E93D0BB78E24D009.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Service'; JS binding a UUID string (helper call)."
             }
         ],
         "parent_UUID": "0000d0ff-3c17-d293-8e48-14fe2e4da212"
@@ -229794,6 +229966,30 @@
             {
                 "description": "Source review of com.techmi.hearingaid v1.3.2: used as a GATT Characteristic of service fff0. NordicBleManager binds the fff1 constant as its write characteristic under fff0, and the BluetoothManagerNordic.sendMessage path reaches that write.",
                 "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.coachcare.silhouetteclinic v2.45.130 (versionCode 245130), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_4055.js` line 582 col 53: UUID string passed as the characteristic argument of `ble-plx` `monitorCharacteristicForDevice` in function `monitorAlternativeScaleFinalResponse`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.coachcare.silhouetteclinic v2.45.130: used as a GATT Characteristic of service fff0. resetAlternativeScale writes it with response and monitorAlternativeScaleFinalResponse subscribes to it, both under service p='0000fff0-...'.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.jsr_1 v1.1.2 (versionCode 16), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_1129.js` line 523 col 42: UUID string passed as the characteristic argument of `ble-plx` `monitorCharacteristicForDevice` in function `monitor`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.jsr_1 v1.1.2: used as a GATT Characteristic of service fff0. The inline literal '0000fff1-0000-1000-8000-00805f9b34fb' is the characteristicUUID (3rd argument) of the same ble-plx monitorCharacteristicForDevice call, so its parent is service fff0.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of lt.itoma.kmpapp v1.0.6 (versionCode 32), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_1319.js` line 75 col 59: UUID string (constant `NOTIFY_CHARACTERISTIC_UUID` at module_1322 line 33 col 125) passed as the characteristic argument of `ble-plx` `monitorCharacteristicForService` in function `setListener`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of lt.itoma.kmpapp v1.0.6: used as a GATT Characteristic of service fff0. BloodPressureDevice (module 1322) monitors NOTIFY_CHARACTERISTIC_UUID='0000fff1-...' with monitorCharacteristicForService(this.SERVICE_UUID (fff0), this.NOTIFY_CHARACTERISTIC_UUID...); the extractor's module_1319:75…",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -238089,6 +238285,27 @@
                 "version_name": "1.3.2",
                 "package_path": "AndroZoo/apks/29/com.techmi.hearingaid_296427253A86C1EFEB87108728F713362B19CE8F5FDAC11C356C5FC5F75BE891.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `NOTIFY_CHARACTERISTIC_FFF1 / B300_RESPONSE_UUID`."
+            },
+            {
+                "package_id": "com.coachcare.silhouetteclinic",
+                "version_code": 245130,
+                "version_name": "2.45.130",
+                "package_path": "AndroZoo/apks/10/com.coachcare.silhouetteclinic_1040EFCB76361D4BE2545B3D3E77752A6058B8ADDBA258100BA490A4759F55AB.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding a UUID string (typed call)."
+            },
+            {
+                "package_id": "com.jsr_1",
+                "version_code": 16,
+                "version_name": "1.1.2",
+                "package_path": "AndroZoo/apks/1b/com.jsr_1_1B4C1CFD8F1FDC765CA6B77E562651887A50F546CB10C1D457DCB57F6E531DA4.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding a UUID string (typed call)."
+            },
+            {
+                "package_id": "lt.itoma.kmpapp",
+                "version_code": 32,
+                "version_name": "1.0.6",
+                "package_path": "AndroZoo/apks/25/lt.itoma.kmpapp_254E583AA6A4128E19576262C39BF231BF7EFE85F9150A7CF8A8CAA598DE411A.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding `NOTIFY_CHARACTERISTIC_UUID` (typed call)."
             }
         ],
         "parent_UUID": "fff0"
@@ -243698,6 +243915,22 @@
             {
                 "description": "Source review of com.techmi.hearingaid v1.3.2: used as a GATT Characteristic of service fff0. Host class writes the fff2 constant under fff0 through the u2.a wrapper, which resolves getService and getCharacteristic before writeCharacteristic.",
                 "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.regenpanel.RegenPanel v1.0.8 (versionCode 8), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_747.js` line 51 col 2: UUID string passed as the characteristic argument of `ble-plx` `writeCharacteristicWithoutResponseForDevice` in function `anonymous function`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.regenpanel.RegenPanel v1.0.8: used as a GATT Characteristic of service fff0. The short literal 'fff2' is the characteristicUUID (3rd) argument of the same ble-plx writeCharacteristicWithoutResponseForDevice call, and service 0000fff0-… is the 2nd argument.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of lt.itoma.kmpapp v1.0.6 (versionCode 32), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_1319.js` line 65 col 85: UUID string (constant `WRTCMD_CHARACTERISTIC_UUID` at module_1322 line 33 col 193) passed as the characteristic argument of `ble-plx` `writeCharacteristicWithoutResponseForService` in function `anonymous function`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of lt.itoma.kmpapp v1.0.6: used as a GATT Characteristic of service fff0. BloodPressureDevice writes its generated command to WRTCMD_CHARACTERISTIC_UUID='0000fff2-...' with writeCharacteristicWithoutResponseForService(this.SERVICE_UUID (fff0)...) and with an iOS-only literal…",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -251370,6 +251603,20 @@
                 "version_name": "1.3.2",
                 "package_path": "AndroZoo/apks/29/com.techmi.hearingaid_296427253A86C1EFEB87108728F713362B19CE8F5FDAC11C356C5FC5F75BE891.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `B300_COMMAND_UUID`."
+            },
+            {
+                "package_id": "com.regenpanel.RegenPanel",
+                "version_code": 8,
+                "version_name": "1.0.8",
+                "package_path": "AndroZoo/apks/0a/com.regenpanel.RegenPanel_0A075947026429F770B68AB54EADA83D0011D2D9A11C4FD6AF7B262F07ADC259.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding a UUID string (typed call)."
+            },
+            {
+                "package_id": "lt.itoma.kmpapp",
+                "version_code": 32,
+                "version_name": "1.0.6",
+                "package_path": "AndroZoo/apks/25/lt.itoma.kmpapp_254E583AA6A4128E19576262C39BF231BF7EFE85F9150A7CF8A8CAA598DE411A.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding `WRTCMD_CHARACTERISTIC_UUID` (typed call)."
             }
         ],
         "parent_UUID": "fff0"
@@ -253474,6 +253721,22 @@
             {
                 "description": "Source review of com.techmi.hearingaid v1.3.2: used as a GATT Characteristic of service fff0. NordicBleManager looks up the fff3 constant under fff0 and sets an indication callback on it.",
                 "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.coachcare.ieweightlossreactnative v2.38.910 (versionCode 3384638), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_2726.js` line 587 col 53: UUID string passed as the characteristic argument of `ble-plx` `monitorCharacteristicForDevice` in function `listenForAlternativeScaleResponse`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.coachcare.ieweightlossreactnative v2.38.910: used as a GATT Characteristic of service fff0. Monitored under service y=0000fff0-… in BleManager.listenForAlternativeScaleResponse, which carries live-weight notifications from the Samico S-4 scale ('SDIC').",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.coachcare.silhouetteclinic v2.45.130 (versionCode 245130), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_4055.js` line 587 col 53: UUID string passed as the characteristic argument of `ble-plx` `monitorCharacteristicForDevice` in function `listenForAlternativeScaleResponse`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.coachcare.silhouetteclinic v2.45.130: used as a GATT Characteristic of service fff0. listenForAlternativeScaleResponse subscribes to it under service p='0000fff0-...', and setUserProfileToScales writes it as short 'fff3' under 'fff0'.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -256458,6 +256721,20 @@
                 "version_name": "1.3.2",
                 "package_path": "AndroZoo/apks/29/com.techmi.hearingaid_296427253A86C1EFEB87108728F713362B19CE8F5FDAC11C356C5FC5F75BE891.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `NOTIFY_CHARACTERISTIC_FFF3 / FACE_INDICATE_UUID`."
+            },
+            {
+                "package_id": "com.coachcare.ieweightlossreactnative",
+                "version_code": 3384638,
+                "version_name": "2.38.910",
+                "package_path": "AndroZoo/apks/25/com.coachcare.ieweightlossreactnative_25FAB60B7B4A613062D0E3CE2E47514176431B01CCB269F7C4A75D3F4710EE85.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding a UUID string (typed call)."
+            },
+            {
+                "package_id": "com.coachcare.silhouetteclinic",
+                "version_code": 245130,
+                "version_name": "2.45.130",
+                "package_path": "AndroZoo/apks/10/com.coachcare.silhouetteclinic_1040EFCB76361D4BE2545B3D3E77752A6058B8ADDBA258100BA490A4759F55AB.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding a UUID string (typed call)."
             }
         ],
         "parent_UUID": "fff0"
@@ -259188,6 +259465,22 @@
             {
                 "description": "Source review of com.sportconsulting.titanmm v1.0.2: used as a GATT Characteristic of service ffc0. Notify characteristic under FFC0 in the station, St, and 3IN1 workers, unchanged by the 3IN1 runtime branches.",
                 "submitter": "Claude (Haiku 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.coachcare.ieweightlossreactnative v2.38.910 (versionCode 3384638), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_2726.js` line 577 col 53: UUID string passed as the characteristic argument of `ble-plx` `monitorCharacteristicForDevice` in function `monitorScaleResponse`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.coachcare.ieweightlossreactnative v2.38.910: used as a GATT Characteristic of service fff0. Serves as the characteristicUUID, with service y=0000fff0-…, in BleModule.monitorCharacteristicForDevice inside BleManager.monitorScaleResponse.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.coachcare.silhouetteclinic v2.45.130 (versionCode 245130), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_4055.js` line 577 col 53: UUID string passed as the characteristic argument of `ble-plx` `monitorCharacteristicForDevice` in function `monitorScaleResponse`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.coachcare.silhouetteclinic v2.45.130: used as a GATT Characteristic of service fff0. monitorScaleResponse calls BleModule.monitorCharacteristicForDevice(t, p='0000fff0-...', '0000fff4-...', txId).",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -263291,6 +263584,20 @@
                 "version_name": "1.0.2",
                 "package_path": "AndroZoo/apks/25/com.sportconsulting.titanmm_25337C4A1806CF1DC44BE964C166F7D6174F254B64B0DB13CD997CBCAA14837A.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `CHARACTERISTICS_NOTIFY_UUID`."
+            },
+            {
+                "package_id": "com.coachcare.ieweightlossreactnative",
+                "version_code": 3384638,
+                "version_name": "2.38.910",
+                "package_path": "AndroZoo/apks/25/com.coachcare.ieweightlossreactnative_25FAB60B7B4A613062D0E3CE2E47514176431B01CCB269F7C4A75D3F4710EE85.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding a UUID string (typed call)."
+            },
+            {
+                "package_id": "com.coachcare.silhouetteclinic",
+                "version_code": 245130,
+                "version_name": "2.45.130",
+                "package_path": "AndroZoo/apks/10/com.coachcare.silhouetteclinic_1040EFCB76361D4BE2545B3D3E77752A6058B8ADDBA258100BA490A4759F55AB.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding a UUID string (typed call)."
             }
         ],
         "parent_UUID": "fff0"
@@ -263898,6 +264205,30 @@
             },
             {
                 "description": "Source review of com.bactrack.bactrack_mobile v4.5.1: used as a GATT Characteristic of service fff0. p.a.j (Mobile V1 branch) writes one byte via p.a.k(bytes, q.d.a=FFF0, q.a.i=FFF7), which does getService(FFF0).getCharacteristic(FFF7) and a write.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.coachcare.ieweightlossreactnative v2.38.910 (versionCode 3384638), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_2726.js` line 592 col 53: UUID string passed as the characteristic argument of `ble-plx` `monitorCharacteristicForDevice` in function `monitorTrackerResponse`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.coachcare.ieweightlossreactnative v2.38.910: used as a GATT Characteristic of service fff0. Serves as the characteristicUUID, with service _=0000fff0-…, in BleModule.monitorCharacteristicForDevice inside BleManager.monitorTrackerResponse.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.coachcare.silhouetteclinic v2.45.130 (versionCode 245130), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_4055.js` line 592 col 53: UUID string passed as the characteristic argument of `ble-plx` `monitorCharacteristicForDevice` in function `monitorTrackerResponse`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.coachcare.silhouetteclinic v2.45.130: used as a GATT Characteristic of service fff0. monitorTrackerResponse calls BleModule.monitorCharacteristicForDevice(t, d='0000fff0-...', '0000fff7-...', txId); tracker commands are written to fff6 on the same service.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of lt.itoma.kmpapp v1.0.6 (versionCode 32), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_1319.js` line 75 col 59: UUID string (constant `NOTIFY_CHARACTERISTIC_UUID` at module_1319 line 33 col 125) passed as the characteristic argument of `ble-plx` `monitorCharacteristicForService` in function `setListener`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of lt.itoma.kmpapp v1.0.6: used as a GATT Characteristic of service fff0. PedometerDevice (module 1319) monitors NOTIFY_CHARACTERISTIC_UUID='0000fff7-...' with monitorCharacteristicForService(this.SERVICE_UUID (fff0)...) and parses the notifications as 0x51 steps and 0x54 heart-rate frames.",
                 "submitter": "Claude (Opus 5.5)"
             }
         ],
@@ -264587,6 +264918,27 @@
                 "version_name": "4.5.1",
                 "package_path": "AndroZoo/apks/26/com.bactrack.bactrack_mobile_26ED5441ABA4407F23D6D8DB0B135454E54A99A21548B365AC839E26C6C8E854.apk",
                 "description": "Detected by targeted ASC DEX inspection; usage 'GATT Characteristic'."
+            },
+            {
+                "package_id": "com.coachcare.ieweightlossreactnative",
+                "version_code": 3384638,
+                "version_name": "2.38.910",
+                "package_path": "AndroZoo/apks/25/com.coachcare.ieweightlossreactnative_25FAB60B7B4A613062D0E3CE2E47514176431B01CCB269F7C4A75D3F4710EE85.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding a UUID string (typed call)."
+            },
+            {
+                "package_id": "com.coachcare.silhouetteclinic",
+                "version_code": 245130,
+                "version_name": "2.45.130",
+                "package_path": "AndroZoo/apks/10/com.coachcare.silhouetteclinic_1040EFCB76361D4BE2545B3D3E77752A6058B8ADDBA258100BA490A4759F55AB.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding a UUID string (typed call)."
+            },
+            {
+                "package_id": "lt.itoma.kmpapp",
+                "version_code": 32,
+                "version_name": "1.0.6",
+                "package_path": "AndroZoo/apks/25/lt.itoma.kmpapp_254E583AA6A4128E19576262C39BF231BF7EFE85F9150A7CF8A8CAA598DE411A.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding `NOTIFY_CHARACTERISTIC_UUID` (typed call)."
             }
         ],
         "parent_UUID": "fff0"
@@ -274320,6 +274672,53 @@
                 "version_name": "2.2.2",
                 "package_path": "BLUUID_APKS/0813/411172923f54c835f54931f6af33db184cb67590f7efc43f9326e06300fe3036/411172923f54c835f54931f6af33db184cb67590f7efc43f9326e06300fe3036.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `deviceService`."
+            }
+        ]
+    },
+    {
+        "UUID": "f3c9b733-e512-4590-ba98-6b7d4d27e966",
+        "company": "Shenzhen Senergy Technology Co., Ltd.",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Wi-Fi setup service on the solar inverter's ESP32 communication module. The app reads the module's router and cloud connection status and its current Wi-Fi network name from this service, and writes the user's Wi-Fi SSID and password to it so the module joins the home router.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.riello.e v6.11.14 (versionCode 93), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_1049.js` line 295 col 57: UUID string (constant `serviceUUID` at module_1509 line 22 col 297) passed as the service argument of `ble-manager` `stopNotification` in function `disconnect`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.riello.e v6.11.14: used as a GATT Service. The generic field serviceUUID in the ESP32 Wi-Fi setup screens is passed as the service argument of ble-manager read with the ConnectionState and SSID characteristics, and of writessid with the SSID and Password…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.supasol.e v1.4.0 (versionCode 9), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_1088.js` line 329 col 112: UUID string (constant `serviceUUID` at module_2149 line 26 col 281) passed as the service argument of `ble-manager` `stopNotification` in function `disconnect`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.supasol.e v1.4.0: used as a GATT Service. The constant field serviceUUID is the service argument of ble-manager read for the ConnectionState and SSID characteristics, and of writessid for SSID and Password.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: WHAT IT IS: a real GATT service UUID, not a catalog or analytics ID. The app passes it as the service argument to react-native-ble-manager calls. In com.riello.e v6.11.14, the constant is set as the generic field serviceUUID at _rn_js/000_index.android.bundle/module_1509.js:22. BleManager.read(device, serviceUUID, ConnectionStateCharacteristicUUID 31c2faa2) and read(..., SSIDCharacteristicUUID 24b76875) are at lines 103-134. writessid (a patched BleManager.write) sends the SSID to 24b76875 and the password to 69e51ee8 at lines 144-150. The settings pages module_1541.js:40-54 and module_1809.js:42-56 read the same two characteristics. com.supasol.e v1.4.0 has the same code in module_2149.js: the constant at line 26, reads at 107-131 and writessid at 148-154. This path runs only when the scanned device's advertising.serviceUUIDs[0] is 'F3C9' or 'f3c9' (Riello module_1509.js:90, Supasol module_2149.js:94). On Android, an F3C9 advertiser also triggers requestMTU(256) before the inverter base-info reads (Riello module_1049.js:473, Supasol module_1088.js:508). The module therefore advertises the 16-bit alias 0xF3C9, and the UI calls it the ESP32 (isESP32, 'ESP32 Version'). The code names this UUID only 'serviceUUID', and the sibling 30140356 is called 'VerserviceUUID', so UUID_name is null. A descriptive label would be 'ESP32 Wi-Fi setup service'. OWNER: the UUID appears only in the shared white-label React Native inverter app of Asian Power Devices Inc. and its wholly owned inverter ODM, Shenzhen Senergy Technology Co., Ltd. (https://sunspec.org/contributing-members/senergy/). That page also lists Senergy's SE WIFI U3/U3D Wi-Fi modules, LAN and 4G modules, but which of these is the ESP32 module is not confirmed. Senergy's own SolarTouch app (com.cloudinverter.e) carries the UUID in module_2147.js and module_2157.js. Its Play page, checked with curl, names developer 'Asian Power Devices Inc', and the 'About the developer' entity is 深圳市盛能杰科技有限公司 at senergytec.com. Earlier unit runs byte-scanned the corpus and found the UUID in 20 Senergy white-label *.e builds plus SETouch (com.invertermanager). The placeholder 'Riello (inferred from package id)' is wrong: com.riello.e is a Senergy white-label published by RPS S.p.a. (Play support email ethanlu@apd.com.tw), and Supasol is likewise only a reseller brand. 'Asian Power Devices Inc.' is an acceptable alternative if curation prefers the parent company. No firmware or vendor document names the UUID, so the owner is inferred from exclusive use in Senergy's code and hardware context. SEARCHES (Chrome tools unavailable): from 02:38 to 02:39 UTC on 2026-12-13, the Sourcegraph Nordic UART control (6e400001-b5a3-f393-e0a9-e50e24dcca9e) got HTTP 429 with cf-mitigated: challenge three times, and grep.app returned a 429 Vercel challenge. In this run every code-search form was therefore BLOCKED: dashed F3C9B733-E512-4590-BA98-6B7D4D27E966, undashed F3C9B733E5124590BA986B7D4D27E966, fully reversed undashed 66E9274D7D6B98BA904512E533B7C9F3, the C array with spaces {0x66, 0xE9, 0x27, 0x4D, 0x7D, 0x6B, 0x98, 0xBA, 0x90, 0x45, 0x12, 0xE5, 0x33, 0xB7, 0xC9, 0xF3}, and the same array without spaces. Earlier the same night (02:15-02:30 UTC), the com.riello.e and com.supasol.e units ran Sourcegraph for this UUID. The dashed form got 0 hits, clean. The undashed form with a code-file filter got 0 hits, clean in one run and incomplete in the other (shard-match-limit). The reversed undashed form, upper and lower case, got 0 hits, clean. The spaced uppercase C array timed out (incomplete). The lowercase spaced and no-space C arrays were blocked. WebSearch in this run found nothing relevant for: the dashed form, the undashed form, the dashed form plus 'bluetooth ESP32 wifi' restricted to github.com, or the Bluetooth-base short form '0000f3c9-0000-1000-8000-00805f9b34fb' / '0xF3C9' with inverter, ESP32, Wi-Fi module and Senergy context.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.riello.e",
+                "version_code": 93,
+                "version_name": "6.11.14",
+                "package_path": "AndroZoo/apks/20/com.riello.e_20BE9F1420C6A47F70DCB8543A4BC3E3FDCFC1360519A74B235A99A9039DA69A.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Service'; JS binding `serviceUUID` (typed call)."
+            },
+            {
+                "package_id": "com.supasol.e",
+                "version_code": 9,
+                "version_name": "1.4.0",
+                "package_path": "AndroZoo/apks/11/com.supasol.e_11C504E725E367C9EC8E77920D4242D8BD02C932CA38107925BC4B54E438ECCD.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Service'; JS binding `serviceUUID` (typed call)."
             }
         ]
     },

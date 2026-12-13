@@ -14759,6 +14759,38 @@
         "parent_UUID": "2a001800-2803-2801-2800-1d9ff2d5c442"
     },
     {
+        "UUID": "e7259c4c-c720-4714-92dc-6b6cdfbc9e24",
+        "company": "Daikin Comfort Technologies North America, Inc.",
+        "UUID_name": "scanUUID",
+        "UUID_purpose": "Main GATT service of the CoolCloud Bluetooth protocol on Daikin, Goodman and Amana HVAC Bluetooth devices, including the BTSDL01 Bluetooth Shared Data Loader. The apps scan for this service to find the device. It holds the command and data characteristic 7975f9a2-6bea-46e5-b227-929add8cec71, which this app uses to load Shared Data onto the loader. In the CoolCloudHVAC app the service also holds the security-code, notes, firmware-update, OTA-progress and version characteristics.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.daikindataloader.app v2.0.0 (versionCode 12), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_664.js` line 274 col 28: UUID string (constant `scanUUID` at module_678 line 8 col 69) passed as the service filter argument of `ble-manager` `scan` in function `oe`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.daikindataloader.app v2.0.0: used as a GATT Service. The Common singleton field scanUUID is the service filter of BleManager.scan([R.scanUUID],10,false) (R = module 678 instance, module_664.js:78).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: This is the parent service of the unit's characteristic. It is included so its 'The purpose is unknown.' text can be replaced; the apply rule keeps its existing name 'scanUUID' (this app's JS field). This app uses it as the scan filter (module_664.js:274, BleManager.scan([scanUUID],10,false)) and as the service argument for 7975f9a2 (module_810.js:97 and :100). The vendor name BLE_SERVICE_UUID and the child characteristics come from com.goodman.contractor.iot: Utils/BluetoothClass.java:16-27, and Components/BluetoothService.java:331-349, which fetches SECURITY 1feb24b9…, NOTES b42116fa…, DATA_AC 7975f9a2…71, FIRMWARE 7975f9a2…70, OTA_PROGRESS 8a75c41f… and VERSION 6bfbb09a… from this service. That app's DeviceScanActivity.java:1848 scans for it. Searches: Sourcegraph on the dashed form E7259C4C-C720-4714-92DC-6B6CDFBC9E24 returned 0 hits (complete). The undashed form was blocked by the Cloudflare challenge. WebSearch on the dashed form found nothing relevant.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.daikindataloader.app",
+                "version_code": 12,
+                "version_name": "2.0.0",
+                "package_path": "AndroZoo/apks/04/com.daikindataloader.app_0449FAA1A51532517A8528518022D59D205C8D59AB6F90DB598D51D6CB91E92D.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Service'; JS binding `scanUUID` (typed call)."
+            }
+        ]
+    },
+    {
         "UUID": "e2d0b707-b0a1-4ecc-b298-fd168a326495",
         "company": "Danfoss A/S",
         "UUID_name": "FilesRead",
@@ -384231,6 +384263,104 @@
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `DEVICE_INFO_DETECTED_LUX`."
             }
         ]
+    },
+    {
+        "UUID": "efa00001-a0be-afee-defe-efeea055caaa",
+        "company": "rapitag GmbH",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Main GATT service of the rapitag smart anti-theft (EAS) retail security tag. The merchant app scans for tags that advertise it and connects to the nearest one. It holds the characteristics that supply the opening token (efa00003), open the tag (efa00002) and switch the tag's alarm on or off (efa00006).",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.rapitag.merchant.whitelabel v1.2 (versionCode 1315), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_866.js` line 147 col 151: UUID string passed as the service argument of `ble-plx` `readCharacteristicForDevice` in function `anonymous function`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.rapitag.merchant.whitelabel v1.2: used as a GATT Service. Passed as the serviceUUID argument of ble-plx readCharacteristicForDevice in getToken (new-firmware branch) and of writeCharacteristicWithResponseForDevice in setAlarm.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: UUID_name is left out because no official name exists; the code calls it only 'serviceUuid' (config module 852). It is the scan filter in two places: the RN ble-plx BleManager (initBle([config.serviceUuid]) → startDeviceScan) and the native RxAndroidBle module com.example.rapitagapi.l1 (ScanFilter.setServiceUuid(efa00001) or 0xFD6B, RSSI > -55). It is also the service argument of readCharacteristicForDevice (efa00003) and writeCharacteristicWithResponseForDevice (efa00006) at module_866.js:147/188. Owner evidence: SIG member UUID 0xFD6B and company ID 0x0598 are both registered to rapitag GmbH, the backend is api.rapitag.com, and munich-startup.de and sce.de describe rapitag as a security tag the customer unlocks with a smartphone after paying ('Scan - Pay & Go'). The base looks hand-picked (version nibble a, variant nibble d), so it is not an RFC-4122 random UUID. It is used only with BLE APIs.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.rapitag.merchant.whitelabel",
+                "version_code": 1315,
+                "version_name": "1.2",
+                "package_path": "AndroZoo/apks/14/com.rapitag.merchant.whitelabel_147F5F5D5B39C0390B516E6E4237F37AA0D33E365DB8B0E0A25B5D01F0B9CFF5.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Service'; JS binding a UUID string (typed call)."
+            }
+        ]
+    },
+    {
+        "UUID": "efa00003-a0be-afee-defe-efeea055caaa",
+        "company": "rapitag GmbH",
+        "UUID_name": "Opening Token",
+        "UUID_purpose": "Supplies the tag's encrypted opening token. The app reads it and sends it to the rapitag backend (POST https://api.rapitag.com/payment/v1/opentag/<tag name>). The backend returns the decrypted value, and writing that value to efa00002 opens the tag.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.rapitag.merchant.whitelabel v1.2 (versionCode 1315), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_866.js` line 147 col 151: UUID string passed as the characteristic argument of `ble-plx` `readCharacteristicForDevice` in function `anonymous function`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.rapitag.merchant.whitelabel v1.2: used as a GATT Characteristic of service efa00001-a0be-afee-defe-efeea055caaa. Passed as the characteristicUUID argument of ble-plx readCharacteristicForDevice(t.id,'EFA00001-…','EFA00003-…') in getToken.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: In code it is getToken / peripheral.token (module_866.js:147-150); in native l1 it is field f3492h, posted as JSON key 'token'. I traced the flow in bytecode with jadx fallback mode, because jadx's default output swapped the lambda arguments. EmergencyOpener (module 1303) calls RapitagApi.RNopenTag(tagName, accessToken, customer). l1.n0 then reads efa00003 with RxBleConnection.readCharacteristic and base64-encodes it. It POSTs body {token} with the user's access token as Bearer. The base64-decoded 'decrypted' field of the response is written with writeCharacteristic(efa00002). 'Encrypted' is inferred from that field name and from the github.com/rapitag/Api README (2017, lists no UUIDs). The README says the OpeningToken event payload {cipher, openingAuthority} 'needs to be send for authorisation to the rapitag encryption microservice. Which will return a token', and 'Open: This token needs to be sent to the rapitag'. On tags with service FD6B the same role is the 16-bit 0x0003 characteristic. The JS old-firmware branch reads 0003 under service 0001 instead. The AlarmControl screen also reads this characteristic on every connection and stores the value, but never uses it.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.rapitag.merchant.whitelabel",
+                "version_code": 1315,
+                "version_name": "1.2",
+                "package_path": "AndroZoo/apks/14/com.rapitag.merchant.whitelabel_147F5F5D5B39C0390B516E6E4237F37AA0D33E365DB8B0E0A25B5D01F0B9CFF5.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding a UUID string (typed call)."
+            }
+        ],
+        "parent_UUID": "efa00001-a0be-afee-defe-efeea055caaa"
+    },
+    {
+        "UUID": "efa00006-a0be-afee-defe-efeea055caaa",
+        "company": "rapitag GmbH",
+        "UUID_name": "Alarm",
+        "UUID_purpose": "Turns the security tag's alarm on or off. The merchant app writes 0x01 to activate or 0x00 to deactivate the alarm of the connected tag.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.rapitag.merchant.whitelabel v1.2 (versionCode 1315), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_866.js` line 188 col 20: UUID string passed as the characteristic argument of `ble-plx` `writeCharacteristicWithResponseForDevice` in function `anonymous function`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.rapitag.merchant.whitelabel v1.2: used as a GATT Characteristic of service efa00001-a0be-afee-defe-efeea055caaa. Passed as the characteristicUUID argument of ble-plx writeCharacteristicWithResponseForDevice(t.id,'EFA00001-…','EFA00006-…',c) in setAlarm.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: In code it is setAlarm (module_866.js:177-188), with Redux actions BLE_PERIPHERAL_ALARM_SET/_ERROR. It is a write with response under efa00001: 'AQ==' (0x01) for activate, 'AA==' (0x00) for deactivate. It is called from the AlarmControl screen (module 1347). The buttons 'Activate'/'Aktivieren' call setAlarm(true) and 'Deactivate'/'Deaktivieren' call setAlarm(false). Status strings are 'Ändere Alarm {{deviceName}}' and 'Alarm changed'/'Alarm geändert'. On old-firmware tags (service 0001) the call throws 'Not available in this firmware'. In v1.2 the Home button for AlarmControl appears only when the retailer config lists 'AlarmControl', and none of the bundled configs (rapitag, lidl, target, demo) does. The code does not show what the alarm does on the tag itself, and the rapitag/Api README does not mention an alarm.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.rapitag.merchant.whitelabel",
+                "version_code": 1315,
+                "version_name": "1.2",
+                "package_path": "AndroZoo/apks/14/com.rapitag.merchant.whitelabel_147F5F5D5B39C0390B516E6E4237F37AA0D33E365DB8B0E0A25B5D01F0B9CFF5.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding a UUID string (typed call)."
+            }
+        ],
+        "parent_UUID": "efa00001-a0be-afee-defe-efeea055caaa"
     },
     {
         "UUID": "e2837463-e665-4abb-a056-bb90561a1301",

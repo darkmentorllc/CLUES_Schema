@@ -11095,6 +11095,39 @@
         ]
     },
     {
+        "UUID": "7975f9a2-6bea-46e5-b227-929add8cec71",
+        "company": "Daikin Comfort Technologies North America, Inc.",
+        "UUID_name": "DATA_AC_CHAR_UUID",
+        "UUID_purpose": "Command and response channel of the CoolCloud Bluetooth protocol on Daikin, Goodman and Amana HVAC Bluetooth devices. The app writes comma-separated ASCII hex frames that end in '#', and the device replies by notification. In this app the write is '03,01,60,01,1A,FF,<first_part>,<second_part>#', which stores the selected model's Shared Data on the BTSDL01 Bluetooth Shared Data Loader. The loader replies '60,01,03,01,21,01,00#' on success or '60,01,03,01,21,01,01#' on failure, and later loads that Shared Data onto a ComfortNet control board.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.daikindataloader.app v2.0.0 (versionCode 12), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_810.js` line 97 col 10: UUID string (constant `charUUID` at module_678 line 8 col 122) passed as the characteristic argument of `ble-manager` `startNotification` in function `anonymous function`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.daikindataloader.app v2.0.0: used as a GATT Characteristic of service e7259c4c-c720-4714-92dc-6b6cdfbc9e24. The Common singleton field charUUID (module 678, reached through getInstance at module_810.js:94) is the third (characteristic) argument of react-native-ble-manager startNotification(peripheralId, scanUUID, charUUID)…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Function, from this APK's React Native bundle: the Common singleton field charUUID (sources/_rn_js/000_index.android.bundle/module_678.js:8) is passed with service scanUUID to react-native-ble-manager startNotification and write (module_810.js:97 and :100). The write payload is built at module_810.js:114 from the machineInfo row's first_part and second_part. The BleManagerDidUpdateValueForCharacteristic handler (module_810.js:122) treats '60,01,03,01,21,01,00#' as success and '…,01,01#' as failure. Name, from first-party sibling code: Goodman's delisted CoolCloudHVAC app com.goodman.contractor.iot v2.6 (corpus apks/df/) declares DATA_AC_CHAR_UUID = 7975F9A2-6BEA-46E5-B227-929ADD8CEC71 under BLE_SERVICE_UUID E7259C4C-… (Utils/BluetoothClass.java:16-17). In that app, Parser/JSONDataACParser.java writes GetNodeList, GetConfigurationData, GetDiagnosticData, SetSettingData and SetSharedDataRequest frames to this characteristic, and Components/BluetoothService.java:81 forwards its notifications as 'DataAC'. Frames there are laid out as sender unit, address, receiver unit, address, command, …, '#'. Its assets/JsonFiles/Unit.json maps 03 = PhoneApp, and CommandList.json maps 0x21 = AcknowledgementMessage. Command 0x1A and receiver unit 0x60 are in neither table, so reading them as the loader's Shared Data write and the loader itself is inferred from context. Independent corroboration: the community ESPHome client https://github.com/timmaxey-ui/CoolCloud/blob/main/firmware/esphome/components/goodman_ble/goodman_ble.cpp (lines 12-13, 709-723, 806-812) uses this UUID as its data channel, sending requests such as '03,01,52,01,33,00,FE,FF#' and reading '#'-terminated notify replies. Device documentation is the Daikin Shared Data Loader User Manual (https://hf-files-oregon.s3.amazonaws.com/hdpjswmi_kb_attachments/2026/10-23/6ab6de24-5ebf-4b72-8775-454467a70408/loadermanual.pdf). It says the loader advertises 'SharedDataCard' and contains FCC ID QOQBGM111, a Silicon Labs BGM111 module (hardware only, so the GATT database is Daikin firmware). Searches: Chrome tools and gh were unavailable, so I used the Sourcegraph stream API. The Nordic UART control returned 1,570 matches at 02:21 and 02:28 UTC on 2026-12-13. Complete with 0 hits: dashed 7975F9A2-6BEA-46E5-B227-929ADD8CEC71; undashed 7975F9A26BEA46E5B227929ADD8CEC71 in upper and lower case (case:yes, source-file filter); fully byte-reversed undashed 71EC8CDD9A9227B2E546EA6BA2F97579 in upper and lower case; and the reversed C array with spaces in upper case. Blocked by a Cloudflare 429 challenge from 02:30 UTC (a probe at 02:32 was still challenged): the reversed C array without spaces (0x71,0xEC,…,0x79) and both lower-case C-array forms. WebSearch on the dashed, undashed and reversed forms found nothing relevant. A UUID16-slot form ('F9A2') with Daikin/Goodman/CoolCloud context also found nothing; this is a vendor 128-bit UUID, not on the Bluetooth base, so it has no real UUID16 alias. A GitHub-restricted product-context WebSearch found the timmaxey-ui repo. It was created 2026-12-02 and is not in Sourcegraph's index.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.daikindataloader.app",
+                "version_code": 12,
+                "version_name": "2.0.0",
+                "package_path": "AndroZoo/apks/04/com.daikindataloader.app_0449FAA1A51532517A8528518022D59D205C8D59AB6F90DB598D51D6CB91E92D.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding `charUUID` (typed call)."
+            }
+        ],
+        "parent_UUID": "e7259c4c-c720-4714-92dc-6b6cdfbc9e24"
+    },
+    {
         "UUID": "7443fc3c-4f45-a896-e92f-f7ec6deb4833",
         "company": "SumUp Ltd.",
         "UUID_name": "Card reader BLE GATT service UUID",
@@ -33915,6 +33948,14 @@
                 "URL": "https://ssdk.spirometry.com/assets/MDR_IFU_MIR_SUPER_SDK_rev.02.pdf",
                 "description": "Phase-4 ownership review of the exact 128-bit UUID in reviewed c9_mir_spirobank_smart protocol source and Android DEX evidence attributes this UUID to MIR. The vendor page establishes the product/protocol context; the exact UUID attribution also uses the cited DEX fields.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of lt.itoma.kmpapp v1.0.6 (versionCode 32), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_1319.js` line 65 col 85: UUID string (constant `SERVICE_UUID` at module_1321 line 38 col 57) passed as the service argument of `ble-plx` `writeCharacteristicWithoutResponseForService` in function `anonymous function`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of lt.itoma.kmpapp v1.0.6: used as a GATT Service. The SpirometerDevice (module 1321) field SERVICE_UUID is the service argument of all of that class's monitorCharacteristicForService and writeCharacteristicWith(out)ResponseForService calls.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -34183,6 +34224,13 @@
                 "version_name": "r.1.20.2.prd-BYOD-9-gbb64ae8ff",
                 "package_path": "AndroZoo/apks/25/com.nineteenlabs.gale_25F86270927B773FE7704A1ED665B66FDFA63D91AE6F2FE8FBED1EFBA5A632FB.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `UUID_Service`."
+            },
+            {
+                "package_id": "lt.itoma.kmpapp",
+                "version_code": 32,
+                "version_name": "1.0.6",
+                "package_path": "AndroZoo/apks/25/lt.itoma.kmpapp_254E583AA6A4128E19576262C39BF231BF7EFE85F9150A7CF8A8CAA598DE411A.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Service'; JS binding `SERVICE_UUID` (typed call)."
             }
         ]
     },
@@ -34478,6 +34526,14 @@
                 "URL": "https://ssdk.spirometry.com/assets/MDR_IFU_MIR_SUPER_SDK_rev.02.pdf",
                 "description": "Phase-4 ownership review of the exact 128-bit UUID in reviewed c9_mir_spirobank_smart protocol source and Android DEX evidence attributes this UUID to MIR. The vendor page establishes the product/protocol context; the exact UUID attribution also uses the cited DEX fields.",
                 "submitter": "GPT-6 Luna"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of lt.itoma.kmpapp v1.0.6 (versionCode 32), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_1319.js` line 75 col 59: UUID string (constant `NOTIFY_CHARACTERISTIC_UUID` at module_1321 line 38 col 125) passed as the characteristic argument of `ble-plx` `monitorCharacteristicForService` in function `setListener`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of lt.itoma.kmpapp v1.0.6: used as a GATT Characteristic of service 7f04f3f0-b665-11e3-a5e2-0800200c9a66. SpirometerDevice (module 1321) monitors NOTIFY_CHARACTERISTIC_UUID with monitorCharacteristicForService(this.SERVICE_UUID (7f04f3f0-...)...) and parses PEF/FEV1 results from it.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -34767,6 +34823,13 @@
                 "version_name": "r.1.20.2.prd-BYOD-9-gbb64ae8ff",
                 "package_path": "AndroZoo/apks/25/com.nineteenlabs.gale_25F86270927B773FE7704A1ED665B66FDFA63D91AE6F2FE8FBED1EFBA5A632FB.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Characteristic'; Java field `UUID_In`."
+            },
+            {
+                "package_id": "lt.itoma.kmpapp",
+                "version_code": 32,
+                "version_name": "1.0.6",
+                "package_path": "AndroZoo/apks/25/lt.itoma.kmpapp_254E583AA6A4128E19576262C39BF231BF7EFE85F9150A7CF8A8CAA598DE411A.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding `NOTIFY_CHARACTERISTIC_UUID` (typed call)."
             }
         ],
         "parent_UUID": "7f04f3f0-b665-11e3-a5e2-0800200c9a66"
@@ -45789,6 +45852,14 @@
             {
                 "description": "Source review of digifit.android.virtuagym.pro.trilogysf v12.2.3: used as a GATT Service. HeightScaleConstant.f25984d is passed to gatt.getService in the height-scale t branch, which uses characteristics 8a82/8a83.",
                 "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of lt.itoma.kmpapp v1.0.6 (versionCode 32), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_1319.js` line 65 col 85: UUID string (constant `SERVICE_UUID` at module_1325 line 33 col 92) passed as the service argument of `ble-plx` `writeCharacteristicWithoutResponseForService` in function `anonymous function`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of lt.itoma.kmpapp v1.0.6: used as a GATT Service. The ScaleDevice field SERVICE_UUID='000078b2-...' is the service argument of the ble-plx Device calls readCharacteristicForService, writeCharacteristicWithResponseForService and monitorCharacteristicForService.",
+                "submitter": "Claude (Opus 5.5)"
             }
         ],
         "android_info_array": [
@@ -48381,6 +48452,13 @@
                 "version_name": "12.2.3",
                 "package_path": "AndroZoo/apks/2a/digifit.android.virtuagym.pro.trilogysf_2A7FE0BC16CD4F252C0DE1DF351F152F28757D88931D866F40534E670A2B5D2F.apk",
                 "description": "Detected by apk-clues-extract scan; usage 'GATT Service'; Java field `f25984d`."
+            },
+            {
+                "package_id": "lt.itoma.kmpapp",
+                "version_code": 32,
+                "version_name": "1.0.6",
+                "package_path": "AndroZoo/apks/25/lt.itoma.kmpapp_254E583AA6A4128E19576262C39BF231BF7EFE85F9150A7CF8A8CAA598DE411A.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Service'; JS binding `SERVICE_UUID` (typed call)."
             }
         ]
     },

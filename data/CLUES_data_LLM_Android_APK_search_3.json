@@ -21833,6 +21833,101 @@
         ]
     },
     {
+        "UUID": "31c2faa2-674d-427d-babf-fc16ed17f8e7",
+        "company": "Shenzhen Senergy Technology Co., Ltd.",
+        "UUID_name": "ConnectionStateCharacteristicUUID",
+        "UUID_purpose": "Reports the ESP32 communication module's network link status. Byte 0 equals 4 when the module has joined the Wi-Fi router, byte 1 is the Wi-Fi signal strength (drawn as 0-100 signal bars), and bit 0x08 of byte 5 is set once the module has reached the cloud server. After the Wi-Fi credentials are sent, the app polls it every 5 s to draw the inverter-router-cloud link diagram.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.riello.e v6.11.14 (versionCode 93), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_1509.js` line 103 col 10: UUID string (constant `ConnectionStateCharacteristicUUID` at module_1509 line 22 col 372) passed as the characteristic argument of `ble-manager` `read` in function `_getIOSESP32SSID`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.riello.e v6.11.14: used as a GATT Characteristic of service f3c9b733-e512-4590-ba98-6b7d4d27e966. The field ConnectionStateCharacteristicUUID is passed as the characteristic argument of ble-manager read(device.id, this.serviceUUID=f3c9b733, ConnectionStateCharacteristicUUID); the response is parsed into…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.supasol.e v1.4.0 (versionCode 9), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_2149.js` line 107 col 10: UUID string (constant `ConnectionStateCharacteristicUUID` at module_2149 line 26 col 356) passed as the characteristic argument of `ble-manager` `read` in function `_getIOSESP32SSID`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.supasol.e v1.4.0: used as a GATT Characteristic of service f3c9b733-e512-4590-ba98-6b7d4d27e966. The constant field ConnectionStateCharacteristicUUID is the characteristic argument of the ble-manager call read(deviceId, this.serviceUUID='f3c9b733-…', …), and the returned bytes are parsed into router-connection,…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Field ConnectionStateCharacteristicUUID, read under service f3c9b733 in _getIOSESP32SSID, _getAndroidESP32SSID and _getESP32Service (module_2149.js:107-131). iOS parses hex-string slices 0-2/2-4/10-12; Android parses e[0], e[1] and e[5]. Inverterlinkrouter = signal in 1..199 and byte0 == 4. Services == 8 stops the polling interval and colours the router-to-globe line. Owner evidence as for f3c9b733.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.riello.e",
+                "version_code": 93,
+                "version_name": "6.11.14",
+                "package_path": "AndroZoo/apks/20/com.riello.e_20BE9F1420C6A47F70DCB8543A4BC3E3FDCFC1360519A74B235A99A9039DA69A.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding `ConnectionStateCharacteristicUUID` (typed call)."
+            },
+            {
+                "package_id": "com.supasol.e",
+                "version_code": 9,
+                "version_name": "1.4.0",
+                "package_path": "AndroZoo/apks/11/com.supasol.e_11C504E725E367C9EC8E77920D4242D8BD02C932CA38107925BC4B54E438ECCD.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding `ConnectionStateCharacteristicUUID` (typed call)."
+            }
+        ],
+        "parent_UUID": "f3c9b733-e512-4590-ba98-6b7d4d27e966"
+    },
+    {
+        "UUID": "30140356-fd95-40c7-8f6c-c257612e0ce9",
+        "company": "Shenzhen Senergy Technology Co., Ltd.",
+        "UUID_name": "VerserviceUUID",
+        "UUID_purpose": "Version service of the inverter's ESP32 communication module. It holds the characteristic the app reads for the module's firmware version when it connects to a device that advertises F3C9.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.riello.e v6.11.14 (versionCode 93), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_1509.js` line 90 col 333: UUID string (constant `VerserviceUUID` at module_1509 line 22 col 560) passed as the service argument of `ble-manager` `read` in function `componentDidMount`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.riello.e v6.11.14: used as a GATT Service. The field VerserviceUUID is passed as the service argument of ble-manager read(device.id, this.VerserviceUUID, this.VerCharacteristicUUID) in componentDidMount, which runs for devices advertising F3C9; the result is…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.supasol.e v1.4.0 (versionCode 9), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_2149.js` line 94 col 278: UUID string (constant `VerserviceUUID` at module_2149 line 26 col 544) passed as the service argument of `ble-manager` `read` in function `componentDidMount`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.supasol.e v1.4.0: used as a GATT Service. The constant field VerserviceUUID is the service argument of the ble-manager call read(deviceId, VerserviceUUID, VerCharacteristicUUID), which reads the ESP32 firmware version in two separate screens;…",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Field VerserviceUUID. It is the service argument of read(id, VerserviceUUID, VerCharacteristicUUID) in componentDidMount of the Wi-Fi settings screen (module_2149.js:94) and of the inverter maintenance screen (module_2157.js:133). Present in 19 of the 20 Senergy white-label builds; com.wdcmonitor.e lacks it. Owner evidence as for f3c9b733.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.riello.e",
+                "version_code": 93,
+                "version_name": "6.11.14",
+                "package_path": "AndroZoo/apks/20/com.riello.e_20BE9F1420C6A47F70DCB8543A4BC3E3FDCFC1360519A74B235A99A9039DA69A.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Service'; JS binding `VerserviceUUID` (typed call)."
+            },
+            {
+                "package_id": "com.supasol.e",
+                "version_code": 9,
+                "version_name": "1.4.0",
+                "package_path": "AndroZoo/apks/11/com.supasol.e_11C504E725E367C9EC8E77920D4242D8BD02C932CA38107925BC4B54E438ECCD.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Service'; JS binding `VerserviceUUID` (typed call)."
+            }
+        ]
+    },
+    {
         "UUID": "31665082-2932-11ed-8bbf-0015c5f3f612",
         "company": "Shure Inc.",
         "UUID_name": "USB_SECURE_HARDWARE_RXVR_UUID_STR",

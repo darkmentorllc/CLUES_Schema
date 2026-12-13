@@ -33342,6 +33342,39 @@
         ]
     },
     {
+        "UUID": "d820bc70-0522-40b7-9987-5b9d5b3d848f",
+        "company": "Kazam EV Tech Private Limited",
+        "UUID_name": "Kazam Charger Transaction",
+        "UUID_purpose": "Returns the charger's charging-session record as AES-encrypted JSON (tx_status, total_usage, MAC address). The app reads it on connecting to check whether a session is already running, after start and stop commands, and every 2 s while charging to update the usage shown, and forwards each record to Kazam's MQTT broker as a transaction.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.esyncservices.ev v1.5 (versionCode 15), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_3104.js` line 344 col 10: UUID string passed as the characteristic argument of `ble-plx` `readCharacteristicForDevice` in function `anonymous function`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.esyncservices.ev v1.5: used as a GATT Characteristic of service 98f02484-d6aa-4a25-bd5b-7e2498175823. Inline literal passed as the 3rd argument (characteristicUUID) of ble-plx readCharacteristicForDevice(id, '98f02484…', uuid).",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Read in module 3267 getDataFromDevice on connect: tx_status 0 means free; otherwise a different session user produces 'Charger is occupied'. Also read in module 3104 after the start/stop writes and on the 2 s c.usage interval, where total_usage feeds the session's usage tile. Records are published as type 'transaction' with txn_type 'ble', and end_reason 'cmd_stop' after a stop. com.kazam.ev 6.10.3 also reads it after cp_cmd 7/8/12, labelled TRANSACTION. The name comes from the apps' own 'transaction' label.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.esyncservices.ev",
+                "version_code": 15,
+                "version_name": "1.5",
+                "package_path": "AndroZoo/apks/06/com.esyncservices.ev_0602B87016C20937A50045AE8E5F329D457826D3A54BB2204B46D0C6CB1C1104.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding a UUID string (typed call)."
+            }
+        ],
+        "parent_UUID": "98f02484-d6aa-4a25-bd5b-7e2498175823"
+    },
+    {
         "UUID": "de66e600-fe03-11e4-aaeb-0002a5d5c51b",
         "company": "Kindara",
         "UUID_name": "STORE_FORWARD_SERVICE",
@@ -73362,6 +73395,38 @@
                 "version_name": "1.6",
                 "package_path": "AndroZoo/apks/c7/tomproject.zreader.badgetoken_C7F5E9C35E9C9DF6CB737F409D8870B9CAF44CCCA72A27D93F768098B2DBE4B2.apk",
                 "description": "Automated extraction found this UUID in the app; its Bluetooth role needs review."
+            }
+        ]
+    },
+    {
+        "UUID": "dc396b1e-c7ba-4938-acad-94e66f9a7000",
+        "company": "Vahaa Dikey Tarım Çözümleri ve Teknoloji A.Ş.",
+        "UUID_name": "SERVICE",
+        "UUID_purpose": "Vahaa Smart Garden setup service. It holds the Wi-Fi credential, account-provisioning and firmware-update characteristics that the app uses to put a garden on the home Wi-Fi, bind it to the user's account and offer firmware updates.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.vahaa.app v1.4.9 (versionCode 25), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_3540.js` line 102 col 96: UUID string (constant `SERVICE_UUID` at module_3248 line 5 col 16) passed as the service argument of `ble-plx` `monitorCharacteristicForService` in function `anonymous function`. Binding strength: typed call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.vahaa.app v1.4.9: used as a GATT Service. SERVICE_UUID, or the same value as a literal, is always the first (serviceUUID) argument of ble-plx Device.monitorCharacteristicForService, readCharacteristicForService and writeCharacteristicWithResponseForService.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: module_3248 SERVICE_UUID. It is the service argument of every read, write and monitor call in module_3540, module_3561 and the device-list screen, which scans and keeps only devices whose name contains 'Vahaa'. Only com.vahaa.app uses it. A clean dashed Sourcegraph and WebSearch query found no public use.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.vahaa.app",
+                "version_code": 25,
+                "version_name": "1.4.9",
+                "package_path": "AndroZoo/apks/29/com.vahaa.app_2902D49FE3638BA6D32798769F830A6CFED9896C9C5A01951834C04A8D1C27C6.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Service'; JS binding `SERVICE_UUID` (typed call)."
             }
         ]
     },

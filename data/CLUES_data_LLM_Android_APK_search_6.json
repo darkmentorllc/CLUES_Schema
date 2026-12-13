@@ -24679,6 +24679,38 @@
         "parent_UUID": "1ce95b6c-f868-4329-8927-9e22e7651a5c"
     },
     {
+        "UUID": "6f61",
+        "company": "CFG Mobilidade e Locação LTDA",
+        "UUID_name": "Unknown",
+        "UUID_purpose": "Returns the car's live OBD-II readings from the ESP32LMU in-vehicle device as one semicolon-separated text value (engine RPM; fuel level; odometer in km; speed). The app's admin OBDII screen reads it every 500 ms and shows the values on gauges.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Found in the React Native js bundle `assets/index.android.bundle` of com.gowali v3.7 (versionCode 65), decompiled JavaScript `sources/_rn_js/000_index.android.bundle/module_1869.js` line 138 col 5: UUID string passed as argument 2 of helper `scan` (module_1687), which forwards it as the characteristic argument of `ble-manager` `write`; call in function `startObd2Scanner`. Binding strength: helper call.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Source review of com.gowali v3.7: used as a GATT Characteristic. The OBDII screen's own read(n,\"6F61\",cb) calls ble-plx deviceBle.readCharacteristicForService(t,o) with 6F61 as the characteristic argument; the value read from device 'ESP32LMU' is split into rpm;fuel;odometer;speed.",
+                "submitter": "Claude (Opus 5.5)"
+            },
+            {
+                "description": "Phase-5 UUID-name resolution: Source: com.gowali v3.7 (vc 65), React Native bundle, _rn_js/000_index.android.bundle/module_1869.js (Obd2 screen). startObd2Scanner (:138-145) uses react-native-ble-plx to scan for a device whose name contains 'ESP32LMU', connects, then calls read(service,'6F61') every 500 ms. The read helper (:120) calls readCharacteristicForService, base64-decodes the value and splits it on ';' into rpm, fuelLevel, odometer and speed. Gauges: 'RPM' 0-5000, 'Combustível' 0-100, 'Velocidade' 0-255, 'Odômetro' in km. ble-plx expands '6F61' to 00006f61-0000-1000-8000-00805f9b34fb. The parent service is '0000ffe0-0000-1000-8000-' plus the 'serviceUuid' suffix from the vehicle config (default 00805f9b34fb, i.e. FFE0). The drawer shows this screen only to users at or above the ADMINISTRADOR_WALI access level, so it is an internal diagnostic tool. 0x6F61 is not SIG-assigned, and no other corpus app, published CLUES record or public code that was searched contains it. Attribution is inferred, not confirmed. Wali states that every car carries 'um módulo de IoT desenvolvido pelo Wali' (Mobile Time, 15/07/2022) and has a dedicated hardware CTO, Fernando Duarte, who is a registered partner of the CNPJ. The app's other in-car units are ESP32s ('Reiniciar ESP32'). The ESP32LMU firmware is not public, and the meaning of 'LMU' is unknown, so a hardware contractor cannot be ruled out. Runtime caveat: in v3.7 state.veiculo is initialised without a 'configs' array and is never set, so startObd2Scanner most likely throws a TypeError before scanning. The read may never run in this build, but the intended function is clear from the code.",
+                "submitter": "Claude (Opus 5.5)"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "com.gowali",
+                "version_code": 65,
+                "version_name": "3.7",
+                "package_path": "AndroZoo/apks/0b/com.gowali_0BF3702FD0B725E9BF2BD925E4D74A2D07AF67401D022E38E93D0BB78E24D009.apk",
+                "description": "Detected by apk-clues-extract React Native bundle scan; usage 'GATT Characteristic'; JS binding a UUID string (helper call)."
+            }
+        ]
+    },
+    {
         "UUID": "6e400001-b5a3-f393-e0a9-e50e24dcca9e",
         "company": "Nordic Semiconductor (Nordic UART Service / NUS; shipped via Nordic Android-BLE-Library)",
         "UUID_name": "NUS_SERVICE",
