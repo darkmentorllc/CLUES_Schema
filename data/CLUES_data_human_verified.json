@@ -2044,6 +2044,224 @@
         "parent_UUID": "fff5"
     },
     {
+        "UUID": "e606e14d-da3d-6f45-5978-a7a5b8cea2c0",
+        "company": "Comu (formerly Comulytic)",
+        "UUID_purpose": "Comulytic Note Pro BLE OTA firmware update service, used with the companion app's BLE V3 OTA opcodes 0x0901 (prepare), 0x0902 (data chunks), and 0x0903 (complete).",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Live BLE GATT discovery of a Comulytic Note Pro (MAC 50:C0:F0:9B:A4:6E), 2026-11-21: primary service e606e14d-da3d-6f45-5978-a7a5b8cea2c0 (handles 0x002c-0x0031) with characteristics e606e14e (Write, Write Without Response) and e606e14f (Notify).",
+                "submitter": "nmatt0"
+            },
+            {
+                "description": "During an app-initiated BLE firmware update captured in an HCI snoop log (4,517 chunks, 1,029,682-byte ESP32-C3 image), value handle 0x002e (e606e14e) carried 243-byte write frames with opcode 0x0902 and 228-byte firmware payloads, and value handle 0x0030 (e606e14f) returned 13-byte ACK notifications. The companion app's Dart AOT string pool contains E606E14D/E/F-DA3D-6F45-5978-A7A5B8CEA2C0 alongside 'BLE V3' and OTA opcodes 0x0901/0x0902/0x0903.",
+                "submitter": "nmatt0"
+            }
+        ],
+        "android_info_array": [
+            {
+                "package_id": "ai.comulytic.atlas",
+                "version_code": 204020,
+                "version_name": "2.4.2",
+                "description": "Dart AOT string pool (libapp.so) contains E606E14D-DA3D-6F45-5978-A7A5B8CEA2C0 alongside 'BLE V3' and OTA opcodes 0x0901/0x0902/0x0903; APK SHA-256 0970f24237f4b8af86afe379550325c032c31cd91d59e62fcba189811bec7834."
+            }
+        ]
+    },
+    {
+        "UUID": "e606e14e-da3d-6f45-5978-a7a5b8cea2c0",
+        "company": "Comu (formerly Comulytic)",
+        "UUID_purpose": "Comulytic Note Pro BLE OTA firmware data channel (app to device): 243-byte frames carrying 228-byte firmware chunks with opcode 0x0902, acknowledged per chunk.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Live BLE GATT discovery of a Comulytic Note Pro (MAC 50:C0:F0:9B:A4:6E), 2026-11-21: characteristic e606e14e-da3d-6f45-5978-a7a5b8cea2c0 (value handle 0x002e), properties Write and Write Without Response.",
+                "submitter": "nmatt0"
+            },
+            {
+                "description": "During an app-initiated BLE firmware update captured in an HCI snoop log, this characteristic carried 4,517 write frames of 243 bytes each (52a5, length 00f3, 0100, 31, 2-byte big-endian chunk index, opcode 0902, 2-byte big-endian data length, 0000, 228-byte firmware payload) for a 1,029,682-byte ESP32-C3 image, acknowledged one chunk at a time.",
+                "submitter": "nmatt0"
+            }
+        ],
+        "parent_UUID": "e606e14d-da3d-6f45-5978-a7a5b8cea2c0",
+        "android_info_array": [
+            {
+                "package_id": "ai.comulytic.atlas",
+                "version_code": 204020,
+                "version_name": "2.4.2",
+                "description": "Dart AOT string pool (libapp.so) contains E606E14E-DA3D-6F45-5978-A7A5B8CEA2C0 alongside 'BLE V3' and OTA opcodes 0x0901/0x0902/0x0903; APK SHA-256 0970f24237f4b8af86afe379550325c032c31cd91d59e62fcba189811bec7834."
+            }
+        ]
+    },
+    {
+        "UUID": "e606e14f-da3d-6f45-5978-a7a5b8cea2c0",
+        "company": "Comu (formerly Comulytic)",
+        "UUID_purpose": "Comulytic Note Pro BLE OTA acknowledgement channel (device to app): one 13-byte notification per received firmware chunk.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Live BLE GATT discovery of a Comulytic Note Pro (MAC 50:C0:F0:9B:A4:6E), 2026-11-21: characteristic e606e14f-da3d-6f45-5978-a7a5b8cea2c0 (value handle 0x0030), property Notify.",
+                "submitter": "nmatt0"
+            },
+            {
+                "description": "During an app-initiated BLE firmware update captured in an HCI snoop log, this characteristic returned 4,517 constant 13-byte notifications, one stop-and-wait acknowledgement per 243-byte chunk written to e606e14e.",
+                "submitter": "nmatt0"
+            }
+        ],
+        "parent_UUID": "e606e14d-da3d-6f45-5978-a7a5b8cea2c0",
+        "android_info_array": [
+            {
+                "package_id": "ai.comulytic.atlas",
+                "version_code": 204020,
+                "version_name": "2.4.2",
+                "description": "Dart AOT string pool (libapp.so) contains E606E14F-DA3D-6F45-5978-A7A5B8CEA2C0 alongside 'BLE V3' and OTA opcodes 0x0901/0x0902/0x0903; APK SHA-256 0970f24237f4b8af86afe379550325c032c31cd91d59e62fcba189811bec7834."
+            }
+        ]
+    },
+    {
+        "UUID": "f0f0",
+        "company": "Comu (formerly Comulytic)",
+        "UUID_purpose": "Comulytic Note Pro control and data transport service: 0xF0F1 carries framed control commands (app to device), 0xF0F2 responses and events, and 0xF0F3/0xF0F4 the V3 data channels for audio, heartbeats, and proxied cloud traffic.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Live BLE GATT discovery of a Comulytic Note Pro (advertised name 'Comulytic Note Pro', MAC 50:C0:F0:9B:A4:6E) with nRF Connect on a Pixel 7a, 2026-11-21: primary service 0xF0F0 (handles 0x0020-0x002b) with characteristics 0xF0F1 (Write Without Response), 0xF0F2, 0xF0F3, and 0xF0F4 (Notify). Confirmed in HCI snoop captures of the official app.",
+                "submitter": "nmatt0"
+            },
+            {
+                "description": "HCI snoop captures of the official companion app (ai.comulytic.atlas v2.4.2, versionCode 204020, APK SHA-256 0970f24237f4b8af86afe379550325c032c31cd91d59e62fcba189811bec7834) and replay from an unpaired Linux central show this service carrying the device's command and data protocol: framed commands and responses on 0xF0F1/0xF0F2 and raw MP3 audio, heartbeats, and HTTP-over-BLE proxy traffic on 0xF0F3/0xF0F4.",
+                "submitter": "nmatt0"
+            }
+        ]
+    },
+    {
+        "UUID": "f0f1",
+        "company": "Comu (formerly Comulytic)",
+        "UUID_purpose": "Comulytic Note Pro command channel (app to device): framed control commands for handshake, status, recording start/stop, recording sync, power-off, and OTA control.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Live BLE GATT discovery of a Comulytic Note Pro (MAC 50:C0:F0:9B:A4:6E), 2026-11-21: characteristic 0xF0F1 (value handle 0x0022), Write Without Response only.",
+                "submitter": "nmatt0"
+            },
+            {
+                "description": "HCI snoop captures of the official app ai.comulytic.atlas v2.4.2 show app-to-device frames on this characteristic: magic 80 08, version 0x02, command byte, length, payload, CRC-16/MODBUS (big-endian). Commands observed include 0x02 handshake, 0x04 time set, 0x06/0x07 recording start/stop, 0x0a poll, 0x0b sync request, 0x0c/0x20/0x22 OTA control, and 0xa0 power-off.",
+                "submitter": "nmatt0"
+            }
+        ],
+        "parent_UUID": "f0f0"
+    },
+    {
+        "UUID": "f0f2",
+        "company": "Comu (formerly Comulytic)",
+        "UUID_purpose": "Comulytic Note Pro command response and event channel (device to app): acknowledgements, status responses, and recording events.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Live BLE GATT discovery of a Comulytic Note Pro (MAC 50:C0:F0:9B:A4:6E), 2026-11-21: characteristic 0xF0F2 (value handle 0x0024), Notify.",
+                "submitter": "nmatt0"
+            },
+            {
+                "description": "HCI snoop captures of the official app ai.comulytic.atlas v2.4.2 show device-to-app frames on this characteristic: magic 08 80, version 0x02, echoed command or device-initiated opcode, length, payload, CRC-16/MODBUS (little-endian). Carries command ACKs and events including 0x06/0x07 recording events, 0x0a metadata, and 0x22/0x23 OTA status.",
+                "submitter": "nmatt0"
+            }
+        ],
+        "parent_UUID": "f0f0"
+    },
+    {
+        "UUID": "f0f3",
+        "company": "Comu (formerly Comulytic)",
+        "UUID_purpose": "Comulytic Note Pro V3 data channel (device to app): carries live and stored MP3 audio, device heartbeats, and device-initiated proxy request chunks.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Live BLE GATT discovery of a Comulytic Note Pro (MAC 50:C0:F0:9B:A4:6E), 2026-11-21: characteristic 0xF0F3 (value handle 0x0027), Notify.",
+                "submitter": "nmatt0"
+            },
+            {
+                "description": "HCI snoop captures of the official app ai.comulytic.atlas v2.4.2 show raw MP3 audio streams (live recording and stored-recording sync), heartbeat ticks 03 00 NN, and binary request chunks for the HTTP-over-BLE proxy on this characteristic.",
+                "submitter": "nmatt0"
+            }
+        ],
+        "parent_UUID": "f0f0"
+    },
+    {
+        "UUID": "f0f4",
+        "company": "Comu (formerly Comulytic)",
+        "UUID_purpose": "Comulytic Note Pro V3 data channel (app to device; also carries device notifications): carries proxied HTTP responses, audio sync data, and ACK chunks. Declared Notify only; the companion app writes to it and the device accepts the writes.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Live BLE GATT discovery of a Comulytic Note Pro (MAC 50:C0:F0:9B:A4:6E), 2026-11-21: characteristic 0xF0F4 (value handle 0x002a), declared property Notify only.",
+                "submitter": "nmatt0"
+            },
+            {
+                "description": "HCI snoop captures of the official app ai.comulytic.atlas v2.4.2 show 176 ATT Write Requests (opcode 0x12) to value handle 0x002a in a single session carrying proxied HTTP responses and empty ACK chunks, alongside device-to-app notifications with audio and heartbeats. The device accepts writes to this characteristic despite the Notify-only declaration.",
+                "submitter": "nmatt0"
+            }
+        ],
+        "parent_UUID": "f0f0"
+    },
+    {
+        "UUID": "e0e0",
+        "company": "Comu (formerly Comulytic)",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Service"
+        ],
+        "evidence_array": [
+            {
+                "description": "Live BLE GATT discovery of a Comulytic Note Pro (MAC 50:C0:F0:9B:A4:6E), 2026-11-21: primary service 0xE0E0 (handles 0x001a-0x001f) with characteristics 0xE0E1 (Write, Write Without Response) and 0xE0E2 (Notify). Not referenced in the companion app's strings and never observed in any captured traffic.",
+                "submitter": "nmatt0"
+            }
+        ]
+    },
+    {
+        "UUID": "e0e1",
+        "company": "Comu (formerly Comulytic)",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Live BLE GATT discovery of a Comulytic Note Pro (MAC 50:C0:F0:9B:A4:6E), 2026-11-21: characteristic 0xE0E1 (value handle 0x001c), properties Write and Write Without Response. Never observed in captured traffic and not referenced in the companion app's strings.",
+                "submitter": "nmatt0"
+            }
+        ],
+        "parent_UUID": "e0e0"
+    },
+    {
+        "UUID": "e0e2",
+        "company": "Comu (formerly Comulytic)",
+        "UUID_purpose": "The purpose is unknown.",
+        "UUID_usage_array": [
+            "GATT Characteristic"
+        ],
+        "evidence_array": [
+            {
+                "description": "Live BLE GATT discovery of a Comulytic Note Pro (MAC 50:C0:F0:9B:A4:6E), 2026-11-21: characteristic 0xE0E2 (value handle 0x001e), property Notify. Never observed in captured traffic and not referenced in the companion app's strings.",
+                "submitter": "nmatt0"
+            }
+        ],
+        "parent_UUID": "e0e0"
+    },
+    {
         "UUID": "2dd10010-1c37-452d-8979-d1b4a787d0a4",
         "company": "Dyson Limited",
         "UUID_purpose": "ASSOCIATED WITH: ADV_IND, GATT_Service: Air purifying fan",
